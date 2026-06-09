@@ -1,0 +1,208 @@
+2026-04-10 09:28:49 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: query_connectivity
+2026-04-10 09:28:49 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: generate_simulation
+2026-04-10 09:28:49 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: get_neuroglancer_link
+2026-04-10 09:28:49 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: analyze_circuit
+2026-04-10 09:28:49 - Neuroscience LLM Agent - INFO - 协调器初始化完成
+2026-04-10 09:29:00 - Neuroscience LLM Agent - INFO - 处理查询: 你是谁
+2026-04-10 09:29:00 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 09:29:20 - Neuroscience LLM Agent - INFO - 处理查询: AL到MB的连接有哪些
+2026-04-10 09:29:43 - Neuroscience LLM Agent - ERROR - 本地数据库查询失败: (2013, 'Lost connection to MySQL server during query ([WinError 10054] 远程主机强迫关闭了一个现有的连接。)')
+2026-04-10 09:31:13 - Neuroscience LLM Agent - INFO - 处理查询: AL到MB的连接有哪些
+2026-04-10 09:39:16 - Neuroscience LLM Agent - INFO - 处理查询: 你好
+2026-04-10 09:39:41 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: query_connectivity
+2026-04-10 09:39:41 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: generate_simulation
+2026-04-10 09:39:41 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: get_neuroglancer_link
+2026-04-10 09:39:41 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: analyze_circuit
+2026-04-10 09:39:41 - Neuroscience LLM Agent - INFO - 协调器初始化完成（增强版）
+2026-04-10 09:39:54 - Neuroscience LLM Agent - INFO - 原始查询: 什么是AL神经元...
+2026-04-10 09:39:54 - Neuroscience LLM Agent - WARNING - 无法直接访问 LLM，使用 execute 方法进行意图解析
+2026-04-10 09:39:54 - Neuroscience LLM Agent - ERROR - 查询处理失败: 'response'
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\coordinator.py", line 54, in _parse_intent
+    llm = self.neuroscience_agent.llm
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NeuroscienceAgent' object has no attribute 'llm'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\coordinator.py", line 147, in process_query
+    intent = self._parse_intent(query)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\NeuroSystem\NeuroSystem\src\agents\coordinator.py", line 61, in _parse_intent
+    raw_response = self.neuroscience_agent.execute(combined, {})["response"]
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'response'
+2026-04-10 09:41:25 - Neuroscience LLM Agent - INFO - 原始查询: 你在干嘛...
+2026-04-10 09:41:25 - Neuroscience LLM Agent - WARNING - 无法直接访问 LLM，使用 execute 方法进行意图解析
+2026-04-10 09:41:25 - Neuroscience LLM Agent - ERROR - 查询处理失败: 'response'
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\coordinator.py", line 54, in _parse_intent
+    llm = self.neuroscience_agent.llm
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NeuroscienceAgent' object has no attribute 'llm'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\coordinator.py", line 147, in process_query
+    intent = self._parse_intent(query)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\NeuroSystem\NeuroSystem\src\agents\coordinator.py", line 61, in _parse_intent
+    raw_response = self.neuroscience_agent.execute(combined, {})["response"]
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'response'
+2026-04-10 09:45:56 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: query_connectivity
+2026-04-10 09:45:56 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: generate_simulation
+2026-04-10 09:45:56 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: get_neuroglancer_link
+2026-04-10 09:45:56 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: analyze_circuit
+2026-04-10 09:45:56 - Neuroscience LLM Agent - INFO - 协调器初始化完成
+2026-04-10 09:46:01 - Neuroscience LLM Agent - INFO - 处理查询: 你好
+2026-04-10 09:46:01 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 09:46:18 - Neuroscience LLM Agent - INFO - 处理查询: a到b
+2026-04-10 09:46:40 - Neuroscience LLM Agent - INFO - 处理查询: AL到MB
+2026-04-10 09:49:17 - Neuroscience LLM Agent - INFO - 处理查询: 什么是AL神经元
+2026-04-10 09:51:09 - Neuroscience LLM Agent - INFO - 处理查询: 我想知道LAL到MB的通路有哪些
+2026-04-10 09:54:21 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: query_connectivity
+2026-04-10 09:54:21 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: generate_simulation
+2026-04-10 09:54:21 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: get_neuroglancer_link
+2026-04-10 09:54:21 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: analyze_circuit
+2026-04-10 09:54:21 - Neuroscience LLM Agent - INFO - 协调器初始化完成
+2026-04-10 09:54:34 - Neuroscience LLM Agent - INFO - 处理查询: AL是脑区还是神经元
+2026-04-10 09:54:34 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 09:56:04 - Neuroscience LLM Agent - INFO - 处理查询: 你是谁
+2026-04-10 10:00:55 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: query_connectivity
+2026-04-10 10:00:55 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: generate_simulation
+2026-04-10 10:00:55 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: get_neuroglancer_link
+2026-04-10 10:00:55 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: analyze_circuit
+2026-04-10 10:00:55 - Neuroscience LLM Agent - INFO - 协调器初始化完成
+2026-04-10 10:01:03 - Neuroscience LLM Agent - INFO - 处理查询: 你谁呀
+2026-04-10 10:01:04 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 10:01:19 - Neuroscience LLM Agent - INFO - 处理查询: 你是？
+2026-04-10 10:04:40 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: query_connectivity
+2026-04-10 10:04:40 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: generate_simulation
+2026-04-10 10:04:40 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: get_neuroglancer_link
+2026-04-10 10:04:40 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: analyze_circuit
+2026-04-10 10:04:40 - Neuroscience LLM Agent - INFO - 协调器初始化完成
+2026-04-10 10:04:47 - Neuroscience LLM Agent - INFO - 处理查询: 现在在纳闷
+2026-04-10 10:04:47 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 10:05:12 - Neuroscience LLM Agent - INFO - 处理查询: 你？
+2026-04-10 10:05:33 - Neuroscience LLM Agent - INFO - 处理查询: 好的
+2026-04-10 10:05:53 - Neuroscience LLM Agent - INFO - 处理查询: 我想知道什么是投射神经元
+2026-04-10 10:06:20 - Neuroscience LLM Agent - INFO - 处理查询: Flywire是什么
+2026-04-10 10:06:46 - Neuroscience LLM Agent - INFO - 处理查询: 想知道你有没有连入数据库
+2026-04-10 10:13:28 - Neuroscience LLM Agent - INFO - 处理查询: 我需要AL到LAL的神经通路
+2026-04-10 10:14:04 - Neuroscience LLM Agent - ERROR - 多轮对话失败: Connection error.
+2026-04-10 10:14:28 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: query_connectivity
+2026-04-10 10:14:28 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: generate_simulation
+2026-04-10 10:14:28 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: get_neuroglancer_link
+2026-04-10 10:14:28 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: analyze_circuit
+2026-04-10 10:14:28 - Neuroscience LLM Agent - INFO - 协调器初始化完成
+2026-04-10 10:14:35 - Neuroscience LLM Agent - INFO - 处理查询: 我需要AL到LAL的神经通路
+2026-04-10 10:14:35 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 10:15:06 - Neuroscience LLM Agent - INFO - 处理查询: 我需要AL到MB的神经通路
+2026-04-10 10:31:59 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: query_connectivity
+2026-04-10 10:31:59 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: generate_simulation
+2026-04-10 10:31:59 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: get_neuroglancer_link
+2026-04-10 10:31:59 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: analyze_circuit
+2026-04-10 10:31:59 - Neuroscience LLM Agent - INFO - 协调器初始化完成
+2026-04-10 10:32:42 - Neuroscience LLM Agent - INFO - 处理查询: 你是否连接数据库
+2026-04-10 10:34:10 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: query_connectivity
+2026-04-10 10:34:10 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: generate_simulation
+2026-04-10 10:34:10 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: get_neuroglancer_link
+2026-04-10 10:34:10 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: analyze_circuit
+2026-04-10 10:34:10 - Neuroscience LLM Agent - INFO - 协调器初始化完成
+2026-04-10 10:35:41 - Neuroscience LLM Agent - INFO - 处理查询: AL到MB的通路
+2026-04-10 10:35:45 - Neuroscience LLM Agent - INFO - 处理查询: 你是谁
+2026-04-10 10:35:53 - Neuroscience LLM Agent - INFO - 处理查询: 你有没有
+2026-04-10 10:35:53 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 10:36:08 - Neuroscience LLM Agent - INFO - 处理查询: 你有没有连接数据库
+2026-04-10 11:12:35 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: query_connectivity
+2026-04-10 11:12:35 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: generate_simulation
+2026-04-10 11:12:35 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: get_neuroglancer_link
+2026-04-10 11:12:35 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: analyze_circuit
+2026-04-10 11:12:35 - Neuroscience LLM Agent - INFO - 协调器初始化完成
+2026-04-10 11:12:50 - Neuroscience LLM Agent - INFO - 处理查询: connection数据库有多少条数据
+2026-04-10 11:12:51 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 11:13:17 - Neuroscience LLM Agent - INFO - 处理查询: classification数据表中有多少条数据
+2026-04-10 11:13:32 - Neuroscience LLM Agent - INFO - 处理查询: flywire中有几个数据表
+2026-04-10 11:14:15 - Neuroscience LLM Agent - INFO - 处理查询: 我的connection数据库中，含有AL脑区的有几条
+2026-04-10 11:15:12 - Neuroscience LLM Agent - INFO - 处理查询: connection数据库有几条数据
+2026-04-10 11:15:29 - Neuroscience LLM Agent - INFO - 处理查询: 输出connection数据库中前100条数据
+2026-04-10 11:15:56 - Neuroscience LLM Agent - INFO - 处理查询: 我想要查询connection数据库中720575940630432000神经元的个数
+2026-04-10 11:18:43 - Neuroscience LLM Agent - INFO - 处理查询: 你有连接我的数据库吗
+2026-04-10 11:20:51 - Neuroscience LLM Agent - INFO - 处理查询: 请使用mysql语句，帮我在connection数据库中找到与AL脑区相关的神经元的个数有多少个
+2026-04-10 11:21:28 - Neuroscience LLM Agent - INFO - 处理查询: 从AL到MB的神经通路一共有多少条
+2026-04-10 11:40:14 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: query_connectivity
+2026-04-10 11:40:14 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: generate_simulation
+2026-04-10 11:40:14 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: get_neuroglancer_link
+2026-04-10 11:40:14 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: analyze_circuit
+2026-04-10 11:40:14 - Neuroscience LLM Agent - INFO - 协调器初始化完成
+2026-04-10 11:40:50 - Neuroscience LLM Agent - INFO - 处理查询: 什么是果蝇全脑系统
+2026-04-10 11:40:50 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 11:43:14 - Neuroscience LLM Agent - INFO - 处理查询: 我的connection数据库中有多少条数据
+2026-04-10 11:43:35 - Neuroscience LLM Agent - INFO - 处理查询: 搜索一下AL到MB的通路有多少条，不要输出，只告诉我有多少条即可
+2026-04-10 11:50:43 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: query_connectivity
+2026-04-10 11:50:43 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: generate_simulation
+2026-04-10 11:50:43 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: get_neuroglancer_link
+2026-04-10 11:50:43 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: analyze_circuit
+2026-04-10 11:50:43 - Neuroscience LLM Agent - INFO - 协调器初始化完成
+2026-04-10 11:51:01 - Neuroscience LLM Agent - INFO - 处理查询: 输出classification数据库中前20条数据
+2026-04-10 11:51:01 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 11:51:30 - Neuroscience LLM Agent - INFO - 处理查询: 输出classification中前20个带有optic的数据
+2026-04-10 11:52:11 - Neuroscience LLM Agent - INFO - 处理查询: 告诉我AL到MB有多少条神经通路
+2026-04-10 12:01:37 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: query_connectivity
+2026-04-10 12:01:37 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: generate_simulation
+2026-04-10 12:01:37 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: get_neuroglancer_link
+2026-04-10 12:01:37 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: analyze_circuit
+2026-04-10 12:01:37 - Neuroscience LLM Agent - INFO - 协调器初始化完成
+2026-04-10 12:02:43 - Neuroscience LLM Agent - INFO - 处理查询: AL到MB的通路一共有多少条
+2026-04-10 14:31:22 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: query_connectivity
+2026-04-10 14:31:22 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: generate_simulation
+2026-04-10 14:31:22 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: get_neuroglancer_link
+2026-04-10 14:31:22 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: analyze_circuit
+2026-04-10 14:31:22 - Neuroscience LLM Agent - INFO - 协调器初始化完成
+2026-04-10 14:31:50 - Neuroscience LLM Agent - INFO - 处理查询: AL到MB的通路有多少条
+2026-04-10 16:45:53 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: query_connectivity
+2026-04-10 16:45:53 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: generate_simulation
+2026-04-10 16:45:53 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: get_neuroglancer_link
+2026-04-10 16:45:53 - Neuroscience LLM Agent - INFO - Agent NeuroscienceAgent 注册工具: analyze_circuit
+2026-04-10 16:45:53 - Neuroscience LLM Agent - INFO - 协调器初始化完成
+2026-04-10 16:47:12 - Neuroscience LLM Agent - INFO - 处理查询: 我需要AL到MB的通路
+2026-04-10 17:02:42 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 17:06:25 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 17:15:34 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 18:32:58 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 18:35:07 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 18:40:02 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 18:54:49 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 19:23:51 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 19:37:51 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 19:39:13 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 19:58:56 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 20:18:39 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-10 20:21:42 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-11 16:24:41 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-11 16:25:54 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-11 16:56:52 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-11 17:21:42 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-11 18:16:37 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-11 18:21:17 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-12 19:42:18 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-12 20:49:45 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-12 20:57:56 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-12 21:04:46 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-13 16:11:23 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-13 18:00:22 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-13 18:02:46 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-14 11:27:14 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-14 11:34:03 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-14 11:34:03 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-14 11:40:41 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-14 11:40:41 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-14 11:46:51 - Neuroscience LLM Agent - INFO - 测试日志：这条应该写入文件
+2026-04-14 11:46:51 - Neuroscience LLM Agent - INFO - 测试日志：这条应该写入文件
+2026-04-14 11:46:55 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-14 11:46:55 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-04-14 14:20:11 - Neuroscience LLM Agent - INFO - 测试日志：这条应该写入文件
+2026-04-14 14:20:12 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat

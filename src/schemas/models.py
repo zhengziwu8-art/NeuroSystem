@@ -1,0 +1,76 @@
+"""数据模型和请求/响应模式"""
+from typing import Any, Dict, List, Optional
+from pydantic import BaseModel, Field
+from enum import Enum
+
+
+class TaskType(str, Enum):
+    """任务类型"""
+    DATA_QUERY = "data_query"
+    CODE_GENERATION = "code_generation"
+    ANALYSIS = "analysis"
+    VISUALIZATION = "visualization"
+    GENERAL = "general"
+
+
+class QueryRequest(BaseModel):
+    """查询请求"""
+    query: str = Field(..., description="用户查询")
+    session_id: Optional[str] = Field(None, description="会话ID")
+    context: Optional[Dict[str, Any]] = Field(None, description="附加上下文")
+
+
+class QueryResponse(BaseModel):
+    """查询响应"""
+    response: str = Field(..., description="Agent 响应")
+    task_type: TaskType = Field(..., description="任务类型")
+    data: Optional[Any] = Field(None, description="返回数据")
+    metadata: Optional[Dict[str, Any]] = Field(None, description="元数据")
+
+
+class NeuronData(BaseModel):
+    """神经元数据"""
+    neuron_id: int = Field(..., description="神经元ID")
+    location: Dict[str, float] = Field(..., description="位置坐标")
+    compartments: Optional[List[Dict[str, Any]]] = Field(None, description="隔室信息")
+    synapses: Optional[List[Dict[str, Any]]] = Field(None, description="突触信息")
+
+
+class CodeGenerationRequest(BaseModel):
+    """代码生成请求"""
+    neuron_ids: List[int] = Field(..., description="神经元ID列表")
+    simulation_type: str = Field(..., description="仿真类型: brian2, nest, etc.")
+    duration: float = Field(default=1000, description="仿真时长(ms)")
+    parameters: Optional[Dict[str, Any]] = Field(None, description="仿真参数")
+
+
+class CodeGenerationResponse(BaseModel):
+    """代码生成响应"""
+    code: str = Field(..., description="生成的仿真代码")
+    language: str = Field(default="python", description="编程语言")
+    template_used: str = Field(..., description="使用的模板")
+    metadata: Optional[Dict[str, Any]] = Field(None, description="元数据")
+
+
+class SynapticParameter(BaseModel):
+    """突触参数"""
+    size: float = Field(..., description="突触大小")
+    conductance: float = Field(..., description="电导值(uS)")
+    reversal_potential: float = Field(default=-70, description="反向电位(mV)")
+
+
+class MemoryEntry(BaseModel):
+    """记忆条目"""
+    query: str = Field(..., description="用户查询")
+    response: str = Field(..., description="Agent响应")
+    timestamp: float = Field(..., description="时间戳")
+    context: Optional[Dict[str, Any]] = Field(None, description="上下文")
+
+
+class SessionState(BaseModel):
+    """会话状态"""
+    session_id: str = Field(..., description="会话ID")
+    user_id: Optional[str] = Field(None, description="用户ID")
+    created_at: float = Field(..., description="创建时间")
+    last_activity: float = Field(..., description="最后活动时间")
+    messages: List[MemoryEntry] = Field(default_factory=list, description="消息历史")

@@ -1,0 +1,61 @@
+"""应用配置文件"""
+
+# 应用信息
+app:
+  name: "Neuroscience LLM Agent"
+  version: "0.1.0"
+  description: "基于LangChain和CAVEclient的神经科学LLM Agent系统"
+
+# LLM配置
+llm:
+  provider: "openai"
+  model: "gpt-4"
+  temperature: 0.7
+  max_tokens: 2000
+  api_key: "${OPENAI_API_KEY}"
+
+# CAVEclient配置
+cave:
+  datastack: "minnie65_public"
+  token_path: "${HOME}/.cloudvolume/secrets/cave-secret.json"
+  
+# 向量数据库配置
+vector_db:
+  type: "chromadb"
+  path: "data/vector_db"
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+
+# 内存配置
+memory:
+  short_term_length: 20
+  storage_path: "data/memory"
+
+# 仿真配置
+simulation:
+  default_framework: "brian2"
+  default_duration_ms: 1000
+  
+# 服务器配置
+server:
+  api:
+    host: "127.0.0.1"
+    port: 8000
+  frontend:
+    host: "127.0.0.1"
+    port: 8501
+
+# 日志配置
+logging:
+  level: "INFO"
+  file: "logs/neurosystem.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+# 数据库配置
+database:
+  type: mysql
+  host: localhost
+  port: 3306
+  user: root
+  password: root123
+  database: flywire
+  charset: utf8mb4

@@ -1,0 +1,155 @@
+"""LLM客户端 - 支持DeepSeek"""
+from typing import Optional, Dict, Any
+from openai import OpenAI
+from ..utils.config import settings
+from ..utils.logger import logger
+
+
+class LLMClient:
+    """LLM客户端包装 - 支持DeepSeek API
+    
+    DeepSeek API与OpenAI API兼容，使用OpenAI客户端即可
+    """
+    
+    def __init__(
+        self,
+        api_key: Optional[str] = None,
+        model: Optional[str] = None,
+        base_url: Optional[str] = None,
+        temperature: float = None,
+        max_tokens: int = None
+    ):
+        """初始化LLM客户端
+        
+        Args:
+            api_key: API密钥，默认使用DeepSeek密钥
+            model: 模型名称，默认使用deepseek-chat
+            base_url: API基础URL，默认使用DeepSeek
+            temperature: 温度参数
+            max_tokens: 最大token数
+        """
+        self.api_key = api_key or settings.DEEPSEEK_API_KEY
+        self.model = model or settings.LLM_MODEL
+        self.base_url = base_url or settings.DEEPSEEK_BASE_URL
+        self.temperature = temperature if temperature is not None else settings.TEMPERATURE
+        self.max_tokens = max_tokens or settings.MAX_TOKENS
+        
+        if not self.api_key:
+            logger.warning("未设置DeepSeek API密钥")
+        
+        # DeepSeek API兼容OpenAI，使用OpenAI客户端
+        self.client = OpenAI(
+            api_key=self.api_key,
+            base_url=self.base_url
+        ) if self.api_key else None
+        
+        logger.info(f"初始化DeepSeek LLM客户端: {self.model}")
+    
+    def generate(
+        self,
+        prompt: str,
+        system_prompt: Optional[str] = None,
+        **kwargs
+    ) -> str:
+        """生成回复"""
+        if not self.client:
+            logger.error("LLM客户端未初始化")
+            return "错误: LLM客户端未初始化"
+        
+        try:
+            messages = []
+            
+            if system_prompt:
+                messages.append({"role": "system", "content": system_prompt})
+            
+            messages.append({"role": "user", "content": prompt})
+            
+            response = self.client.chat.completions.create(
+                model=self.model,
+                messages=messages,
+                temperature=self.temperature,
+                max_tokens=self.max_tokens,
+                **kwargs
+            )
+            
+            result = response.choices[0].message.content
+            logger.debug(f"LLM生成内容长度: {len(result)}")
+            return result
+        
+        except Exception as e:
+            logger.error(f"LLM生成失败: {e}")
+            raise
+    
+    def chat(
+        self,
+        messages,
+        **kwargs
+    ) -> str:
+        """多轮对话
+        
+        Args:
+            messages: 可以是消息列表 [{"role": "...", "content": "..."}]
+                     或单个字符串（会自动转换为用户消息）
+        """
+        if not self.client:
+            logger.error("LLM客户端未初始化")
+            return "错误: LLM客户端未初始化"
+        
+        # 如果传入的是字符串，转换为消息列表
+        if isinstance(messages, str):
+            messages = [{"role": "user", "content": messages}]
+        
+        try:
+            response = self.client.chat.completions.create(
+                model=self.model,
+                messages=messages,
+                temperature=self.temperature,
+                max_tokens=self.max_tokens,
+                **kwargs
+            )
+            
+            return response.choices[0].message.content
+        
+        except Exception as e:
+            logger.error(f"多轮对话失败: {e}")
+            raise
+
+
+# 全局LLM客户端
+_llm_client: Optional[LLMClient] = None
+
+
+def get_llm_client() -> LLMClient:
+    """获取全局LLM客户端"""
+    global _llm_client
+    if _llm_client is None:
+        _llm_client = LLMClient()
+    return _llm_client
+
+
+def get_langchain_llm():
+    """获取 LangChain 兼容的 LLM 对象
+    
+    Returns:
+        ChatOpenAI 或 None（如果 langchain 未安装）
+    """
+    try:
+        from langchain_openai import ChatOpenAI
+        
+        llm = ChatOpenAI(
+            api_key=settings.DEEPSEEK_API_KEY,
+            base_url=settings.DEEPSEEK_BASE_URL,
+            model=settings.LLM_MODEL,
+            temperature=settings.TEMPERATURE,
+            max_tokens=settings.MAX_TOKENS
+        )
+        
+        logger.info("创建 LangChain ChatOpenAI 客户端")
+        return llm
+        
+    except ImportError:
+        logger.warning("langchain_openai 未安装，无法创建 LangChain LLM")
+        return None
+    except Exception as e:
+        logger.error(f"创建 LangChain LLM 失败: {e}")
+        return None
