@@ -95,7 +95,6 @@ class LLMClient:
             logger.error("LLM客户端未初始化")
             return "错误: LLM客户端未初始化"
         
-        # 如果传入的是字符串，转换为消息列表
         if isinstance(messages, str):
             messages = [{"role": "user", "content": messages}]
         
@@ -113,6 +112,29 @@ class LLMClient:
         except Exception as e:
             logger.error(f"多轮对话失败: {e}")
             raise
+
+    def chat_with_context(
+        self,
+        user_query: str,
+        system_context_messages: list,
+        recent_history: Optional[list] = None,
+        **kwargs
+    ) -> str:
+        """多轮对话 + RAG 上下文注入
+        
+        Args:
+            user_query: 用户当前输入
+            system_context_messages: ContextBuilder 生成的 system 消息列表
+            recent_history: 最近的对话历史（可选）
+        """
+        messages = []
+        messages.append({"role": "system", "content": settings.SYSTEM_PROMPT})
+        messages.extend(system_context_messages)
+        if recent_history:
+            messages.extend(recent_history[-6:])  # 保留最近 3 轮
+        messages.append({"role": "user", "content": user_query})
+        
+        return self.chat(messages, **kwargs)
 
 
 # 全局LLM客户端

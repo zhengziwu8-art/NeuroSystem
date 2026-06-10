@@ -1,0 +1,117 @@
+"""
+FlyWire Agent — wraps flywire_service into a queryable Agent.
+Handles neuron connectivity queries, neuroglancer links, and partner lookups.
+"""
+from typing import Dict, Any, Optional
+
+from .base_agent import BaseAgent
+from ..services.flywire_service import get_flywire_service
+from ..services.code_generator import get_code_generator
+from ..utils.logger import logger
+
+
+class FlyWireAgent(BaseAgent):
+    """Agent for FlyWire neuron queries (connectivity, location, neuroglancer links)."""
+
+    def __init__(self, name: str = "FlyWireAgent"):
+        super().__init__(name)
+        self._flywire_service = None
+        self._code_generator = None
+
+    @property
+    def flywire_service(self):
+        if self._flywire_service is None:
+            self._flywire_service = get_flywire_service()
+        return self._flywire_service
+
+    @property
+    def code_generator(self):
+        if self._code_generator is None:
+            self._code_generator = get_code_generator()
+        return self._code_generator
+
+    def execute(self, task: str, context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """Route neuron-related queries to the appropriate FlyWire service method.
+
+        Currently supports:
+          - downstream/upstream partner lookup
+          - neuroglancer URL generation
+          - neuron location
+          - simulation code generation
+        """
+        logger.info(f"FlyWireAgent 收到任务: {task[:80]}...")
+        task_lower = task.lower()
+
+        try:
+            # --- Neuroglancer link ---
+            if "neuroglancer" in task_lower or "链接" in task_lower:
+                neuron_id = self._extract_id(task)
+                if neuron_id:
+                    url = self.flywire_service.get_neuroglancer_url(neuron_id)
+                    return {"success": True, "response": url, "data": {"neuroglancer_url": url}}
+                return {"success": False, "response": "未找到有效的神经元 ID"}
+
+            # --- Downstream partners ---
+            if "下游" in task_lower or "downstream" in task_lower:
+                neuron_id = self._extract_id(task)
+                if neuron_id:
+                    partners = self.flywire_service.get_downstream_partners(neuron_id)
+                    count = len(partners)
+                    return {
+                        "success": True,
+                        "response": f"神经元 {neuron_id} 有 {count} 个下游连接",
+                        "data": {"partners": partners, "count": count}
+                    }
+
+            # --- Upstream partners ---
+            if "上游" in task_lower or "upstream" in task_lower:
+                neuron_id = self._extract_id(task)
+                if neuron_id:
+                    partners = self.flywire_service.get_upstream_partners(neuron_id)
+                    count = len(partners)
+                    return {
+                        "success": True,
+                        "response": f"神经元 {neuron_id} 有 {count} 个上游连接",
+                        "data": {"partners": partners, "count": count}
+                    }
+
+            # --- Generate simulation code ---
+            if "仿真" in task_lower or "模拟" in task_lower or "代码" in task_lower:
+                neuron_id = self._extract_id(task)
+                if neuron_id:
+                    partners = self.flywire_service.get_downstream_partners(neuron_id)
+                    circuit_data = {
+                        "neuron_id": neuron_id,
+                        "neuron_count": len(partners) + 1,
+                        "downstream": partners,
+                    }
+                    code_result = self.code_generator.generate_from_circuit_data(circuit_data)
+                    return {
+                        "success": True,
+                        "response": f"已为神经元 {neuron_id} 生成仿真代码",
+                        "data": {
+                            "code": code_result.get("code", ""),
+                            "filepath": code_result.get("filepath", ""),
+                        }
+                    }
+
+            # --- Fallback: general neuron info ---
+            neuron_id = self._extract_id(task)
+            if neuron_id:
+                info = self.flywire_service.get_neuron_info(neuron_id)
+                return {"success": True, "response": str(info), "data": info}
+
+            return {"success": False, "response": "无法从查询中识别神经元 ID 或操作类型"}
+
+        except Exception as e:
+            logger.error(f"FlyWireAgent 执行失败: {e}", exc_info=True)
+            return {"success": False, "error": str(e), "response": f"处理失败: {e}"}
+
+    @staticmethod
+    def _extract_id(text: str) -> Optional[int]:
+        """Extract a numerical neuron root ID from text."""
+        import re
+        matches = re.findall(r'(\d{15,})', text)
+        if matches:
+            return int(matches[0])
+        return None

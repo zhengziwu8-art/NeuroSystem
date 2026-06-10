@@ -1,8 +1,9 @@
-"""后端网关 - FastAPI 应用（精简版）"""
+"""后端网关 - FastAPI 应用（v2，扩充版）"""
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
-from typing import List
+from typing import List, Optional
+from pydantic import BaseModel
 import uuid
 import os
 
@@ -178,6 +179,81 @@ async def visualize_skeleton(neuron_id: int):
         return result
     except Exception as e:
         logger.error(f"骨架可视化失败: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+# ---------- 新增：架构分析端点 ----------
+@app.post("/analyze")
+async def analyze_project():
+    """触发项目架构分析并返回分析报告"""
+    try:
+        from ..agents.analysis_agent import AnalysisAgent
+        agent = AnalysisAgent()
+        result = agent.execute("analyze")
+        return {
+            "status": "success" if result.get("success") else "error",
+            "response": result.get("response", ""),
+            "data": result.get("data"),
+        }
+    except Exception as e:
+        logger.error(f"架构分析失败: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+# ---------- 新增：重建索引端点 ----------
+@app.post("/reindex")
+async def reindex(rebuild_code: bool = True, rebuild_db: bool = False):
+    """重建代码索引和/或数据库元数据索引"""
+    try:
+        results = {}
+        if rebuild_code:
+            from ..retrieval.retriever import CodeRetriever
+            from pathlib import Path
+            retriever = CodeRetriever(project_root=Path.cwd())
+            retriever.ensure_indexed(force_rebuild=True)
+            results["code_index"] = f"重建完成，共 {retriever.chunk_count} 个代码块"
+
+        if rebuild_db:
+            from ..retrieval.mysql_schema import MySQLSchemaIndexer
+            indexer = MySQLSchemaIndexer(
+                host=settings.DB_HOST, port=settings.DB_PORT,
+                user=settings.DB_USER, password=settings.DB_PASSWORD,
+                database=settings.DB_NAME,
+            )
+            indexer.ensure_indexed(force_rebuild=True)
+            results["db_schema_index"] = "重建完成"
+
+        return {"status": "success", "results": results}
+    except Exception as e:
+        logger.error(f"重建索引失败: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+# ---------- 新增：聊天 Pydantic 模型 ----------
+class _ChatRequest(BaseModel):
+    query: str
+    session_id: Optional[str] = None
+
+class _ChatResponse(BaseModel):
+    response: str
+    session_id: str
+    agent_used: str
+
+# ---------- 新增：多轮聊天端点（带 RAG） ----------
+@app.post("/chat", response_model=_ChatResponse)
+async def chat_endpoint(request: _ChatRequest):
+    """多轮聊天，自动使用 RAG 上下文构建"""
+    try:
+        session_id = request.session_id or str(uuid.uuid4())
+        result = coordinator.process_query(
+            query=request.query,
+            session_id=session_id,
+        )
+        sessions[session_id] = result
+        return _ChatResponse(
+            response=result.get("response", ""),
+            session_id=session_id,
+            agent_used=result.get("agent_used", "unknown"),
+        )
+    except Exception as e:
+        logger.error(f"聊天处理失败: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 # ---------- 启动入口 ----------

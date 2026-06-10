@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     # LLM 配置 (DeepSeek)
     LLM_PROVIDER: str = "deepseek"
     LLM_MODEL: str = "deepseek-chat"
-    DEEPSEEK_API_KEY: str = "sk-d2bdda9c87a7448eb7b112c4a3f30503"
+    DEEPSEEK_API_KEY: str = ""  # 从 .env 加载，不要硬编码
     DEEPSEEK_BASE_URL: str = "https://api.deepseek.com"
     TEMPERATURE: float = 0.1    # 0.1的温度值，以高概率词为主，偶尔使用次优词，稳定且略有变化
     MAX_TOKENS: int = 4096
@@ -34,10 +34,10 @@ class Settings(BaseSettings):
     EMBEDDING_MODEL: str = "all-MiniLM-L6-v2"
     
     # 数据库配置
-    DATABASE_URL: str = "mysql+pymysql://root:root123@localhost:3306/flywire"
+    DATABASE_URL: str = "mysql+pymysql://root:@localhost:3306/flywire"  # 密码从 .env DB_PASSWORD 加载
     DB_HOST: str = "localhost"
     DB_USER: str = "root"
-    DB_PASSWORD: str = "root123"
+    DB_PASSWORD: str = ""  # 从 .env 加载，不要硬编码
     DB_NAME: str = "flywire"
 
 
@@ -69,6 +69,9 @@ class Settings(BaseSettings):
     # 输出目录
     OUTPUT_DIR: str = "data/output"
     
+    # 系统提示词
+    SYSTEM_PROMPT: str = "你是一位神经科学和计算建模专家。请根据提供的上下文准确回答用户问题。"
+
     # 调试模式
     DEBUG: bool = False
     

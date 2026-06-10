@@ -1,38 +1,22 @@
 """
-神经科学 Agent - 当前版本：自然语言转 SQL 执行器
-功能：接收用户的自然语言查询，通过大模型转换为 SQL 语句并返回
+NL2SQL Agent — 自然语言转 SQL 执行器（重构版）
+职责：接收用户自然语言，通过 LLM 转换为 MySQL SELECT 语句。
 
 设计原则：
-1. 单一职责：本模块仅负责 NL2SQL 转换，不执行实际数据库操作。
-2. 依赖倒置：通过工厂函数获取外部服务，而非直接实例化，降低耦合。
+1. 单一职责：仅负责 NL2SQL 转换，不执行实际数据库操作。
+2. 依赖倒置：通过工厂函数获取 LLM 客户端，降低耦合。
 3. 防御性编程：对 LLM 输出进行多层校验，确保 SQL 安全性。
 """
 
-# ================= 标准库导入 =================
-import logging  # 日志记录模块，用于输出运行信息、错误等
-import pymysql  # MySQL 数据库驱动，用于执行 SQL 查询（当前版本中暂未启用，保留备用）
-from typing import Dict, Any, Optional, List  # 类型提示，提高代码可读性和 IDE 支持
-import re  # 正则表达式模块，用于 SQL 格式验证
+import logging
+from typing import Dict, Any, Optional, List
+import re
 
-# ================= 项目内部模块导入 =================
-
-# 基类导入
-from .base_agent import BaseAgent  # Agent 基类，提供基础框架（如工具注册等）
-
-# 服务层导入（均为预留扩展接口，当前版本未调用）
-from ..services.flywire_service import get_flywire_service, FlyWireService  # FlyWire 连接组服务（当前未用，保留扩展）
-from ..services.parameter_mapping import get_parameter_mapper, ParameterMapper  # 参数映射服务（当前未用，保留扩展）
-from ..services.code_generator import get_code_generator, Brian2CodeGenerator  # Brian2 代码生成器（当前未用，保留扩展）
-
-# 核心依赖：大模型客户端
-from ..llm.client import get_llm_client  # 获取大模型客户端的工厂函数
-
-# 工具函数：获取数据库结构
-from src.tools.db_schema import get_db_schema  # 获取数据库表结构的函数，用于构造 Prompt
-
-# 配置与提示词
-from ..utils.config import settings  # 项目配置对象，包含数据库连接、API 密钥等
-from src.llm.prompts import get_sql_system_prompt  # 获取 NL2SQL 系统提示词的函数
+from .base_agent import BaseAgent
+from ..llm.client import get_llm_client
+from ..tools.db_schema import get_db_schema
+from ..utils.config import settings
+from ..llm.prompts import get_sql_system_prompt
 
 # ================= 模块级日志记录器 =================
 
@@ -48,59 +32,18 @@ SQL_UNSUPPORTED = "__UNSUPPORTED__"  # 表示查询语义不支持（当前未�
 
 
 class NeuroscienceAgent(BaseAgent):
-    """神经科学专用 Agent - NL2SQL 精简版"""
+    """NL2SQL Agent — 自然语言转 SQL（精简版）"""
 
     def __init__(self, name: str = "NeuroscienceAgent"):
-        """初始化 Agent 实例"""
-        super().__init__(name)  # 调用父类 BaseAgent 的构造方法
-
-        # 延迟初始化服务对象（仅声明类型，实际使用时才创建，节省资源）
-        self._flywire_service: Optional[FlyWireService] = None      # FlyWire 服务实例
-        self._parameter_mapper: Optional[ParameterMapper] = None    # 参数映射器实例
-        self._code_generator: Optional[Brian2CodeGenerator] = None  # Brian2 代码生成器实例
-        self._llm_client = None  # 大模型客户端实例
-
-        # 注册工具（当前为空实现，预留扩展接口）
-        self._register_tools()
-
-    # 以下四个属性方法实现了服务的延迟初始化（懒加载）
-    # 采用懒加载模式：实例化时不立即创建服务对象，仅声明为 None
-    # 首次访问对应属性时才真正调用工厂函数创建，节省启动时间和内存
-    @property
-    def flywire_service(self) -> FlyWireService:
-        """获取 FlyWire 服务单例"""
-        if self._flywire_service is None:
-            self._flywire_service = get_flywire_service()
-        return self._flywire_service
-
-    @property
-    def parameter_mapper(self) -> ParameterMapper:
-        """获取参数映射器单例"""
-        if self._parameter_mapper is None:
-            self._parameter_mapper = get_parameter_mapper()
-        return self._parameter_mapper
-
-    @property
-    def code_generator(self) -> Brian2CodeGenerator:
-        """获取代码生成器单例"""
-        if self._code_generator is None:
-            self._code_generator = get_code_generator()
-        return self._code_generator
+        super().__init__(name)
+        self._llm_client = None
 
     @property
     def llm_client(self):
-        """
-        获取大模型客户端单例（延迟初始化）
-        这是 NL2SQL 流程中最关键的依赖，负责与 DeepSeek API 交互。
-        通过 get_llm_client() 工厂函数获取，隐藏了 API Key、端点等配置细节。
-        """
+        """获取 LLM 客户端单例（延迟初始化）"""
         if self._llm_client is None:
             self._llm_client = get_llm_client()
         return self._llm_client
-
-    def _register_tools(self):
-        """注册 Agent 工具（当前无工具，预留方法）"""
-        pass
 
     def execute(self, task: str, context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """
