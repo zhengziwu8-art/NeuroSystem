@@ -1,4 +1,7 @@
-"""服务层模块"""
+"""
+[🟡 扩展] Services 包 — 核心业务逻辑
+重要性: ⭐⭐
+"""
 
 from .flywire_service import FlyWireService, get_flywire_service
 from .parameter_mapping import ParameterMapper, get_parameter_mapper

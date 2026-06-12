@@ -1,8 +1,9 @@
 """
-Semantic code retriever (extracted from step5_architecture_analysis.py).
-
-Provides CodeRetriever that manages a Chroma collection of AST-chunked project code
-and supports semantic search via SentenceTransformer embeddings.
+[🔴 核心] CodeRetriever — 代码语义检索器
+重要性: ⭐⭐⭐ (RAG 代码源，来自 step5)
+调用方: ContextBuilder
+调用链: ContextBuilder → CodeRetriever → code_indexer (AST 分块) → Chroma
+功能: 将项目代码按 AST 函数/类分块并索引到 Chroma，支持语义搜索
 """
 from pathlib import Path
 from typing import List, Dict, Optional

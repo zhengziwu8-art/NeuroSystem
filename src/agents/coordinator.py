@@ -1,4 +1,10 @@
-"""Agent 协调器 v2 — 基于意图的路由调度器"""
+"""
+[🔴 核心] Agent 协调器 v2 — 基于意图的路由调度器
+重要性: ⭐⭐⭐ (核心路由)
+调用方: src/llm/api.py
+调用链: api.py → Coordinator → [NeuroscienceAgent/FlyWireAgent/AnalysisAgent/ChatAgent]
+功能: 根据关键词检测用户查询意图，分派到对应 Agent，fallback 到 ChatAgent
+"""
 from typing import Optional, Dict, Any
 from pathlib import Path
 

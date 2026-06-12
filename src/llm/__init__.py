@@ -1,5 +1,6 @@
 """
-LLM 模块
+[🔴 核心] LLM 包
+重要性: ⭐⭐⭐
 """
 from .client import LLMClient, get_langchain_llm
 from .models import (

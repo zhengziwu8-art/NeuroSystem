@@ -608,3 +608,63 @@
 2026-04-29 15:03:09 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260429150108380177, Query: 我想得到一个东西
 2026-04-29 15:03:09 - Neuroscience LLM Agent - INFO - 处理查询: 我想得到一个东西
 2026-04-29 15:03:44 - Neuroscience LLM Agent - INFO - 应用已停止
+2026-06-12 20:11:51 - Neuroscience LLM Agent - INFO - 构建项目代码索引 (AST 分块) ...
+2026-06-12 20:14:10 - Neuroscience LLM Agent - INFO - Coordinator v2 初始化完成
+2026-06-12 20:14:10 - Neuroscience LLM Agent - INFO - Coordinator v2 初始化完成
+2026-06-12 20:14:22 - Neuroscience LLM Agent - INFO - 启动 api 模式...
+2026-06-12 20:14:22 - Neuroscience LLM Agent - INFO - 启动API服务器...
+2026-06-12 20:16:12 - Neuroscience LLM Agent - INFO - Coordinator v2 初始化完成
+2026-06-12 20:16:24 - Neuroscience LLM Agent - INFO - 启动 api 模式...
+2026-06-12 20:16:24 - Neuroscience LLM Agent - INFO - 启动API服务器...
+2026-06-12 20:17:41 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-06-12 20:22:27 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-06-12 20:23:18 - Neuroscience LLM Agent - INFO - Coordinator v2 初始化完成
+2026-06-12 20:23:18 - Neuroscience LLM Agent - INFO - Coordinator v2 路由查询: connection 表有多少条记录？...
+2026-06-12 20:23:18 - Neuroscience LLM Agent - INFO -   检测到意图 → nl2sql
+2026-06-12 20:23:23 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-06-12 20:23:24 - Neuroscience LLM Agent - INFO - Coordinator v2 路由查询: 查询神经元 720575940621039145 的下游连接...
+2026-06-12 20:23:24 - Neuroscience LLM Agent - INFO -   检测到意图 → flywire
+2026-06-12 20:23:24 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 查询神经元 720575940621039145 的下游连接...
+2026-06-12 20:23:26 - Neuroscience LLM Agent - ERROR - FlyWireAgent 执行失败: high is out of bounds for int32
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\flywire_agent.py", line 61, in execute
+    partners = self.flywire_service.get_downstream_partners(neuron_id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\NeuroSystem\NeuroSystem\src\services\flywire_service.py", line 81, in get_downstream_partners
+    return self._generate_mock_connections(root_id, "downstream")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\NeuroSystem\NeuroSystem\src\services\flywire_service.py", line 279, in _generate_mock_connections
+    partner_id=np.random.randint(720575940000000000, 720575949999999999),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "numpy/random/mtrand.pyx", line 799, in numpy.random.mtrand.RandomState.randint
+  File "numpy/random/_bounded_integers.pyx", line 2881, in numpy.random._bounded_integers._rand_int32
+ValueError: high is out of bounds for int32
+2026-06-12 20:23:26 - Neuroscience LLM Agent - INFO - Coordinator v2 路由查询: 分析一下这个项目的架构和依赖关系...
+2026-06-12 20:23:26 - Neuroscience LLM Agent - INFO -   检测到意图 → analysis
+2026-06-12 20:23:26 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-06-12 20:23:26 - Neuroscience LLM Agent - INFO -   检测到文件变化，正在全量分析项目...
+2026-06-12 20:23:26 - Neuroscience LLM Agent - INFO - Coordinator v2 路由查询: 什么是突触可塑性？...
+2026-06-12 20:23:26 - Neuroscience LLM Agent - INFO -   检测到意图 → chat
+2026-06-12 20:23:26 - Neuroscience LLM Agent - INFO - ChatAgent 处理查询: 什么是突触可塑性？...
+2026-06-12 20:23:26 - Neuroscience LLM Agent - ERROR - ChatAgent 执行失败: 'Settings' object has no attribute 'DB_PORT'
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\chat_agent.py", line 80, in execute
+    extra_context = self.context_builder.build(task)
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "F:\NeuroSystem\NeuroSystem\src\agents\chat_agent.py", line 53, in context_builder
+    port=settings.DB_PORT,
+         ^^^^^^^^^^^^^^^^
+  File "F:\ProgramData\miniconda3\envs\Neurosystem\Lib\site-packages\pydantic\main.py", line 1026, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'Settings' object has no attribute 'DB_PORT'
+2026-06-12 20:24:54 - Neuroscience LLM Agent - INFO - Coordinator v2 初始化完成
+2026-06-12 20:24:54 - Neuroscience LLM Agent - INFO - Coordinator v2 路由查询: 什么是突触可塑性？...
+2026-06-12 20:24:54 - Neuroscience LLM Agent - INFO -   检测到意图 → chat
+2026-06-12 20:24:54 - Neuroscience LLM Agent - INFO - ChatAgent 处理查询: 什么是突触可塑性？...
+2026-06-12 20:25:01 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-06-12 20:25:08 - Neuroscience LLM Agent - INFO - Coordinator v2 路由查询: connection 表有多少条记录？...
+2026-06-12 20:25:08 - Neuroscience LLM Agent - INFO -   检测到意图 → nl2sql
+2026-06-12 20:25:13 - Neuroscience LLM Agent - INFO - Coordinator v2 路由查询: 分析项目依赖...
+2026-06-12 20:25:13 - Neuroscience LLM Agent - INFO -   检测到意图 → analysis
+2026-06-12 20:25:13 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-06-12 20:25:13 - Neuroscience LLM Agent - INFO -   检测到文件变化，正在全量分析项目...

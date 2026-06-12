@@ -1,8 +1,9 @@
 """
-MySQL schema metadata indexer (extracted from step5_architecture_analysis.py).
-
-Connects to a MySQL database, fetches table/column metadata, vectorises it,
-and stores it in a Chroma collection for semantic retrieval.
+[🟡 扩展] MySQLSchemaIndexer — MySQL 元数据索引器
+重要性: ⭐⭐ (RAG 数据库源，来自 step5，需要 MySQL 连接)
+调用方: ContextBuilder, ChatAgent
+调用链: ContextBuilder → MySQLSchemaIndexer → pymysql → Chroma
+功能: 连接 MySQL 抓取表结构，向量化后存入 Chroma，支持 SQL 相关语义检索
 """
 from typing import List, Dict, Optional
 

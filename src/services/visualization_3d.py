@@ -1,4 +1,9 @@
-"""3D可视化服务 - 神经元和突触的3D可视化"""
+"""
+[🟡 扩展] 3D 可视化服务
+重要性: ⭐⭐ (数据层，当前由 api.py 直接调用)
+调用方: src/llm/api.py (visualize/* 端点)
+功能: 使用 Plotly/trimesh 提供神经元网格、突触、骨架的 3D 可视化
+"""
 import os
 import logging
 from typing import List, Dict, Any, Optional, Tuple

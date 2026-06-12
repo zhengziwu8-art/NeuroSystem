@@ -1,4 +1,9 @@
-"""Brian2 代码生成器 - 使用 Jinja2 模板生成仿真脚本"""
+"""
+[🟡 扩展] Brian2 仿真代码生成器
+重要性: ⭐⭐ (数据层，当前由 FlyWireAgent 延迟调用)
+调用方: FlyWireAgent
+功能: 根据神经回路数据，使用 Jinja2 模板生成 Brian2 仿真代码
+"""
 import logging
 from typing import Dict, Any, Optional
 from pathlib import Path

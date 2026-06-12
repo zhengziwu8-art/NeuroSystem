@@ -1,4 +1,10 @@
-"""应用主入口 (v2)"""
+"""
+[🔴 核心] 应用主入口
+重要性: ⭐⭐⭐ (唯一启动点)
+调用链: main.py → [api/ui/analyze/index] 子命令
+子命令: api→uvicorn→FastAPI, ui→streamlit, analyze→AnalysisAgent, index→CodeRetriever
+功能: CLI 入口，支持 api / ui / analyze / index 四种模式
+"""
 import sys
 import argparse
 from pathlib import Path

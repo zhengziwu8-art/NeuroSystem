@@ -1,4 +1,9 @@
-"""向量检索器 - 用于知识库搜索和上下文检索"""
+"""
+[⚪ 遗留] 向量检索器（未接线，保留参考）
+重要性: ⭐ (遗留代码，未被任何活跃模块调用)
+调用方: 无
+说明: 基于 SentenceTransformer 的文本向量检索，已被 src/retrieval/retriever.py（CodeRetriever）替代
+"""
 from typing import List, Dict, Any, Optional
 import os
 from sentence_transformers import SentenceTransformer

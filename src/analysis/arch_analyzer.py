@@ -1,9 +1,9 @@
 """
-Project architecture analyzer (extracted from step5_architecture_analysis.py).
-
-Provides ProjectAnalyzer that scans project files, builds a module map,
-parses imports via AST, detects circular dependencies, and generates a
-human-readable architecture report.
+[🟡 扩展] ProjectAnalyzer — 项目架构分析器
+重要性: ⭐⭐ (分析层核心，来自 step5)
+调用方: AnalysisAgent
+调用链: AnalysisAgent → ProjectAnalyzer → code_indexer (exclude 检查)
+功能: 扫描项目模块、解析 AST 导入、检测循环依赖、生成 Markdown 架构报告
 """
 from pathlib import Path
 import ast

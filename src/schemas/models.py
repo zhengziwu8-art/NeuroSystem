@@ -1,4 +1,9 @@
-"""数据模型和请求/响应模式"""
+"""
+[🟢 工具] Pydantic 数据模型 — 请求/响应模式
+重要性: ⭐ (辅助)
+调用方: api.py, memory/*
+功能: 定义 QueryRequest/Response、TaskType、NeuronData 等 Pydantic 模型
+"""
 from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field
 from enum import Enum

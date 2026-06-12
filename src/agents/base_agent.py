@@ -1,8 +1,9 @@
 """
-基础 Agent 模块
-
-定义了所有具体 Agent（如 NeuroscienceAgent）必须遵守的抽象基类。
-采用模板方法模式，规定子类必须实现 execute 核心逻辑。
+[🔴 核心] BaseAgent 抽象基类
+重要性: ⭐⭐⭐ (所有 Agent 的父类)
+调用方: NeuroscienceAgent, FlyWireAgent, AnalysisAgent, ChatAgent
+调用链: (基类，被子类继承)
+功能: 定义 Agent 抽象接口，提供工具注册与管理通用功能
 """
 
 # 导入 Python 类型提示相关工具，用于静态类型检查，提升代码可读性

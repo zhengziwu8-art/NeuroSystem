@@ -1,5 +1,8 @@
 """
-LLM 数据模型定义
+[⚪ 遗留] LLM 数据模型（未接线，保留参考）
+重要性: ⭐ (遗留代码)
+调用方: 无 (仅在 src/llm/__init__.py 中导出，但未被使用)
+说明: 定义了 LLMConfig、ChatRequest/Response、IntentType 等模型，未被活跃模块调用
 """
 from typing import Optional, List, Dict, Any
 from pydantic import BaseModel, Field

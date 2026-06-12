@@ -1,4 +1,10 @@
-"""后端网关 - FastAPI 应用（v2，扩充版）"""
+"""
+[🔴 核心] FastAPI 后端网关 — 所有 HTTP 请求的入口
+重要性: ⭐⭐⭐ (服务入口)
+调用方: main.py (api 子命令 → uvicorn)
+调用链: main.py → api.py → Coordinator → [各 Agent] → LLMClient + Visualization3DService
+功能: 提供 REST API：/query /chat /analyze /reindex /visualize/* /session/*
+"""
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse

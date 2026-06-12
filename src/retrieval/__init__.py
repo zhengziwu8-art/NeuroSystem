@@ -1,4 +1,7 @@
-# 3-source retrieval package — extracted from step5_architecture_analysis.py
+"""
+[🔴 核心] Retrieval 包 — 三源检索引擎（来自 step5）
+重要性: ⭐⭐⭐
+"""
 from .retriever import CodeRetriever
 from .mysql_schema import MySQLSchemaIndexer
 from .memory_store import MemoryStore

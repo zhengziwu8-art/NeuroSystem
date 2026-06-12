@@ -1,4 +1,9 @@
-"""日志配置模块"""
+"""
+[🟢 工具] 日志配置
+重要性: ⭐ (辅助)
+调用方: 几乎所有模块
+功能: 配置日志格式、文件输出、控制台输出
+"""
 import logging
 import logging.handlers
 from pathlib import Path

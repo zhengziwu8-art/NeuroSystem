@@ -1,4 +1,9 @@
-"""长期记忆管理"""
+"""
+[⚪ 遗留] 长期记忆管理（未接线，保留参考）
+重要性: ⭐ (遗留代码)
+调用方: 无
+说明: 基于 SQLite 的长程记忆存储，已被 Chroma 版 MemoryStore 替代
+"""
 from typing import List, Optional, Dict, Any
 import json
 import os

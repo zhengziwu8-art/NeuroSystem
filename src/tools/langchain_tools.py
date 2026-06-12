@@ -1,7 +1,8 @@
-"""LangChain 工具定义 - 封装为大模型可调用的工具
-
-使用 LangChain 的 @tool 装饰器将核心功能封装为工具，
-使 LLM Agent 能够自动调用这些功能。
+"""
+[⚪ 遗留] LangChain 工具定义（未接线，保留参考）
+重要性: ⭐ (遗留代码，未被任何活跃模块调用)
+调用方: 无
+说明: 定义了 6 个 LangChain 工具，但从未注册到 AgentExecutor，功能已被 FlyWireAgent 覆盖
 """
 from typing import Dict, List, Optional, Any, Type
 from pydantic import BaseModel, Field

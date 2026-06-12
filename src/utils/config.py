@@ -1,4 +1,10 @@
-"""配置管理模块"""
+"""
+[🔴 核心] 配置管理
+重要性: ⭐⭐⭐ (所有模块都依赖)
+调用方: 几乎所有模块
+功能: 使用 pydantic-settings 管理应用配置，支持 .env 覆盖
+警告: DEEPSEEK_API_KEY 和 DB_PASSWORD 必须从 .env 加载，不可硬编码
+"""
 import os
 from pathlib import Path
 from typing import Any, Dict
@@ -36,6 +42,7 @@ class Settings(BaseSettings):
     # 数据库配置
     DATABASE_URL: str = "mysql+pymysql://root:@localhost:3306/flywire"  # 密码从 .env DB_PASSWORD 加载
     DB_HOST: str = "localhost"
+    DB_PORT: int = 3306
     DB_USER: str = "root"
     DB_PASSWORD: str = ""  # 从 .env 加载，不要硬编码
     DB_NAME: str = "flywire"

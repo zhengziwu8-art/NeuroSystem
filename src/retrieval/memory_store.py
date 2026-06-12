@@ -1,8 +1,9 @@
 """
-Long-term conversation memory backed by Chroma (extracted from step5_architecture_analysis.py).
-
-Each exchange (user + AI) is stored as a document with a timestamp, enabling
-semantic retrieval of relevant past conversations.
+[🟡 扩展] MemoryStore — 长程对话记忆
+重要性: ⭐⭐ (RAG 对话历史源，来自 step5)
+调用方: ContextBuilder
+调用链: ContextBuilder → MemoryStore → Chroma
+功能: 将用户-AI 对话存入 Chroma，支持按语义检索历史讨论
 """
 from datetime import datetime
 from typing import List, Optional

@@ -1,6 +1,9 @@
 """
-FlyWire Agent — wraps flywire_service into a queryable Agent.
-Handles neuron connectivity queries, neuroglancer links, and partner lookups.
+[🟡 扩展] FlyWire Agent — 神经元查询 Agent
+重要性: ⭐⭐ (扩展 Agent，调用方已注册但需实际 FlyWire 数据环境)
+调用方: Coordinator (src/agents/coordinator.py)
+调用链: Coordinator → FlyWireAgent → flywire_service + code_generator
+功能: 处理神经元连接组查询、Neuroglancer 链接生成、仿真代码生成
 """
 from typing import Dict, Any, Optional
 

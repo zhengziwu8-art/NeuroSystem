@@ -1,4 +1,9 @@
-"""FlyWire 数据服务 - 基于 CAVEclient 的连接查询"""
+"""
+[🟡 扩展] FlyWire 数据服务 — CAVEclient 封装
+重要性: ⭐⭐ (数据层核心，但当前执行路径未调用)
+调用方: FlyWireAgent (lazy)
+功能: 封装 CAVEclient，提供神经元上下游连接查询、位置查询、Neuroglancer URL 生成
+"""
 import logging
 from typing import List, Dict, Any, Optional, Tuple
 from dataclasses import dataclass
@@ -271,7 +276,7 @@ class FlyWireService:
         connections = []
         for i in range(num_connections):
             conn = SynapseConnection(
-                partner_id=np.random.randint(720575940000000000, 720575949999999999),
+                partner_id=np.random.randint(720575940000000000, 720575949999999999, dtype=np.int64),
                 synapse_count=np.random.randint(5, 100),
                 nt_type=np.random.choice(["ACH", "GABA", "GLUT", None]),
                 avg_score=np.random.uniform(0.5, 1.0)

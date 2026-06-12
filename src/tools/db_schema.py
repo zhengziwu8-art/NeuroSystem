@@ -1,3 +1,9 @@
+"""
+[🟢 工具] 数据库结构获取工具
+重要性: ⭐ (辅助工具)
+调用方: NeuroscienceAgent
+功能: 连接 MySQL 获取表结构描述文本，用于 NL2SQL Prompt 构建
+"""
 import pymysql
 import logging
 from typing import Dict, List, Optional

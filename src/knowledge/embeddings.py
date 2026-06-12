@@ -1,4 +1,9 @@
-"""突触参数转换模块 - 将突触特性转换为电导率参数"""
+"""
+[⚪ 遗留] 突触参数转换器（注意：文件名 misnamed 为 embeddings.py）
+重要性: ⭐ (遗留代码，未被任何活跃模块调用)
+调用方: 无
+说明: 文件名误导 — 实际包含 SynapseParameterConverter 类，将突触大小映射为电导率。未被任何活跃模块调用
+"""
 from typing import Dict, Any
 import numpy as np
 from ..utils.logger import logger

@@ -1,6 +1,9 @@
 """
-Analysis Agent — handles code analysis and architecture report requests.
-Wraps ProjectAnalyzer for on-demand architecture reports.
+[🟡 扩展] Analysis Agent — 项目架构分析 Agent
+重要性: ⭐⭐ (扩展 Agent，来自 step5 核心功能)
+调用方: Coordinator (src/agents/coordinator.py), main.py (analyze 子命令)
+调用链: Coordinator/AnalyzeCLI → AnalysisAgent → ProjectAnalyzer
+功能: 对项目 .py 文件进行 AST 扫描，生成模块依赖图与架构分析报告
 """
 from typing import Dict, Any, Optional
 from pathlib import Path

@@ -1,4 +1,10 @@
-"""LLM客户端 - 支持DeepSeek"""
+"""
+[🔴 核心] LLMClient — DeepSeek API 客户端封装
+重要性: ⭐⭐⭐ (所有 LLM 调用的唯一出口)
+调用方: NeuroscienceAgent, ChatAgent, api.py
+调用链: Agent → LLMClient.chat() → OpenAI SDK → DeepSeek API
+功能: 封装 OpenAI 兼容接口，支持单轮生成、多轮对话、带 RAG 上下文的多轮对话
+"""
 from typing import Optional, Dict, Any
 from openai import OpenAI
 from ..utils.config import settings

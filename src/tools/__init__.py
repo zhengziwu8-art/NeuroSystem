@@ -1,6 +1,7 @@
-"""工具模块 - LangChain 工具定义
-
-该模块提供 LangChain 兼容的工具，可被 LLM Agent 调用。
+"""
+[🟢 工具] Tools 包
+重要性: ⭐
+说明: 导出 db_schema 和 langchain_tools（langchain_tools 为遗留代码）
 """
 from .langchain_tools import (
     get_all_tools,

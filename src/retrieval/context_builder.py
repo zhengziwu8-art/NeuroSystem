@@ -1,8 +1,9 @@
 """
-Dynamic system context builder (extracted from step5_architecture_analysis.py).
-
-Orchestrates 3-source retrieval (conversation memory + project code + DB schema)
-and builds augmented system messages with anti-hallucination instructions.
+[🔴 核心] ContextBuilder — 三源 RAG 上下文构建器
+重要性: ⭐⭐⭐ (RAG 核心引擎，来自 step5)
+调用方: ChatAgent
+调用链: ChatAgent → ContextBuilder → [MemoryStore + CodeRetriever + MySQLSchemaIndexer]
+功能: 协调对话记忆/代码块/数据库结构三路检索，构建防幻觉增强系统提示
 """
 from typing import List, Dict, Optional
 from pathlib import Path

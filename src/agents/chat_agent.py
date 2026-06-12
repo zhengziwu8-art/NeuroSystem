@@ -1,6 +1,9 @@
 """
-Chat Agent — general-purpose conversational agent with 3-source RAG context.
-Handles questions that are not specifically NL2SQL or FlyWire related.
+[🔴 核心] Chat Agent — 通用聊天 Agent（三源 RAG）
+重要性: ⭐⭐⭐ (默认 fallback Agent，处理所有非 NL2SQL/FlyWire 查询)
+调用方: Coordinator (src/agents/coordinator.py)
+调用链: Coordinator → ChatAgent → ContextBuilder → [CodeRetriever + MySQLSchemaIndexer + MemoryStore] → LLMClient
+功能: 使用 step5 的三源检索（对话记忆+代码块+数据库结构）构建 RAG 上下文，回答通用问题
 """
 from typing import Dict, Any, Optional, List
 from pathlib import Path

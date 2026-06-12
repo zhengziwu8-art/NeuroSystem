@@ -1,4 +1,9 @@
-"""向量数据库模块 - 用于语义搜索和知识库检索"""
+"""
+[⚪ 遗留] 向量数据库模块（未接线，保留参考）
+重要性: ⭐ (遗留代码)
+调用方: 无
+说明: ChromaDB 客户端封装，已被 src/retrieval/ 下功能更全的 CodeRetriever 和 MemoryStore 替代
+"""
 import logging
 from typing import List, Dict, Any, Optional
 from pathlib import Path

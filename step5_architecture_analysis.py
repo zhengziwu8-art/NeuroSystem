@@ -1,4 +1,11 @@
 """
+[🔴 核心] step5 — 单文件 AI 科研助手（独立 CLI 工具）
+重要性: ⭐⭐⭐ (本项目的架构蓝本，保留为独立调试入口)
+功能: AST 代码分块索引 + 项目架构分析 + MySQL 元数据索引 + 三源 RAG + 防幻觉 Prompt + 长程记忆
+说明: 保持原样不删除，src/analysis/ 和 src/retrieval/ 的核心代码均从中提取
+"""
+
+"""
 step5_architecture_analysis.py
 单文件版本的 AI 科研助手，整合以下功能：
 - 基于 AST 的代码按函数/类切分索引

@@ -1,4 +1,9 @@
-"""数据库管理模块 - SQLite 本地存储"""
+"""
+[⚪ 遗留] SQLite 数据库管理器（未接线，保留参考）
+重要性: ⭐ (遗留代码，未被任何活跃模块调用)
+调用方: 无
+说明: 实现了 SQLite 数据库初始化与 CRUD 操作（聊天历史、缓存、注释），功能已被 MemoryStore 覆盖
+"""
 import sqlite3
 import json
 from datetime import datetime

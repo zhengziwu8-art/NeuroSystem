@@ -1,11 +1,9 @@
 """
-NL2SQL Agent — 自然语言转 SQL 执行器（重构版）
-职责：接收用户自然语言，通过 LLM 转换为 MySQL SELECT 语句。
-
-设计原则：
-1. 单一职责：仅负责 NL2SQL 转换，不执行实际数据库操作。
-2. 依赖倒置：通过工厂函数获取 LLM 客户端，降低耦合。
-3. 防御性编程：对 LLM 输出进行多层校验，确保 SQL 安全性。
+[🔴 核心] NL2SQL Agent — 自然语言转 SQL 执行器
+重要性: ⭐⭐⭐ (核心 Agent)
+调用方: Coordinator (src/agents/coordinator.py)
+调用链: Coordinator → NeuroscienceAgent → LLMClient + get_db_schema + get_sql_system_prompt
+功能: 接收用户自然语言，通过 LLM 转换为 MySQL SELECT 语句，多层校验确保 SQL 安全性
 """
 
 import logging

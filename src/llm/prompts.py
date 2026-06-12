@@ -1,8 +1,9 @@
 """
-Prompt builders for different Agent types.
-
-Each function returns a system-prompt string appropriate for the given agent.
-The NL2SQL prompt preserves the hard-won SQL schema knowledge from v1.
+[🟡 扩展] Prompt 构建器 — 各 Agent 的 System Prompt
+重要性: ⭐⭐ (重要但逻辑简单)
+调用方: NeuroscienceAgent, api.py
+调用链: NeuroscienceAgent → get_sql_system_prompt() 等
+功能: 提供 NL2SQL 提示词（保留 v1 的 schema 知识）、架构分析提示词、通用聊天提示词
 """
 
 # ── Base system prompt ─────────────────────────────────────────────────

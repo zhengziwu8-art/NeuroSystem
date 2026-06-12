@@ -1,4 +1,9 @@
-"""CAVEclient 包装器和神经数据访问"""
+"""
+[⚪ 遗留] CAVEclient 包装器（与 flywire_service.py 功能重叠）
+重要性: ⭐ (遗留代码，未被任何活跃模块调用)
+调用方: 无
+说明: 另一个 CAVEclient 封装（class NeuroDataProvider），与 src/services/flywire_service.py 功能重叠
+"""
 import json
 import os
 from typing import Dict, List, Optional, Any

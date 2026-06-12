@@ -1,0 +1,1 @@
+invalid type: string "method SimulationConfig.to_dict: 转换为字典\n    def to_dict(self) -> Dict[str, Any]:\n        \"\"\"转换为字典\"\"\"\n        return {\n            \"neurons\": [\n                {\n                    \"neuron_id\": n.neuron_id,\n                    \"tau\": n.tau,\n                    \"v_rest\": n.v_rest,\n                    \"v_threshold\": n.v_threshold,\n��

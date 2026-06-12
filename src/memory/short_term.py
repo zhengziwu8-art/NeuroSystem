@@ -1,4 +1,9 @@
-"""短期记忆管理"""
+"""
+[⚪ 遗留] 短期记忆管理（未接线，保留参考）
+重要性: ⭐ (遗留代码)
+调用方: 无
+说明: 基于 deque 的会话级对话历史管理，已被 ChatAgent 内部列表 + MemoryStore 替代
+"""
 from typing import List, Optional, Dict, Any
 from collections import deque
 from datetime import datetime

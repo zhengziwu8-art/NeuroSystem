@@ -1,11 +1,9 @@
 """
-Code indexing via AST chunking (extracted from step5_architecture_analysis.py).
-
-Provides:
-- extract_code_chunks(file_path) — split a .py file into function/class/method blocks via AST
-- build_project_index(root) — scan a project and return all chunks as a list of dicts
-- push_chunks_to_chroma(chunks, chroma_client) — persist to any Chroma collection
-- is_excluded(file_path, root) — exclusion check using predefined patterns
+[🔴 核心] Code Indexer — AST 代码分块索引器
+重要性: ⭐⭐⭐ (分析层和检索层的共同基础，来自 step5)
+调用方: CodeRetriever, ProjectAnalyzer
+调用链: CodeRetriever/ProjectAnalyzer → code_indexer (AST parse → 分块)
+功能: 对 .py 文件做 AST 解析，按函数/类/方法边界切分代码块，支持 Chroma 持久化
 """
 from pathlib import Path
 import ast

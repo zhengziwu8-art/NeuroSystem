@@ -1,4 +1,9 @@
-"""参数映射模块 - 将突触连接数据转换为 Brian2 仿真参数"""
+"""
+[🟢 工具] 参数映射与转换服务
+重要性: ⭐ (辅助工具)
+调用方: code_generator
+功能: 提供 SimulationConfig 数据类和参数映射器，供 code_generator 使用
+"""
 import logging
 from typing import List, Dict, Any, Optional
 from dataclasses import dataclass, field
