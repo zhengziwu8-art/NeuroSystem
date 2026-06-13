@@ -1,0 +1,105 @@
+"""
+[🟡 扩展] SQL 执行器 — 执行生成的 SQL 并返回格式化结果
+重要性: ⭐⭐ (核心链路必需)
+调用方: NeuroscienceAgent
+功能: 接收 SELECT 语句 → 连接 MySQL 执行 → 返回表格文本/JSON
+"""
+import pymysql
+from typing import List, Dict, Any, Optional
+from ..utils.config import settings
+from ..utils.logger import logger
+
+
+class SQLExecutor:
+    """MySQL SQL 执行器，只允许执行 SELECT 查询"""
+
+    def __init__(self):
+        self._conn: Optional[pymysql.Connection] = None
+
+    def _connect(self) -> pymysql.Connection:
+        if self._conn is None or not self._conn.open:
+            self._conn = pymysql.connect(
+                host=settings.DB_HOST,
+                port=settings.DB_PORT,
+                user=settings.DB_USER,
+                password=settings.DB_PASSWORD,
+                database=settings.DB_NAME,
+                charset="utf8mb4",
+                cursorclass=pymysql.cursors.DictCursor,
+            )
+        return self._conn
+
+    def execute(self, sql: str, max_rows: int = 100) -> Dict[str, Any]:
+        """执行 SELECT 语句，返回格式化的结果"""
+        sql_stripped = sql.strip().upper()
+        if not sql_stripped.startswith("SELECT"):
+            return {"success": False, "error": "只允许执行 SELECT 语句", "rows": [], "columns": []}
+
+        try:
+            conn = self._connect()
+            with conn.cursor() as cursor:
+                cursor.execute(sql)
+                rows = cursor.fetchmany(max_rows)
+                columns = [desc[0] for desc in cursor.description] if cursor.description else []
+                total = cursor.rowcount if cursor.rowcount != -1 else len(rows)
+
+            return {
+                "success": True,
+                "columns": columns,
+                "rows": [list(row.values()) for row in rows],
+                "total": total,
+                "returned": len(rows),
+            }
+        except pymysql.MySQLError as e:
+            logger.error(f"SQL 执行失败: {e}")
+            return {"success": False, "error": str(e), "rows": [], "columns": []}
+
+    def format_as_text(self, result: Dict[str, Any]) -> str:
+        """将执行结果格式化为可读文本"""
+        if not result.get("success"):
+            return f"❌ 查询失败: {result.get('error', '未知错误')}"
+
+        columns = result.get("columns", [])
+        rows = result.get("rows", [])
+        total = result.get("total", 0)
+        returned = result.get("returned", 0)
+
+        if not columns:
+            return "查询完成（无返回列）"
+
+        # 计算每列宽度
+        col_widths = [len(c) for c in columns]
+        for row in rows[:10]:
+            for i, val in enumerate(row):
+                col_widths[i] = max(col_widths[i], len(str(val)))
+
+        # 构建表格
+        lines = []
+        sep = " | ".join("-" * w for w in col_widths)
+
+        header = " | ".join(c.ljust(w) for c, w in zip(columns, col_widths))
+        lines.append(f"| {header} |")
+        lines.append(f"| {sep} |")
+
+        for row in rows:
+            vals = " | ".join(str(v).ljust(w) for v, w in zip(row, col_widths))
+            lines.append(f"| {vals} |")
+
+        lines.append(f"\n共 {total} 条记录，显示 {returned} 条")
+        return "\n".join(lines)
+
+    def format_as_json(self, result: Dict[str, Any]) -> str:
+        """将执行结果格式化为 JSON"""
+        import json
+        return json.dumps(result, ensure_ascii=False, indent=2)
+
+
+# 全局单例
+_executor: Optional[SQLExecutor] = None
+
+
+def get_sql_executor() -> SQLExecutor:
+    global _executor
+    if _executor is None:
+        _executor = SQLExecutor()
+    return _executor

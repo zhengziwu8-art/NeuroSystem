@@ -10,6 +10,7 @@ from typing import Dict, Any, Optional
 from .base_agent import BaseAgent
 from ..services.flywire_service import get_flywire_service
 from ..services.code_generator import get_code_generator
+from ..services.simulation_runner import get_simulation_runner
 from ..utils.logger import logger
 
 
@@ -83,19 +84,28 @@ class FlyWireAgent(BaseAgent):
                 neuron_id = self._extract_id(task)
                 if neuron_id:
                     partners = self.flywire_service.get_downstream_partners(neuron_id)
+                    # 将 dataclass 转为 dict（parameter_mapper 需要 dict 格式）
+                    downstream_dicts = [
+                        {"partner_id": p.partner_id, "synapse_count": p.synapse_count, "nt_type": p.nt_type}
+                        for p in partners
+                    ]
                     circuit_data = {
-                        "neuron_id": neuron_id,
+                        "center_neuron": neuron_id,
                         "neuron_count": len(partners) + 1,
-                        "downstream": partners,
+                        "downstream": downstream_dicts,
                     }
-                    code_result = self.code_generator.generate_from_circuit_data(circuit_data)
+                    code = self.code_generator.generate_from_circuit_data(circuit_data)
+                    filepath = self.code_generator.save_code(code)
+                    runner = get_simulation_runner()
+                    sim_result = runner.run(code)
+                    if sim_result["success"]:
+                        response = f"✅ 仿真完成\n```\n{sim_result['stdout'][:1000]}\n```"
+                    else:
+                        response = f"⚠️ 代码已生成但仿真执行失败: {sim_result.get('error', '')}"
                     return {
                         "success": True,
-                        "response": f"已为神经元 {neuron_id} 生成仿真代码",
-                        "data": {
-                            "code": code_result.get("code", ""),
-                            "filepath": code_result.get("filepath", ""),
-                        }
+                        "response": response,
+                        "data": {"code": code, "filepath": filepath, "simulation": sim_result},
                     }
 
             # --- Fallback: general neuron info ---

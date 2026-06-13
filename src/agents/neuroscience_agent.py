@@ -13,6 +13,7 @@ import re
 from .base_agent import BaseAgent
 from ..llm.client import get_llm_client
 from ..tools.db_schema import get_db_schema
+from ..services.sql_executor import get_sql_executor
 from ..utils.config import settings
 from ..llm.prompts import get_sql_system_prompt
 
@@ -52,26 +53,47 @@ class NeuroscienceAgent(BaseAgent):
         返回：
             包含执行状态、生成的 SQL 语句或错误信息的字典
         """
-        # 记录任务日志，截取前 100 字符避免过长
         logger.info(f"收到 NL2SQL 任务: {task[:100]}...")
         try:
-            # 核心处理：将自然语言转换为 SQL 语句
             sql = self._process_nl_to_sql(task)
-            # 返回成功结果
-            return {
-                "success": True,
-                "sql": sql,
-                "message": sql
-            }
+            # 友好化无效/不支持的结果
+            if sql == SQL_INVALID:
+                return {
+                    "success": True,
+                    "sql": sql,
+                    "response": "⚠️ 无法将您的查询转换为 SQL 语句。请尝试更明确的描述，例如「connection 表有多少条记录？」或「找出发射 GABA 的突触连接」。"
+                }
+            if sql == SQL_UNSUPPORTED:
+                return {
+                    "success": True,
+                    "sql": sql,
+                    "response": "⚠️ 该查询涉及当前不支持的字段或表结构。请尝试其他查询方式。"
+                }
+            # 执行 SQL 并返回结果
+            executor = get_sql_executor()
+            exec_result = executor.execute(sql)
+            if exec_result["success"]:
+                formatted = executor.format_as_text(exec_result)
+                return {
+                    "success": True,
+                    "sql": sql,
+                    "response": f"```sql\n{sql}\n```\n\n{formatted}",
+                    "data": exec_result,
+                }
+            else:
+                return {
+                    "success": True,
+                    "sql": sql,
+                    "response": f"```sql\n{sql}\n```\n\n❌ 执行失败: {exec_result['error']}",
+                    "data": exec_result,
+                }
         except Exception as e:
-            # 捕获任何未处理的异常，记录完整堆栈信息
             logger.error(f"处理失败: {e}", exc_info=True)
-            # 返回失败结果
             return {
                 "success": False,
                 "error": str(e),
                 "sql": "0",
-                "message": "0"
+                "response": f"❌ 处理失败: {e}"
             }
 
     def _process_nl_to_sql(self, user_input: str) -> str:

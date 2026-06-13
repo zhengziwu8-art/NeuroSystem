@@ -21,7 +21,8 @@ _INTENT_RULES = [
     (["flywire", "neuroglancer", "链接", "上游", "下游",
       "神经元", "连接组", "仿真", "模拟"], "flywire"),
     (["sql", "查询", "数据", "表", "select", "connection",
-      "names", "neurons", "神经递质", "脑区"], "nl2sql"),
+      "names", "neurons", "神经递质", "脑区", "突触", "GABA",
+      "递质", "计数", "数量", "统计", "记录"], "nl2sql"),
 ]
 
 

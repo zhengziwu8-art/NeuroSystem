@@ -1,0 +1,1 @@
+invalid type: string "function _render_data: \ndef _render_data(data: dict):\n    if not data:\n        return\n    if data.get(\"neuroglancer_url\"):\n        st.markdown(f\"🔗 [在 Neuroglancer 中查看]({data['neuroglancer_url']})\")\n    if data.get(\"code\"):\n        with st.expander(\"📄 Brian2 仿真代码\"):\n            st.code(data[\"code\"], language=\"python\")\n��**: v2.0\")\n�

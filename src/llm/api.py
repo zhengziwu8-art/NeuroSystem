@@ -14,8 +14,6 @@ import uuid
 import os
 
 from ..schemas.models import QueryRequest, QueryResponse, TaskType
-from ..agents.coordinator import Coordinator
-from ..services.visualization_3d import get_visualization_service
 from ..utils.config import settings
 from ..utils.logger import logger
 
@@ -34,10 +32,22 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ---------- 核心服务 ----------
-coordinator = Coordinator()
-viz_service = get_visualization_service()
-sessions = {}
+# ---------- 核心服务（延迟初始化）----------
+sessions: dict = {}
+
+def _get_coordinator():
+    """延迟初始化 Coordinator（避免启动时加载所有 Agent 依赖）"""
+    if not hasattr(app.state, "coordinator"):
+        from ..agents.coordinator import Coordinator
+        app.state.coordinator = Coordinator()
+    return app.state.coordinator
+
+def _get_viz_service():
+    """延迟初始化 Visualization3DService（避免启动时加载 plotly/trimesh）"""
+    if not hasattr(app.state, "viz_service"):
+        from ..services.visualization_3d import get_visualization_service
+        app.state.viz_service = get_visualization_service()
+    return app.state.viz_service
 
 # ---------- 基础端点 ----------
 @app.get("/")
@@ -52,7 +62,7 @@ async def root():
 async def health():
     return {
         "status": "healthy",
-        "services": coordinator.get_agent_status()
+        "services": _get_coordinator().get_agent_status()
     }
 
 # ---------- 查询处理 ----------
@@ -63,7 +73,7 @@ async def process_query(request: QueryRequest):
         session_id = request.session_id or str(uuid.uuid4())
         logger.info(f"新查询 - Session: {session_id}, Query: {query[:50]}")
 
-        result = coordinator.process_query(
+        result = _get_coordinator().process_query(
             query=query,
             session_id=session_id,
             context=request.context
@@ -117,7 +127,7 @@ async def clear_all():
 async def visualize_neuron(neuron_id: int, color: str = Query("blue")):
     try:
         logger.info(f"请求神经元3D可视化: {neuron_id}")
-        result = viz_service.visualize_neuron_mesh(neuron_id=neuron_id, color=color)
+        result = _get_viz_service().visualize_neuron_mesh(neuron_id=neuron_id, color=color)
         if result.get("status") == "success":
             html_path = result.get("html_path")
             if html_path and os.path.exists(html_path):
@@ -136,7 +146,7 @@ async def visualize_neuron_with_synapses(
 ):
     try:
         logger.info(f"请求神经元突触3D可视化: {neuron_id}")
-        result = viz_service.visualize_neuron_with_synapses(
+        result = _get_viz_service().visualize_neuron_with_synapses(
             neuron_id=neuron_id,
             show_pre_synapses=show_pre,
             show_post_synapses=show_post
@@ -158,7 +168,7 @@ async def visualize_circuit(
 ):
     try:
         logger.info(f"请求神经电路3D可视化: {neuron_ids}")
-        result = viz_service.visualize_neural_circuit(
+        result = _get_viz_service().visualize_neural_circuit(
             neuron_ids=neuron_ids,
             show_connections=show_connections
         )
@@ -176,7 +186,7 @@ async def visualize_circuit(
 async def visualize_skeleton(neuron_id: int):
     try:
         logger.info(f"请求神经元骨架3D可视化: {neuron_id}")
-        result = viz_service.create_skeleton_visualization(neuron_id=neuron_id)
+        result = _get_viz_service().create_skeleton_visualization(neuron_id=neuron_id)
         if result.get("status") == "success":
             html_path = result.get("html_path")
             if html_path and os.path.exists(html_path):
@@ -248,7 +258,7 @@ async def chat_endpoint(request: _ChatRequest):
     """多轮聊天，自动使用 RAG 上下文构建"""
     try:
         session_id = request.session_id or str(uuid.uuid4())
-        result = coordinator.process_query(
+        result = _get_coordinator().process_query(
             query=request.query,
             session_id=session_id,
         )

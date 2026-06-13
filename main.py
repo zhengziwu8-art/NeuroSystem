@@ -9,6 +9,11 @@ import sys
 import argparse
 from pathlib import Path
 
+# Windows GBK 终端兼容
+if sys.stdout.encoding and "gbk" in sys.stdout.encoding.lower():
+    import io
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from src.utils.logger import logger
