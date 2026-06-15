@@ -36,188 +36,75 @@ EXAMPLES = [
 
 CSS = """
 <style>
-    /* ── 全局 ── */
-    #root > div:first-child > div:first-child { background: #f8f9fb; }
-    .stApp { background: #f8f9fb; }
-    .main > .block-container {
-        padding: 1.5rem 2rem 5rem 2rem !important;
-        max-width: 1200px;
+    :root {
+        --bg: #f5f6f8;
+        --surface: #ffffff;
+        --border: #e4e7ed;
+        --text: #1e2028;
+        --text2: #8b8fa3;
+        --text3: #b0b4c4;
+        --accent: #4f6ef7;
+        --accent-hover: #3d5bd9;
+        --side-bg: #1b1d23;
+        --side-border: #2d2f38;
+        --side-text: #b8bbcc;
+        --r: 10px;
+        --rs: 6px;
+        --shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
-
-    /* ── 侧栏 ── */
-    [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #1a1d23 0%, #242830 100%);
-        border-right: none;
-        z-index: 100;
-    }
-    [data-testid="stSidebar"] > div:first-child {
-        padding-top: 0;
-        max-height: 100vh;
-        overflow-y: auto;
-        scrollbar-width: thin;
-    }
-    [data-testid="stSidebar"] .block-container {
-        padding: 1rem 0.8rem 2rem 0.8rem !important;
-    }
-    [data-testid="stSidebar"] p,
-    [data-testid="stSidebar"] span,
-    [data-testid="stSidebar"] label { color: #c8cdd6 !important; }
-    [data-testid="stSidebar"] hr { border-color: #383c44; margin: 12px 0; }
-    [data-testid="stSidebar"] .stTextInput input {
-        background: #2d3139; border: 1px solid #3d424b; color: #e8eaed; border-radius: 8px;
-    }
-    [data-testid="stSidebar"] .stTextInput input:focus {
-        border-color: #5b7cfa; box-shadow: 0 0 0 2px rgba(91,124,250,0.2);
-    }
-    [data-testid="stSidebar"] .stButton button {
-        background: transparent !important;
-        border: none !important;
-        color: #c8cdd6 !important;
-        text-align: left;
-        padding: 6px 12px !important;
-        border-radius: 8px;
-        font-size: 13px;
-        transition: all 0.15s;
-        width: 100%;
-        justify-content: flex-start;
-    }
-    [data-testid="stSidebar"] .stButton button:hover {
-        background: #2d3139 !important;
-        color: #fff !important;
-    }
-    /* 新对话按钮保留主题色 */
-    [data-testid="stSidebar"] button[kind="primary"] {
-        background: linear-gradient(135deg, #5b7cfa, #7c5cf9) !important;
-        color: #fff !important;
-        text-align: center !important;
-        justify-content: center !important;
-        border: none !important;
-    }
-    [data-testid="stSidebar"] button[kind="primary"]:hover {
-        background: linear-gradient(135deg, #4a6be9, #6b4be8) !important;
-    }
-
-    /* ── 品牌区 ── */
-    .brand-header {
-        display: flex; align-items: center; gap: 10px;
-        padding: 0 4px 16px 4px; border-bottom: 1px solid #383c44; margin-bottom: 12px;
-    }
-    .brand-icon {
-        width: 36px; height: 36px;
-        background: linear-gradient(135deg, #5b7cfa, #8b6cf9);
-        border-radius: 10px; display: flex; align-items: center; justify-content: center;
-        font-size: 20px; font-weight: 700; color: #fff; flex-shrink: 0;
-    }
-    .brand-title { font-size: 17px; font-weight: 700; color: #e8eaed; letter-spacing: 0.3px; }
-    .brand-sub { font-size: 11px; color: #8b909e; letter-spacing: 0.5px; text-transform: uppercase; }
-
-    /* ── 聊天顶栏 ── */
-    .chat-topbar {
-        background: #fff; border: 1px solid #e6e9f0; border-radius: 12px;
-        padding: 14px 20px; margin-bottom: 14px;
-        display: flex; justify-content: space-between; align-items: center;
-    }
-    .chat-topbar-start h2 { font-size: 18px; font-weight: 600; color: #1a1d23; margin: 0; }
-    .chat-topbar-start p { font-size: 13px; color: #6b7280; margin: 2px 0 0 0; }
-    .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+    .stApp { background: var(--bg); }
+    section[data-testid="stSidebar"] + div > div:first-child > div:first-child { padding-top: 0 !important; }
+    .main > .block-container { padding: 0 1.75rem 4rem !important; max-width: 1100px; }
+    [data-testid="stSidebar"] { background: var(--side-bg); border-right: 1px solid var(--side-border); }
+    [data-testid="stSidebar"] > div:first-child { max-height: 100vh; overflow-y: auto; }
+    [data-testid="stSidebar"] .block-container { padding: 1rem 0.75rem !important; }
+    [data-testid="stSidebar"] p, [data-testid="stSidebar"] span, [data-testid="stSidebar"] label { color: var(--side-text) !important; }
+    [data-testid="stSidebar"] hr { border-color: var(--side-border); margin: 12px 0; }
+    [data-testid="stSidebar"] .stTextInput input { background: #26282e; border: 1px solid var(--side-border); color: #eee; border-radius: var(--rs); }
+    [data-testid="stSidebar"] .stTextInput input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(79,110,247,0.2); }
+    [data-testid="stSidebar"] .stButton button { background: transparent; border: none; color: var(--side-text); text-align: left; padding: 5px 10px; border-radius: var(--rs); font-size: 13px; width: 100%; justify-content: flex-start; }
+    [data-testid="stSidebar"] .stButton button:hover { background: #26282e; color: #fff; }
+    [data-testid="stSidebar"] .stButton button p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    [data-testid="stSidebar"] button[kind="primary"] { background: var(--accent); color: #fff; text-align: center; justify-content: center; border: none; }
+    [data-testid="stSidebar"] button[kind="primary"]:hover { background: var(--accent-hover); }
+    .brand-header { display: flex; align-items: center; gap: 10px; padding: 0 4px 14px 4px; border-bottom: 1px solid var(--side-border); margin-bottom: 10px; }
+    .brand-icon { width: 32px; height: 32px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: #fff; flex-shrink: 0; }
+    .brand-title { font-size: 16px; font-weight: 700; color: #eee; }
+    .brand-sub { font-size: 10px; color: #7a7d8f; letter-spacing: 0.5px; text-transform: uppercase; }
+    .stTabs { position: sticky; top: 0; z-index: 50; background: var(--bg); padding-top: 0; }
+    .stTabs [data-baseweb="tab-list"] { gap: 0; background: #e8eaef; border-radius: var(--r); padding: 3px; margin-bottom: 0; }
+    .stTabs [data-baseweb="tab"] { border-radius: var(--rs); padding: 5px 16px; font-size: 13px; font-weight: 500; color: var(--text2); }
+    .stTabs [aria-selected="true"] { background: #fff; color: var(--text); box-shadow: var(--shadow); }
+    .stTabs [data-baseweb="tab-panel"] { padding-top: 10px; }
+    .chat-topbar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .chat-topbar-start h2 { font-size: 17px; font-weight: 600; color: var(--text); margin: 0; }
+    .chat-topbar-start p { font-size: 12px; color: var(--text2); margin: 1px 0 0 0; }
+    .status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; }
     .status-badge.online { background: #e6f7e6; color: #1a7d1a; }
     .status-badge.offline { background: #fde8e8; color: #b91c1c; }
-
-    /* ── 聊天消息 ── */
-    [data-testid="stChatMessage"] {
-        background: #fff; border: 1px solid #e6e9f0; border-radius: 12px;
-        padding: 8px 16px; margin-bottom: 10px;
-    }
-    [data-testid="stChatMessage"][aria-label="Chat message from user"] {
-        background: #f0f4ff; border-color: #d0dbff;
-    }
-    /* 消息内容中的代码块 */
-    [data-testid="stChatMessage"] code {
-        background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 13px;
-    }
-
-    /* ── 欢迎卡片 ── */
-    .welcome-card {
-        background: #fff; border: 1px solid #e6e9f0; border-radius: 12px;
-        padding: 28px 20px; text-align: center; margin-bottom: 20px;
-    }
-    .welcome-card h3 { font-size: 20px; font-weight: 600; color: #1a1d23; margin: 0 0 8px 0; }
-    .welcome-card p { color: #6b7280; font-size: 14px; margin: 0 0 20px 0; }
-
-    /* ── 信息面板 ── */
-    .info-panel {
-        background: #fff; border: 1px solid #e6e9f0; border-radius: 12px;
-        padding: 16px 20px; margin-bottom: 14px;
-    }
-    .info-panel h4 { font-size: 14px; font-weight: 600; color: #1a1d23; margin: 0 0 10px 0; }
-    .info-row {
-        display: flex; justify-content: space-between; padding: 5px 0;
-        font-size: 13px; border-bottom: 1px solid #f3f4f6;
-    }
+    [data-testid="stChatMessage"] { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 8px 14px; margin-bottom: 8px; box-shadow: var(--shadow); }
+    [data-testid="stChatMessage"][aria-label="Chat message from user"] { background: #f0f3fe; border-color: #d5defa; }
+    [data-testid="stChatMessage"] code { background: #f0f1f3; padding: 1px 5px; border-radius: 3px; font-size: 13px; color: #e44; }
+    [data-testid="stChatMessage"] pre code { background: #f5f6f8; display: block; padding: 12px; border-radius: var(--rs); color: var(--text); }
+    .msg-actions { display: flex; gap: 4px; padding: 2px 0 0 0; }
+    .msg-actions button { background: transparent; border: none; color: var(--text3); cursor: pointer; padding: 2px 8px; border-radius: var(--rs); font-size: 12px; line-height: 1; }
+    .msg-actions button:hover { background: #f0f1f3; color: var(--text2); }
+    .welcome-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 24px 20px; text-align: center; margin-bottom: 16px; }
+    .welcome-card h3 { font-size: 18px; font-weight: 600; color: var(--text); margin: 0 0 6px 0; }
+    .welcome-card p { color: var(--text2); font-size: 13px; margin: 0; }
+    .info-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 14px 16px; margin-bottom: 12px; }
+    .info-panel h4 { font-size: 13px; font-weight: 600; color: var(--text); margin: 0 0 8px 0; }
+    .info-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 12px; border-bottom: 1px solid #f0f1f3; }
     .info-row:last-child { border-bottom: none; }
-    .info-row .label { color: #6b7280; }
-    .info-row .value { color: #1a1d23; font-weight: 500; }
-
-    /* ── 固定顶部栏 ── */
-    .stTabs {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        background: #f8f9fb;
-        padding-top: 4px;
-    }
-    /* Tab 按钮行 */
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 0; background: #f3f4f6; border-radius: 10px; padding: 4px;
-        margin-bottom: 0;
-    }
-    .stTabs [data-baseweb="tab"] {
-        border-radius: 8px; padding: 6px 20px; font-size: 13px;
-        font-weight: 500; color: #6b7280;
-    }
-    .stTabs [aria-selected="true"] {
-        background: #fff; color: #1a1d23; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    }
-    /* Tab 内容区可滚动 */
-    .stTabs [data-baseweb="tab-panel"] {
-        padding-top: 12px;
-    }
-    /* 聊天顶栏也跟着固定 */
-    .stTabs .chat-topbar {
-        position: sticky;
-        top: 52px;
-        z-index: 49;
-        background: #fff;
-        margin-bottom: 14px;
-    }
-
-    /* ── 底部聊天输入框 ── */
-    [data-testid="stBottom"] {
-        background: #fff;
-        border-top: 1px solid #e6e9f0;
-        padding: 8px 0;
-        z-index: 99;
-    }
-    [data-testid="stBottom"] > div {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 2rem;
-    }
-    /* 底部分隔线后的按钮区 */
-    .stChatInputContainer {
-        border: 1px solid #d1d5db !important;
-        border-radius: 10px !important;
-    }
-    .stChatInputContainer:focus-within {
-        border-color: #5b7cfa !important;
-        box-shadow: 0 0 0 2px rgba(91,124,250,0.15) !important;
-    }
-
-    /* ── 滚动条美化 ── */
-    ::-webkit-scrollbar { width: 6px; }
+    .info-row .label { color: var(--text2); }
+    .info-row .value { color: var(--text); font-weight: 500; }
+    [data-testid="stBottom"] { background: var(--surface); border-top: 1px solid var(--border); padding: 6px 0; z-index: 99; }
+    [data-testid="stBottom"] > div { max-width: 1100px; margin: 0 auto; padding: 0 1.75rem; }
+    .stChatInputContainer { border: 1px solid var(--border) !important; border-radius: var(--r) !important; background: var(--surface) !important; }
+    .stChatInputContainer:focus-within { border-color: var(--accent) !important; box-shadow: 0 0 0 2px rgba(79,110,247,0.12) !important; }
+    ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+    ::-webkit-scrollbar-thumb { background: #d0d2d9; border-radius: 3px; }
 </style>
 """
 
