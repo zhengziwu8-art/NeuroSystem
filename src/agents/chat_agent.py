@@ -11,6 +11,7 @@ from pathlib import Path
 from .base_agent import BaseAgent
 from ..retrieval.context_builder import ContextBuilder
 from ..retrieval.mysql_schema import MySQLSchemaIndexer
+from ..retrieval.rule_store import get_rule_store
 from ..llm.client import get_llm_client
 from ..utils.config import settings
 from ..utils.logger import logger
@@ -34,7 +35,6 @@ class ChatAgent(BaseAgent):
         self.chroma_persist_dir = chroma_persist_dir
         self._context_builder: Optional[ContextBuilder] = None
         self._llm_client = None
-        self._conversation_history: List[Dict[str, str]] = []
 
     @property
     def llm_client(self):
@@ -76,12 +76,22 @@ class ChatAgent(BaseAgent):
         logger.info(f"ChatAgent 处理查询: {task[:60]}...")
 
         try:
+            # 0. Inject task rules into system prompt
+            system_content = settings.SYSTEM_PROMPT
+            try:
+                rules = get_rule_store().retrieve("chat", k=5)
+                if rules:
+                    rules_text = "\n".join(f"- {r}" for r in rules)
+                    system_content += f"\n\n【任务规则】\n{rules_text}"
+            except Exception as e:
+                logger.warning(f"规则检索失败: {e}")
+
             # 1. Build RAG context
             extra_context = self.context_builder.build(task)
 
-            # 2. Merge messages
-            system_prompt = {"role": "system", "content": settings.SYSTEM_PROMPT}
-            full_messages = [system_prompt] + extra_context + self._conversation_history[-6:] + [
+            # 2. Merge messages (使用基类的 _truncate_history 进行 token 预算控制)
+            system_prompt = {"role": "system", "content": system_content}
+            full_messages = [system_prompt] + extra_context + self._truncate_history() + [
                 {"role": "user", "content": task}
             ]
 

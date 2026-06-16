@@ -1,203 +1,97 @@
-# 🚀 神经科学 LLM Agent 系统 - 快速开始指南
+# 🚀 NeuroSystem 快速开始
 
-本指南将帮助你在 **15 分钟内** 完成系统的安装配置并运行第一个神经科学查询。
-
----
-
-## 📋 目录
-
-- [系统要求](#系统要求)
-- [第一步：环境准备](#第一步环境准备)
-- [第二步：安装依赖](#第二步安装依赖)
-- [第三步：配置 API 密钥](#第三步配置-api-密钥)
-- [第四步：获取 CAVEclient 令牌](#第四步获取-caveclient-令牌)
-- [第五步：启动系统](#第五步启动系统)
-- [第六步：开始使用](#第六步开始使用)
-- [使用场景示例](#使用场景示例)
-- [常见问题解答](#常见问题解答)
-- [下一步](#下一步)
+5 分钟内从零启动，完成第一条神经科学查询。
 
 ---
 
-## 系统要求
-
-| 要求               | 说明                                    |
-| ------------------ | --------------------------------------- |
-| **操作系统** | Windows 10/11, macOS, Linux             |
-| **Python**   | 3.10 或 3.11 （推荐使用 Conda）         |
-| **内存**     | 至少 8GB RAM                            |
-| **网络**     | 需要访问 DeepSeek API 和 FlyWire 数据库 |
-| **账户**     | Google 账户（用于 CAVEclient 认证）     |
-
----
-
-## 第一步：环境准备
-
-### 1.1 安装 Anaconda（如果尚未安装）
-
-从 https://www.anaconda.com/download 下载并安装 Anaconda。
-
-### 1.2 创建 Conda 虚拟环境
+## 1️⃣ 环境准备
 
 ```bash
-# 创建名为 Neurosystem 的环境，使用 Python 3.11
+# 创建 Conda 环境（如尚未创建）
 conda create -n Neurosystem python=3.11 -y
-
-# 激活环境
 conda activate Neurosystem
-```
 
-### 1.3 进入项目目录
+# 进入项目目录
+cd F:\NeuroSystem\NeuroSystem
 
-```bash
-# Windows
-cd e:\计算机学习\LLM\NeuroSystem
-
-# Linux/Mac
-cd /path/to/NeuroSystem
-```
-
----
-
-## 第二步：安装依赖
-
-### 2.1 安装 Python 包
-
-```bash
-# 安装所有依赖
+# 安装依赖
 pip install -r requirements.txt
 ```
 
-### 2.2 验证关键库安装
+## 2️⃣ 配置密钥
 
 ```bash
-# 验证 CAVEclient
-python -c "from caveclient import CAVEclient; print('✓ CAVEclient 安装成功')"
-
-# 验证 Brian2
-python -c "from brian2 import *; print('✓ Brian2 安装成功')"
-
-# 验证 LangChain
-python -c "from langchain_openai import ChatOpenAI; print('✓ LangChain 安装成功')"
-```
-
----
-
-## 第三步：配置 API 密钥
-
-### 3.1 创建环境配置文件
-
-```bash
-# Windows
+# 复制配置模板
 copy .env.example .env
-
-# Linux/Mac
-cp .env.example .env
 ```
 
-### 3.2 编辑 .env 文件
-
-使用文本编辑器打开 `.env` 文件，配置以下内容：
+编辑 `.env`，填入必要密钥：
 
 ```env
-# ========================================
-# DeepSeek LLM 配置（必需）
-# ========================================
-DEEPSEEK_API_KEY=sk-你的密钥
-DEEPSEEK_BASE_URL=https://api.deepseek.com
-LLM_MODEL=deepseek-chat
-TEMPERATURE=0.7
-MAX_TOKENS=4096
-
-# ========================================
-# CAVEclient 配置
-# ========================================
-CAVE_DATASTACK=flywire_fafb_production
-
-# ========================================
-# 服务器配置
-# ========================================
-API_HOST=127.0.0.1
-API_PORT=8000
-FRONTEND_PORT=8501
-
-# ========================================
-# 日志配置
-# ========================================
-LOG_LEVEL=INFO
+DEEPSEEK_API_KEY=sk-你的密钥     # 从 https://platform.deepseek.com 获取
+DB_PASSWORD=你的MySQL密码         # MySQL flywire 数据库密码
 ```
 
-### 3.3 获取 DeepSeek API 密钥
-
-1. 访问 https://platform.deepseek.com/
-2. 注册/登录账户
-3. 在控制台创建 API 密钥
-4. 将密钥复制到 `.env` 文件的 `DEEPSEEK_API_KEY` 字段
-
----
-
-## 第四步：获取 CAVEclient 令牌
-
-CAVEclient 需要 Google 账户认证才能访问 FlyWire 果蝇连接组数据。
-
-### 4.1 自动获取令牌（推荐）
+## 3️⃣ 一键启动
 
 ```bash
-python -c "from caveclient import CAVEclient; CAVEclient(datastack_name='flywire_fafb_production')"
+conda activate Neurosystem
+python main.py
 ```
 
-运行后：
+启动后自动：
+1. ✅ 导入业务规则（35 条）到 Chroma
+2. ✅ 启动 API 后端（http://127.0.0.1:8000）
+3. ✅ 打开 Streamlit 前端（http://localhost:8501）
 
-1. 浏览器会自动打开 Google 登录页面
-2. 使用你的 Google 账户登录
-3. 授权 CAVEclient 访问
-4. 令牌会自动保存到 `~/.cloudvolume/secrets/cave-secret.json`
+按 `Ctrl+C` 同时关闭全部服务。
 
-### 4.2 验证令牌
+## 4️⃣ 测试查询
+
+在聊天框输入以下问题，验证各链路：
+
+| 测试内容 | 输入 | 预期 |
+|---------|------|------|
+| **NL2SQL** | `connection 表有多少条记录？` | 返回 `1,048,575` |
+| **NL2SQL** | `找出发射 GABA 的突触` | 返回含 GABA 的连接表 |
+| **NL2SQL** | `哪些神经元属于 AL 脑区？` | 使用 LIKE 查询，返回列表 |
+| **架构分析** | `分析项目的依赖关系` | 输出模块 + 类 + 函数清单 |
+| **通用问答** | `这个项目是做什么的？` | RAG 增强回答 |
+| **FlyWire** | `查询神经元 720575940621039145 的下游连接` | 返回下游伙伴（需 CAVEclient） |
+
+## 5️⃣ 子命令模式
 
 ```bash
-python -c "
-from caveclient import CAVEclient
-client = CAVEclient('flywire_fafb_production')
-print(f'✓ CAVEclient 连接成功')
-print(f'  数据栈: {client.datastack_name}')
-"
+python main.py api       # 仅后端
+python main.py ui        # 仅前端（需先启动 api）
+python main.py analyze   # 架构分析并退出
+python main.py index     # 重建代码索引
 ```
 
----
-
-## 第五步：启动系统
-
-### 5.1 方式一：使用启动脚本（推荐新手）
-
-**Windows:**
+## 6️⃣ 运行测试
 
 ```bash
-start.bat
+pytest tests/ -v
 ```
 
-**Linux/Mac:**
+## ❓ 常见问题
 
-```bash
-bash start.sh
-```
+**Q: MySQL 连接失败？**
+A: 确保 MySQL 服务已启动，`DB_PASSWORD` 配置正确。
 
-### 5.2 方式二：手动分别启动（推荐开发者）
+**Q: 提示 "DeepSeek API 密钥未配置"？**
+A: 在 `.env` 中设置 `DEEPSEEK_API_KEY=sk-...`。
 
-**终端 1 - 启动 API 服务器：**
+**Q: FlyWire 查询返回 403？**
+A: 当前账户只有公开数据栈权限，不影响 NL2SQL 和架构分析功能。
 
-```bash
-python main.py api
-```
+**Q: 规则文件修改后不生效？**
+A: 删除 `data/chroma/` 目录重启，Coordinator 会自动重新导入。
 
-看到以下输出表示成功：
+## 📚 了解更多
 
-```
-INFO:     Started server process [xxxxx]
-INFO:     Waiting for application startup.
-INFO:     Application startup complete.
-INFO:     Uvicorn running on http://127.0.0.1:8000
-```
+- `docs/architecture.md` — 完整架构文档与调用路径
+- `docs/task_rules.md` — 全部业务规则定义
 
 **终端 2 - 启动 Streamlit UI：**
 

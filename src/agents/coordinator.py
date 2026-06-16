@@ -15,6 +15,7 @@ from .chat_agent import ChatAgent
 from ..llm.client import get_llm_client
 from ..tools.definitions import get_tool_definitions
 from ..retrieval.memory_store import MemoryStore
+from ..retrieval.rule_store import get_rule_store
 from ..utils.config import settings
 from ..utils.logger import logger
 
@@ -51,6 +52,7 @@ class Coordinator:
         self._agents: Dict[str, Any] = {}
         self._tools = get_tool_definitions()
         self._memory_store: Optional[MemoryStore] = None
+        self._seed_rules()
         logger.info("Coordinator v3 (Function Calling) 初始化完成")
 
     @property
@@ -61,6 +63,41 @@ class Coordinator:
                 chroma_persist_dir=settings.CHROMA_PERSIST_DIR
             )
         return self._memory_store
+
+    @staticmethod
+    def _seed_rules() -> None:
+        """启动时自动将 docs/task_rules.md 中的规则导入 Chroma（仅在首次运行时执行）。"""
+        try:
+            rule_store = get_rule_store()
+            if rule_store.count > 0:
+                return  # 已有规则，跳过
+
+            md_path = Path(__file__).parent.parent.parent / "docs" / "task_rules.md"
+            if not md_path.exists():
+                logger.warning("规则文件 docs/task_rules.md 不存在，跳过规则导入")
+                return
+
+            # 简易 Markdown 解析
+            import re
+            text = md_path.read_text(encoding="utf-8")
+            sections = re.split(r'\n## ', text)
+            for section in sections:
+                if not section.strip():
+                    continue
+                lines = section.strip().split('\n')
+                tool_name = lines[0].strip().lower().replace(' ', '_')
+                rule_idx = 0
+                for line in lines:
+                    line = line.strip()
+                    if line.startswith('- '):
+                        rule_text = line[2:].strip()
+                        rule_id = f"{tool_name}_{rule_idx:03d}"
+                        rule_store.store(tool_name, rule_text, rule_id)
+                        rule_idx += 1
+
+            logger.info(f"规则自动导入完成，共 {rule_store.count} 条")
+        except Exception as e:
+            logger.warning(f"规则自动导入失败（不影响主流程）: {e}")
 
     def _get_agent(self, name: str):
         """获取或延迟初始化指定名称的 Agent 实例。

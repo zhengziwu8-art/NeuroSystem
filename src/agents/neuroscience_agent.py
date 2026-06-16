@@ -15,6 +15,7 @@ from ..tools.db_schema import get_db_schema
 from ..services.sql_executor import get_sql_executor
 from ..utils.config import settings
 from ..llm.prompts import get_sql_system_prompt
+from ..retrieval.rule_store import get_rule_store
 from ..utils.logger import logger
 
 # ================= 常量定义 =================
@@ -30,8 +31,6 @@ class NeuroscienceAgent(BaseAgent):
     def __init__(self, name: str = "NeuroscienceAgent"):
         super().__init__(name)
         self._llm_client = None
-        self._conversation_history: List[Dict[str, str]] = []
-        self._MAX_HISTORY_TOKENS = 2000  # 历史消息 token 预算
 
     @property
     def llm_client(self):
@@ -39,18 +38,6 @@ class NeuroscienceAgent(BaseAgent):
         if self._llm_client is None:
             self._llm_client = get_llm_client()
         return self._llm_client
-
-    def _truncate_history(self) -> List[Dict[str, str]]:
-        """截断对话历史以保持在 token 预算内（粗略按 4 字符/token 估算）"""
-        total = 0
-        truncated = []
-        for msg in reversed(self._conversation_history):
-            tokens = len(msg.get("content", "")) // 4
-            if total + tokens > self._MAX_HISTORY_TOKENS:
-                break
-            total += tokens
-            truncated.insert(0, msg)
-        return truncated
 
     def execute(self, task: str, context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """
@@ -119,8 +106,16 @@ class NeuroscienceAgent(BaseAgent):
             return "0"  # 若获取失败，返回字符串 "0" 表示失败
 
         # 2. 构建发送给大模型的系统提示词
-        #    调用 prompts 模块中的函数，传入用户输入以生成完整 Prompt
         system_prompt = get_sql_system_prompt(user_input)
+
+        # 2a. 注入业务规则（动态规则注入）
+        try:
+            rules = get_rule_store().retrieve("nl2sql", k=8)
+            if rules:
+                rules_text = "\n".join(f"- {r}" for r in rules)
+                system_prompt += f"\n\n【任务规则】\n{rules_text}"
+        except Exception as e:
+            logger.warning(f"规则检索失败（不影响主流程）: {e}")
 
         # 构造消息列表，符合大模型 API 规范
         messages = [

@@ -7,7 +7,7 @@
 """
 
 # 导入 Python 类型提示相关工具，用于静态类型检查，提升代码可读性
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List
 # 从 abc 模块导入 ABC（抽象基类元类）和 abstractmethod（抽象方法装饰器）
 from abc import ABC, abstractmethod
 # 从项目的工具模块导入统一配置好的日志记录器，用于输出 Agent 的运行状态
@@ -22,7 +22,11 @@ class BaseAgent(ABC):
     作用：
     1. 规定所有子 Agent 必须拥有的属性和方法签名。
     2. 提供工具注册与管理的通用功能，避免每个子类重复造轮子。
+    3. 提供统一的短期对话历史管理与 token 预算控制。
     """
+
+    # 默认历史 token 预算（粗略按 4 字符/token 估算）
+    MAX_HISTORY_TOKENS: int = 2000
 
     # 构造函数，当创建子类实例（如 NeuroscienceAgent()）时自动调用
     def __init__(self, name: str):
@@ -37,6 +41,24 @@ class BaseAgent(ABC):
         # 初始化一个空字典，用于存储该 Agent 专属的工具函数。
         # 格式：{"工具名称": 函数对象}
         self.tools = {}
+        # 短期对话历史列表，格式：[{"role": "user", "content": "..."}, {"role": "assistant", "content": "..."}]
+        self._conversation_history: List[Dict[str, str]] = []
+
+    def _truncate_history(self) -> List[Dict[str, str]]:
+        """截断对话历史以保持在 token 预算内（保留最近的消息）。
+
+        Returns:
+            截断后的消息列表（按时间正序）
+        """
+        total = 0
+        truncated: List[Dict[str, str]] = []
+        for msg in reversed(self._conversation_history):
+            tokens = len(msg.get("content", "")) // 4
+            if total + tokens > self.MAX_HISTORY_TOKENS:
+                break
+            total += tokens
+            truncated.insert(0, msg)
+        return truncated
 
     # 使用 @abstractmethod 装饰器，强制所有继承 BaseAgent 的子类必须重写此方法
     @abstractmethod

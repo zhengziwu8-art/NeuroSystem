@@ -1,203 +1,169 @@
-# 🧠 神经科学 LLM Agent 系统
+# � NeuroSystem — 神经科学 LLM Agent 系统
 
-基于 **DeepSeek LLM**、**CAVEclient** 和 **Brian2** 的神经科学 AI 代理系统。
+基于 **DeepSeek LLM** + **Function Calling** + **ChromaDB** 的果蝇神经科学 AI Agent 系统。
 
 ## ✨ 功能特性
 
-- 🔍 **连接组查询** - 查询 FlyWire 数据库中的神经元连接
-- 🧪 **仿真代码生成** - 自动生成 Brian2 神经仿真脚本
-- 🌐 **3D 可视化** - Neuroglancer 链接 + 本地 3D 渲染
-- 💬 **自然语言交互** - 通过对话完成复杂任务
+- 🔍 **NL2SQL** — 自然语言查询 MySQL 连接组数据库（`connection` / `neurons` / `names` 等）
+- 🧠 **FlyWire 连接查询** — 查询神经元上下游连接、生成 Neuroglancer 链接
+- ⚡ **Brian2 仿真** — 自动生成并执行神经回路仿真代码
+- 📊 **架构分析** — AST 扫描项目代码，输出模块依赖图与循环检测报告
+- 💬 **通用问答** — 三源 RAG（代码块 + 对话记忆 + 数据库结构）增强
 
 ## 🏗️ 系统架构
 
-```
-用户界面 (Streamlit)
-       ↓
-   API 网关 (FastAPI)
-       ↓
-   Agent 协调器 (NeuroscienceAgent)
-       ↓
-┌──────────────────────────────────────────┐
-│  服务层                                   │
-├──────────────────────────────────────────┤
-│ • FlyWireService     - 连接组数据查询     │
-│ • ParameterMapper    - 参数映射           │
-│ • Brian2CodeGenerator - 代码生成          │
-│ • Visualization3D    - 3D 可视化          │
-└──────────────────────────────────────────┘
-       ↓
-┌──────────────────────────────────────────┐
-│  数据层                                   │
-├──────────────────────────────────────────┤
-│ • SQLite            - 会话/缓存/标注      │
-│ • ChromaDB          - 向量知识库          │
-│ • CAVE 云端数据库    - FlyWire 连接组      │
-└──────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph 入口
+        A["main.py<br/>一键启动 / api / ui"]
+    end
+    subgraph 前端
+        B["Streamlit UI<br/>ui/app.py"]
+    end
+    subgraph 路由
+        C["Coordinator v3<br/>FC 意图识别"]
+        D["definitions.py<br/>5 个工具定义"]
+    end
+    subgraph Agent
+        E["NeuroscienceAgent<br/>NL2SQL"]
+        F["FlyWireAgent<br/>连接/仿真"]
+        G["AnalysisAgent<br/>架构分析"]
+        H["ChatAgent<br/>RAG 问答"]
+    end
+    subgraph 服务
+        I["sql_executor.py"]
+        J["flywire_service.py"]
+        K["simulation_runner.py"]
+    end
+    subgraph 外部
+        L["DeepSeek API"]
+        M["MySQL (localhost:3306)"]
+        N["CAVEclient"]
+        O["ChromaDB"]
+    end
+
+    A --> B & C
+    B --> C
+    C --> D & L
+    C --> E & F & G & H
+    E --> I --> M
+    F --> J --> N
+    F --> K
+    G --> H1["arch_analyzer.py"]
+    H --> O
 ```
 
 ## 🚀 快速开始
 
-### 1. 初始化项目
-
 ```bash
-# 激活环境
+# 1. 激活环境
 conda activate Neurosystem
 
-# 初始化系统
-python init.py
+# 2. 一键启动（API 后台 + UI 前台）
+python main.py
+
+# 3. 浏览器打开
+#    http://localhost:8501
 ```
-
-### 2. 启动服务
-
-```bash
-# 方式一：使用启动脚本
-start.bat
-
-# 方式二：分别启动
-python main.py api   # 终端1：启动 API 服务
-python main.py ui    # 终端2：启动 Web UI
-```
-
-### 3. 访问系统
-
-- **Web UI**: http://localhost:8501
-- **API 文档**: http://localhost:8000/docs
 
 ## 📁 项目结构
 
 ```
 NeuroSystem/
-├── main.py              # 入口文件
-├── init.py              # 初始化脚本
-├── requirements.txt     # 依赖列表
-├── .env                 # 环境配置
+├── main.py                 # 入口（一键启动 / api / ui / analyze / index）
+├── .env                    # 环境配置（密钥等）
+├── .env.example            # 配置模板
+├── docs/
+│   ├── architecture.md     # 完整架构文档（含 Mermaid 图）
+│   └── task_rules.md       # 业务规则（自动导入 Chroma）
+├── scripts/
+│   └── seed_rules.py       # 规则手动导入脚本
+├── tests/                  # pytest 测试
+│   ├── test_retry.py
+│   ├── test_sql_executor.py
+│   ├── test_memory_store.py
+│   └── test_coordinator.py
 ├── src/
-│   ├── agents/          # Agent 实现
-│   ├── llm/             # LLM 客户端和 API
-│   ├── services/        # 业务服务
-│   ├── database/        # 数据库管理
-│   ├── knowledge/       # 向量知识库
-│   ├── schemas/         # 数据模型
-│   └── utils/           # 工具函数
-├── ui/
-│   └── app.py           # Streamlit UI
-├── data/                # 数据目录
-│   ├── chroma/          # 向量数据库
-│   ├── output/          # 输出文件
-│   └── visualizations/  # 3D 可视化
-└── templates/           # Brian2 模板
+│   ├── agents/             # 4 个 Agent
+│   │   ├── base_agent.py           # 抽象基类（含 token 控制）
+│   │   ├── coordinator.py          # v3 协调器（FC 路由）
+│   │   ├── neuroscience_agent.py   # NL2SQL Agent
+│   │   ├── flywire_agent.py        # FlyWire Agent
+│   │   ├── analysis_agent.py       # 架构分析 Agent
+│   │   └── chat_agent.py           # RAG 聊天 Agent
+│   ├── llm/
+│   │   ├── client.py       # DeepSeek API 封装（含重试）
+│   │   ├── api.py          # FastAPI 网关（18 端点）
+│   │   └── prompts.py      # SQL 生成提示词
+│   ├── tools/
+│   │   ├── definitions.py  # FC 工具定义（5 个工具）
+│   │   └── db_schema.py    # MySQL 结构获取
+│   ├── services/
+│   │   ├── sql_executor.py       # SELECT 执行器
+│   │   ├── flywire_service.py    # CAVEclient 封装
+│   │   ├── simulation_runner.py  # Brian2 仿真引擎
+│   │   ├── code_generator.py     # 仿真代码生成
+│   │   ├── parameter_mapping.py  # 参数映射
+│   │   └── visualization_3d.py   # 3D 可视化
+│   ├── retrieval/
+│   │   ├── context_builder.py    # 三源 RAG 编排
+│   │   ├── retriever.py          # 代码块检索
+│   │   ├── memory_store.py       # 对话记忆
+│   │   ├── rule_store.py         # 业务规则存储
+│   │   └── mysql_schema.py       # 数据库结构索引
+│   ├── analysis/
+│   │   ├── arch_analyzer.py      # AST 架构分析
+│   │   └── code_indexer.py       # 代码分块
+│   ├── schemas/models.py         # Pydantic 模型
+│   └── utils/
+│       ├── config.py             # 配置管理（pydantic-settings）
+│       ├── logger.py             # 日志（RotatingFileHandler）
+│       └── retry.py              # 重试装饰器
+└── ui/
+    └── app.py              # Streamlit 前端
 ```
 
-## 💬 使用示例
+## 💬 测试查询
 
-### 连接查询
-```
-查询神经元 720575940621039145 的下游连接
-```
+| 查询 | 路由到 | 预期结果 |
+|------|--------|----------|
+| `connection 表有多少条记录？` | nl2sql | `COUNT(*) = 1,048,575` |
+| `找出发射 GABA 的突触连接` | nl2sql | 返回含 GABA 的连接表 |
+| `查询神经元 720575940621039145 的下游连接` | flywire_query | 下游伙伴列表 |
+| `为神经元 720575940621039145 运行仿真` | run_simulation | Brian2 仿真输出 |
+| `分析项目的依赖关系` | analyze_architecture | 模块依赖图报告 |
+| `什么是突触可塑性？` | chat | RAG 增强回答 |
 
-### 仿真生成
-```
-为神经元 720575940621039145 生成 Brian2 仿真代码
-```
+## ⚙️ 配置
 
-### 分析
-```
-分析神经元 720575940621039145 的连接特性
-```
-
-### 可视化
-```
-给我神经元 720575940621039145 的 Neuroglancer 链接
-```
-
-## ⚙️ 配置说明
-
-编辑 `.env` 文件：
+编辑 `.env` 文件（参考 `.env.example`）：
 
 ```env
-# DeepSeek API (必需)
-DEEPSEEK_API_KEY=your-api-key
-DEEPSEEK_BASE_URL=https://api.deepseek.com
-
-# LLM 配置
+DEEPSEEK_API_KEY=sk-your-key     # 必需
+DB_PASSWORD=your-password        # MySQL 密码
 LLM_MODEL=deepseek-chat
-TEMPERATURE=0.7
-
-# 服务配置
-API_HOST=127.0.0.1
-API_PORT=8000
-
-# CAVE 配置 (可选)
-CAVE_DATASTACK=flywire_fafb_production
+TEMPERATURE=0.1
+CHROMA_PERSIST_DIR=data/chroma
 ```
 
-## 📦 依赖安装
+## 🔧 子命令
 
 ```bash
-pip install -r requirements.txt
+python main.py api       # 仅启动 API 后端
+python main.py ui        # 仅启动 Streamlit 前端
+python main.py analyze   # 运行架构分析并退出
+python main.py index     # 重建代码索引
 ```
 
-核心依赖：
-- `openai` - LLM API
-- `fastapi` + `uvicorn` - API 服务
-- `streamlit` - Web UI
-- `plotly` - 3D 可视化
+## 🧪 测试
 
-可选依赖：
-- `caveclient` - FlyWire 数据查询
-- `brian2` - 神经仿真
-- `chromadb` - 向量数据库
-
-## 🔧 API 端点
-
-| 端点 | 方法 | 说明 |
-|------|------|------|
-| `/query` | POST | 主查询接口 |
-| `/health` | GET | 健康检查 |
-| `/visualize/neuron/{id}` | GET | 神经元 3D |
-| `/visualize/skeleton/{id}` | GET | 骨架可视化 |
+```bash
+pytest tests/ -v
+```
 
 ## 📄 许可证
 
-MIT License
-```mermaid
-graph TD
-    User[🧑‍🔬 神经科学家] --> UI[前端交互层<br/>Streamlit UI]
-    UI --> API[后端网关<br/>FastAPI]
-    
-    subgraph Core["核心智能编排层"]
-        API --> Agent[NeuroscienceAgent<br/>意图解析 + 任务路由]
-        Agent --> LLM[DeepSeek LLM<br/>LangChain 集成]
-        Agent --> Memory[记忆管理<br/>短期 + 长期记忆]
-    end
-    
-    subgraph Tools["LangChain 工具层"]
-        LLM -- 工具调用 --> T1[downstream_partners<br/>查询下游连接]
-        LLM -- 工具调用 --> T2[upstream_partners<br/>查询上游连接]
-        LLM -- 工具调用 --> T3[neuron_location<br/>获取3D坐标]
-        LLM -- 工具调用 --> T4[generate_simulation<br/>生成Brian2代码]
-        LLM -- 工具调用 --> T5[neuroglancer_link<br/>生成可视化链接]
-    end
-    
-    subgraph Services["业务服务层"]
-        T1 --> FlyWire[FlyWireService<br/>CAVEclient 封装]
-        T2 --> FlyWire
-        T3 --> FlyWire
-        T4 --> CodeGen[Brian2CodeGenerator<br/>Jinja2 模板渲染]
-        T5 --> FlyWire
-        CodeGen --> Mapper[ParameterMapper<br/>突触→权重映射]
-    end
-    
-    subgraph Data["基础设施与数据层"]
-        FlyWire --> CAVE[(CAVE 数据库<br/>FlyWire 连接组)]
-        Mapper --> Formula[生物物理参数<br/>映射公式库]
-        CodeGen --> Template[Brian2 模板<br/>LIF 神经元模型]
-        Memory --> VectorDB[(ChromaDB<br/>向量知识库)]
-    end
-    
-    subgraph Output["输出结果"]
-        Agent --> R1[📊 连接分析报告]
+MIT
         Agent --> R2[📄 Brian2 仿真代码]
         Agent --> R3[🔗 Neuroglancer 链接]
     end
