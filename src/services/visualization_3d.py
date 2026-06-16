@@ -5,12 +5,11 @@
 功能: 使用 Plotly/trimesh 提供神经元网格、突触、骨架的 3D 可视化
 """
 import os
-import logging
 from typing import List, Dict, Any, Optional, Tuple
 from pathlib import Path
 import numpy as np
 
-logger = logging.getLogger(__name__)
+from ..utils.logger import logger
 
 # 尝试导入可视化相关库
 try:

@@ -9,6 +9,7 @@ from typing import Optional, Dict, Any
 from openai import OpenAI
 from ..utils.config import settings
 from ..utils.logger import logger
+from ..utils.retry import retry
 
 
 class LLMClient:
@@ -51,6 +52,7 @@ class LLMClient:
         
         logger.info(f"初始化DeepSeek LLM客户端: {self.model}")
     
+    @retry(max_retries=2, base_delay=2.0, exceptions=(ConnectionError, TimeoutError))
     def generate(
         self,
         prompt: str,
@@ -86,6 +88,7 @@ class LLMClient:
             logger.error(f"LLM生成失败: {e}")
             raise
     
+    @retry(max_retries=2, base_delay=2.0, exceptions=(ConnectionError, TimeoutError))
     def chat(
         self,
         messages,
@@ -126,21 +129,54 @@ class LLMClient:
         recent_history: Optional[list] = None,
         **kwargs
     ) -> str:
-        """多轮对话 + RAG 上下文注入
-        
-        Args:
-            user_query: 用户当前输入
-            system_context_messages: ContextBuilder 生成的 system 消息列表
-            recent_history: 最近的对话历史（可选）
-        """
         messages = []
         messages.append({"role": "system", "content": settings.SYSTEM_PROMPT})
         messages.extend(system_context_messages)
         if recent_history:
-            messages.extend(recent_history[-6:])  # 保留最近 3 轮
+            messages.extend(recent_history[-6:])
         messages.append({"role": "user", "content": user_query})
-        
         return self.chat(messages, **kwargs)
+
+    @retry(max_retries=2, base_delay=1.0, exceptions=(ConnectionError, TimeoutError))
+    def detect_intent(
+        self,
+        query: str,
+        tools: list,
+    ) -> Dict[str, Any]:
+        """使用 Function Calling 检测用户意图，返回 {tool_name, arguments}。
+
+        Args:
+            query: 用户输入
+            tools: OpenAI 格式的 tools 定义列表（from definitions.py）
+
+        Returns:
+            {"name": "tool_name", "arguments": {dict}} 或 {"name": "chat", "arguments": {"message": query}}
+        """
+        if not self.client:
+            return {"name": "chat", "arguments": {"message": query}}
+
+        try:
+            response = self.client.chat.completions.create(
+                model=self.model,
+                messages=[
+                    {"role": "system", "content": "你是一个路由助手。根据用户的问题，选择最合适的工具并返回。只返回工具调用，不要额外解释。"},
+                    {"role": "user", "content": query}
+                ],
+                tools=tools,
+                tool_choice="auto",
+                temperature=0,
+                max_tokens=100,
+            )
+            msg = response.choices[0].message
+            if msg.tool_calls:
+                tc = msg.tool_calls[0]
+                import json
+                args = json.loads(tc.function.arguments)
+                return {"name": tc.function.name, "arguments": args}
+            return {"name": "chat", "arguments": {"message": query}}
+        except Exception as e:
+            logger.warning(f"Intent detection failed, falling back to chat: {e}")
+            return {"name": "chat", "arguments": {"message": query}}
 
 
 # 全局LLM客户端

@@ -5,9 +5,8 @@
 功能: 连接 MySQL 获取表结构描述文本，用于 NL2SQL Prompt 构建
 """
 import pymysql
-import logging
 from typing import Dict, List, Optional
-logger = logging.getLogger(__name__)
+from ..utils.logger import logger
 
 def get_db_schema(
     host: str = 'localhost',

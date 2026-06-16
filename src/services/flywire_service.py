@@ -4,7 +4,6 @@
 调用方: FlyWireAgent (lazy)
 功能: 封装 CAVEclient，提供神经元上下游连接查询、位置查询、Neuroglancer URL 生成
 """
-import logging
 from typing import List, Dict, Any, Optional, Tuple
 from dataclasses import dataclass
 import numpy as np
@@ -17,8 +16,7 @@ except ImportError:
     CAVEclient = None
 
 from ..utils.config import settings
-
-logger = logging.getLogger(__name__)
+from ..utils.logger import logger
 
 
 @dataclass

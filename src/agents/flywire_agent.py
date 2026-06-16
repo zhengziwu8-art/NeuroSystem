@@ -35,13 +35,22 @@ class FlyWireAgent(BaseAgent):
         return self._code_generator
 
     def execute(self, task: str, context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-        """Route neuron-related queries to the appropriate FlyWire service method.
+        """执行 FlyWire 神经科学查询。
 
-        Currently supports:
-          - downstream/upstream partner lookup
-          - neuroglancer URL generation
-          - neuron location
-          - simulation code generation
+        根据查询内容的关键词，路由到对应的 FlyWire 服务方法：
+          - "neuroglancer"/"链接" → 生成 Neuroglancer 可视化链接
+          - "下游"/"downstream" → 查询下游连接伙伴
+          - "上游"/"upstream" → 查询上游连接伙伴
+          - "仿真"/"模拟"/"代码" → 生成并执行 Brian2 仿真代码
+          - 其他含数字 ID 的 → 查询神经元基本信息
+          - 均不匹配 → 返回错误
+
+        Args:
+            task: 用户查询文本
+            context: 可选上下文（当前未使用，保留接口一致性）
+
+        Returns:
+            dict: {"success": bool, "response": str, "data": dict | None}
         """
         logger.info(f"FlyWireAgent 收到任务: {task[:80]}...")
         task_lower = task.lower()
@@ -122,7 +131,14 @@ class FlyWireAgent(BaseAgent):
 
     @staticmethod
     def _extract_id(text: str) -> Optional[int]:
-        """Extract a numerical neuron root ID from text."""
+        """从文本中提取 15 位以上的神经元 root ID。
+
+        Args:
+            text: 可能包含神经元 ID 的文本
+
+        Returns:
+            提取到的数字 ID，或 None（未找到）
+        """
         import re
         matches = re.findall(r'(\d{15,})', text)
         if matches:

@@ -9,6 +9,7 @@ from datetime import datetime
 from typing import List, Optional
 
 from ..utils.logger import logger
+from ..utils.retry import retry
 
 
 class MemoryStore:
@@ -56,6 +57,7 @@ class MemoryStore:
     # Public API
     # ------------------------------------------------------------------
 
+    @retry(max_retries=2, base_delay=0.5, exceptions=(Exception,))
     def save(self, user_input: str, ai_answer: str):
         """Store a single user-AI exchange."""
         text = f"用户: {user_input}\nAI: {ai_answer}"
@@ -67,6 +69,7 @@ class MemoryStore:
             ids=[f"{timestamp}_chat"]
         )
 
+    @retry(max_retries=2, base_delay=0.5, exceptions=(Exception,))
     def query(self, query_text: str, k: int = 3) -> List[str]:
         """Retrieve semantically relevant conversation history.
 

@@ -8,6 +8,7 @@ import pymysql
 from typing import List, Dict, Any, Optional
 from ..utils.config import settings
 from ..utils.logger import logger
+from ..utils.retry import retry
 
 
 class SQLExecutor:
@@ -29,6 +30,7 @@ class SQLExecutor:
             )
         return self._conn
 
+    @retry(max_retries=2, base_delay=1.0, exceptions=(pymysql.MySQLError, ConnectionError))
     def execute(self, sql: str, max_rows: int = 100) -> Dict[str, Any]:
         """执行 SELECT 语句，返回格式化的结果"""
         sql_stripped = sql.strip().upper()

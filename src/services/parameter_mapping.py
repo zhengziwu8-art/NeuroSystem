@@ -4,14 +4,12 @@
 调用方: code_generator
 功能: 提供 SimulationConfig 数据类和参数映射器，供 code_generator 使用
 """
-import logging
 from typing import List, Dict, Any, Optional
 from dataclasses import dataclass, field
 from enum import Enum
 
 from ..utils.config import settings
-
-logger = logging.getLogger(__name__)
+from ..utils.logger import logger
 
 
 class NeurotransmitterType(Enum):

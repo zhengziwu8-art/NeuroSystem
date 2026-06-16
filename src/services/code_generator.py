@@ -4,7 +4,6 @@
 调用方: FlyWireAgent
 功能: 根据神经回路数据，使用 Jinja2 模板生成 Brian2 仿真代码
 """
-import logging
 from typing import Dict, Any, Optional
 from pathlib import Path
 from datetime import datetime
@@ -18,8 +17,7 @@ except ImportError:
 
 from .parameter_mapping import SimulationConfig, get_parameter_mapper
 from ..utils.config import settings
-
-logger = logging.getLogger(__name__)
+from ..utils.logger import logger
 
 
 # Brian2 仿真代码模板

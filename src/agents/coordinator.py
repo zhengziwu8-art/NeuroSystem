@@ -1,9 +1,9 @@
 """
-[🔴 核心] Agent 协调器 v2 — 基于意图的路由调度器
+[🔴 核心] Agent 协调器 v3 — Function Calling 路由调度器
 重要性: ⭐⭐⭐ (核心路由)
 调用方: src/llm/api.py
-调用链: api.py → Coordinator → [NeuroscienceAgent/FlyWireAgent/AnalysisAgent/ChatAgent]
-功能: 根据关键词检测用户查询意图，分派到对应 Agent，fallback 到 ChatAgent
+调用链: api.py → Coordinator (LLM 选工具) → [对应 Agent]
+功能: 通过 LLM Function Calling 检测用户意图，分派到对应 Agent
 """
 from typing import Optional, Dict, Any
 from pathlib import Path
@@ -12,40 +12,65 @@ from .neuroscience_agent import NeuroscienceAgent
 from .flywire_agent import FlyWireAgent
 from .analysis_agent import AnalysisAgent
 from .chat_agent import ChatAgent
+from ..llm.client import get_llm_client
+from ..tools.definitions import get_tool_definitions
+from ..retrieval.memory_store import MemoryStore
+from ..utils.config import settings
 from ..utils.logger import logger
 
 
-# ── 简单意图关键词路由 ─────────────────────────────────────
-_INTENT_RULES = [
-    (["架构", "结构", "依赖", "循环依赖", "模块", "分析项目"], "analysis"),
-    (["sql", "查询", "数据", "表", "select", "connection",
-      "names", "neurons", "神经递质", "脑区", "突触", "GABA",
-      "递质", "计数", "数量", "统计", "记录", "神经元",
-      "连接数", "脑", "递质"], "nl2sql"),
-    (["flywire", "neuroglancer", "链接", "上游", "下游",
-      "连接组", "仿真", "模拟"], "flywire"),
-]
+# Agent 名称 → Agent 类的映射，用于 _run_agent
+_AGENT_MAP = {
+    "nl2sql": NeuroscienceAgent,
+    "flywire_query": FlyWireAgent,
+    "run_simulation": FlyWireAgent,
+    "analyze_architecture": AnalysisAgent,
+    "chat": ChatAgent,
+}
 
-
-def _detect_intent(query: str) -> str:
-    """Simple keyword-based intent detection. Returns agent name."""
-    q = query.lower()
-    for keywords, agent_name in _INTENT_RULES:
-        if any(kw in q for kw in keywords):
-            return agent_name
-    return "chat"  # default fallback
+# tool 名称 → 应使用的 Agent 类
+_TOOL_TO_AGENT = {
+    "nl2sql": "nl2sql",
+    "flywire_query": "flywire",
+    "run_simulation": "flywire",
+    "analyze_architecture": "analysis",
+    "chat": "chat",
+}
 
 
 class Coordinator:
-    """Multi-Agent coordinator with intent routing."""
+    """Multi-Agent coordinator using LLM Function Calling for intent routing."""
 
     def __init__(self, project_root: Optional[Path] = None):
+        """初始化 Coordinator。
+
+        Args:
+            project_root: 项目根目录，默认当前工作目录
+        """
         self.project_root = project_root or Path.cwd()
         self._agents: Dict[str, Any] = {}
-        logger.info("Coordinator v2 初始化完成")
+        self._tools = get_tool_definitions()
+        self._memory_store: Optional[MemoryStore] = None
+        logger.info("Coordinator v3 (Function Calling) 初始化完成")
+
+    @property
+    def memory_store(self) -> MemoryStore:
+        """获取全局 MemoryStore 实例（延迟初始化，使用 settings.CHROMA_PERSIST_DIR）"""
+        if self._memory_store is None:
+            self._memory_store = MemoryStore(
+                chroma_persist_dir=settings.CHROMA_PERSIST_DIR
+            )
+        return self._memory_store
 
     def _get_agent(self, name: str):
-        """Lazy agent factory."""
+        """获取或延迟初始化指定名称的 Agent 实例。
+
+        Args:
+            name: Agent 名称，可选 "nl2sql", "flywire", "analysis", "chat"
+
+        Returns:
+            BaseAgent 子类实例
+        """
         if name not in self._agents:
             if name == "nl2sql":
                 self._agents[name] = NeuroscienceAgent()
@@ -53,7 +78,7 @@ class Coordinator:
                 self._agents[name] = FlyWireAgent()
             elif name == "analysis":
                 self._agents[name] = AnalysisAgent(project_root=self.project_root)
-            else:  # chat
+            else:
                 self._agents[name] = ChatAgent(project_root=self.project_root)
         return self._agents[name]
 
@@ -63,17 +88,75 @@ class Coordinator:
         session_id: Optional[str] = None,
         context: Optional[Dict[str, Any]] = None
     ) -> Dict[str, Any]:
-        """Route query to the appropriate Agent and return its result."""
-        logger.info(f"Coordinator v2 路由查询: {query[:50]}...")
-        intent = _detect_intent(query)
-        logger.info(f"  检测到意图 → {intent}")
+        """处理用户查询：记忆加载 → LLM 意图识别 → Agent 分配 → 执行 → 记忆保存。
+
+        Args:
+            query: 用户输入的查询文本
+            session_id: 可选的会话 ID，不传则自动生成
+            context: 可选上下文 dict，执行过程中会注入 "history_messages" 和 "session_id"
+
+        Returns:
+            dict: {
+                "status": "success" | "error",
+                "response": str,
+                "session_id": str,
+                "agent_used": str | None,
+                "timestamp": float,
+                "success": bool,
+                "data": dict | None,
+                "sql": str | None,   # NL2SQL 时存在
+            }
+        """
+        logger.info(f"Coordinator v3 路由查询: {query[:50]}...")
 
         try:
-            agent = self._get_agent(intent)
-            result = agent.execute(query, context)
+            # Step 0: 加载对话记忆，注入 context
+            context = context or {}
+            try:
+                history = self.memory_store.query(query, k=3)
+                if history:
+                    context["history_messages"] = [
+                        {"role": "system", "content": f"[相关历史对话]\n{h}"}
+                        for h in history
+                    ]
+                context["session_id"] = session_id
+            except Exception as e:
+                logger.warning(f"记忆加载失败（不影响主流程）: {e}")
+
+            # Step 1: LLM 选择工具
+            llm = get_llm_client()
+            intent = llm.detect_intent(query, self._tools)
+            tool_name = intent.get("name", "chat")
+            args = intent.get("arguments", {})
+            logger.info(f"  LLM 选择工具 → {tool_name}")
+
+            # Step 2: 映射到 Agent 并执行
+            agent_key = _TOOL_TO_AGENT.get(tool_name, "chat")
+            agent = self._get_agent(agent_key)
+
+            # 为 FlyWireAgent 传递解析后的参数
+            if tool_name == "flywire_query" and agent_key == "flywire":
+                action = args.get("action", "downstream")
+                nid = args.get("neuron_id", "")
+                enhanced_query = f"{action} {nid}" if action and nid else query
+                result = agent.execute(enhanced_query, context)
+            elif tool_name == "run_simulation" and agent_key == "flywire":
+                nid = args.get("neuron_id", "")
+                enhanced_query = f"仿真 {nid}" if nid else query
+                result = agent.execute(enhanced_query, context)
+            else:
+                result = agent.execute(query, context)
+
+            # Step 3: 保存对话记忆
+            try:
+                response_text = result.get("response", "")
+                if response_text and query.strip():
+                    self.memory_store.save(query, response_text)
+            except Exception as e:
+                logger.warning(f"记忆保存失败（不影响主流程）: {e}")
 
             result["session_id"] = session_id
-            result["agent_used"] = intent
+            result["agent_used"] = tool_name
             result["timestamp"] = __import__('time').time()
             result["status"] = result.get("status", "success" if result.get("success") else "error")
 
@@ -90,14 +173,9 @@ class Coordinator:
             }
 
     def get_agent_status(self) -> Dict[str, Any]:
-        """Report the status of all registered agents."""
         status = {}
         for name, agent in self._agents.items():
-            status[name] = {
-                "name": agent.name,
-                "tools": agent.list_tools(),
-                "status": "active",
-            }
+            status[name] = {"name": agent.name, "tools": agent.list_tools(), "status": "active"}
         for name in ["nl2sql", "flywire", "analysis", "chat"]:
             if name not in status:
                 status[name] = {"name": name, "tools": [], "status": "lazy"}

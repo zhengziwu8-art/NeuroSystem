@@ -1,24 +1,9 @@
 """
 [🟢 工具] Tools 包
 重要性: ⭐
-说明: 导出 db_schema 和 langchain_tools（langchain_tools 为遗留代码）
+功能: 导出 definitions（FC 工具定义）和 db_schema（MySQL 结构获取）
 """
-from .langchain_tools import (
-    get_all_tools,
-    get_tool_descriptions,
-    DownstreamPartnersTool,
-    UpstreamPartnersTool,
-    NeuronLocationTool,
-    GenerateSimulationTool,
-    NeuroglancerLinkTool
-)
+from .definitions import get_tool_definitions
+from .db_schema import get_db_schema
 
-__all__ = [
-    "get_all_tools",
-    "get_tool_descriptions",
-    "DownstreamPartnersTool",
-    "UpstreamPartnersTool",
-    "NeuronLocationTool",
-    "GenerateSimulationTool",
-    "NeuroglancerLinkTool"
-]
+__all__ = ["get_tool_definitions", "get_db_schema"]

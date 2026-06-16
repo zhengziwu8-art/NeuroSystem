@@ -916,3 +916,65 @@ AttributeError: 'Settings' object has no attribute 'DB_PORT'
 2026-06-14 20:10:16 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
 2026-06-14 20:13:40 - Neuroscience LLM Agent - INFO - 正在关闭...
 2026-06-14 20:13:40 - Neuroscience LLM Agent - INFO - NeuroSystem 已关闭
+2026-06-15 21:41:21 - Neuroscience LLM Agent - INFO - 启动 API 后端...
+2026-06-15 21:41:24 - Neuroscience LLM Agent - INFO - 启动 Streamlit 前端...
+2026-06-15 21:41:26 - Neuroscience LLM Agent - INFO - 启动 API 服务器 127.0.0.1:8000
+2026-06-15 21:42:38 - Neuroscience LLM Agent - INFO - Coordinator v2 初始化完成
+2026-06-15 21:42:38 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260615214134547003, Query: 同时属于 AL 和 LH 脑区的神经元有哪些？
+2026-06-15 21:42:38 - Neuroscience LLM Agent - INFO - Coordinator v2 路由查询: 同时属于 AL 和 LH 脑区的神经元有哪些？...
+2026-06-15 21:42:38 - Neuroscience LLM Agent - INFO -   检测到意图 → nl2sql
+2026-06-15 21:42:42 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-06-15 21:42:48 - Neuroscience LLM Agent - ERROR - SQL 执行失败: (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+2026-06-15 21:42:57 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260615214134547003, Query: 同时属于 AL 和 LH 脑区的神经元有哪些？
+2026-06-15 21:42:57 - Neuroscience LLM Agent - INFO - Coordinator v2 路由查询: 同时属于 AL 和 LH 脑区的神经元有哪些？...
+2026-06-15 21:42:57 - Neuroscience LLM Agent - INFO -   检测到意图 → nl2sql
+2026-06-15 21:43:08 - Neuroscience LLM Agent - ERROR - SQL 执行失败: (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+2026-06-15 21:49:46 - Neuroscience LLM Agent - INFO - 正在关闭...
+2026-06-15 21:49:46 - Neuroscience LLM Agent - INFO - NeuroSystem 已关闭
+2026-06-16 10:37:56 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-06-16 10:39:08 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-06-16 11:03:04 - Neuroscience LLM Agent - WARNING - plotly 未安装，3D可视化功能受限
+2026-06-16 11:05:37 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-06-16 11:05:37 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: hi...
+2026-06-16 11:05:38 - Neuroscience LLM Agent - INFO -   LLM 选择工具 → chat
+2026-06-16 11:05:39 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-06-16 11:05:39 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connection 表有多少条记录？...
+2026-06-16 11:05:40 - Neuroscience LLM Agent - INFO -   LLM 选择工具 → nl2sql
+2026-06-16 11:05:40 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-06-16 11:05:40 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: test...
+2026-06-16 11:05:40 - Neuroscience LLM Agent - ERROR - Coordinator 处理失败: API 错误
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\coordinator.py", line 128, in process_query
+    intent = llm.detect_intent(query, self._tools)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\ProgramData\miniconda3\envs\Neurosystem\Lib\unittest\mock.py", line 1124, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\ProgramData\miniconda3\envs\Neurosystem\Lib\unittest\mock.py", line 1128, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\ProgramData\miniconda3\envs\Neurosystem\Lib\unittest\mock.py", line 1183, in _execute_mock_call
+    raise effect
+Exception: API 错误
+2026-06-16 11:06:55 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-06-16 11:06:55 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: hi...
+2026-06-16 11:06:57 - Neuroscience LLM Agent - INFO -   LLM 选择工具 → chat
+2026-06-16 11:06:57 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-06-16 11:06:57 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connection 表有多少条记录？...
+2026-06-16 11:06:57 - Neuroscience LLM Agent - INFO -   LLM 选择工具 → nl2sql
+2026-06-16 11:06:58 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-06-16 11:06:58 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: test...
+2026-06-16 11:06:58 - Neuroscience LLM Agent - ERROR - Coordinator 处理失败: API 错误
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\coordinator.py", line 128, in process_query
+    intent = llm.detect_intent(query, self._tools)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\ProgramData\miniconda3\envs\Neurosystem\Lib\unittest\mock.py", line 1124, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\ProgramData\miniconda3\envs\Neurosystem\Lib\unittest\mock.py", line 1128, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\ProgramData\miniconda3\envs\Neurosystem\Lib\unittest\mock.py", line 1183, in _execute_mock_call
+    raise effect
+Exception: API 错误

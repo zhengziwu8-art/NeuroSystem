@@ -6,7 +6,6 @@
 功能: 接收用户自然语言，通过 LLM 转换为 MySQL SELECT 语句，多层校验确保 SQL 安全性
 """
 
-import logging
 from typing import Dict, Any, Optional, List
 import re
 
@@ -16,12 +15,7 @@ from ..tools.db_schema import get_db_schema
 from ..services.sql_executor import get_sql_executor
 from ..utils.config import settings
 from ..llm.prompts import get_sql_system_prompt
-
-# ================= 模块级日志记录器 =================
-
-# 获取当前模块的日志记录器
-# 使用 __name__ 作为日志器名称，便于在日志中定位到本模块（例如 "src.agents.neuroscience_agent"）
-logger = logging.getLogger(__name__)
+from ..utils.logger import logger
 
 # ================= 常量定义 =================
 
@@ -36,6 +30,8 @@ class NeuroscienceAgent(BaseAgent):
     def __init__(self, name: str = "NeuroscienceAgent"):
         super().__init__(name)
         self._llm_client = None
+        self._conversation_history: List[Dict[str, str]] = []
+        self._MAX_HISTORY_TOKENS = 2000  # 历史消息 token 预算
 
     @property
     def llm_client(self):
@@ -44,49 +40,57 @@ class NeuroscienceAgent(BaseAgent):
             self._llm_client = get_llm_client()
         return self._llm_client
 
+    def _truncate_history(self) -> List[Dict[str, str]]:
+        """截断对话历史以保持在 token 预算内（粗略按 4 字符/token 估算）"""
+        total = 0
+        truncated = []
+        for msg in reversed(self._conversation_history):
+            tokens = len(msg.get("content", "")) // 4
+            if total + tokens > self._MAX_HISTORY_TOKENS:
+                break
+            total += tokens
+            truncated.insert(0, msg)
+        return truncated
+
     def execute(self, task: str, context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """
         Agent 的主执行入口
         参数：
             task: 用户输入的自然语言查询字符串
-            context: 可选的上下文信息（当前未使用）
+            context: 可选的上下文信息，可包含 "history_messages"（来自 Coordinator 的长期记忆）
         返回：
             包含执行状态、生成的 SQL 语句或错误信息的字典
         """
         logger.info(f"收到 NL2SQL 任务: {task[:100]}...")
         try:
-            sql = self._process_nl_to_sql(task)
+            sql = self._process_nl_to_sql(task, context)
+            response_text = ""
+
             # 友好化无效/不支持的结果
             if sql == SQL_INVALID:
-                return {
-                    "success": True,
-                    "sql": sql,
-                    "response": "⚠️ 无法将您的查询转换为 SQL 语句。请尝试更明确的描述，例如「connection 表有多少条记录？」或「找出发射 GABA 的突触连接」。"
-                }
-            if sql == SQL_UNSUPPORTED:
-                return {
-                    "success": True,
-                    "sql": sql,
-                    "response": "⚠️ 该查询涉及当前不支持的字段或表结构。请尝试其他查询方式。"
-                }
-            # 执行 SQL 并返回结果
-            executor = get_sql_executor()
-            exec_result = executor.execute(sql)
-            if exec_result["success"]:
-                formatted = executor.format_as_text(exec_result)
-                return {
-                    "success": True,
-                    "sql": sql,
-                    "response": f"```sql\n{sql}\n```\n\n{formatted}",
-                    "data": exec_result,
-                }
+                response_text = "⚠️ 无法将您的查询转换为 SQL 语句。请尝试更明确的描述，例如「connection 表有多少条记录？」或「找出发射 GABA 的突触连接」。"
+            elif sql == SQL_UNSUPPORTED:
+                response_text = "⚠️ 该查询涉及当前不支持的字段或表结构。请尝试其他查询方式。"
             else:
-                return {
-                    "success": True,
-                    "sql": sql,
-                    "response": f"```sql\n{sql}\n```\n\n❌ 执行失败: {exec_result['error']}",
-                    "data": exec_result,
-                }
+                # 执行 SQL 并返回结果
+                executor = get_sql_executor()
+                exec_result = executor.execute(sql)
+                if exec_result["success"]:
+                    formatted = executor.format_as_text(exec_result)
+                    response_text = f"```sql\n{sql}\n```\n\n{formatted}"
+                else:
+                    response_text = f"```sql\n{sql}\n```\n\n❌ 执行失败: {exec_result['error']}"
+
+            # 保存到短期对话历史
+            self._conversation_history.append({"role": "user", "content": task})
+            self._conversation_history.append({"role": "assistant", "content": response_text})
+
+            return {
+                "success": True,
+                "sql": sql,
+                "response": response_text,
+                "data": exec_result if sql not in (SQL_INVALID, SQL_UNSUPPORTED) else None,
+            }
         except Exception as e:
             logger.error(f"处理失败: {e}", exc_info=True)
             return {
@@ -96,11 +100,12 @@ class NeuroscienceAgent(BaseAgent):
                 "response": f"❌ 处理失败: {e}"
             }
 
-    def _process_nl_to_sql(self, user_input: str) -> str:
+    def _process_nl_to_sql(self, user_input: str, context: Optional[Dict[str, Any]] = None) -> str:
         """
         核心方法：将自然语言转换为 SQL 语句
         参数：
             user_input: 用户输入的自然语言字符串
+            context: 可选上下文，可包含 "history_messages" 历史对话
         返回：
             生成的 SQL 语句字符串；若无效则返回状态码常量 SQL_INVALID
         """
@@ -120,8 +125,17 @@ class NeuroscienceAgent(BaseAgent):
         # 构造消息列表，符合大模型 API 规范
         messages = [
             {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_input}
         ]
+
+        # 注入 Coordinator 提供的长期记忆（跨会话语义检索）
+        if context and context.get("history_messages"):
+            messages.extend(context["history_messages"])
+
+        # 注入短期对话历史（当前会话上下文）
+        short_term = self._truncate_history()
+        messages.extend(short_term)
+
+        messages.append({"role": "user", "content": user_input})
 
         # 3. 调用大模型获取原始输出
         raw_output = self.llm_client.chat(messages).strip()
