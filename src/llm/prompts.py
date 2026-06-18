@@ -64,6 +64,14 @@ SQL_SCHEMA_DESCRIPTION = """
    - 胞体脑区通路（如"AL到MB"）：必须 JOIN `names` 两次并使用 `LIKE` 前缀。
    - 突触位置分布（如"AL脑区内的突触"）：使用 `connection.neuropil LIKE 'AL%'`。
 4. **禁止使用 `classification.nerve` 进行脑区查询**，遇到此类请求输出 `-- UNSUPPORTED`。
+5. **查表结构**：若用户询问某表的字段/结构/列信息，请编写 SELECT 查询 `INFORMATION_SCHEMA.COLUMNS`：
+   ```sql
+   SELECT COLUMN_NAME, COLUMN_TYPE, IS_NULLABLE, COLUMN_DEFAULT, COLUMN_COMMENT
+   FROM INFORMATION_SCHEMA.COLUMNS
+   WHERE TABLE_NAME = '表名' AND TABLE_SCHEMA = DATABASE()
+   ORDER BY ORDINAL_POSITION;
+   ```
+   **禁止**使用 `DESCRIBE`、`SHOW COLUMNS`、`SHOW CREATE TABLE` — 系统只接受 SELECT 语句。
 
 【输出规则】
 - 只生成一条 SELECT 语句，以分号结尾。

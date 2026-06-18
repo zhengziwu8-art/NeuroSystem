@@ -40,7 +40,13 @@ _TOOL_TO_AGENT = {
 
 
 class Coordinator:
-    """Multi-Agent coordinator using LLM Function Calling for intent routing."""
+    """Multi-Agent coordinator using LLM Function Calling for intent routing.
+    
+    支持**自省循环**：当 Agent 返回不满意的结果时，自动收集反馈并重试，
+    最多重试 `MAX_RETRIES` 次，直到结果达标或耗尽次数。
+    """
+
+    MAX_RETRIES = 3  # 最大自省重试次数（包含首次尝试）
 
     def __init__(self, project_root: Optional[Path] = None):
         """初始化 Coordinator。
@@ -119,35 +125,92 @@ class Coordinator:
                 self._agents[name] = ChatAgent(project_root=self.project_root)
         return self._agents[name]
 
+    @staticmethod
+    def _is_unsatisfactory(result: Dict[str, Any], query: str) -> Optional[str]:
+        """评估 Agent 执行结果是否令人满意。
+
+        返回:
+            None — 结果满意
+            str — 不满意原因描述，用作重试反馈
+        """
+        # 1. 显式失败
+        if not result.get("success", True):
+            error = result.get("error", "") or result.get("response", "")
+            return f"执行失败: {error[:200]}"
+
+        response = result.get("response", "")
+
+        # 2. 空回复
+        if not response or len(response.strip()) < 5:
+            return "回复为空或过短，未能回答问题"
+
+        # 3. 已知的 NL2SQL 兜底消息（LLM 无法生成 SQL）
+        nl2sql_fallbacks = [
+            "无法将您的查询转换为 SQL",
+            "请尝试更明确的描述",
+            "-- NO_SQL",
+            "SQL_INVALID",
+        ]
+        for fb in nl2sql_fallbacks:
+            if fb in response:
+                return f"LLM 无法为此查询生成有效 SQL: {response[:150]}"
+
+        # 4. 结果中包含了错误/异常关键词
+        error_indicators = ["报错", "失败", "出错", "error", "exception", "traceback"]
+        if any(indicator in response.lower() for indicator in error_indicators):
+            return f"回复疑似包含错误: {response[:150]}"
+
+        # 5. SQL 查询返回空结果（共 0 条记录）
+        if "共 0 条记录" in response:
+            return "SQL 查询执行成功但返回 0 条记录，请尝试不同的查询策略"
+
+        return None  # 满意
+
+    def _run_agent_once(
+        self,
+        agent: Any,
+        tool_name: str,
+        query: str,
+        context: Dict[str, Any],
+        args: Dict[str, Any],
+    ) -> Dict[str, Any]:
+        """单次 Agent 执行，根据 tool_name 做参数增强。"""
+        agent_key = _TOOL_TO_AGENT.get(tool_name, "chat")
+        if tool_name == "flywire_query" and agent_key == "flywire":
+            action = args.get("action", "downstream")
+            nid = args.get("neuron_id", "")
+            enhanced_query = f"{action} {nid}" if action and nid else query
+            return agent.execute(enhanced_query, context)
+        elif tool_name == "run_simulation" and agent_key == "flywire":
+            nid = args.get("neuron_id", "")
+            enhanced_query = f"仿真 {nid}" if nid else query
+            return agent.execute(enhanced_query, context)
+        else:
+            return agent.execute(query, context)
+
     def process_query(
         self,
         query: str,
         session_id: Optional[str] = None,
         context: Optional[Dict[str, Any]] = None
     ) -> Dict[str, Any]:
-        """处理用户查询：记忆加载 → LLM 意图识别 → Agent 分配 → 执行 → 记忆保存。
+        """处理用户查询：记忆加载 → LLM 意图识别 → Agent 分配 → 自省执行 → 记忆保存。
+
+        支持**自省循环**：若 Agent 返回不满意的结果（空回复/报错/无法生成 SQL），
+        自动收集反馈并重试，最多 MAX_RETRIES 次。
 
         Args:
             query: 用户输入的查询文本
             session_id: 可选的会话 ID，不传则自动生成
-            context: 可选上下文 dict，执行过程中会注入 "history_messages" 和 "session_id"
+            context: 可选上下文 dict，执行过程中会注入 "history_messages" / "session_id" / "_retry_feedback"
 
         Returns:
-            dict: {
-                "status": "success" | "error",
-                "response": str,
-                "session_id": str,
-                "agent_used": str | None,
-                "timestamp": float,
-                "success": bool,
-                "data": dict | None,
-                "sql": str | None,   # NL2SQL 时存在
-            }
+            dict: { status, response, session_id, agent_used, timestamp, ... }
         """
         logger.info(f"Coordinator v3 路由查询: {query[:50]}...")
 
         try:
-            # Step 0: 加载对话记忆，注入 context
+            # ── 初始化 context ──────────────────────────────────
             context = context or {}
             try:
                 history = self.memory_store.query(query, k=3)
@@ -160,44 +223,59 @@ class Coordinator:
             except Exception as e:
                 logger.warning(f"记忆加载失败（不影响主流程）: {e}")
 
-            # Step 1: LLM 选择工具
+            # ── LLM 选择工具 ────────────────────────────────────
             llm = get_llm_client()
             intent = llm.detect_intent(query, self._tools)
             tool_name = intent.get("name", "chat")
             args = intent.get("arguments", {})
             logger.info(f"  LLM 选择工具 → {tool_name}")
 
-            # Step 2: 映射到 Agent 并执行
             agent_key = _TOOL_TO_AGENT.get(tool_name, "chat")
             agent = self._get_agent(agent_key)
 
-            # 为 FlyWireAgent 传递解析后的参数
-            if tool_name == "flywire_query" and agent_key == "flywire":
-                action = args.get("action", "downstream")
-                nid = args.get("neuron_id", "")
-                enhanced_query = f"{action} {nid}" if action and nid else query
-                result = agent.execute(enhanced_query, context)
-            elif tool_name == "run_simulation" and agent_key == "flywire":
-                nid = args.get("neuron_id", "")
-                enhanced_query = f"仿真 {nid}" if nid else query
-                result = agent.execute(enhanced_query, context)
-            else:
-                result = agent.execute(query, context)
+            # ── 自省循环 ────────────────────────────────────────
+            result: Optional[Dict[str, Any]] = None
+            feedback: Optional[str] = None
+            iteration = 0
 
-            # Step 3: 保存对话记忆
-            try:
-                response_text = result.get("response", "")
-                if response_text and query.strip():
-                    self.memory_store.save(query, response_text)
-            except Exception as e:
-                logger.warning(f"记忆保存失败（不影响主流程）: {e}")
+            while iteration < self.MAX_RETRIES:
+                iteration += 1
 
-            result["session_id"] = session_id
-            result["agent_used"] = tool_name
-            result["timestamp"] = __import__('time').time()
-            result["status"] = result.get("status", "success" if result.get("success") else "error")
+                # 将反馈注入 context
+                if feedback:
+                    context["_retry_feedback"] = feedback
+                    logger.info(f"  第 {iteration}/{self.MAX_RETRIES} 次重试，反馈: {feedback[:80]}...")
+                else:
+                    context.pop("_retry_feedback", None)
 
-            return result
+                # 执行
+                result = self._run_agent_once(agent, tool_name, query, context, args)
+
+                # 评估
+                unsatisfactory_reason = self._is_unsatisfactory(result, query)
+                if unsatisfactory_reason is None:
+                    logger.info(f"  第 {iteration} 次结果满意")
+                    break
+
+                logger.warning(f"  第 {iteration} 次结果不满意: {unsatisfactory_reason[:80]}...")
+                feedback = unsatisfactory_reason
+
+            # ── 保存对话记忆 ────────────────────────────────────
+            if result:
+                try:
+                    response_text = result.get("response", "")
+                    if response_text and query.strip():
+                        self.memory_store.save(query, response_text)
+                except Exception as e:
+                    logger.warning(f"记忆保存失败（不影响主流程）: {e}")
+
+                result["session_id"] = session_id
+                result["agent_used"] = tool_name
+                result["timestamp"] = __import__('time').time()
+                result["status"] = result.get("status", "success" if result.get("success") else "error")
+                result["retry_count"] = iteration - 1  # 重试次数（不含首次）
+
+            return result or {"status": "error", "response": "处理失败（无结果）"}
 
         except Exception as e:
             logger.error(f"Coordinator 处理失败: {e}", exc_info=True)

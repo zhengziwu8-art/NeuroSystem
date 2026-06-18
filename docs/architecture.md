@@ -1,10 +1,10 @@
-# NeuroSystem 系统架构文档
+# NeuroSystem — 系统架构文档
 
-> 版本: 1.0.0 | 更新: 2026-06-16
+> 版本: 1.0.0 | 最后更新: 2026-06-18
 
 ---
 
-## 总体架构
+## 一、总体架构
 
 ```mermaid
 flowchart TB
@@ -156,9 +156,9 @@ flowchart TB
 ### 工具层
 | 文件 | 职责 |
 |------|------|
-| `src/utils/config.py` | pydantic-settings 配置管理，所有值可被 .env 覆盖，启动时验证必要配置 |
+| `src/utils/config.py` | pydantic-settings 配置管理，所有值可被 .env 覆盖，启动时验证必要配置（DEEPSEEK_API_KEY、DB_PASSWORD） |
 | `src/utils/logger.py` | RotatingFileHandler 日志（10MB 轮转×5），同时输出到控制台和文件 |
-| `src/utils/retry.py` | 通用指数退避重试装饰器，支持超时检测和异常类型过滤 |
+| `src/utils/retry.py` | 通用指数退避重试装饰器，支持超时检测和异常类型过滤，应用于 LLM/SQL/Chroma 调用 |
 
 ---
 
@@ -198,6 +198,23 @@ flowchart TB
       → CodeRetriever.query() 检索代码块
       → MySQLSchemaIndexer.query() 检索表结构
     → LLM.chat(system+context+history+user)
+
+---
+
+## 四、最新变更日志
+
+### 2026-06-18 — v1.0.1 (稳定性+清理)
+
+| 变更 | 级别 | 涉及文件 |
+|------|------|---------|
+| 全局记忆注入所有 Agent | P0 | `coordinator.py`, `neuroscience_agent.py` |
+| 统一短期消息管理 + token 截断 | P0 | `neuroscience_agent.py`, `base_agent.py` |
+| 指数退避重试装饰器 | P1 | **新建** `utils/retry.py`, 应用至 4 个模块 |
+| 统一日志（替换 `logging.getLogger`） | P1 | 6 个模块修复 |
+| 配置外部化 + 启动验证 | P1 | `config.py`, **新建** `.env.example` |
+| 删除死代码 | P2 | 删除 9 个文件 + 3 个目录 |
+| 测试框架 | P3 | **新建** `tests/` 目录，4 个测试文件 |
+| 更新架构文档 | P3 | `docs/architecture.md` |
     → MemoryStore.save() 保存
   → 返回结果给前端
 ```
