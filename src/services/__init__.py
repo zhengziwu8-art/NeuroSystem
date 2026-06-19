@@ -3,9 +3,14 @@
 重要性: ⭐⭐
 """
 
-from .flywire_service import FlyWireService, get_flywire_service
 from .parameter_mapping import ParameterMapper, get_parameter_mapper
 from .code_generator import Brian2CodeGenerator, get_code_generator
+
+try:
+    from .flywire_service import FlyWireService, get_flywire_service
+except (ImportError, KeyboardInterrupt):
+    FlyWireService = None
+    get_flywire_service = None
 
 try:
     from .visualization_3d import Visualization3DService, get_visualization_service

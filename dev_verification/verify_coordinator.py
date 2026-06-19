@@ -1,4 +1,38 @@
-"""Basic checks for Coordinator routing and agent loading."""
+"""
+[verify_coordinator.py] 协调器（Coordinator）集成验证
+
+功能:
+  验证 Coordinator 的完整执行链路：
+  初始化 → Function Calling 意图识别 → Agent 路由 → 自省循环 → 返回结果。
+  **会实际调用 DeepSeek API（intent detection + 下游 Agent）和 MySQL 数据库。**
+
+输入:
+  无（内部构造一条查询 "How many connections in the connection table?"）
+
+输出:
+  - Coordinator initialized（初始化成功）
+  - Agents: {...}（各 Agent 状态）
+  - process_query returned: success（全链路通畅）
+
+依赖:
+  - DeepSeek API（需要有效的 DEEPSEEK_API_KEY）
+  - MySQL 数据库
+  - 所有 Agent 模块（NeuroscienceAgent / FlyWireAgent / AnalysisAgent / ChatAgent）
+  - Chroma 记忆存储
+
+典型失败原因:
+  - API 密钥无效或网络不通
+  - 数据库连接失败
+  - 某个 Agent 模块导入或执行异常
+  - 记忆存储 Chroma 初始化失败
+"""
+import sys
+from pathlib import Path
+
+# Ensure project root is on sys.path so `src` can be imported
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PROJECT_ROOT))
+
 from src.agents.coordinator import Coordinator
 
 

@@ -1,4 +1,25 @@
-"""Quick import checks for core modules."""
+"""
+[verify_imports.py] 模块导入完整性检查
+
+功能:
+  逐一尝试导入项目核心模块，确保 import 链路畅通、依赖包已安装。
+
+输入:
+  无（内部维护 MODULES 列表）
+
+输出:
+  每行一个模块的导入结果:
+    OK:   src.llm.client          → 导入成功
+    FAIL: src.xxx.xxx -> 错误信息  → 导入失败及原因
+
+依赖:
+  所有被检查的模块及其传递依赖
+
+典型失败原因:
+  - 缺少第三方包（openai / pymysql / chromadb 等）
+  - 语法错误或循环导入
+  - 环境变量未配置导致模块内报错
+"""
 from importlib import import_module
 from typing import List
 

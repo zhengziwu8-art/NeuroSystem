@@ -1,4 +1,25 @@
-"""Verify LLM client initialization and basic call shape (no external network)."""
+"""
+[verify_llm.py] LLM 客户端基础验证
+
+功能:
+  验证 LLMClient 能否正常实例化，以及核心方法（generate / chat / detect_intent）
+  是否存在。**不发送任何网络请求**，仅做本地对象结构检查。
+
+输入:
+  无（自动从 settings 读取 API Key 等配置）
+
+输出:
+  - LLM client instance: True / False
+  - methods: generate=True, chat=True, detect_intent=True
+
+依赖:
+  - openai 包
+  - src.utils.config.settings（需要 DEEPSEEK_API_KEY，缺失时仍可实例化但会警告）
+
+典型失败原因:
+  - openai 未安装
+  - 环境变量读取失败
+"""
 from src.llm.client import LLMClient, get_llm_client
 
 
