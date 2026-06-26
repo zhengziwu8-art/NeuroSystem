@@ -135,8 +135,7 @@ src/tools/langchain_tools.py 定义了 6 个工具:
 | # | 问题 |
 |---|------|
 | 10 | Brian2 模板重复 (templates/ 和 services/ 各有一份) |
-| 11 | 零单元测试 |
-| 12 | tokentest.py / _others/ 目录的开发残留 |
+| 11 | **tokentest.py / _others/ 目录的开发残留** |
 
 ---
 
@@ -161,7 +160,7 @@ src/tools/langchain_tools.py 定义了 6 个工具:
 10. 合并 Brian2 模板
 11. 统一配置体系 (废弃 config.yaml)
 12. 清理开发残留文件
-13. 添加测试
+13. 补充更多单元测试
 
 ---
 

@@ -1,1 +1,2 @@
-invalid type: string "function main: \ndef main():\n    st.markdown(CSS, unsafe_allow_html=True)\n    init_state()\n    render_sidebar()\n    tab1, tab2, tab3 = st.tabs([\"💬 对话\", \"📊 分析\", \"⚙\u{fe0f} 设置\"])\n    with tab1: render_chat_tab()\n    with tab2: render_analysis_tab()\n    with tab3: render_settings_tab()\n", expected f64oolean language=\"python\")\nass=\"����������
+invalid type: string "function render_analysis_tab: \ndef render_analysis_tab():\n    st.markdown('<div class=\"chat-topbar\"><div class=\"chat-topbar-start\"><h2>项目分析</h2><p>架构报告 · 代码索引 · 系统状态</p></div></div>', unsafe_allow_html=True)\n    col_left, col_right = st.columns([1, 1])\n    with col_left:\n        st.markdown('<div class=\"info-panel\"lass=\"one
+��码�
