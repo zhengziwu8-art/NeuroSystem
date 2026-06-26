@@ -1,6 +1,6 @@
 # NeuroSystem 项目完整总结
 
-> 最后更新: 2026-06-20
+> 最后更新: 2026-06-26
 
 ---
 
@@ -125,7 +125,7 @@ flowchart TD
 |------|------|------|
 | **Streamlit UI** | `ui/app.py` | 用户图形界面，通过 FastAPI 后端与 Coordinator 通信 |
 | **FastAPI Server** | `src/llm/api.py` | REST API 入口，将 HTTP 请求转发给 Coordinator |
-| **CLI** | `main.py` | 命令行入口，支持 `query` / `analyze` / `simulate` 等子命令 |
+| **CLI** | `main.py` | 命令行入口，支持 `api` / `ui` / `analyze` / `index` 子命令；无参数时一键启动全部 |
 
 ### 3.2 路由层 — Coordinator（核心大脑）
 
@@ -156,6 +156,7 @@ flowchart TD
 | **FlyWire Service** | `src/services/flywire_service.py` | CAVEclient 封装，查询神经元上下游、生成 Neuroglancer 链接 |
 | **Code Generator** | `src/services/code_generator.py` | Jinja2 模板引擎 → 生成 Brian2 仿真代码 |
 | **Parameter Mapping** | `src/services/parameter_mapping.py` | 从数据库映射神经元参数到仿真模型 |
+| **Visualization3D** | `src/services/visualization_3d.py` | Plotly 3D 可视化（神经元网格/突触/骨架/电路），CAVE 失败时回退演示模式 |
 | **ProjectAnalyzer** | `src/analysis/arch_analyzer.py` | AST 扫描 → 模块依赖图、类清单、循环依赖检测 |
 | **CodeIndexer** | `src/analysis/code_indexer.py` | 代码块分割 → Chroma 索引（供 ChatAgent 检索） |
 
@@ -174,7 +175,7 @@ flowchart TD
 | 数据库 | 存储位置 | 用途 |
 |--------|---------|------|
 | **MySQL** | `flywire` 数据库 | 主数据源：`connection`(105万条), `names`(14万), `neurons`(14万), `classification`(14万) |
-| **ChromaDB** | `data/chroma/` | 向量数据库：对话记忆、代码索引、数据库结构索引、任务规则 |
+| **ChromaDB** | `data/chroma/` | 向量数据库（5 个 collection）：`conversation_history`(425条), `task_rules`(35条), `brain_regions`(6条), `neuron_knowledge`(0), `neuroscience_papers`(0) |
 
 ### 3.7 工具与配置
 
@@ -217,33 +218,63 @@ Coordinator 通过 `_is_unsatisfactory()` 评估结果质量，判定标准：
 
 ## 五、当前评测基线
 
-> 基于 18 条 ground-truth 查询对的 NL2SQL 准确率评测（2026-06-19）
+> 基于 18 条 ground-truth 查询对的 NL2SQL 准确率评测（2026-06-26）
 
 | 类别 | 准确率 | 状态 | 说明 |
 |------|--------|------|------|
 | **count** (计数) | 3/3 (100%) | ✅ | 简单 COUNT 查询 |
 | **enum** (枚举) | 3/3 (100%) | ✅ | DISTINCT 枚举 |
 | **filter** (条件筛选) | 3/4 (75%) | ⚠️ | 脑区计数偶有偏差（数据漂移） |
-| **join** (多表连接) | 1/3 (33%) | ❌ | **主要瓶颈**，LLM 对 JOIN 语义理解弱 |
+| **join** (多表连接) | 0/3 (0%) | ❌ | **主要瓶颈**，LLM 对 JOIN 语义理解弱 |
 | **aggregate** (聚合排序) | 2/3 (67%) | ❌ | GROUP BY/ORDER BY 部分失败 |
 | **edge** (边界情况) | 1/2 (50%) | ❌ | 闲聊未能正确拒绝 |
-| **总计** | **13/18 (72%)** | ⚠️ | 基准线已建立 |
+| **总计** | **12/18 (67%)** | ⚠️ | 略有波动，join 类从 33% 降至 0% |
 
 ---
 
 ## 六、验证套件清单
 
-| 文件 | 类型 | 验证内容 | 依赖 |
-|------|------|---------|------|
-| `verify_imports.py` | 冒烟 | 模块导入 | 无 |
-| `verify_llm.py` | 冒烟 | LLM 客户端实例化 | 无 |
-| `verify_sql_executor.py` | 冒烟 | SQL 执行器+安全拦截 | 无 |
-| `verify_memory_store.py` | 冒烟 | Chroma save/query | 无 |
-| `verify_simulation_runner.py` | 冒烟 | 仿真执行框架 | 无 |
-| `verify_neuroscience_agent.py` | 集成 | NL2SQL 全链路 | API + DB |
-| `verify_coordinator.py` | 集成 | Coordinator 全链路 | API + DB |
-| `verify_nl2sql_accuracy.py` | **质量评测** | NL2SQL 准确率（用 18 条评估集） | API + DB |
-| `evaluation_set.py` | 数据 | 18 条 ground-truth 查询对 | 无（依赖上述脚本） |
+### smoke/ — 冒烟测试（快速检查，不依赖外部服务）
+
+| 文件 | 验证内容 |
+|------|---------|
+| `verify_imports.py` | 6 个核心模块导入完整性 |
+| `verify_llm.py` | LLMClient 实例化及方法存在性 |
+| `verify_simulation_runner.py` | 仿真代码 exec 框架 |
+| `verify_visualization_3d.py` | 4 种 3D 可视化方法（演示模式）生成 HTML |
+
+### integration/ — 集成测试（依赖真实 DeepSeek API + MySQL）
+
+| 文件 | 验证内容 |
+|------|---------|
+| `verify_neuroscience_agent.py` | NL2SQL 全链路：Schema → SQL → 执行 → 回答 |
+| `verify_coordinator.py` | Coordinator 初始化 + Agent 路由 + 自省循环 |
+| `verify_coordinator_batch.py` | 批量测试器，从 `sample_queries.txt` 逐条提交（原 `batch_test.py`） |
+
+### evaluation/ — 质量评测
+
+| 文件 | 验证内容 |
+|------|---------|
+| `verify_nl2sql_accuracy.py` | NL2SQL 准确率（用 18 条 ground-truth 评估集） |
+| `evaluation_set.py` | 18 条 ground-truth 查询对 |
+
+### unit/ — 单元测试（pytest mock）
+
+| 文件 | 验证内容 | 状态 |
+|------|---------|------|
+| `test_sql_executor.py` | SQL 执行器（reject/execute/format） | ✅ 5 个 |
+| `test_memory_store.py` | MemoryStore save/query（Windows 临时文件清理问题） | ✅ 5 个（5 个 teardown 报错为权限问题） |
+| `test_retry.py` | 指数退避重试装饰器 | ✅ 4 个 |
+| `test_coordinator.py` | Coordinator 路由 + 自省循环（mock LLM） | ✅ 7 个 |
+
+**pytest 总计：21 passed / 5 errors（errors 全为 Windows Chroma 临时文件清理 PermissionError，非测试逻辑失败）**
+
+### 一键运行
+
+```bash
+python tests/run_all.py       # 依次运行所有 smoke + integration + evaluation + pytest
+python tests/run_all.py --pytest-only  # 仅运行 pytest 单元测试
+```
 
 ---
 

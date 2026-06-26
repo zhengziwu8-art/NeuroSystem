@@ -2,20 +2,21 @@
 [run_all.py] 一键运行所有验证脚本
 
 功能:
-  按顺序执行 tests/ 下所有 verify_*.py 脚本，汇总每个脚本
-  的执行结果（OK / FAIL），帮助快速定位问题模块。
+  按顺序执行 tests/smoke/ + tests/integration/ + tests/evaluation/ 下的
+  验证模块，然后运行 unit/ 下的 pytest 单元测试，汇总全部结果。
+
+阶段:
+  1. 冒烟测试 (smoke/) — verify_imports, verify_llm, verify_simulation_runner, verify_visualization_3d
+  2. 集成测试 (integration/) — verify_neuroscience_agent, verify_coordinator
+  3. 质量评测 (evaluation/) — verify_nl2sql_accuracy
+  4. 单元测试 (unit/ via pytest) — test_sql_executor, test_memory_store, test_retry, test_coordinator
 
 输入:
   无（自动依次导入并运行各个验证模块的 run() 函数）
 
 输出:
   - 每个脚本的详细运行日志
-  - 末尾 Summary 汇总表：
-      tests.verify_xxx OK
-      tests.verify_yyy FAIL: 错误信息
-
-依赖:
-  所有被验证的模块及其传递依赖
+  - 末尾 Summary 汇总表
 
 使用场景:
   - 修改代码后做回归验证：python tests/run_all.py
@@ -26,6 +27,8 @@
   避免 caveclient 等库的版本冲突。
 """
 import sys
+import subprocess
+import time
 from pathlib import Path
 import importlib
 import traceback
@@ -34,6 +37,48 @@ import site
 # Ensure project root is on sys.path so `tests` package can be imported
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
+
+# ── MySQL 自动启动 ────────────────────────────────────────
+def _ensure_mysql():
+    """检查 MySQL 是否运行，若未运行则自动启动"""
+    try:
+        import pymysql
+        from src.utils.config import settings
+        conn = pymysql.connect(
+            host=settings.DB_HOST, port=settings.DB_PORT,
+            user=settings.DB_USER, password=settings.DB_PASSWORD,
+            database=settings.DB_NAME, connect_timeout=3,
+        )
+        conn.close()
+        return True  # 已运行
+    except Exception:
+        pass
+    print("MySQL 未运行，正在启动...")
+    try:
+        subprocess.run(
+            ["net", "start", "mysql"],
+            cwd=r"E:\MySQL\mysql-8.0.23-winx64\bin",
+            capture_output=True, text=True, timeout=15,
+        )
+        for _ in range(10):
+            try:
+                import pymysql
+                from src.utils.config import settings
+                conn = pymysql.connect(
+                    host=settings.DB_HOST, port=settings.DB_PORT,
+                    user=settings.DB_USER, password=settings.DB_PASSWORD,
+                    database=settings.DB_NAME, connect_timeout=3,
+                )
+                conn.close()
+                print("MySQL 启动成功")
+                return True
+            except Exception:
+                time.sleep(1)
+    except Exception as e:
+        print(f"MySQL 启动失败: {e}")
+    return False
+
+_ensure_mysql()
 
 # Reorder sys.path so conda env site-packages comes before user-level
 # site-packages (%APPDATA%\Python). This prevents version conflicts
@@ -58,6 +103,7 @@ SCRIPTS = [
     "tests.smoke.verify_imports",
     "tests.smoke.verify_llm",
     "tests.smoke.verify_simulation_runner",
+    "tests.smoke.verify_visualization_3d",
     "tests.integration.verify_neuroscience_agent",
     "tests.integration.verify_coordinator",
     "tests.evaluation.verify_nl2sql_accuracy",
