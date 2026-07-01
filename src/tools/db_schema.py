@@ -11,23 +11,28 @@ from ..utils.logger import logger
 def get_db_schema(
     host: str = 'localhost',
     user: str = 'root',
-    password: str = 'root123',
+    password: str = '',
     database: str = 'flywire',
     tables: Optional[List[str]] = None
 ) -> str:
     """
     获取 MySQL 数据库指定表的 schema 信息，返回适合 LLM 阅读的文本。
 
+    密码优先使用传入值，否则从全局配置读取。
+
     Args:
         host: 数据库主机
         user: 用户名
-        password: 密码
+        password: 密码（留空则从 config.settings 读取 DB_PASSWORD）
         database: 数据库名
         tables: 要获取的表名列表，默认为 ['connection', 'classification']
 
     Returns:
         格式化后的 schema 描述字符串
     """
+    if not password:
+        from ..utils.config import settings
+        password = settings.DB_PASSWORD or ""
     if tables is None:
         tables = ['connection', 'neurons', 'names','classification']
 

@@ -39,46 +39,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
 # ── MySQL 自动启动 ────────────────────────────────────────
-def _ensure_mysql():
-    """检查 MySQL 是否运行，若未运行则自动启动"""
-    try:
-        import pymysql
-        from src.utils.config import settings
-        conn = pymysql.connect(
-            host=settings.DB_HOST, port=settings.DB_PORT,
-            user=settings.DB_USER, password=settings.DB_PASSWORD,
-            database=settings.DB_NAME, connect_timeout=3,
-        )
-        conn.close()
-        return True  # 已运行
-    except Exception:
-        pass
-    print("MySQL 未运行，正在启动...")
-    try:
-        subprocess.run(
-            ["net", "start", "mysql"],
-            cwd=r"E:\MySQL\mysql-8.0.23-winx64\bin",
-            capture_output=True, text=True, timeout=15,
-        )
-        for _ in range(10):
-            try:
-                import pymysql
-                from src.utils.config import settings
-                conn = pymysql.connect(
-                    host=settings.DB_HOST, port=settings.DB_PORT,
-                    user=settings.DB_USER, password=settings.DB_PASSWORD,
-                    database=settings.DB_NAME, connect_timeout=3,
-                )
-                conn.close()
-                print("MySQL 启动成功")
-                return True
-            except Exception:
-                time.sleep(1)
-    except Exception as e:
-        print(f"MySQL 启动失败: {e}")
-    return False
-
-_ensure_mysql()
+# 已移除 MySQL 自动启动逻辑，请确保 MySQL 服务已启动
 
 # Reorder sys.path so conda env site-packages comes before user-level
 # site-packages (%APPDATA%\Python). This prevents version conflicts

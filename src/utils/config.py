@@ -44,6 +44,7 @@ class Settings(BaseSettings):
     DB_USER: str = "root"                      # .env: DB_USER
     DB_PASSWORD: str = ""                      # .env: DB_PASSWORD（必需）
     DB_NAME: str = "flywire"                   # .env: DB_NAME
+    # MYSQL_BIN_PATH / MYSQL_SERVICE_NAME 已废弃（自启动已移除）
 
     # ── 日志配置 ─────────────────────────────────────────
     LOG_LEVEL: str = "INFO"                    # .env: LOG_LEVEL

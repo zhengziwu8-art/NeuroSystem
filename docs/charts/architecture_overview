@@ -1,0 +1,61 @@
+digraph NeuroSystem {
+	bgcolor="#fcfcfc" fontname="Microsoft YaHei" fontsize=12 label="NeuroSystem 系统架构" labeljust=c labelloc=t nodesep=0.6 pad=0.5 rankdir=TB ranksep=0.7 splines=ortho
+	node [fontname="Microsoft YaHei" fontsize=10 shape=box style="rounded,filled"]
+	subgraph cluster_presentation {
+		bgcolor="#f5f5f5" color="#bbbbbb" fontcolor="#666666" fontsize=11 label="Presentation Layer" style="rounded,dashed"
+		main [label="main.py
+Streamlit UI" fillcolor="#D6EAF8" width=1.8]
+		api [label="FastAPI
+API 网关" fillcolor="#D6EAF8" width=1.8]
+	}
+	subgraph cluster_coordinator {
+		bgcolor="#f5f5f5" color="#bbbbbb" fontcolor="#666666" fontsize=11 label="Coordinator Layer" style="rounded,dashed"
+		coordinator [label="Coordinator v3
+Function Calling 路由中枢" fillcolor="#FAD7A0" fontname="Microsoft YaHei" fontsize=11 height=0.9 shape=box width=4.0]
+	}
+	subgraph cluster_agent {
+		bgcolor="#f5f5f5" color="#bbbbbb" fontcolor="#666666" fontsize=11 label="Agent Layer" style="rounded,dashed"
+		neuro [label="NeuroscienceAgent
+NL2SQL 生成 + 执行" fillcolor="#D5F5E3"]
+		fly [label="FlyWireAgent
+连接查询 / Brian2 仿真" fillcolor="#D5F5E3"]
+		analysis_agent [label="AnalysisAgent
+AST 架构分析" fillcolor="#D5F5E3"]
+		chat [label="ChatAgent
+三源 RAG 问答" fillcolor="#D5F5E3"]
+	}
+	subgraph cluster_service {
+		bgcolor="#f5f5f5" color="#bbbbbb" fontcolor="#666666" fontsize=11 label="Service Layer" style="rounded,dashed"
+		sql_exec [label="SQL Executor" fillcolor="#EBF5FB"]
+		cave_svc [label="CAVE Client" fillcolor="#EBF5FB"]
+		brian [label="Brian2 Runner" fillcolor="#EBF5FB"]
+		codegen [label="Code Generator" fillcolor="#EBF5FB"]
+	}
+	subgraph cluster_data {
+		bgcolor="#f5f5f5" color="#bbbbbb" fontcolor="#666666" fontsize=11 label="Infrastructure Layer" style="rounded,dashed"
+		mysql [label="MySQL
+connection 104 万行" fillcolor="#FDEDEC" shape=cylinder]
+		chroma [label="ChromaDB
+对话 441 条 / 规则 35 条" fillcolor="#FDEDEC" shape=cylinder]
+		deepseek [label="DeepSeek API
+deepseek-chat" fillcolor="#FDEDEC" shape=cylinder]
+		flydb [label="FlyWire Cloud
+连接组数据" fillcolor="#FDEDEC" shape=cylinder]
+	}
+	main -> coordinator
+	api -> coordinator
+	coordinator -> neuro
+	coordinator -> fly
+	coordinator -> analysis_agent
+	coordinator -> chat
+	neuro -> sql_exec
+	fly -> cave_svc
+	analysis_agent -> brian
+	chat -> codegen
+	sql_exec -> mysql
+	cave_svc -> flydb
+	brian -> deepseek
+	codegen -> chroma
+	node [fillcolor=none fontsize=9 shape=plaintext]
+	stats [label="69 源文件  |  7,603 行代码  |  4 个 Agent  |  5 个 FC 工具  |  21/26 测试通过"]
+}

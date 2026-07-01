@@ -10,44 +10,76 @@
 
 ```
 NeuroSystem/
-├── main.py                     # ⭐ 系统唯一入口 (CLI 网关)
-├── init.py                     # ⭐ 初始化脚本 (创建目录/数据库/检查依赖)
+├── main.py                     # ⭐ 系统唯一入口 (CLI 网关: api/ui/analyze/index/db)
 ├── requirements.txt            # 依赖清单
-├── configs/config.yaml         # 📦 YAML 配置 (与 Settings 类重复)
-├── templates/brian2_template.py # Brian2 模板之一 (与 code_generator.py 内模板重复)
-├── 系统架构.mermaid             # 架构图文档
-├── 修改建议.md                  # 开发笔记/原始设计思路
-├── tokentest.py                # 🗑 测试 CAVE 连接的一次性脚本
+├── .env                        # 环境配置
+├── .env.example                # 配置模板
+├── configs/                    # 📦 YAML 配置文件
+├── scripts/                    # 📦 工具脚本 (报表/规则导入等)
+│   ├── report_charts.py        # 项目报表图表生成
+│   ├── seed_rules.py           # 规则导入脚本
+│   └── func_test.py            # 功能测试
+├── tests/                      # 🧪 测试套件
+│   ├── smoke/                  # 冒烟测试
+│   ├── integration/            # 集成测试
+│   ├── evaluation/             # 质量评测
+│   └── unit/                   # 单元测试
+├── tools/                      # 📦 独立工具
+│   ├── benchmark.py
+│   └── show_3d.py
+├── docs/                       # 📚 文档
+│   ├── architecture.md
+│   ├── task_rules.md
+│   └── charts/                 # 自动生成的架构图表
+├── logs/                       # 日志文件
+├── data/
+│   ├── chroma/                 # ChromaDB 持久化目录
+│   └── output/                 # 仿真代码输出
+│       ├── simulations/
+│       └── visualizations/
+├── chroma_memory/              # ChromaDB 会话记忆
+├── _archived/                  # 🗑 旧版实验性脚本归档
 │
 ├── src/
-│   ├── __init__.py
 │   ├── utils/
 │   │   ├── config.py           # ⭐ 全局配置中心 (pydantic-settings, 加载 .env)
-│   │   └── logger.py           # ⭐ 统一日志系统
+│   │   ├── logger.py           # ⭐ 统一日志系统
+│   │   └── retry.py            # 指数退避重试装饰器
 │   ├── llm/
-│   │   ├── api.py              # ⭐ FastAPI 后端网关 (查询/会话/3D可视化端点)
+│   │   ├── api.py              # ⭐ FastAPI 后端网关 (18 端点)
 │   │   ├── client.py           # ⭐ LLM 客户端 (OpenAI SDK → DeepSeek)
-│   │   ├── models.py           # 📦 LLM 数据模型 (意图识别/仿真请求等)
 │   │   └── prompts.py          # ⭐ NL2SQL 系统提示词
 │   ├── agents/
-│   │   ├── base_agent.py       # 📦 Agent 抽象基类
-│   │   ├── neuroscience_agent.py # ⭐ 当前唯一工作的 Agent (但只做 NL2SQL)
-│   │   └── coordinator.py      # 📦 协调器 (薄包装)
+│   │   ├── base_agent.py       # 📦 Agent 抽象基类 (含 token 控制)
+│   │   ├── coordinator.py      # ⭐ v3 协调器 (FC 意图路由)
+│   │   ├── neuroscience_agent.py # ⭐ NL2SQL Agent
+│   │   ├── flywire_agent.py    # FlyWire 连接查询 Agent
+│   │   ├── analysis_agent.py   # 架构分析 Agent
+│   │   └── chat_agent.py       # RAG 聊天 Agent
 │   ├── services/
-│   │   ├── flywire_service.py   # ⭐ CAVEclient 封装 (上下游查询/坐标/Neuroglancer)
-│   │   ├── parameter_mapping.py # ⭐ 突触数量→仿真权重映射
-│   │   ├── code_generator.py    # ⭐ Brian2 代码生成器 (Jinja2模板)
-│   │   └── visualization_3d.py  # 📦 3D 可视化 (Plotly 演示模式)
+│   │   ├── sql_executor.py     # ⭐ MySQL SELECT 执行器
+│   │   ├── flywire_service.py  # ⭐ CAVEclient 封装
+│   │   ├── simulation_runner.py # ⭐ Brian2 仿真引擎
+│   │   ├── code_generator.py   # ⭐ Brian2 代码生成 (Jinja2)
+│   │   ├── parameter_mapping.py # 突触数量→仿真权重映射
+│   │   └── visualization_3d.py # 📦 3D 可视化 (Plotly)
 │   ├── tools/
-│   │   ├── db_schema.py        # 📦 MySQL 表结构获取 (给 NL2SQL 用)
-│   │   └── langchain_tools.py  # ⭐ 6个 LangChain 工具 (已定义但零接入!)
-│   ├── schemas/models.py       # 📦 请求/响应数据模型
-│   ├── database/db_manager.py  # 📦 SQLite 管理器 (已实现但未被流程调用)
-│   ├── knowledge/
-│   │   ├── vector_store.py     # 📦 ChromaDB 向量存储 (已初始化但空数据)
-│   │   ├── retriever.py        # 🔧 SentenceTransformer 检索器
-│   │   └── neuroscience_kb.py  # 🔧 CAVEclient 另一个包装 (与 flywire_service 重叠)
-│   └── memory/
+│   │   ├── definitions.py      # FC 工具定义 (5 个)
+│   │   └── db_schema.py        # 📦 MySQL 表结构获取
+│   ├── retrieval/
+│   │   ├── context_builder.py  # 三源 RAG 编排
+│   │   ├── retriever.py        # 代码块检索 (Chroma)
+│   │   ├── memory_store.py     # 对话记忆 (Chroma)
+│   │   ├── rule_store.py       # 业务规则存储
+│   │   └── mysql_schema.py     # 数据库结构索引
+│   ├── analysis/
+│   │   ├── arch_analyzer.py    # AST 架构分析
+│   │   └── code_indexer.py     # 代码分块索引
+│   └── schemas/
+│       └── models.py           # Pydantic 数据模型
+└── ui/
+    └── app.py                  # ⭐ Streamlit 前端
+```
 │       ├── short_term.py       # 📦 短期记忆 (deque, 已实现但无人用)
 │       └── long_term.py        # 📦 长期记忆 (JSON持久化, 已实现但无人用)
 ├── ui/app.py                   # ⭐ Streamlit 前端 (DeepSeek 风格)
@@ -55,7 +87,7 @@ NeuroSystem/
 ├── data/output/                # 仿真代码输出目录
 ├── output/simulations/         # 另一处仿真代码输出
 ├── logs/                       # 日志
-└── _others/                    # 🗑 实验性脚本 (与主线无关)
+└── _archived/                  # 🗑 旧版实验性脚本归档
 ```
 
 ---
@@ -82,29 +114,26 @@ FastAPI GET /visualize/neuron/{id} 等 → Visualization3DService
     └─ 失败则回退到 Plotly 演示模式 (随机生成假数据)
 ```
 
-### 链路 3: LangChain 工具链（完全未接通）
+### 链路 3: Function Calling 工具链（已在 Coordinator v3 中接通）
 
 ```
-src/tools/langchain_tools.py 定义了 6 个工具:
-  - DownstreamPartnersTool    (查询下游神经元)
-  - UpstreamPartnersTool      (查询上游神经元)
-  - NeuronLocationTool        (获取神经元坐标)
-  - GenerateSimulationTool    (生成 Brian2 代码) ← 有 bug
-  - NeuroglancerLinkTool      (生成可视化链接)
-  - LocalPathwayQueryTool     (本地 MySQL 脑区查询)
+src/tools/definitions.py 定义了 5 个 FC 工具:
+  - nl2sql              (自然语言→SQL→MySQL 执行) ✅ 已接通
+  - flywire_query       (CAVEclient 下游/上游查询) ✅ 已接通
+  - run_simulation      (Brian2 仿真代码生成+执行) ✅ 已接通
+  - analyze_architecture (AST 项目架构分析)        ✅ 已接通
+  - chat                (三源 RAG 通用问答)         ✅ 已接通
   
-状态: get_all_tools() 从未被调用, 所有工具是空中楼阁
+路由: Coordinator v3 → LLM detect_intent() → 选工具 → 映射到对应 Agent
 ```
 
-### 孤立模块（代码已写但无人调用）
+### 已整合/移除的旧模块
 
 ```
-√ src/memory/short_term.py     → ShortTermMemory
-√ src/memory/long_term.py      → LongTermMemory
-√ src/knowledge/vector_store.py → VectorStore (init.py 初始化但 Agent 不用)
-√ src/knowledge/retriever.py   → VectorRetriever
-√ src/knowledge/neuroscience_kb.py → NeuroDataProvider
-√ src/database/db_manager.py   → DatabaseManager (init.py 初始化但流程不用)
+🗑 src/tools/langchain_tools.py  — 已移除，被 definitions.py 替代
+🗑 src/knowledge/               — 已重构为 src/retrieval/
+🗑 src/database/db_manager.py   — SQLite 管理器，未接通
+🗑 src/memory/                  — 已重构为 src/retrieval/memory_store.py
 ```
 
 ---
@@ -113,12 +142,12 @@ src/tools/langchain_tools.py 定义了 6 个工具:
 
 ### 🔴 严重问题
 
-| # | 问题 | 位置 |
-|---|------|------|
-| 1 | **API 密钥硬编码** | `src/utils/config.py:18` → `DEEPSEEK_API_KEY = "sk-d2bdda9c..."` |
-| 2 | **MySQL 密码硬编码** | 3个位置: `config.py` / `db_schema.py` / `langchain_tools.py` 都有 `password="root123"` |
-| 3 | **NeuroscienceAgent 名不副实** | 导入了全部服务但只用 NL2SQL，名字误导后续开发 |
-| 4 | **LangChain 工具层零接入** | `langchain_tools.py` 6个工具代码完整但从未被调用 |
+| # | 问题 | 位置 | 状态 |
+|---|------|------|------|
+| 1 | **API 密钥硬编码** | `src/utils/config.py` 曾有硬编码密钥 | ✅ 已修复，现在密钥从 `.env` 读取 |
+| 2 | **MySQL 密码硬编码** | `config.py` / `db_schema.py` / `langchain_tools.py` 曾有 `password="root123"` | ✅ 已修复，均已改用 settings 配置 |
+| 3 | **NeuroscienceAgent 名不副实** | 导入了全部服务但只用 NL2SQL，名字误导后续开发 | ❌ 待重构 |
+| 4 | **旧 LangChain 工具层** | `langchain_tools.py` 已移除，由 `definitions.py` (5个 FC 工具) 替代并接通 Coordinator v3 | ✅ 已重构并接通 |
 
 ### 🟡 中等问题
 
@@ -126,16 +155,17 @@ src/tools/langchain_tools.py 定义了 6 个工具:
 |---|------|------|
 | 5 | **配置系统混乱** | config.yaml / Settings类 / .env 三种来源，值互不一致 (yaml 写 gpt-4, Settings 写 deepseek-chat) |
 | 6 | **导入路径混用** | neuroscience_agent.py 中既有相对导入又有绝对导入 |
-| 7 | **GenerateSimulationTool 有 bug** | 参数传递不匹配 (`params` 参数被忽略)；访问不存在的 `circuit_data["neurons"]` |
-| 8 | **LocalPathwayQueryTool 有死代码** | 大段三引号注释的旧代码未清理 |
+| 7 | **run_simulation 工具参数校验** | 仿真参数传递需验证与 settings 一致性 |
+| 8 | **旧工具残留** | `langchain_tools.py` 已移除，但 `LocalPathwayQueryTool` 的脑区查询逻辑未迁移 |
 | 9 | **硬编码路径** | VectorStore/DatabaseManager/Visualization3DService 都硬编码默认路径，未用 settings |
 
 ### 🟢 轻微问题
 
-| # | 问题 |
-|---|------|
-| 10 | Brian2 模板重复 (templates/ 和 services/ 各有一份) |
-| 11 | **tokentest.py / _others/ 目录的开发残留** |
+| # | 问题 | 状态 |
+|---|------|------|
+| 10 | Brian2 模板重复 (templates/ 和 services/ 各有一份) | ❌ 未处理 |
+| 11 | **_archived/ 目录的开发残留** (原 `_others/` + `tokentest.py`) | ✅ 已归档清理 |
+| 12 | **MySQL 自启动已移除** | `main.py` / `report_charts.py` / `run_all.py` 中的自动启停逻辑已删除 |
 
 ---
 
