@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     MAX_TOKENS: int = 4096                     # .env: MAX_TOKENS
 
     # ── CAVEclient 配置 ──────────────────────────────────
-    CAVE_DATASTACK: str = "flywire_fafb_production"
+    CAVE_DATASTACK: str = "flywire_fafb_public"
     CAVE_TOKEN_PATH: str = os.path.expanduser("~/.cloudvolume/secrets/cave-secret.json")
 
     # ── 向量数据库配置 ────────────────────────────────────
@@ -62,8 +62,8 @@ class Settings(BaseSettings):
     DEFAULT_V_RESET: float = -65.0             # .env: DEFAULT_V_RESET
 
     # ── 仿真参数 — 突触 ──────────────────────────────────
-    SYNAPSE_WEIGHT_SCALE: float = 0.5          # .env: SYNAPSE_WEIGHT_SCALE
-    SYNAPSE_SCALING_FACTOR: float = 0.05       # .env: SYNAPSE_SCALING_FACTOR
+    # SYNAPSE_SCALING_FACTOR: float = 0.05          # .env: SYNAPSE_SCALING_FACTOR（原 SYNAPSE_WEIGHT_SCALE 已废弃合并至此）
+    SYNAPSE_SCALING_FACTOR: float = 0.05
     SYNAPSE_SATURATION_THRESHOLD: float = 20.0 # .env: SYNAPSE_SATURATION_THRESHOLD
 
     # ── 仿真参数 — 运行 ──────────────────────────────────

@@ -32,12 +32,7 @@
   - 某个 Agent 模块导入或执行异常
   - 记忆存储 Chroma 初始化失败
 """
-import sys
 from pathlib import Path
-
-# Ensure project root is on sys.path so `src` can be imported
-PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.agents.coordinator import Coordinator
 

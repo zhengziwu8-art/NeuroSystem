@@ -14,30 +14,56 @@ from ..utils.logger import logger
 
 class NeurotransmitterType(Enum):
     """神经递质类型"""
-    EXCITATORY = "excitatory"
-    INHIBITORY = "inhibitory"
-    UNKNOWN = "unknown"
+    EXCITATORY = "excitatory"   # 兴奋性：ACH, GLUT, HIS
+    INHIBITORY = "inhibitory"   # 抑制性：GABA, TAUR
+    MODULATORY = "modulatory"   # 调质性：SER, DOP, OCT, TYR, 及所有神经肽
 
 
 @dataclass
 class NeuronParameters:
-    """神经元参数"""
+    """神经元参数 — 支持生物多样性"""
     neuron_id: int
     tau: float = None
     v_rest: float = None
     v_threshold: float = None
     v_reset: float = None
     neuron_type: str = "LIF"
+    # ── 生物多样性标记 ──
+    nt_type: Optional[str] = None      # 递质类型（影响兴奋/抑制特性）
+    is_input: bool = False              # 是否为输入神经元
     
     def __post_init__(self):
+        import numpy as np
+        
+        # ── tau：膜时间常数 ──
+        # 不同神经元类型的 tau 差异很大（真实范围: 5–50 ms）
         if self.tau is None:
-            self.tau = settings.DEFAULT_TAU
+            base_tau = settings.DEFAULT_TAU
+            # 抑制性神经元通常有更长的膜时间常数
+            if self.nt_type and self.nt_type.upper() in ("GABA", "TAUR"):
+                base_tau *= 1.5
+            # 加入 ±30% 的生物变异
+            self.tau = base_tau * np.random.uniform(0.7, 1.3)
+        
+        # ── v_rest：静息电位 ──
+        # 真实范围: -80 to -55 mV（不同神经元类型差异显著）
         if self.v_rest is None:
-            self.v_rest = settings.DEFAULT_V_REST
+            base_rest = settings.DEFAULT_V_REST
+            # 输入神经元静息电位略高（更易兴奋）
+            if self.is_input:
+                base_rest += np.random.uniform(2, 5)
+            self.v_rest = base_rest + np.random.uniform(-3, 3)
+        
+        # ── v_threshold：阈值电位 ──
         if self.v_threshold is None:
-            self.v_threshold = settings.DEFAULT_V_THRESHOLD
+            base_thr = settings.DEFAULT_V_THRESHOLD
+            # 阈值在 ±4 mV 范围内波动（真实神经元有差异）
+            self.v_threshold = base_thr + np.random.uniform(-4, 2)
+        
+        # ── v_reset：重置电位 ──
         if self.v_reset is None:
-            self.v_reset = settings.DEFAULT_V_RESET
+            base_reset = settings.DEFAULT_V_RESET
+            self.v_reset = base_reset + np.random.uniform(-2, 2)
 
 
 @dataclass
@@ -103,16 +129,48 @@ class ParameterMapper:
         default_tau: float = None,
         default_delay: float = 1.0
     ):
-        self.synapse_weight_scale = synapse_weight_scale or settings.SYNAPSE_WEIGHT_SCALE
+        self.synapse_weight_scale = synapse_weight_scale or settings.SYNAPSE_SCALING_FACTOR
         self.default_tau = default_tau or settings.DEFAULT_TAU
         self.default_delay = default_delay
         
-        # 神经递质类型映射
+        # 神经递质类型映射（覆盖全部 31 种已知的果蝇递质）
+        # 参考：docs/task_rules.md + 神经科学文献
         self.nt_type_mapping = {
-            "ACH": NeurotransmitterType.EXCITATORY,
-            "GLUT": NeurotransmitterType.EXCITATORY,
-            "GABA": NeurotransmitterType.INHIBITORY,
-            "GLU": NeurotransmitterType.EXCITATORY,
+            # ── 经典小分子递质 ──
+            "ACH":  NeurotransmitterType.EXCITATORY,   # 乙酰胆碱 — 果蝇中主要为兴奋性
+            "GLUT": NeurotransmitterType.EXCITATORY,   # 谷氨酸 — 兴奋性
+            "GLU":  NeurotransmitterType.EXCITATORY,   # GLUT 别名
+            "GABA": NeurotransmitterType.INHIBITORY,   # γ-氨基丁酸 — 主要抑制性递质
+            "HIS":  NeurotransmitterType.EXCITATORY,   # 组胺 — 果蝇感光细胞中为兴奋性
+            "TAUR": NeurotransmitterType.INHIBITORY,   # 牛磺酸 — 抑制性
+            # ── 生物胺类（调质性）──
+            "SER":  NeurotransmitterType.MODULATORY,   # 5-羟色胺
+            "DOP":  NeurotransmitterType.MODULATORY,   # 多巴胺
+            "OCT":  NeurotransmitterType.MODULATORY,   # 章鱼胺
+            "TYR":  NeurotransmitterType.MODULATORY,   # 酪胺
+            # ── 神经肽类（全部为调质性）──
+            "ALLAT": NeurotransmitterType.MODULATORY,    # 咽侧体抑制素
+            "BURS":  NeurotransmitterType.MODULATORY,    #  bursicon
+            "CCAP":  NeurotransmitterType.MODULATORY,    # 甲壳类心活性肽
+            "CRZL":  NeurotransmitterType.MODULATORY,    # corazonin
+            "DH":    NeurotransmitterType.MODULATORY,    # 利尿激素
+            "EH":    NeurotransmitterType.MODULATORY,    # 蜕皮激素
+            "ETH":   NeurotransmitterType.MODULATORY,    # 蜕皮触发激素
+            "FMRF":  NeurotransmitterType.MODULATORY,    # FMRFamide
+            "ILP":   NeurotransmitterType.MODULATORY,    # 胰岛素样肽
+            "MIP":   NeurotransmitterType.MODULATORY,    # 肌抑制肽
+            "MS":    NeurotransmitterType.MODULATORY,    # myosuppressin
+            "NPF":   NeurotransmitterType.MODULATORY,    # 神经肽F
+            "OK":    NeurotransmitterType.MODULATORY,    # orcokinin
+            "PK":    NeurotransmitterType.MODULATORY,    # pyrokinin
+            "PROC":  NeurotransmitterType.MODULATORY,    # proctolin
+            "PTTH":  NeurotransmitterType.MODULATORY,    # 前胸腺向性激素
+            "PYRO":  NeurotransmitterType.MODULATORY,    # pyrokinin 别名
+            "RPSP":  NeurotransmitterType.MODULATORY,    # RYamide
+            "SIF":   NeurotransmitterType.MODULATORY,    # SIFamide
+            "SP":    NeurotransmitterType.MODULATORY,    # short neuropeptide
+            "TK":    NeurotransmitterType.MODULATORY,    # tachykinin
+            "TRISSIN": NeurotransmitterType.MODULATORY,  # trissin
         }
     
     def map_synapse_count_to_weight(
@@ -120,22 +178,31 @@ class ParameterMapper:
         synapse_count: int,
         nt_type: Optional[str] = None
     ) -> float:
-        """将突触计数映射为连接权重"""
+        """将突触计数映射为连接权重。
+        
+        规则：
+        - 兴奋性：正权重，缩放因子不变
+        - 抑制性：负权重（取绝对值后加负号）
+        - 调质性：正权重但减半（调质作用弱于经典递质）
+        - 未知类型：按兴奋性处理（保守策略，避免漏掉信号）
+        """
         base_weight = synapse_count * self.synapse_weight_scale
         
         nt_category = self._get_nt_category(nt_type)
         if nt_category == NeurotransmitterType.INHIBITORY:
             return -abs(base_weight)
+        elif nt_category == NeurotransmitterType.MODULATORY:
+            return base_weight * 0.5  # 调质权重减半
         
-        return base_weight
+        return base_weight  # 兴奋性或未知
     
     def _get_nt_category(self, nt_type: Optional[str]) -> NeurotransmitterType:
-        """获取神经递质类别"""
+        """获取神经递质类别，未匹配的类型默认为兴奋性"""
         if nt_type is None:
-            return NeurotransmitterType.UNKNOWN
+            return NeurotransmitterType.EXCITATORY  # 未知→保守按兴奋性处理
         
         nt_upper = nt_type.upper()
-        return self.nt_type_mapping.get(nt_upper, NeurotransmitterType.UNKNOWN)
+        return self.nt_type_mapping.get(nt_upper, NeurotransmitterType.EXCITATORY)
     
     def map_connections(
         self,
@@ -190,10 +257,38 @@ class ParameterMapper:
             )
             config.connections.append(connection)
         
+        # ── 构建神经元参数（带递质类型和生物多样性）──
+        neuron_nt_map: Dict[int, Optional[str]] = {}
+        neuron_is_input: Dict[int, bool] = {}
+        
+        # 中心神经元
+        center_nt = None
+        for conn_data in circuit_data.get("upstream", []) + circuit_data.get("downstream", []):
+            if conn_data.get("partner_id") == center_id:
+                center_nt = conn_data.get("nt_type") or center_nt
+        neuron_nt_map[center_id] = center_nt
+        neuron_is_input[center_id] = False
+        
+        # 上游伙伴 → 输入神经元
+        upstream_ids = [c["partner_id"] for c in circuit_data.get("upstream", [])]
+        for conn_data in circuit_data.get("upstream", []):
+            pid = conn_data["partner_id"]
+            neuron_nt_map[pid] = conn_data.get("nt_type")
+            neuron_is_input[pid] = True  # 上游 = 向中心神经元输入信号
+        
+        # 下游伙伴 → 输出神经元
+        downstream_ids = [c["partner_id"] for c in circuit_data.get("downstream", [])]
+        for conn_data in circuit_data.get("downstream", []):
+            pid = conn_data["partner_id"]
+            if pid not in neuron_nt_map:
+                neuron_nt_map[pid] = conn_data.get("nt_type")
+                neuron_is_input[pid] = False
+        
         for nid in neuron_ids:
             neuron = NeuronParameters(
                 neuron_id=nid,
-                tau=self.default_tau
+                nt_type=neuron_nt_map.get(nid),
+                is_input=neuron_is_input.get(nid, False),
             )
             config.neurons.append(neuron)
         

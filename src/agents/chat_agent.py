@@ -28,11 +28,11 @@ class ChatAgent(BaseAgent):
         self,
         name: str = "ChatAgent",
         project_root: Optional[Path] = None,
-        chroma_persist_dir: str = "./chroma_memory",
+        chroma_persist_dir: Optional[str] = None,
     ):
         super().__init__(name)
         self.project_root = project_root or Path.cwd()
-        self.chroma_persist_dir = chroma_persist_dir
+        self.chroma_persist_dir = chroma_persist_dir or settings.CHROMA_PERSIST_DIR
         self._context_builder: Optional[ContextBuilder] = None
         self._llm_client = None
 

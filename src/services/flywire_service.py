@@ -85,19 +85,38 @@ class FlyWireService:
             )
             
             partner_counts = syn_table.groupby("post_pt_root_id").agg({
-                "id": "count"
+                "id": "count",
+                "connection_score": "mean",
             }).reset_index()
             
-            partner_counts.columns = ["partner_id", "synapse_count"]
-            strong_connections = partner_counts[
-                partner_counts["synapse_count"] >= threshold
-            ]
+            partner_counts.columns = ["partner_id", "synapse_count", "avg_score"]
+            strong = partner_counts[partner_counts["synapse_count"] >= threshold]
+            
+            # 确定每条连接的显性递质
+            nt_cols = ["gaba", "ach", "glut", "oct", "ser", "da"]
+            partner_nt = syn_table.groupby("post_pt_root_id")[nt_cols].mean()
             
             connections = []
-            for _, row in strong_connections.iterrows():
+            for _, row in strong.iterrows():
+                pid = int(row["partner_id"])
+                if pid in partner_nt.index:
+                    nt_scores = partner_nt.loc[pid]
+                    max_nt = nt_scores.idxmax() if nt_scores.max() > 0 else None
+                    nt_type = {
+                        "gaba": "GABA",
+                        "ach": "ACH",
+                        "glut": "GLUT",
+                        "oct": "OCT",
+                        "ser": "SER",
+                        "da": "DOP",
+                    }.get(max_nt)
+                else:
+                    nt_type = None
                 conn = SynapseConnection(
-                    partner_id=int(row["partner_id"]),
-                    synapse_count=int(row["synapse_count"])
+                    partner_id=pid,
+                    synapse_count=int(row["synapse_count"]),
+                    nt_type=nt_type,
+                    avg_score=float(row["avg_score"]),
                 )
                 connections.append(conn)
             
@@ -126,19 +145,38 @@ class FlyWireService:
             )
             
             partner_counts = syn_table.groupby("pre_pt_root_id").agg({
-                "id": "count"
+                "id": "count",
+                "connection_score": "mean",
             }).reset_index()
             
-            partner_counts.columns = ["partner_id", "synapse_count"]
-            strong_connections = partner_counts[
-                partner_counts["synapse_count"] >= threshold
-            ]
+            partner_counts.columns = ["partner_id", "synapse_count", "avg_score"]
+            strong = partner_counts[partner_counts["synapse_count"] >= threshold]
+            
+            # 确定每条连接的显性递质
+            nt_cols = ["gaba", "ach", "glut", "oct", "ser", "da"]
+            partner_nt = syn_table.groupby("pre_pt_root_id")[nt_cols].mean()
             
             connections = []
-            for _, row in strong_connections.iterrows():
+            for _, row in strong.iterrows():
+                pid = int(row["partner_id"])
+                if pid in partner_nt.index:
+                    nt_scores = partner_nt.loc[pid]
+                    max_nt = nt_scores.idxmax() if nt_scores.max() > 0 else None
+                    nt_type = {
+                        "gaba": "GABA",
+                        "ach": "ACH",
+                        "glut": "GLUT",
+                        "oct": "OCT",
+                        "ser": "SER",
+                        "da": "DOP",
+                    }.get(max_nt)
+                else:
+                    nt_type = None
                 conn = SynapseConnection(
-                    partner_id=int(row["partner_id"]),
-                    synapse_count=int(row["synapse_count"])
+                    partner_id=pid,
+                    synapse_count=int(row["synapse_count"]),
+                    nt_type=nt_type,
+                    avg_score=float(row["avg_score"]),
                 )
                 connections.append(conn)
             

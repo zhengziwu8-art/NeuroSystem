@@ -14,7 +14,7 @@ if sys.stdout.encoding and "gbk" in sys.stdout.encoding.lower():
     import io
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
-sys.path.insert(0, str(Path(__file__).parent / "src"))
+# pip install -e . 后无需 sys.path 操作
 
 from src.utils.logger import logger
 from src.utils.config import settings

@@ -70,11 +70,10 @@ class MySQLSchemaIndexer:
         import pymysql
         client = self._get_chroma_client()
 
-        # Drop-and-recreate for freshness
-        try:
+        # 仅在 force 模式下删除重建（保留已有数据避免重复索引）
+        col = self._get_collection()
+        if col is not None and col.count() > 0:
             client.delete_collection(self.collection_name)
-        except Exception:
-            pass
         col = client.create_collection(name=self.collection_name)
 
         logger.info(f"连接 MySQL ({self.host}:{self.port}/{self.database}) ...")

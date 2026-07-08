@@ -34,10 +34,6 @@ import importlib
 import traceback
 import site
 
-# Ensure project root is on sys.path so `tests` package can be imported
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(PROJECT_ROOT))
-
 # ── MySQL 自动启动 ────────────────────────────────────────
 # 已移除 MySQL 自动启动逻辑，请确保 MySQL 服务已启动
 

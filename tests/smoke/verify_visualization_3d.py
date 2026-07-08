@@ -24,9 +24,7 @@
   - plotly 未安装
   - 输出目录 data/visualizations/ 不可写
 """
-import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from src.services.visualization_3d import Visualization3DService, get_visualization_service
 

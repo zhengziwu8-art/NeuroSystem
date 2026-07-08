@@ -72,12 +72,16 @@ class RuleStore:
             return []
 
         # 使用 metadata 过滤 + 语义检索
-        results = col.query(
-            query_texts=[f"tool: {tool_name} rule"],
-            n_results=k,
-            where={"tool": tool_name},
-        )
-        return results.get("documents", [[]])[0] if results.get("documents") else []
+        try:
+            results = col.query(
+                query_texts=[f"tool: {tool_name} rule"],
+                n_results=k,
+                where={"tool": tool_name},
+            )
+            return results.get("documents", [[]])[0] if results.get("documents") else []
+        except Exception as e:
+            logger.warning(f"规则检索失败（返回空）: {e}")
+            return []
 
     @property
     def count(self) -> int:

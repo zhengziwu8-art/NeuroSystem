@@ -20,9 +20,7 @@
   - 语法错误或循环导入
   - 环境变量未配置导致模块内报错
 """
-import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from importlib import import_module
 from typing import List

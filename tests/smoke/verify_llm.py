@@ -20,9 +20,7 @@
   - openai 未安装
   - 环境变量读取失败
 """
-import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from src.llm.client import LLMClient, get_llm_client
 

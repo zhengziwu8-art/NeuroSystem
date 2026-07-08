@@ -16,10 +16,6 @@ from pathlib import Path
 if sys.stdout.encoding and "gbk" in sys.stdout.encoding.lower():
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
-# 项目根目录 = tools/../ = NeuroSystem/
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(PROJECT_ROOT))  # 使 from src.xxx 可用
-
 # ── 测试查询集 ──────────────────────────────────────
 KNOWN_QUERIES = [
     # (query, expected_sql_check, description)

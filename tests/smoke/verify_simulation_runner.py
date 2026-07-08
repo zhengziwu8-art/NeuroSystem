@@ -20,9 +20,7 @@
   - 输出目录不可写
   - exec 执行环境异常
 """
-import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from src.services.simulation_runner import SimulationRunner, get_simulation_runner
 

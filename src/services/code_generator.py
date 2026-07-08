@@ -59,7 +59,7 @@ neurons = NeuronGroup(
     eqs,
     threshold='v > v_threshold',
     reset='v = v_reset',
-    method='euler'
+    method='exponential_euler'
 )
 
 # 初始化神经元参数
@@ -264,7 +264,7 @@ dv/dt = (-70*mV - v + I) / (10*ms) : volt
 I : volt
 """
 
-neurons = NeuronGroup(N, eqs, threshold='v > -50*mV', reset='v = -65*mV', method='euler')
+neurons = NeuronGroup(N, eqs, threshold='v > -50*mV', reset='v = -65*mV', method='exponential_euler')
 neurons.v = -70 * mV
 neurons.I = 0 * mV
 

@@ -26,6 +26,7 @@ class SQLExecutor:
                 password=settings.DB_PASSWORD,
                 database=settings.DB_NAME,
                 charset="utf8mb4",
+                connect_timeout=5,
                 cursorclass=pymysql.cursors.DictCursor,
             )
         return self._conn
@@ -37,20 +38,40 @@ class SQLExecutor:
         if not sql_stripped.startswith("SELECT"):
             return {"success": False, "error": "只允许执行 SELECT 语句", "rows": [], "columns": []}
 
+        # 安全防护 1：禁止多语句注入
+        if ";" in sql_stripped.rstrip(";"):
+            return {"success": False, "error": "不支持多语句执行", "rows": [], "columns": []}
+
+        # 安全防护 2：禁止写操作关键字（排除字符串常量中的内容，防 LLM 幻觉生成危险 SQL）
+        import re
+        # 移除单引号内的字符串常量后再检查
+        sql_no_strings = re.sub(r"'[^']*'", "''", sql)
+        dangerous_pattern = re.compile(
+            r'\b(INSERT|UPDATE|DELETE\s+FROM|DROP\s+(TABLE|DATABASE)|ALTER\s+(TABLE|DATABASE)|CREATE\s+(TABLE|DATABASE)|TRUNCATE|REPLACE|LOAD|GRANT|REVOKE)\b',
+            re.IGNORECASE
+        )
+        if dangerous_pattern.search(sql_no_strings):
+            return {"success": False, "error": "疑似危险 SQL：包含非查询关键字", "rows": [], "columns": []}
+
         try:
             conn = self._connect()
             with conn.cursor() as cursor:
                 cursor.execute(sql)
                 rows = cursor.fetchmany(max_rows)
                 columns = [desc[0] for desc in cursor.description] if cursor.description else []
-                total = cursor.rowcount if cursor.rowcount != -1 else len(rows)
+                returned = len(rows)
+                total = cursor.rowcount
+                # 注意：MySQL 的 SELECT 语句 cursor.rowcount 总是 -1
+                # 因此 total = returned 不代表真实总数，仅当 returned < max_rows 才确认是全部
+                if total == -1 or total < returned:
+                    total = returned  # 保守：至少返回了这么多
 
             return {
                 "success": True,
                 "columns": columns,
                 "rows": [list(row.values()) for row in rows],
                 "total": total,
-                "returned": len(rows),
+                "returned": returned,
             }
         except pymysql.MySQLError as e:
             logger.error(f"SQL 执行失败: {e}")

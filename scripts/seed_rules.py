@@ -6,11 +6,7 @@
     python scripts/seed_rules.py
 """
 import re
-import sys
 from pathlib import Path
-
-# 确保 src 在导入路径
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from src.retrieval.rule_store import get_rule_store
 from src.utils.logger import logger

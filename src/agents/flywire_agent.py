@@ -92,15 +92,23 @@ class FlyWireAgent(BaseAgent):
             if "仿真" in task_lower or "模拟" in task_lower or "代码" in task_lower:
                 neuron_id = self._extract_id(task)
                 if neuron_id:
-                    partners = self.flywire_service.get_downstream_partners(neuron_id)
-                    # 将 dataclass 转为 dict（parameter_mapper 需要 dict 格式）
+                    # 同时查询上下游，构建完整的电路数据
+                    upstream = self.flywire_service.get_upstream_partners(neuron_id)
+                    downstream = self.flywire_service.get_downstream_partners(neuron_id)
+                    
+                    upstream_dicts = [
+                        {"partner_id": p.partner_id, "synapse_count": p.synapse_count, "nt_type": p.nt_type}
+                        for p in upstream
+                    ]
                     downstream_dicts = [
                         {"partner_id": p.partner_id, "synapse_count": p.synapse_count, "nt_type": p.nt_type}
-                        for p in partners
+                        for p in downstream
                     ]
+                    
                     circuit_data = {
                         "center_neuron": neuron_id,
-                        "neuron_count": len(partners) + 1,
+                        "neuron_count": len(upstream) + len(downstream) + 1,
+                        "upstream": upstream_dicts,
                         "downstream": downstream_dicts,
                     }
                     code = self.code_generator.generate_from_circuit_data(circuit_data)

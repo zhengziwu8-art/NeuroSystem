@@ -41,11 +41,14 @@ class ContextBuilder:
     def __init__(
         self,
         project_root: Path,
-        chroma_persist_dir: str = "./chroma_memory",
+        chroma_persist_dir: Optional[str] = None,
         db_schema_indexer: Optional[MySQLSchemaIndexer] = None,
         max_code_chunk_chars: int = 800,
     ):
         self.project_root = Path(project_root)
+        if chroma_persist_dir is None:
+            from ..utils.config import settings
+            chroma_persist_dir = settings.CHROMA_PERSIST_DIR
         self.chroma_persist_dir = chroma_persist_dir
         self.db_schema_indexer = db_schema_indexer
         self.max_code_chunk_chars = max_code_chunk_chars

@@ -24,9 +24,7 @@
   - 数据库连接失败
   - LLM 返回非 SQL 内容导致提取失败
 """
-import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from src.agents.neuroscience_agent import get_neuroscience_agent, NeuroscienceAgent
 

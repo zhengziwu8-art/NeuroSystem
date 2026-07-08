@@ -11,12 +11,8 @@
 
 输出位置: data/visualizations/ 目录下，双击 .html 文件在浏览器查看
 """
-import sys
 import webbrowser
 from pathlib import Path
-
-# 确保能找到项目模块
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.services.visualization_3d import Visualization3DService
 

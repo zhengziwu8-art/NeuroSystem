@@ -1,2 +1,1 @@
-invalid type: string "function render_analysis_tab: \ndef render_analysis_tab():\n    st.markdown('<div class=\"chat-topbar\"><div class=\"chat-topbar-start\"><h2>项目分析</h2><p>架构报告 · 代码索引 · 系统状态</p></div></div>', unsafe_allow_html=True)\n    col_left, col_right = st.columns([1, 1])\n    with col_left:\n        st.markdown('<div class=\"info-panel\"lass=\"one
-��码�
+invalid type: string "function render_chat_tab: \ndef render_chat_tab():\n    conv = get_current_conversation()\n    health = api_get_health()\n    status_html = '<span class=\"status-badge online\">● 在线</span>' if health.get(\"status\") == \"healthy\" else '<span class=\"status-badge offline\">● 离线</span>'\n    st.markdown(\n        f'<div class=\"chat-topbar\"><div class=\"d i64�����
