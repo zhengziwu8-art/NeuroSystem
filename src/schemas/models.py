@@ -23,6 +23,8 @@ class QueryRequest(BaseModel):
     query: str = Field(..., description="用户查询")
     session_id: Optional[str] = Field(None, description="会话ID")
     context: Optional[Dict[str, Any]] = Field(None, description="附加上下文")
+    source: Optional[str] = Field(None, description="强制数据源: mysql / cave / auto")
+    mysql_table: Optional[str] = Field(None, description="MySQL 表选择: new / old")
 
 
 class QueryResponse(BaseModel):

@@ -56,6 +56,15 @@ class FlyWireAgent(BaseAgent):
         task_lower = task.lower()
 
         try:
+            # --- CAVE 通用查询（脑区通路等）---
+            cave_keywords = ["通路", "脑区", "cave", "[使用cave", "分类", "递质",
+                             "sensory", "motor", "interneuron", "细胞类型",
+                             "super_class", "cell_type"]
+            if any(kw in task_lower for kw in cave_keywords):
+                result = self._handle_cave_query(task)
+                if result:
+                    return result
+
             # --- Neuroglancer link ---
             if "neuroglancer" in task_lower or "链接" in task_lower:
                 neuron_id = self._extract_id(task)
@@ -152,3 +161,124 @@ class FlyWireAgent(BaseAgent):
         if matches:
             return int(matches[0])
         return None
+
+    def _handle_cave_query(self, task: str) -> Optional[Dict[str, Any]]:
+        """处理 CAVE API 通用查询。
+
+        支持的类型：
+          - 跨脑区通路: "AL到MB的通路"
+          - 脑区分布: "AL脑区的突触"
+          - 递质分布: "AL脑区的GABA占比" / "AL递质分布"
+          - 神经元分类: "有多少sensory神经元" / "神经元分类统计"
+        """
+        import re
+
+        task_lower = task.lower()
+        neuropil_map = {"AL": ["AL", "AL_L", "AL_R"],
+                        "MB": ["MB", "MB_CA", "MB_ML", "MB_PED", "MB_VL"],
+                        "LO": ["LO", "LO_L", "LO_R"],
+                        "ME": ["ME", "ME_L", "ME_R"]}
+
+        # ── 神经元分类查询 ──
+        if any(kw in task_lower for kw in ["分类", "sensory", "motor", "interneuron", "cell_type", "super_class"]):
+            sys_name = None
+            for sys in ["super_class", "cell_type", "flow"]:
+                if sys in task_lower:
+                    sys_name = sys
+                    break
+            stats = self.flywire_service.query_annotation_stats(sys_name)
+            if stats["success"]:
+                parts = [f"🧠 神经元分类统计 (CAVE API)"]
+                parts.append("━" * 30)
+                if "by_system" in stats:
+                    for sys, info in stats["by_system"].items():
+                        parts.append(f"  [{sys}] {info['count']} 条标注")
+                        for cat, cnt in info["top_categories"].items():
+                            parts.append(f"    {cat}: {cnt}")
+                elif "categories" in stats:
+                    parts.append(f"  [{stats['system']}]")
+                    for cat, cnt in stats["categories"].items():
+                        parts.append(f"    {cat}: {cnt}")
+                return {"success": True, "response": "\n".join(parts), "data": stats}
+            return {"success": False, "response": f"CAVE 查询失败: {stats.get('error')}"}
+
+        # ── 递质分布查询 ──
+        if any(kw in task_lower for kw in ["递质", "gaba", "ach", "glut", "神经递质", "nt"]):
+            region = None
+            nt = None
+            for r in neuropil_map:
+                if r.lower() in task_lower:
+                    region = r
+                    break
+            for nt_name in ["gaba", "ach", "glut", "oct", "ser", "dop"]:
+                if nt_name in task_lower:
+                    nt = nt_name
+                    break
+            # 去 MySQL 查连接递质（通过 nl2sql 更合适），这里只做 CAVE 脑区递质
+            if region:
+                dist = self.flywire_service.query_neuropil_nt_distribution(region, nt)
+                if dist["success"]:
+                    parts = [f"🧠 {region}脑区递质分布 (CAVE API)"]
+                    parts.append("━" * 30)
+                    parts.append(f"  突触数: {dist['synapse_count']:,}")
+                    if "nt_distribution" in dist:
+                        for nt_name, info in dist["nt_distribution"].items():
+                            parts.append(f"    {nt_name}: {info['pct']}% ({info['count']:,})")
+                    elif "nt_percentage" in dist:
+                        parts.append(f"    {dist['nt_type']}: {dist['nt_percentage']}% ({dist['synapses_with_nt']:,})")
+                    return {"success": True, "response": "\n".join(parts), "data": dist}
+            return None  # 回退
+
+        # ── 脑区通路/分布查询（已有逻辑）──
+
+        found_regions = []
+        for region in neuropil_map:
+            if region in task.upper():
+                found_regions.append(region)
+
+        if len(found_regions) >= 2:
+            # 跨脑区通路
+            source, target = found_regions[0], found_regions[1]
+            logger.info(f"  CAVE 通路查询: {source} -> {target}")
+            pathway = self.flywire_service.query_neuropil_pathway(source, target)
+            if pathway["success"]:
+                msg = (
+                    f"🧠 CAVE 通路查询: {source} → {target}\n"
+                    f"━━━━━━━━━━━━━━━━━━━━\n"
+                    f"  源脑区突触: {pathway['source_synapses']:,}\n"
+                    f"  目标脑区突触: {pathway['target_synapses']:,}\n"
+                    f"  共享神经元: {pathway['shared_neurons']}\n"
+                    f"  估计通路数: {pathway['pathway_count']:,}\n"
+                    f"  数据源: FlyWire CAVE API (fly_synapses_neuropil_v6)"
+                )
+                if pathway.get('shared_neurons', 0) == 0:
+                    msg += (
+                        f"\n\n⚠️ CAVE 公共数据栈数据有限。"
+                        f"如需完整数据，请切换到 **MySQL** 模式 + **新表(2200万)** 重试，"
+                        f"本地表包含全部神经纤维网数据。"
+                    )
+                return {"success": True, "response": msg, "data": pathway}
+            return {"success": False, "response": f"CAVE 查询失败: {pathway.get('error')}"}
+
+        elif len(found_regions) == 1:
+            # 单脑区分布
+            region = found_regions[0]
+            logger.info(f"  CAVE 分布查询: {region}")
+            dist = self.flywire_service.query_neuropil_pathway(region)
+            if dist["success"]:
+                parts = [f"🧠 {region}脑区突触分布 (CAVE API)"]
+                parts.append("━━━━━━━━━━━━━━━━━━━━")
+                parts.append(f"  总突触数: {dist['synapse_count']:,}")
+                parts.append(f"  神经元数: {dist.get('neuron_count', 'N/A')}")
+                if "distribution" in dist:
+                    parts.append(f"  前 10 目标脑区:")
+                    for target, count in list(dist["distribution"].items())[:10]:
+                        parts.append(f"    → {target}: {count:,}")
+                return {
+                    "success": True,
+                    "response": "\n".join(parts),
+                    "data": dist,
+                }
+            return {"success": False, "response": f"CAVE 查询失败: {dist.get('error')}"}
+
+        return None  # 无匹配脑区，回退到其他处理

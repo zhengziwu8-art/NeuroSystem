@@ -8,7 +8,7 @@
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
-from typing import List, Optional
+from typing import List, Optional, Dict, Any
 from pydantic import BaseModel
 import uuid
 import os
@@ -76,7 +76,9 @@ async def process_query(request: QueryRequest):
         result = _get_coordinator().process_query(
             query=query,
             session_id=session_id,
-            context=request.context
+            context=request.context,
+            source=request.source,
+            mysql_table=request.mysql_table,
         )
         sessions[session_id] = result
 
@@ -271,6 +273,46 @@ async def chat_endpoint(request: _ChatRequest):
     except Exception as e:
         logger.error(f"聊天处理失败: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+# ---------- 设置管理端点 ----------
+_SETTINGS_WHITELIST = {
+    "API_QUERY_TIMEOUT": int,
+    "COORDINATOR_MAX_RETRIES": int,
+    "CAVE_QUERY_LIMIT": int,
+    "SQL_MAX_ROWS": int,
+    "DB_SCHEMA_CACHE_TTL": int,
+    "TEMPERATURE": float,
+}
+
+@app.get("/settings")
+async def get_settings():
+    """返回 UI 可配置的设置项"""
+    return {
+        "settings": {
+            k: getattr(settings, k)
+            for k in _SETTINGS_WHITELIST
+        }
+    }
+
+class _SettingsUpdate(BaseModel):
+    updates: Dict[str, Any]
+
+@app.post("/settings")
+async def update_settings(request: _SettingsUpdate):
+    """更新可配置的设置项（写入 .env 并重载配置）"""
+    updated = []
+    for key, value in request.updates.items():
+        if key in _SETTINGS_WHITELIST:
+            try:
+                expected_type = _SETTINGS_WHITELIST[key]
+                typed_value = expected_type(value)
+                setattr(settings, key, typed_value)
+                updated.append(key)
+            except (ValueError, TypeError) as e:
+                raise HTTPException(status_code=400, detail=f"设置 {key} 值无效: {e}")
+        else:
+            raise HTTPException(status_code=400, detail=f"不允许修改设置 {key}")
+    return {"status": "success", "updated": updated}
 
 # ---------- 启动入口 ----------
 if __name__ == "__main__":

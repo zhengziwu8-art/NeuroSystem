@@ -25,6 +25,7 @@ _AGENT_MAP = {
     "nl2sql": NeuroscienceAgent,
     "flywire_query": FlyWireAgent,
     "run_simulation": FlyWireAgent,
+    "cave_query": FlyWireAgent,
     "analyze_architecture": AnalysisAgent,
     "chat": ChatAgent,
 }
@@ -34,6 +35,7 @@ _TOOL_TO_AGENT = {
     "nl2sql": "nl2sql",
     "flywire_query": "flywire",
     "run_simulation": "flywire",
+    "cave_query": "flywire",
     "analyze_architecture": "analysis",
     "chat": "chat",
 }
@@ -46,7 +48,7 @@ class Coordinator:
     最多重试 `MAX_RETRIES` 次，直到结果达标或耗尽次数。
     """
 
-    MAX_RETRIES = 3  # 最大自省重试次数（包含首次尝试）
+    MAX_RETRIES = settings.COORDINATOR_MAX_RETRIES  # 最大自省重试次数（包含首次尝试），可在 .env 或 UI 设置中调整
 
     def __init__(self, project_root: Optional[Path] = None):
         """初始化 Coordinator。
@@ -192,7 +194,9 @@ class Coordinator:
         self,
         query: str,
         session_id: Optional[str] = None,
-        context: Optional[Dict[str, Any]] = None
+        context: Optional[Dict[str, Any]] = None,
+        source: Optional[str] = None,
+        mysql_table: Optional[str] = None,
     ) -> Dict[str, Any]:
         """处理用户查询：记忆加载 → LLM 意图识别 → Agent 分配 → 自省执行 → 记忆保存。
 
@@ -212,6 +216,8 @@ class Coordinator:
         try:
             # ── 初始化 context ──────────────────────────────────
             context = context or {}
+            if mysql_table:
+                context["mysql_table"] = mysql_table  # "new" / "old"
             try:
                 history = self.memory_store.query(query, k=3)
                 if history:
@@ -223,12 +229,21 @@ class Coordinator:
             except Exception as e:
                 logger.warning(f"记忆加载失败（不影响主流程）: {e}")
 
-            # ── LLM 选择工具 ────────────────────────────────────
-            llm = get_llm_client()
-            intent = llm.detect_intent(query, self._tools)
-            tool_name = intent.get("name", "chat")
-            args = intent.get("arguments", {})
-            logger.info(f"  LLM 选择工具 → {tool_name}")
+            # ── 意图路由 ────────────────────────────────────
+            if source == "cave":
+                tool_name = "cave_query"
+                args = {"query": query}
+                logger.info("  ⚡ 强制路由 → cave_query (source=cave)")
+            elif source == "mysql":
+                tool_name = "nl2sql"
+                args = {"query": query}
+                logger.info("  ⚡ 强制路由 → nl2sql (source=mysql)")
+            else:
+                llm = get_llm_client()
+                intent = llm.detect_intent(query, self._tools)
+                tool_name = intent.get("name", "chat")
+                args = intent.get("arguments", {})
+                logger.info(f"  LLM 选择工具 → {tool_name}")
 
             agent_key = _TOOL_TO_AGENT.get(tool_name, "chat")
             agent = self._get_agent(agent_key)

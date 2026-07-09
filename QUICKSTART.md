@@ -1,5 +1,7 @@
 # 🚀 NeuroSystem 快速开始
 
+> 📅 最后更新: 2026-07-09
+
 5 分钟内从零启动，完成第一条神经科学查询。
 
 ---
@@ -7,15 +9,15 @@
 ## 1️⃣ 环境准备
 
 ```bash
-# 创建 Conda 环境（如尚未创建）
-conda create -n Neurosystem python=3.11 -y
-conda activate Neurosystem
-
-# 进入项目目录
-cd F:\NeuroSystem\NeuroSystem
+# 创建虚拟环境（推荐 Python 3.11）
+python -m venv .venv
+.venv\Scripts\activate
 
 # 安装依赖
 pip install -r requirements.txt
+
+# 安装项目为可编辑包（零 sys.path 配置）
+pip install -e .
 ```
 
 ## 2️⃣ 配置密钥
@@ -35,7 +37,6 @@ DB_PASSWORD=你的MySQL密码         # MySQL flywire 数据库密码
 ## 3️⃣ 一键启动
 
 ```bash
-conda activate Neurosystem
 python main.py
 ```
 
@@ -50,14 +51,16 @@ python main.py
 
 在聊天框输入以下问题，验证各链路：
 
-| 测试内容 | 输入 | 预期 |
-|---------|------|------|
-| **NL2SQL** | `connection 表有多少条记录？` | 返回 `1,048,575` |
-| **NL2SQL** | `找出发射 GABA 的突触` | 返回含 GABA 的连接表 |
-| **NL2SQL** | `哪些神经元属于 AL 脑区？` | 使用 LIKE 查询，返回列表 |
-| **架构分析** | `分析项目的依赖关系` | 输出模块 + 类 + 函数清单 |
-| **通用问答** | `这个项目是做什么的？` | RAG 增强回答 |
-| **FlyWire** | `查询神经元 720575940621039145 的下游连接` | 返回下游伙伴（需 CAVEclient） |
+| 测试内容 | 输入 | 预期 | 数据源 |
+|---------|------|------|--------|
+| **NL2SQL** | `connection 表有多少条记录？` | 返回 `1,048,575` | MySQL |
+| **NL2SQL** | `找出发射 GABA 的突触` | 返回含 GABA 的连接表 | MySQL |
+| **脑区通路** | `AL脑区到MB脑区的通路数` | 返回 `30,263` | MySQL(新表) |
+| **CAVE递质** | `AL脑区的神经递质分布` | ACH 46.9% / GABA 16% | CAVE |
+| **CAVE分类** | `神经元分类统计` | 6,934 神经元, 5 类 | CAVE |
+| **架构分析** | `分析项目的依赖关系` | 输出模块+类+函数清单 | - |
+| **通用问答** | `这个项目是做什么的？` | RAG 增强回答 | - |
+| **FlyWire** | `查询神经元 720575940630479697 的下游连接` | 返回 118 个伙伴 | CAVE |
 
 ## 5️⃣ 子命令模式
 
@@ -66,12 +69,20 @@ python main.py api       # 仅后端
 python main.py ui        # 仅前端（需先启动 api）
 python main.py analyze   # 架构分析并退出
 python main.py index     # 重建代码索引
+python main.py db        # 检查 MySQL 连接
 ```
 
 ## 6️⃣ 运行测试
 
 ```bash
-pytest tests/ -v
+# 单元测试
+pytest tests/unit/ -v
+
+# 全链路测试
+python scripts/test_full_chain.py
+
+# CAVE 链路测试
+python scripts/test_cave_full.py
 ```
 
 ## ❓ 常见问题
@@ -82,8 +93,11 @@ A: 确保 MySQL 服务已启动，`DB_PASSWORD` 配置正确。
 **Q: 提示 "DeepSeek API 密钥未配置"？**
 A: 在 `.env` 中设置 `DEEPSEEK_API_KEY=sk-...`。
 
+**Q: 脑区通路查询返回 0 条？**
+A: 旧表 `connection` 只有 105 万行，绝大多数神经元不在 `names` 表中，导致 JOIN 返回 0。请切换到 **MySQL** 模式 + **新表(2200万)** 重试。新表 `connections_no_threshold` 的 139,003 个神经元 100% 关联到 `names` 表，AL→MB 通路应返回 **30,263 条**。如果问题仍未解决，请检查是否选了旧表。
+
 **Q: FlyWire 查询返回 403？**
-A: 当前账户只有公开数据栈权限，不影响 NL2SQL 和架构分析功能。
+A: 当前使用的是 `flywire_fafb_public` 公开数据栈。如果需要生产级数据需申请 `flywire_fafb_production` 权限。
 
 **Q: 规则文件修改后不生效？**
 A: 删除 `data/chroma/` 目录重启，Coordinator 会自动重新导入。
@@ -92,12 +106,6 @@ A: 删除 `data/chroma/` 目录重启，Coordinator 会自动重新导入。
 
 - `docs/architecture.md` — 完整架构文档与调用路径
 - `docs/task_rules.md` — 全部业务规则定义
-
-**终端 2 - 启动 Streamlit UI：**
-
-```bash
-python main.py ui
-```
 
 看到以下输出表示成功：
 

@@ -34,9 +34,11 @@ class NeuroscienceAgent(BaseAgent):
 
     @property
     def llm_client(self):
-        """获取 LLM 客户端单例（延迟初始化）"""
+        """获取 LLM 客户端（SQL 生成专用，temperature=0 确保确定性输出）"""
         if self._llm_client is None:
-            self._llm_client = get_llm_client()
+            from ..llm.client import LLMClient
+            from ..utils.config import settings
+            self._llm_client = LLMClient(temperature=0.0)
         return self._llm_client
 
     def execute(self, task: str, context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
@@ -182,27 +184,52 @@ class NeuroscienceAgent(BaseAgent):
         核心方法：将自然语言转换为 SQL 语句
         参数：
             user_input: 用户输入的自然语言字符串
-            context: 可选上下文，可包含 "history_messages" 历史对话
+            context: 可选上下文，可包含 "history_messages" 历史对话、"mysql_table" 表偏好
         返回：
             生成的 SQL 语句字符串；若无效则返回状态码常量 SQL_INVALID
         """
 
+        # 0. 注入 MySQL 表选择偏好
+        mysql_table = (context or {}).get("mysql_table", "new")
+        if mysql_table == "new":
+            tables = ['connections_no_threshold', 'neurons', 'names', 'classification']
+        else:
+            tables = ['connection', 'neurons', 'names', 'classification']
 
         # 1. 获取当前数据库的表结构描述文本
         try:
-            schema = get_db_schema()
+            schema = get_db_schema(tables=tables)
         except Exception as e:
             logger.error(f"获取数据库 schema 失败: {e}")
             return "0"  # 若获取失败，返回字符串 "0" 表示失败
 
         # 2. 构建发送给大模型的系统提示词
-        system_prompt = get_sql_system_prompt(user_input)
+        system_prompt = get_sql_system_prompt(user_input, mysql_table=mysql_table)
 
-        # 2a. 注入业务规则（动态规则注入）
+        # 2a. 注入 MySQL 表选择指令（放最后，位置更醒目）
+        table_override = {
+            "new": ("connections_no_threshold", "connection"),
+            "old": ("connection", "connections_no_threshold"),
+        }
+        correct, wrong = table_override[mysql_table]
+        system_prompt += (
+            f"\n\n【🚨 强制表名指令 - 必须遵守】\n"
+            f"当前数据库中连接表的名称为 **`{correct}`**。\n"
+            f"表 `{wrong}` **不存在于当前数据库中**，使用它会返回空结果。\n"
+            f"你**只能**使用 `{correct}` 表。任何对 `{wrong}` 的引用都是错误的。"
+        )
+
+        # 2b. 注入业务规则（动态规则注入，根据 mysql_table 替换表名）
         try:
             rules = get_rule_store().retrieve("nl2sql", k=8)
             if rules:
                 rules_text = "\n".join(f"- {r}" for r in rules)
+                if mysql_table == "new":
+                    rules_text = rules_text.replace("`connection`", "`connections_no_threshold`")
+                    rules_text = rules_text.replace("connection.", "connections_no_threshold.")
+                    rules_text = rules_text.replace("connection`", "connections_no_threshold`")
+                    rules_text = rules_text.replace(" connection ", " connections_no_threshold ")
+                    rules_text = rules_text.replace("connection 表", "connections_no_threshold 表")
                 system_prompt += f"\n\n【任务规则】\n{rules_text}"
         except Exception as e:
             logger.warning(f"规则检索失败（不影响主流程）: {e}")
@@ -255,6 +282,17 @@ class NeuroscienceAgent(BaseAgent):
         sql = self._extract_sql(raw_output)
         if not sql:
             return SQL_INVALID  # 提取失败，返回无效状态码
+
+        # 5a. 强制表名修正：根据 mysql_table 替换表名，防 LLM 生成错误表名
+        correct_table = "connections_no_threshold" if mysql_table == "new" else "connection"
+        wrong_table = "connection" if mysql_table == "new" else "connections_no_threshold"
+        # 替换 FROM / JOIN 后面的表名（保留大小写不敏感，替换整个词）
+        sql = re.sub(
+            r'\b' + re.escape(wrong_table) + r'\b',
+            correct_table,
+            sql,
+            flags=re.IGNORECASE
+        )
 
         # 6. 二次验证：确保提取到的字符串以 SELECT 开头（大小写不敏感）
         if not re.match(r'^\s*SELECT\b', sql, re.IGNORECASE):

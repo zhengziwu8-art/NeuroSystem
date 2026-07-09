@@ -1,15 +1,24 @@
 """
 [🔴 核心] NeuroSystem Streamlit 前端 — 专业版 UI
 重要性: ⭐⭐⭐ (用户交互入口)
-功能: 聊天 + 架构分析面板 + 系统设置
+功能: 登录 + 聊天 + 架构分析 + 设置 + 持久化
 """
 import os
+import sys
 import json
 from datetime import datetime
+from pathlib import Path
 
 import requests
 import streamlit as st
 import streamlit.components.v1 as components
+
+# ── 项目根路径 ──
+_PROJ_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(_PROJ_ROOT))
+
+from src.utils.auth import login as auth_login, register as auth_register, validate_token, logout as auth_logout
+from src.utils.persistence import load_conversations, save_conversations
 
 # ── 页面配置 ──────────────────────────────────────────────
 st.set_page_config(
@@ -30,8 +39,10 @@ API_URL = "http://127.0.0.1:8000"
 EXAMPLES = [
     "connection 表有多少条记录？",
     "找出发射 GABA 的突触连接",
+    "AL脑区有多少突触",
+    "AL脑区的神经递质分布",
+    "AL到MB脑区的神经通路有多少条",
     "分析项目的依赖关系",
-    "什么是突触可塑性？",
 ]
 
 CSS = """
@@ -109,6 +120,57 @@ CSS = """
 """
 
 # ═══════════════════════════════════════════════════════════
+#  登录页面
+# ═══════════════════════════════════════════════════════════
+
+def render_login_page():
+    """登录/注册页面（使用 st.empty 容器确保 rerun 时完全销毁）"""
+    login_container = st.empty()
+    with login_container.container():
+        st.markdown('<div style="max-width:400px;margin:80px auto;">', unsafe_allow_html=True)
+        st.markdown('<div style="text-align:center;font-size:48px;margin-bottom:10px;">🧬</div>', unsafe_allow_html=True)
+        st.markdown("<h1 style='text-align:center;font-size:24px;'>NeuroSystem</h1>", unsafe_allow_html=True)
+        st.markdown("<p style='text-align:center;color:#8b8fa3;margin-bottom:30px;'>神经科学 AI Agent 系统</p>", unsafe_allow_html=True)
+
+        tab_log, tab_reg = st.tabs(["登录", "注册"])
+        with tab_log:
+            with st.form("login_form"):
+                u = st.text_input("用户名", placeholder="输入用户名")
+                p = st.text_input("密码", type="password", placeholder="输入密码")
+                if st.form_submit_button("登录", use_container_width=True, type="primary"):
+                    if u and p:
+                        result = auth_login(u, p)
+                        if result["success"]:
+                            st.session_state.user = u
+                            st.session_state.session_token = result.get("token", "")
+                            # 把 token 写入 URL 参数，刷新后自动恢复
+                            st.query_params["token"] = result.get("token", "")
+                            st.rerun()
+                        else:
+                            st.error(result.get("error", "登录失败"))
+                    else:
+                        st.warning("请输入用户名和密码")
+
+        with tab_reg:
+            with st.form("reg_form"):
+                u2 = st.text_input("用户名", placeholder="新用户名")
+                p2 = st.text_input("密码", type="password", placeholder="设置密码")
+                p2c = st.text_input("确认密码", type="password", placeholder="再次输入密码")
+                if st.form_submit_button("注册", use_container_width=True):
+                    if u2 and p2:
+                        if p2 != p2c:
+                            st.error("两次密码不一致")
+                        else:
+                            result = auth_register(u2, p2)
+                            if result["success"]:
+                                st.success("注册成功，请登录")
+                            else:
+                                st.error(result.get("error", "注册失败"))
+                    else:
+                        st.warning("请填写完整信息")
+        st.markdown("</div>", unsafe_allow_html=True)
+
+# ═══════════════════════════════════════════════════════════
 #  状态管理
 # ═══════════════════════════════════════════════════════════
 
@@ -117,12 +179,28 @@ def make_conversation(title: str = "新对话") -> dict:
     return {"id": cid, "title": title, "created_at": datetime.now().strftime("%m-%d %H:%M"), "messages": []}
 
 def init_state():
+    # ── 会话恢复：检查 URL 参数中的 token ──
+    if "user" not in st.session_state:
+        st.session_state.user = None
+    if "session_token" not in st.session_state:
+        st.session_state.session_token = None
     if "conversations" not in st.session_state:
         st.session_state.conversations = [make_conversation()]
     if "current_conversation_id" not in st.session_state:
         st.session_state.current_conversation_id = st.session_state.conversations[0]["id"]
     if "pending_query" not in st.session_state:
         st.session_state.pending_query = None
+    if "data_source" not in st.session_state:
+        st.session_state.data_source = "auto"  # auto / mysql / cave
+
+    # 尝试从 URL 参数恢复会话
+    params = st.query_params
+    token = params.get("token")
+    if token and st.session_state.user is None:
+        username = validate_token(token)
+        if username:
+            st.session_state.user = username
+            st.session_state.session_token = token
 
 def get_current_conversation() -> dict:
     cid = st.session_state.current_conversation_id
@@ -155,9 +233,35 @@ def api_get_health() -> dict:
     except Exception:
         return {"status": "unreachable"}
 
-def api_post_query(query: str, session_id: str) -> dict:
+def api_get_settings() -> dict:
+    """获取后端可配置设置"""
     try:
-        r = requests.post(f"{API_URL}/query", json={"query": query, "session_id": session_id}, timeout=180)
+        r = requests.get(f"{API_URL}/settings", timeout=5)
+        return r.json() if r.status_code == 200 else {"settings": {}}
+    except Exception:
+        return {"settings": {}}
+
+def api_update_settings(updates: dict) -> dict:
+    """更新后端设置"""
+    try:
+        r = requests.post(f"{API_URL}/settings", json={"updates": updates}, timeout=10)
+        return r.json() if r.status_code == 200 else {"status": "error"}
+    except Exception as e:
+        return {"status": "error", "detail": str(e)}
+
+def api_post_query(query: str, session_id: str, source: str = None, mysql_table: str = None) -> dict:
+    """发送查询请求。MySQL 新表查询不设超时，其余查询使用后端设置的超时值。"""
+    try:
+        payload = {"query": query, "session_id": session_id}
+        if source and source != "auto":
+            payload["source"] = source
+        if mysql_table:
+            payload["mysql_table"] = mysql_table
+        # 获取超时设置：MySQL 新表不设超时，其余使用 API_QUERY_TIMEOUT
+        cfg = api_get_settings().get("settings", {})
+        default_timeout = cfg.get("API_QUERY_TIMEOUT", 180)
+        actual_timeout = None if source == "mysql" and mysql_table == "new" else default_timeout
+        r = requests.post(f"{API_URL}/query", json=payload, timeout=actual_timeout)
         return r.json() if r.status_code == 200 else {"response": f"服务器错误 ({r.status_code})", "task_type": "error"}
     except requests.exceptions.ConnectionError:
         return {"response": "无法连接到后端，请运行 `python main.py api`", "task_type": "error"}
@@ -209,9 +313,17 @@ def render_sidebar():
 def process_query(query: str, conv: dict):
     conv["messages"].append({"role": "user", "content": query})
     update_title(conv)
-    with st.spinner(""):
-        result = api_post_query(query, conv["id"])
-    conv["messages"].append({"role": "assistant", "content": result.get("response", result.get("message", "")), "data": result.get("data", result)})
+    src = st.session_state.get("data_source", "auto")
+    tbl = st.session_state.get("mysql_table") if src == "mysql" else None
+    with st.spinner(f"查询中 ({src})..."):
+        result = api_post_query(query, conv["id"], source=src, mysql_table=tbl)
+    conv["messages"].append({
+        "role": "assistant",
+        "content": result.get("response", result.get("message", "")),
+        "data": result.get("data", result),
+        "source_label": src,
+        "mysql_table": tbl if src == "mysql" else None,
+    })
 
 def render_chat_tab():
     conv = get_current_conversation()
@@ -235,6 +347,14 @@ def render_chat_tab():
     for msg in conv["messages"]:
         avatar = "🧬" if msg["role"] == "assistant" else "👤"
         with st.chat_message(msg["role"], avatar=avatar):
+            # 数据源标签
+            if msg["role"] == "assistant" and msg.get("source_label"):
+                src = msg["source_label"]
+                label_map = {"auto": "自动", "mysql": "MySQL", "cave": "CAVE"}
+                tbl_label = ""
+                if msg.get("mysql_table"):
+                    tbl_label = " | 新表" if msg["mysql_table"] == "new" else " | 旧表"
+                st.caption(f"🔹 数据源: {label_map.get(src, src)}{tbl_label}")
             # 安全渲染：将 __INVALID__ / __UNSUPPORTED__ 转换为可读消息
             content = msg["content"]
             if content in ("__INVALID__", "__UNSUPPORTED__"):
@@ -243,6 +363,25 @@ def render_chat_tab():
                 content = content.replace("__", "")
             st.markdown(content)
             _render_data(msg.get("data"))
+    
+    # 数据源切换 — 放在输入框上方
+    c_ds1, c_ds2, c_ds3 = st.columns([2, 2, 6])
+    with c_ds1:
+        src = st.radio("数据源", ["自动", "MySQL", "CAVE"], index=0, key="src_radio",
+                        horizontal=True,
+                        help="自动: LLM智能选择 | MySQL: 本地数据库 | CAVE: FlyWire实时API")
+        st.session_state.data_source = {"自动": "auto", "MySQL": "mysql", "CAVE": "cave"}[src]
+    with c_ds2:
+        if src == "MySQL":
+            tbl = st.radio("", ["旧表(105万)", "新表(2200万)"], index=1, horizontal=True,
+                           help="旧表: connection(已过滤) | 新表: connections_no_threshold(全覆盖)")
+            st.session_state.mysql_table = {"旧表(105万)": "old", "新表(2200万)": "new"}[tbl]
+            st.caption(f"📊 使用 {tbl.replace('旧表','connection').replace('新表','connections_no_threshold')}")
+        elif src == "CAVE":
+            st.caption("🌐 FlyWire 脑区/递质/分类")
+        else:
+            st.caption("🤖 LLM 智能路由")
+    
     inp = st.chat_input("输入您的查询…")
     if inp:
         process_query(inp, conv)
@@ -301,16 +440,76 @@ def render_analysis_tab():
             st.info("点击左侧「生成架构报告」按钮查看项目分析")
 
 def render_settings_tab():
-    st.markdown('<div class="chat-topbar"><div class="chat-topbar-start"><h2>设置</h2><p>系统配置 · 关于</p></div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="chat-topbar"><div class="chat-topbar-start"><h2>设置</h2><p>系统配置 · 可调参数 · 账户 · 关于</p></div></div>', unsafe_allow_html=True)
+    
+    # ── 账户信息 ──
+    user = st.session_state.get("user", "未知")
+    st.markdown(f'<div class="info-panel"><h4>👤 账户</h4><div class="info-row"><span class="label">当前用户</span><span class="value">{user}</span></div>', unsafe_allow_html=True)
+    if st.button("🚪 退出登录", use_container_width=True):
+        # 清除会话 token
+        if st.session_state.get("session_token"):
+            auth_logout(st.session_state.session_token)
+        for k in ["user", "session_token", "conversations", "current_conversation_id", "conversations_loaded"]:
+            st.session_state.pop(k, None)
+        st.query_params.clear()
+        st.rerun()
+    st.markdown("</div>", unsafe_allow_html=True)
+    
+    # ── 可调参数 ──
+    cfg = api_get_settings().get("settings", {})
+    st.markdown('<div class="info-panel"><h4>⚙️ 可调参数</h4>', unsafe_allow_html=True)
+    
+    changed = {}
+    col1, col2 = st.columns(2)
+    with col1:
+        timeout_val = st.number_input("查询超时 (秒)", value=cfg.get("API_QUERY_TIMEOUT", 180), min_value=30, max_value=7200, step=30, help="非MySQL新表模式的查询超时")
+        if timeout_val != cfg.get("API_QUERY_TIMEOUT"):
+            changed["API_QUERY_TIMEOUT"] = timeout_val
+        retries_val = st.number_input("最大重试次数", value=cfg.get("COORDINATOR_MAX_RETRIES", 3), min_value=1, max_value=10, step=1, help="Agent 自省重试次数")
+        if retries_val != cfg.get("COORDINATOR_MAX_RETRIES"):
+            changed["COORDINATOR_MAX_RETRIES"] = retries_val
+        cave_limit = st.number_input("CAVE 查询行数", value=cfg.get("CAVE_QUERY_LIMIT", 200000), min_value=1000, max_value=1000000, step=10000, help="CAVE 神经纤维网查询行数上限")
+        if cave_limit != cfg.get("CAVE_QUERY_LIMIT"):
+            changed["CAVE_QUERY_LIMIT"] = cave_limit
+    with col2:
+        max_rows = st.number_input("SQL 最大返回行", value=cfg.get("SQL_MAX_ROWS", 100), min_value=10, max_value=1000, step=10, help="SQL 查询最多返回的行数")
+        if max_rows != cfg.get("SQL_MAX_ROWS"):
+            changed["SQL_MAX_ROWS"] = max_rows
+        cache_ttl = st.number_input("Schema 缓存 (秒)", value=cfg.get("DB_SCHEMA_CACHE_TTL", 300), min_value=30, max_value=7200, step=30, help="数据库结构描述缓存时间")
+        if cache_ttl != cfg.get("DB_SCHEMA_CACHE_TTL"):
+            changed["DB_SCHEMA_CACHE_TTL"] = cache_ttl
+        temp_val = st.number_input("LLM 温度", value=cfg.get("TEMPERATURE", 0.1), min_value=0.0, max_value=2.0, step=0.05, format="%.2f", help="LLM 采样温度 (NL2SQL 强制为 0)")
+        if temp_val != cfg.get("TEMPERATURE"):
+            changed["TEMPERATURE"] = temp_val
+    
+    if changed:
+        if st.button("💾 保存设置", type="primary", use_container_width=True):
+            result = api_update_settings(changed)
+            if result.get("status") == "success":
+                st.success(f"已更新: {', '.join(result.get('updated', []))}")
+                st.rerun()
+            else:
+                st.error(f"保存失败: {result.get('detail', '')}")
+    
+    st.markdown("</div>", unsafe_allow_html=True)
+    
+    # ── 环境信息 ──
     st.markdown('<div class="info-panel">', unsafe_allow_html=True)
-    st.markdown("#### 关于 NeuroSystem")
-    st.markdown("**版本**: v2.0")
-    st.markdown("**引擎**: DeepSeek LLM + CAVEclient + Brian2")
-    st.markdown("**功能**: 自然语言 SQL · FlyWire 连接组 · Brian2 仿真 · 架构分析")
-    st.markdown("---")
-    st.markdown("#### 环境信息")
+    st.markdown("#### ℹ️ 环境信息")
     st.markdown(f"**API 地址**: `{API_URL}`")
-    st.markdown("**数据栈**: `flywire_fafb_production`")
+    st.markdown("**数据栈**: `flywire_fafb_public`")
+    st.markdown("**MySQL**: `connection`(105万) + `connections_no_threshold`(2200万)")
+    st.markdown(f"**用户**: `{st.session_state.get('user', '未登录')}`")
+    st.markdown(f"**对话数**: `{len(st.session_state.get('conversations', []))}`")
+    # 从 Chroma 实时读取条数
+    try:
+        from src.retrieval.memory_store import MemoryStore
+        from src.utils.config import settings as s
+        mem = MemoryStore(chroma_persist_dir=s.CHROMA_PERSIST_DIR)
+        mem_count = mem.count
+        st.markdown(f"**Chroma**: `{s.CHROMA_PERSIST_DIR}` ({mem_count} 条记忆)")
+    except Exception:
+        st.markdown("**Chroma**: `data/chroma`")
     st.markdown("</div>", unsafe_allow_html=True)
 
 def _render_data(data: dict):
@@ -337,11 +536,29 @@ def _render_data(data: dict):
 def main():
     st.markdown(CSS, unsafe_allow_html=True)
     init_state()
+
+    # ── 登录检查 ──
+    if st.session_state.user is None:
+        render_login_page()
+        return
+
+    # ── 加载持久化对话 ──
+    if "conversations_loaded" not in st.session_state:
+        saved = load_conversations(st.session_state.user)
+        if saved:
+            st.session_state.conversations = saved
+            st.session_state.current_conversation_id = saved[0]["id"]
+        st.session_state["conversations_loaded"] = True
+
     render_sidebar()
     tab1, tab2, tab3 = st.tabs(["💬 对话", "📊 分析", "⚙️ 设置"])
     with tab1: render_chat_tab()
     with tab2: render_analysis_tab()
     with tab3: render_settings_tab()
+
+    # ── 持久化保存对话 ──
+    if st.session_state.get("user"):
+        save_conversations(st.session_state.user, st.session_state.conversations)
 
 if __name__ == "__main__":
     main()

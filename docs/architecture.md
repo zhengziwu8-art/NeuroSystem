@@ -232,8 +232,7 @@ flowchart TB
 |------|------|--------|
 | `DEEPSEEK_API_KEY` | DeepSeek API 密钥（必需） | "" |
 | `DB_PASSWORD` | MySQL 密码（建议配置） | "" |
-| `LLM_MODEL` | 模型名称 | deepseek-chat |
-| `TEMPERATURE` | 生成温度 | 0.1 |
+| `CAVE_DATASTACK` | CAVE 数据栈 | flywire_fafb_public |
 | `CHROMA_PERSIST_DIR` | Chroma 持久化目录 | data/chroma |
 
 ---

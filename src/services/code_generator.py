@@ -34,14 +34,45 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # 设置随机种子以保证可重复性
-np.random.seed(42)
+np.random.seed({{ random_seed | default(42) }})
 
 # ============ 仿真参数 ============
 duration = {{ duration_ms }} * ms
 dt_sim = {{ dt_ms }} * ms
 defaultclock.dt = dt_sim
 
+{% if model_type == 'izhikevich' %}
+defaultclock.units = 1
+{% endif %}
+
 # ============ 神经元模型 ============
+{% if model_type == 'adex' %}
+# AdEx (Adaptive Exponential) 模型
+eqs = """
+dv/dt = (v_rest - v + delta_T * exp((v - v_threshold) / delta_T) + I) / tau : volt
+dw/dt = (a * (v - v_rest) - w) / tau_w : volt
+I : volt
+tau : second
+v_rest : volt
+v_threshold : volt
+v_reset : volt
+delta_T : volt
+a : siemens
+tau_w : second
+w : volt
+"""
+{% elif model_type == 'izhikevich' %}
+# Izhikevich 模型
+eqs = """
+dv/dt = (0.04*v*v + 5*v + 140 - u + I) / ms : 1
+du/dt = a * (b*v - u) / ms : 1
+I : 1
+a : 1
+b : 1
+c : 1
+d : 1
+"""
+{% else %}
 # LIF (Leaky Integrate-and-Fire) 模型
 eqs = """
 dv/dt = (v_rest - v + I) / tau : volt
@@ -51,6 +82,7 @@ v_rest : volt
 v_threshold : volt
 v_reset : volt
 """
+{% endif %}
 
 # 创建神经元组
 N = {{ neuron_count }}

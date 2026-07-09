@@ -11,7 +11,7 @@ from typing import Dict, List, Optional
 from ..utils.logger import logger
 
 # ──  schema 缓存 ──
-_schema_cache: dict = {"text": "", "timestamp": 0}
+_schema_cache: dict = {"text": "", "cache_key": "", "timestamp": 0}
 _NEUROPIL_CACHE: dict = {"values": [], "timestamp": 0}
 _CACHE_TTL = 300  # 缓存有效期 5 分钟
 
@@ -39,17 +39,19 @@ def get_db_schema(
     Returns:
         格式化后的 schema 描述字符串
     """
-    # ── 检查缓存 ────────────────────────────────────
+    # ── 检查缓存（按 tables 参数区分） ──────────────
+    cache_key = "_".join(tables or [])
     now = time.time()
-    if _schema_cache["text"] and (now - _schema_cache["timestamp"] < _CACHE_TTL):
-        logger.debug("使用缓存的 schema 描述")
+    if _schema_cache.get("text") and _schema_cache.get("cache_key") == cache_key \
+       and (now - _schema_cache["timestamp"] < _CACHE_TTL):
+        logger.debug(f"使用缓存的 schema 描述 (key={cache_key})")
         return _schema_cache["text"]
 
     if not password:
         from ..utils.config import settings
         password = settings.DB_PASSWORD or ""
     if tables is None:
-        tables = ['connection', 'neurons', 'names', 'classification']
+        tables = ['connection', 'connections_no_threshold', 'neurons', 'names', 'classification']
 
     conn = None
     try:
@@ -73,6 +75,7 @@ def get_db_schema(
 
         result = '\n'.join(schema_parts)
         _schema_cache["text"] = result
+        _schema_cache["cache_key"] = cache_key
         _schema_cache["timestamp"] = time.time()
         return result
 

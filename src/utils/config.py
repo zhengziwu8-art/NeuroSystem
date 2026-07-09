@@ -74,8 +74,15 @@ class Settings(BaseSettings):
     # ── 输出目录 ─────────────────────────────────────────
     OUTPUT_DIR: str = "data/output"            # .env: OUTPUT_DIR
 
+    # ── UI / API 配置 ────────────────────────────────────
+    API_QUERY_TIMEOUT: int = 180               # .env: API_QUERY_TIMEOUT（默认查询超时秒数，MySQL新表时忽略）
+    COORDINATOR_MAX_RETRIES: int = 3           # .env: COORDINATOR_MAX_RETRIES（Agent 自省重试次数）
+    CAVE_QUERY_LIMIT: int = 200000             # .env: CAVE_QUERY_LIMIT（CAVE 神经纤维网查询行数上限）
+    SQL_MAX_ROWS: int = 100                    # .env: SQL_MAX_ROWS（SQL 查询最大返回行数）
+    DB_SCHEMA_CACHE_TTL: int = 300             # .env: DB_SCHEMA_CACHE_TTL（Schema 缓存秒数）
+
     # ── 系统提示词 ───────────────────────────────────────
-    SYSTEM_PROMPT: str = "你是一位神经科学和计算建模专家。请根据提供的上下文准确回答用户问题。"
+    SYSTEM_PROMPT: str = "你是一位果蝇神经科学 AI 专家，精通连接组学（connectomics）、计算神经科学和 FlyWire 数据平台。请根据提供的上下文准确回答用户问题。"
 
     # ── 调试模式 ─────────────────────────────────────────
     DEBUG: bool = False                        # .env: DEBUG

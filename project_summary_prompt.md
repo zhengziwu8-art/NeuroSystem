@@ -37,8 +37,6 @@ NeuroSystem/
 │   └── output/                 # 仿真代码输出
 │       ├── simulations/
 │       └── visualizations/
-├── chroma_memory/              # ChromaDB 会话记忆
-├── _archived/                  # 🗑 旧版实验性脚本归档
 │
 ├── src/
 │   ├── utils/
@@ -85,9 +83,7 @@ NeuroSystem/
 ├── ui/app.py                   # ⭐ Streamlit 前端 (DeepSeek 风格)
 ├── data/chroma/                # ChromaDB 持久化目录
 ├── data/output/                # 仿真代码输出目录
-├── output/simulations/         # 另一处仿真代码输出
 ├── logs/                       # 日志
-└── _archived/                  # 🗑 旧版实验性脚本归档
 ```
 
 ---

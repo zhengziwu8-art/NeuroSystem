@@ -1,0 +1,46 @@
+[
+  {
+    "id": "20260709115339230428",
+    "title": "AL脑区有多少突触",
+    "created_at": "07-09 11:53",
+    "messages": [
+      {
+        "role": "user",
+        "content": "AL脑区有多少突触"
+      },
+      {
+        "role": "assistant",
+        "content": "请求失败: HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=180)",
+        "data": {
+          "response": "请求失败: HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=180)",
+          "task_type": "error"
+        },
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "AL脑区有多少突触"
+      },
+      {
+        "role": "assistant",
+        "content": "```sql\nSELECT COUNT(*) AS syn_count\nFROM connections_no_threshold\nWHERE neuropil LIKE 'AL%';\n```\n\n| syn_count |\n| --------- |\n| 409207    |\n\n共 1 条记录，显示 1 条",
+        "data": {
+          "success": true,
+          "columns": [
+            "syn_count"
+          ],
+          "rows": [
+            [
+              409207
+            ]
+          ],
+          "total": 1,
+          "returned": 1
+        },
+        "source_label": "mysql",
+        "mysql_table": "new"
+      }
+    ]
+  }
+]

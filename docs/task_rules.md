@@ -1,5 +1,6 @@
 # NeuroSystem 任务规则
 
+> 版本: 2.0 | 最后更新: 2026-07-09
 > 本文件中的规则会在系统启动时自动导入 Chroma 向量数据库，
 > 各 Agent 在执行时通过 `RuleStore.retrieve(tool_name)` 动态检索并注入 system prompt。
 
@@ -13,14 +14,14 @@
   错误示例：`WHERE n.group = 'AL'`
 
 ### 递质筛选规则
-- 神经递质类型存储在 `neurons.nt_type` 字段，**不要**使用 `connection.nt_type`。
+- 神经递质类型存储在 `neurons.nt_type` 字段，**不要**使用连接表的 `nt_type` 列。
   正确示例：`JOIN neurons n ON c.pre_root_id = n.root_id WHERE n.nt_type = 'GABA'`
 - 可用递质值：`GABA`、`ACH`、`GLUT`、`SER`、`OCT`、`DOP`、`TAUR`、`TYR`、`HIS`、`ALLAT`、`BURS`、`CCAP`、`CRZL`、`DH`、`EH`、`ETH`、`FMRF`、`ILP`、`MIP`、`MS`、`NPF`、`OK`、`PK`、`PROC`、`PTTH`、`PYRO`、`RPSP`、`SIF`、`SP`、`TK`、`TRISSIN`。
 
 ### 连接查询规则
-- 默认的 `connection` 表 JOIN `neurons` 时，使用 `c.pre_root_id = n.root_id` 获取递质信息。
+- 默认的连接表 JOIN `neurons` 时，使用 `c.pre_root_id = n.root_id` 获取递质信息。
 - 如需获取神经元名称，JOIN `names` 表：`JOIN names n2 ON c.pre_root_id = n2.root_id`。
-- 查询突触数量时使用 `connection.syn_count` 字段。
+- 查询突触数量时使用连接表的 `syn_count` 字段。
 - 查询连接记录时限制最多返回 50 行，除非用户明确要求更多。
 
 ### 输出格式规则
@@ -29,7 +30,7 @@
 - SQL 关键字使用大写（SELECT、FROM、WHERE、JOIN 等）。
 
 ### 表结构参考
-- `connection` 表：`id`, `pre_root_id`, `post_root_id`, `neuropil`, `syn_count`, `nt_type`
+- 连接表：`id`, `pre_root_id`, `post_root_id`, `neuropil`, `syn_count`, `nt_type`
 - `neurons` 表：`root_id`, `nt_type`, `hemibrain_type`, `side`, `soma_xyz`, `soma_neuropil`
 - `names` 表：`root_id`, `name`, `group`, `type`, `cns_name`
 - `classification` 表：`root_id`, `superclass`, `class`, `subclass`, `superfamily`, `family`

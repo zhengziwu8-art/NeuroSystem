@@ -29,8 +29,24 @@ def setup_logger(name: str = None) -> logging.Logger:
         backupCount=5
     )
     
-    # 控制台处理器
-    console_handler = logging.StreamHandler()
+    # 控制台处理器（修复 Windows GBK 编码问题）
+    import sys
+    console_handler = logging.StreamHandler(sys.stderr)
+    if hasattr(sys.stderr, 'encoding') and sys.stderr.encoding and sys.stderr.encoding.upper() in ('GBK', 'GB2312', 'CP936'):
+        # 对 GBK 编码环境，将非 ASCII 字符替换为 '?'
+        class GbkStreamHandler(logging.StreamHandler):
+            def emit(self, record):
+                try:
+                    super().emit(record)
+                except UnicodeEncodeError:
+                    # 回退：用 '?' 替换不可编码字符
+                    msg = self.format(record)
+                    try:
+                        sys.stderr.write(msg.encode(sys.stderr.encoding, errors='replace').decode(sys.stderr.encoding) + '\n')
+                    except Exception:
+                        pass
+                    sys.stderr.flush()
+        console_handler = GbkStreamHandler(sys.stderr)
     
     # 日志格式
     formatter = logging.Formatter(

@@ -14,9 +14,10 @@ def get_tool_definitions() -> List[Dict]:
             "type": "function",
             "function": {
                 "name": "nl2sql",
-                "description": "将自然语言转换为 MySQL SQL 查询语句，并在 flywire 数据库上执行。"
-                               "适用于查询神经元连接、递质分布、脑区通路、统计数据等数据库操作。"
-                               "任何关于数据、表格、记录、数量的问询都优先使用此工具。",
+                "description": "将自然语言转换为 MySQL SQL 查询语句，在本地 flywire 数据库执行。\n"
+                               "适用：简单计数、筛选(DISTINCT/WHERE)、统计(COUNT/GROUP BY)等单表或简单 JOIN。\n"
+                               "也支持跨脑区通路查询（如'AL到MB的通路数'），使用 connections_no_threshold 表 JOIN names 实现。\n"
+                               "⚠️ 如果用户选择的是 CAVE 模式，跨脑区查询必须用 cave_query。",
                 "parameters": {
                     "type": "object",
                     "properties": {
@@ -86,6 +87,25 @@ def get_tool_definitions() -> List[Dict]:
                         }
                     },
                     "required": ["task"]
+                }
+            }
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "cave_query",
+                "description": "【脑区通路专用】通过 FlyWire CAVE API 实时查询跨脑区通路和脑区分布。\n"
+                               "'XX到XX脑区的通路/通路数/连接有多少'这类问题必须用此工具。\n"
+                               "也用于脑区分布查询、neuropil 统计（如'AL脑区有多少突触'）。",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "query": {
+                            "type": "string",
+                            "description": "用户的自然语言查询内容"
+                        }
+                    },
+                    "required": ["query"]
                 }
             }
         },
