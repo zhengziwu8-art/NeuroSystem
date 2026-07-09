@@ -112,6 +112,30 @@ def get_tool_definitions() -> List[Dict]:
         {
             "type": "function",
             "function": {
+                "name": "visualize_neuron",
+                "description": "生成指定神经元的 3D 形态可视化 HTML 页面。\n"
+                               "当用户要求'展示神经元结构'、'3D 可视化'、'查看神经元形态'等时使用此工具。\n"
+                               "注意：该工具使用 Plotly 生成 3D 模型，在 public 数据栈上为模拟形态。",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "neuron_id": {
+                            "type": "integer",
+                            "description": "神经元的 root ID，通常是 15 位以上的数字"
+                        },
+                        "color": {
+                            "type": "string",
+                            "description": "显示颜色，如 'blue', 'red', 'green' 等",
+                            "default": "blue"
+                        }
+                    },
+                    "required": ["neuron_id"]
+                }
+            }
+        },
+        {
+            "type": "function",
+            "function": {
                 "name": "chat",
                 "description": "通用聊天工具，用于回答神经科学知识问答、概念解释、一般性问题等。"
                                "当用户的问题不涉及数据库查询、FlyWire 连接组、仿真或架构分析时使用此工具。",

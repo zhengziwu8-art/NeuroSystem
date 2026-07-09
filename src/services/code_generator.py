@@ -33,6 +33,10 @@ from brian2 import *
 import numpy as np
 import matplotlib.pyplot as plt
 
+# ── matplotlib 中文显示配置 ──
+plt.rcParams['font.sans-serif'] = ['Microsoft YaHei', 'SimHei', 'DejaVu Sans']
+plt.rcParams['axes.unicode_minus'] = False
+
 # 设置随机种子以保证可重复性
 np.random.seed({{ random_seed | default(42) }})
 
@@ -158,24 +162,41 @@ print(f"开始仿真 ({duration/ms:.0f} ms)...")
 run(duration, report='text')
 print(f"仿真完成! 记录到 {spike_monitor.num_spikes} 个脉冲")
 
+{% set L = 'zh' if chart_language in ('zh', None) else 'en' %}
 # ============ 结果可视化 ============
 fig, axes = plt.subplots(3, 1, figsize=(12, 10))
 
 # 1. 脉冲栅格图
 ax1 = axes[0]
 ax1.plot(spike_monitor.t/ms, spike_monitor.i, '.k', markersize=2)
+{% if L == 'zh' %}
 ax1.set_xlabel('时间 (ms)')
 ax1.set_ylabel('神经元索引')
 ax1.set_title('脉冲栅格图')
+{% else %}
+ax1.set_xlabel('Time (ms)')
+ax1.set_ylabel('Neuron Index')
+ax1.set_title('Raster Plot')
+{% endif %}
 ax1.set_xlim(0, duration/ms)
 
 # 2. 膜电位轨迹 (显示前5个神经元)
 ax2 = axes[1]
 for i in range(min(5, N)):
+    {% if L == 'zh' %}
     ax2.plot(state_monitor.t/ms, state_monitor.v[i]/mV, label=f'神经元 {i}')
+    {% else %}
+    ax2.plot(state_monitor.t/ms, state_monitor.v[i]/mV, label=f'Neuron {i}')
+    {% endif %}
+{% if L == 'zh' %}
 ax2.set_xlabel('时间 (ms)')
 ax2.set_ylabel('膜电位 (mV)')
 ax2.set_title('膜电位轨迹')
+{% else %}
+ax2.set_xlabel('Time (ms)')
+ax2.set_ylabel('Membrane Potential (mV)')
+ax2.set_title('Membrane Potential Traces')
+{% endif %}
 ax2.legend(loc='upper right')
 ax2.set_xlim(0, duration/ms)
 
@@ -183,19 +204,31 @@ ax2.set_xlim(0, duration/ms)
 ax3 = axes[2]
 spike_counts = np.bincount(spike_monitor.i, minlength=N)
 ax3.bar(range(N), spike_counts)
+{% if L == 'zh' %}
 ax3.set_xlabel('神经元索引')
 ax3.set_ylabel('脉冲数')
 ax3.set_title('神经元发放统计')
+{% else %}
+ax3.set_xlabel('Neuron Index')
+ax3.set_ylabel('Spike Count')
+ax3.set_title('Spiking Statistics')
+{% endif %}
 
 plt.tight_layout()
 plt.savefig('simulation_result.png', dpi=150)
 plt.show()
 
-# ============ 统计输出 ============
+{% if L == 'zh' %}
 print("\\n=== 仿真统计 ===")
 print(f"总脉冲数: {spike_monitor.num_spikes}")
 print(f"平均发放率: {spike_monitor.num_spikes / (N * duration/second):.2f} Hz")
 print(f"活跃神经元数: {len(np.unique(spike_monitor.i))}/{N}")
+{% else %}
+print("\\n=== Simulation Statistics ===")
+print(f"Total spikes: {spike_monitor.num_spikes}")
+print(f"Mean firing rate: {spike_monitor.num_spikes / (N * duration/second):.2f} Hz")
+print(f"Active neurons: {len(np.unique(spike_monitor.i))}/{N}")
+{% endif %}
 '''
 
 
@@ -214,7 +247,10 @@ class Brian2CodeGenerator:
     def generate_code(
         self,
         config: SimulationConfig,
-        input_current: float = 15.0
+        input_current: float = 15.0,
+        model_type: str = "lif",
+        random_seed: int = 42,
+        chart_language: str = "zh",
     ) -> str:
         """根据仿真配置生成 Brian2 代码"""
         if self.template is None:
@@ -264,16 +300,19 @@ class Brian2CodeGenerator:
             connection_count=len(config.connections),
             duration_ms=config.duration_ms,
             dt_ms=config.dt_ms,
+            model_type=model_type,
+            random_seed=random_seed,
+            chart_language=chart_language,
             neurons=config.neurons,
             excitatory_connections=exc_connections,
             inhibitory_connections=inh_connections,
             input_neurons=input_neuron_indices,
             input_current=input_current
         )
-        
-        logger.info(f"生成 Brian2 代码: {len(config.neurons)} 神经元, {len(config.connections)} 连接")
+
+        logger.info(f"生成 Brian2 代码: {len(config.neurons)} 神经元, {len(config.connections)} 连接 (模型: {model_type})")
         return code
-    
+
     def _generate_fallback_code(self, config: SimulationConfig) -> str:
         """在没有 Jinja2 时生成简化代码"""
         code = f'''"""
@@ -285,6 +324,10 @@ Brian2 神经网络仿真脚本 (简化版)
 from brian2 import *
 import numpy as np
 import matplotlib.pyplot as plt
+
+# ── matplotlib 中文显示配置 ──
+plt.rcParams['font.sans-serif'] = ['Microsoft YaHei', 'SimHei', 'DejaVu Sans']
+plt.rcParams['axes.unicode_minus'] = False
 
 # 基本参数
 N = {len(config.neurons)}
@@ -330,7 +373,9 @@ plt.show()
     def generate_from_circuit_data(
         self,
         circuit_data: Dict[str, Any],
-        duration_ms: float = 1000.0
+        duration_ms: float = 1000.0,
+        model_type: str = "lif",
+        chart_language: str = "zh",
     ) -> str:
         """从环路数据直接生成代码"""
         mapper = get_parameter_mapper()
@@ -339,7 +384,7 @@ plt.show()
         config = mapper.map_connections(circuit_data, center_id)
         config.duration_ms = duration_ms
         
-        return self.generate_code(config)
+        return self.generate_code(config, model_type=model_type, chart_language=chart_language)
     
     def save_code(self, code: str, filepath: str = None) -> str:
         """保存生成的代码到文件"""

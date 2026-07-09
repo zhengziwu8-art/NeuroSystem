@@ -26,6 +26,7 @@ _AGENT_MAP = {
     "flywire_query": FlyWireAgent,
     "run_simulation": FlyWireAgent,
     "cave_query": FlyWireAgent,
+    "visualize_neuron": FlyWireAgent,
     "analyze_architecture": AnalysisAgent,
     "chat": ChatAgent,
 }
@@ -36,6 +37,7 @@ _TOOL_TO_AGENT = {
     "flywire_query": "flywire",
     "run_simulation": "flywire",
     "cave_query": "flywire",
+    "visualize_neuron": "flywire",
     "analyze_architecture": "analysis",
     "chat": "chat",
 }
@@ -186,6 +188,11 @@ class Coordinator:
         elif tool_name == "run_simulation" and agent_key == "flywire":
             nid = args.get("neuron_id", "")
             enhanced_query = f"仿真 {nid}" if nid else query
+            return agent.execute(enhanced_query, context)
+        elif tool_name == "visualize_neuron" and agent_key == "flywire":
+            nid = args.get("neuron_id", "")
+            color = args.get("color", "blue")
+            enhanced_query = f"3D connectivity {nid}" if nid else query
             return agent.execute(enhanced_query, context)
         else:
             return agent.execute(query, context)

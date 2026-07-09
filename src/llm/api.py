@@ -12,6 +12,8 @@ from typing import List, Optional, Dict, Any
 from pydantic import BaseModel
 import uuid
 import os
+import asyncio
+from concurrent.futures import ThreadPoolExecutor
 
 from ..schemas.models import QueryRequest, QueryResponse, TaskType
 from ..utils.config import settings
@@ -31,6 +33,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# ---------- 线程池（避免同步调用阻塞事件循环）----------
+_executor = ThreadPoolExecutor(max_workers=4)
 
 # ---------- 核心服务（延迟初始化）----------
 sessions: dict = {}
@@ -73,13 +78,28 @@ async def process_query(request: QueryRequest):
         session_id = request.session_id or str(uuid.uuid4())
         logger.info(f"新查询 - Session: {session_id}, Query: {query[:50]}")
 
-        result = _get_coordinator().process_query(
-            query=query,
-            session_id=session_id,
-            context=request.context,
-            source=request.source,
-            mysql_table=request.mysql_table,
-        )
+        # 在线程池中运行同步 Coordinator，避免阻塞事件循环
+        loop = asyncio.get_event_loop()
+
+        def _run():
+            return _get_coordinator().process_query(
+                query=query,
+                session_id=session_id,
+                context=request.context,
+                source=request.source,
+                mysql_table=request.mysql_table,
+            )
+
+        if settings.ALLOW_TIMEOUT:
+            # 有限超时模式
+            result = await asyncio.wait_for(
+                loop.run_in_executor(_executor, _run),
+                timeout=settings.API_QUERY_TIMEOUT,
+            )
+        else:
+            # 无限等待模式（超时已禁用）
+            result = await loop.run_in_executor(_executor, _run)
+
         sessions[session_id] = result
 
         raw_task_type = result.get("task_type", "general")
@@ -92,6 +112,14 @@ async def process_query(request: QueryRequest):
             response=result.get("response", result.get("message", "")),
             task_type=task_type,
             data=result.get("data"),
+            metadata={"session_id": session_id}
+        )
+    except asyncio.TimeoutError:
+        logger.warning(f"查询超时 - Session: {session_id}")
+        return QueryResponse(
+            response=f"查询超时（{settings.API_QUERY_TIMEOUT}秒），请尝试简化查询或关闭超时限制",
+            task_type=TaskType.GENERAL,
+            data=None,
             metadata={"session_id": session_id}
         )
     except Exception as e:
@@ -282,6 +310,8 @@ _SETTINGS_WHITELIST = {
     "SQL_MAX_ROWS": int,
     "DB_SCHEMA_CACHE_TTL": int,
     "TEMPERATURE": float,
+    "ALLOW_TIMEOUT": bool,
+    "CHART_LANGUAGE": str,
 }
 
 @app.get("/settings")

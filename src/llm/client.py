@@ -24,7 +24,8 @@ class LLMClient:
         model: Optional[str] = None,
         base_url: Optional[str] = None,
         temperature: float = None,
-        max_tokens: int = None
+        max_tokens: int = None,
+        timeout: Optional[float] = None,
     ):
         """初始化LLM客户端
         
@@ -34,20 +35,31 @@ class LLMClient:
             base_url: API基础URL，默认使用DeepSeek
             temperature: 温度参数
             max_tokens: 最大token数
+            timeout: API 请求超时秒数，None=不限时
         """
         self.api_key = api_key or settings.DEEPSEEK_API_KEY
         self.model = model or settings.LLM_MODEL
         self.base_url = base_url or settings.DEEPSEEK_BASE_URL
         self.temperature = temperature if temperature is not None else settings.TEMPERATURE
         self.max_tokens = max_tokens or settings.MAX_TOKENS
+        self.timeout = timeout
         
         if not self.api_key:
             logger.warning("未设置DeepSeek API密钥")
         
+        # 构建 timeout 参数：ALLOW_TIMEOUT=False → None（不限时）
+        if self.timeout is None and settings.ALLOW_TIMEOUT:
+            self.timeout = settings.API_QUERY_TIMEOUT
+        # 如果 timeout 仍为 None，传空字典让 OpenAI 使用默认值
+        client_kwargs = {}
+        if self.timeout is not None:
+            client_kwargs["timeout"] = self.timeout
+        
         # DeepSeek API兼容OpenAI，使用OpenAI客户端
         self.client = OpenAI(
             api_key=self.api_key,
-            base_url=self.base_url
+            base_url=self.base_url,
+            **client_kwargs
         ) if self.api_key else None
         
         logger.info(f"初始化DeepSeek LLM客户端: {self.model}")

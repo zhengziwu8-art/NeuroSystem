@@ -40,6 +40,74 @@
         },
         "source_label": "mysql",
         "mysql_table": "new"
+      },
+      {
+        "role": "user",
+        "content": "为神经元 720575940613865000 生成仿真代码"
+      },
+      {
+        "role": "assistant",
+        "content": "请求失败: HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=180)",
+        "data": {
+          "response": "请求失败: HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=180)",
+          "task_type": "error"
+        },
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "为神经元 720575940613865000 生成仿真代码"
+      },
+      {
+        "role": "assistant",
+        "content": "请求失败: HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=180)",
+        "data": {
+          "response": "请求失败: HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=180)",
+          "task_type": "error"
+        },
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "为神经元 720575940613865000 生成仿真代码"
+      },
+      {
+        "role": "assistant",
+        "content": "⚠️ 无法将您的查询转换为 SQL 语句。请尝试更明确的描述，例如「connection 表有多少条记录？」或「找出发射 GABA 的突触连接」。",
+        "data": null,
+        "source_label": "mysql",
+        "mysql_table": "new"
+      },
+      {
+        "role": "user",
+        "content": "为神经元 720575940613865000 生成仿真代码"
+      },
+      {
+        "role": "assistant",
+        "content": "请求失败: HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=180)",
+        "data": {
+          "response": "请求失败: HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=180)",
+          "task_type": "error"
+        },
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "展示神经元 720575940613865000 的3D形态"
+      },
+      {
+        "role": "assistant",
+        "content": "✅ 已生成神经元 720575940613865000 的 3D 可视化\n📁 文件: data\\visualizations\\neuron_720575940613865000_3d.html",
+        "data": {
+          "html_path": "data\\visualizations\\neuron_720575940613865000_3d.html",
+          "neuron_id": 720575940613865000,
+          "demo_mode": false
+        },
+        "source_label": "auto",
+        "mysql_table": null
       }
     ]
   }

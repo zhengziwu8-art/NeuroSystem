@@ -80,6 +80,8 @@ class Settings(BaseSettings):
     CAVE_QUERY_LIMIT: int = 200000             # .env: CAVE_QUERY_LIMIT（CAVE 神经纤维网查询行数上限）
     SQL_MAX_ROWS: int = 100                    # .env: SQL_MAX_ROWS（SQL 查询最大返回行数）
     DB_SCHEMA_CACHE_TTL: int = 300             # .env: DB_SCHEMA_CACHE_TTL（Schema 缓存秒数）
+    ALLOW_TIMEOUT: bool = True                  # .env: ALLOW_TIMEOUT（是否启用查询超时）
+    CHART_LANGUAGE: str = "zh"                  # .env: CHART_LANGUAGE（图表语言: zh=中文, en=English）
 
     # ── 系统提示词 ───────────────────────────────────────
     SYSTEM_PROMPT: str = "你是一位果蝇神经科学 AI 专家，精通连接组学（connectomics）、计算神经科学和 FlyWire 数据平台。请根据提供的上下文准确回答用户问题。"

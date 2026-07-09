@@ -65,7 +65,33 @@ class FlyWireAgent(BaseAgent):
                 if result:
                     return result
 
-            # --- Neuroglancer link ---
+            # --- 3D Visualization ---
+            if "3d" in task_lower or "可视化" in task_lower or "形态" in task_lower or "展示" in task_lower or "connectivity" in task_lower:
+                neuron_id = self._extract_id(task)
+                if neuron_id:
+                    try:
+                        # 使用迭代5的最佳方案（自动选择：enhanced → webgl → demo）
+                        from ..services.visualization_3d import visualize_neuron_3d_best
+                        result = visualize_neuron_3d_best(neuron_id, mode='auto')
+                        if result.get("status") == "success":
+                            html_path = result.get("html_path", "")
+                            n_count = result.get("neuron_count", 0)
+                            c_count = result.get("connection_count", 0)
+                            demo = result.get("demo_mode", True)
+                            mode_str = "演示模式" if demo else f"真实数据 ({n_count} 神经元, {c_count} 连接)"
+                            return {
+                                "success": True,
+                                "response": f"✅ 已生成神经元 {neuron_id} 的 3D 可视化 [{mode_str}]\n📁 文件: {html_path}",
+                                "data": {"html_path": html_path, "neuron_id": neuron_id, "demo_mode": demo,
+                                         "neuron_count": n_count, "connection_count": c_count},
+                            }
+                        return {"success": False, "response": f"3D 可视化失败: {result.get('error', '未知错误')}"}
+                    except Exception as e:
+                        logger.error(f"3D 可视化异常: {e}")
+                        return {"success": False, "response": f"3D 可视化异常: {e}"}
+                return {"success": False, "response": "未找到有效的神经元 ID"}
+
+        # --- Neuroglancer link ---
             if "neuroglancer" in task_lower or "链接" in task_lower:
                 neuron_id = self._extract_id(task)
                 if neuron_id:
@@ -120,7 +146,8 @@ class FlyWireAgent(BaseAgent):
                         "upstream": upstream_dicts,
                         "downstream": downstream_dicts,
                     }
-                    code = self.code_generator.generate_from_circuit_data(circuit_data)
+                    from ..utils.config import settings as neuro_settings
+                    code = self.code_generator.generate_from_circuit_data(circuit_data, chart_language=getattr(neuro_settings, 'CHART_LANGUAGE', 'zh'))
                     filepath = self.code_generator.save_code(code)
                     runner = get_simulation_runner()
                     sim_result = runner.run(code)
