@@ -4,9 +4,8 @@
 调用方: FlyWireAgent / 独立工具
 功能: 写入临时文件 → exec 执行 Brian2 仿真 → 捕获输出
 """
+import subprocess
 import sys
-import io
-import traceback
 from pathlib import Path
 from datetime import datetime
 from typing import Dict, Any, Optional
@@ -16,14 +15,14 @@ from ..utils.logger import logger
 
 
 class SimulationRunner:
-    """执行 Brian2 仿真脚本并返回结果"""
+    """执行 Brian2 仿真脚本并返回结果（子进程执行，避免线程信号问题）"""
 
     def __init__(self, output_dir: Optional[str] = None):
         self.output_dir = Path(output_dir or settings.OUTPUT_DIR)
         self.output_dir.mkdir(parents=True, exist_ok=True)
 
     def run(self, code: str, filename: Optional[str] = None) -> Dict[str, Any]:
-        """在当前进程中执行仿真代码，捕获 stdout/stderr"""
+        """在子进程中执行仿真代码，捕获 stdout/stderr"""
         if not filename:
             ts = datetime.now().strftime("%Y%m%d_%H%M%S")
             filename = f"simulation_{ts}.py"
@@ -38,36 +37,51 @@ class SimulationRunner:
         except Exception as e:
             return {"success": False, "error": f"写入文件失败: {e}"}
 
-        # 在隔离的命名空间中 exec 执行
-        stdout_capture = io.StringIO()
-        stderr_capture = io.StringIO()
-        old_stdout, old_stderr = sys.stdout, sys.stderr
-        sys.stdout, sys.stderr = stdout_capture, stderr_capture
-
+        # 在子进程中执行（避免 Brian2 的 signal 只能在主线程的问题）
         try:
-            exec_globals = {"__name__": "__simulation__"}
-            exec(code, exec_globals)
-            stdout = stdout_capture.getvalue()
-            stderr = stderr_capture.getvalue()
+            result = subprocess.run(
+                [sys.executable, str(filepath)],
+                capture_output=True,
+                text=True,
+                timeout=60,
+            )
+            stdout = result.stdout
+            stderr = result.stderr
+            if result.returncode == 0:
+                return {
+                    "success": True,
+                    "stdout": stdout,
+                    "stderr": stderr,
+                    "returncode": 0,
+                    "filepath": str(filepath.absolute()),
+                }
+            else:
+                return {
+                    "success": False,
+                    "error": f"仿真退出码 {result.returncode}",
+                    "stdout": stdout,
+                    "stderr": stderr,
+                    "returncode": result.returncode,
+                    "filepath": str(filepath.absolute()),
+                }
+        except subprocess.TimeoutExpired:
             return {
-                "success": True,
-                "stdout": stdout,
-                "stderr": stderr,
-                "returncode": 0,
+                "success": False,
+                "error": "仿真执行超时（>60秒）",
+                "stdout": "",
+                "stderr": "timeout",
+                "returncode": -1,
                 "filepath": str(filepath.absolute()),
             }
         except Exception as e:
-            tb = traceback.format_exc()
             return {
                 "success": False,
                 "error": str(e),
-                "traceback": tb,
-                "stdout": stdout_capture.getvalue(),
-                "stderr": stderr_capture.getvalue(),
+                "traceback": __import__('traceback').format_exc(),
+                "stdout": "",
+                "stderr": str(e),
                 "filepath": str(filepath.absolute()),
             }
-        finally:
-            sys.stdout, sys.stderr = old_stdout, old_stderr
 
 
 # 全局单例

@@ -37,15 +37,19 @@ def setup_logger(name: str = None) -> logging.Logger:
         class GbkStreamHandler(logging.StreamHandler):
             def emit(self, record):
                 try:
-                    super().emit(record)
-                except UnicodeEncodeError:
-                    # 回退：用 '?' 替换不可编码字符
                     msg = self.format(record)
+                    stream = self.stream
+                    # 先尝试正常写入，若编码失败则替换不可编码字符
                     try:
-                        sys.stderr.write(msg.encode(sys.stderr.encoding, errors='replace').decode(sys.stderr.encoding) + '\n')
-                    except Exception:
-                        pass
-                    sys.stderr.flush()
+                        stream.write(msg + self.terminator)
+                    except UnicodeEncodeError:
+                        encoded = msg.encode(stream.encoding, errors='replace').decode(stream.encoding)
+                        stream.write(encoded + self.terminator)
+                    self.flush()
+                except RecursionError:
+                    raise
+                except Exception:
+                    self.handleError(record)
         console_handler = GbkStreamHandler(sys.stderr)
     
     # 日志格式

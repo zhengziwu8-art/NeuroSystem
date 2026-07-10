@@ -59,7 +59,9 @@ class FlyWireAgent(BaseAgent):
             # --- CAVE 通用查询（脑区通路等）---
             cave_keywords = ["通路", "脑区", "cave", "[使用cave", "分类", "递质",
                              "sensory", "motor", "interneuron", "细胞类型",
-                             "super_class", "cell_type"]
+                             "super_class", "cell_type", "乙酰胆碱", "多巴胺",
+                             "gaba", "ach", "glut", "神经递质", "nt",
+                             "type distribution", "类型分布"]
             if any(kw in task_lower for kw in cave_keywords):
                 result = self._handle_cave_query(task)
                 if result:
@@ -230,7 +232,8 @@ class FlyWireAgent(BaseAgent):
             return {"success": False, "response": f"CAVE 查询失败: {stats.get('error')}"}
 
         # ── 递质分布查询 ──
-        if any(kw in task_lower for kw in ["递质", "gaba", "ach", "glut", "神经递质", "nt"]):
+        if any(kw in task_lower for kw in ["递质", "gaba", "ach", "glut", "神经递质", "nt",
+                                           "乙酰胆碱", "多巴胺", "neurotransmitter"]):
             region = None
             nt = None
             for r in neuropil_map:
@@ -241,6 +244,11 @@ class FlyWireAgent(BaseAgent):
                 if nt_name in task_lower:
                     nt = nt_name
                     break
+            # 识别中文神经递质名称
+            if "乙酰胆碱" in task_lower:
+                nt = "ach"
+            if "多巴胺" in task_lower:
+                nt = "dop"
             # 去 MySQL 查连接递质（通过 nl2sql 更合适），这里只做 CAVE 脑区递质
             if region:
                 dist = self.flywire_service.query_neuropil_nt_distribution(region, nt)

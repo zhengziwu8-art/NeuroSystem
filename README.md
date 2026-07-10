@@ -1,17 +1,19 @@
 # NeuroSystem — 神经科学 LLM Agent 系统
 
-> 📅 最后更新: 2026-07-09
+> 📅 最后更新: 2026-07-10
 
-基于 **DeepSeek LLM** + **Function Calling** + **ChromaDB** 的果蝇神经科学 AI Agent 系统。
+基于 **DeepSeek LLM** + **Function Calling** + **CAVEclient** + **Brian2** 的果蝇（Drosophila）神经科学 AI Agent 系统。  
+通过自然语言查询 FlyWire 连接组、运行 Brian2 仿真、分析项目结构。
 
 ## ✨ 功能特性
 
 - 🔍 **NL2SQL** — 自然语言查询 MySQL 连接组数据库（`connections_no_threshold` 2200 万条）
 - 🌐 **CAVE 实时查询** — 脑区通路、递质分布、神经元分类（FlyWire API）
 - 🧠 **FlyWire 连接查询** — 查神经元上下游连接、生成 Neuroglancer 链接
-- ⚡ **Brian2 仿真** — 自动生成并执行神经回路仿真代码（exponential_euler）
+- ⚡ **Brian2 仿真** — 自动生成并执行神经回路仿真代码（子进程运行，避免线程冲突）
 - 📊 **架构分析** — AST 扫描项目代码，输出模块依赖图与循环检测报告
-- 💬 **通用问答** — 三源 RAG（代码块 + 对话记忆 + 数据库结构）增强
+- 🎨 **3D 可视化** — Plotly 交互式 3D 神经元连接图（真实 CAVE 坐标数据）
+- 💬 **通用问答** — RAG 增强回答
 
 ## 🏗️ 系统架构
 
@@ -29,7 +31,7 @@ flowchart TB
     end
     subgraph Agent
         E["NeuroscienceAgent<br/>NL2SQL"]
-        F["FlyWireAgent<br/>连接/仿真/CAVE"]
+        F["FlyWireAgent<br/>连接/仿真/CAVE/3D"]
         G["AnalysisAgent<br/>架构分析"]
         H["ChatAgent<br/>RAG 问答"]
     end
@@ -37,159 +39,131 @@ flowchart TB
         I["sql_executor.py"]
         J["flywire_service.py"]
         K["simulation_runner.py"]
+        L["visualization_3d.py"]
     end
     subgraph 外部
-        L["DeepSeek API"]
-        M["MySQL (localhost:3306)<br/>connection 105万<br/>connections_no_threshold 2200万"]
-        N["CAVEclient<br/>flywire_fafb_public"]
-        O["ChromaDB<br/>data/chroma"]
+        M["DeepSeek API"]
+        N["MySQL (localhost:3306)<br/>connection 105万<br/>connections_no_threshold 2200万"]
+        O["CAVEclient<br/>flywire_fafb_public"]
     end
 
     A --> B & C
     B --> C
-    C --> D & L
+    C --> D & M
     C --> E & F & G & H
-    E --> I --> M
-    F --> J --> N
+    E --> I --> N
+    F --> J --> O
     F --> K
-    G --> H1["arch_analyzer.py"]
-    H --> O
+    F --> L
+    G --> P["arch_analyzer.py"]
 ```
 
 ## 🚀 快速开始
 
 ```bash
-# 1. 安装项目（可编辑模式，零 sys.path 配置）
+# 1. 安装依赖
 cd F:\NeuroSystem\NeuroSystem
+pip install -r requirements.txt
 pip install -e .
 
 # 2. 配置环境
 copy .env.example .env
 # 编辑 .env 填入 DEEPSEEK_API_KEY 和 DB_PASSWORD
 
-# 3. 一键启动（API 后台 + UI 前台）
+# 3. 一键启动
 python main.py
 
-# 4. 浏览器打开
-#    http://localhost:8501
+# 4. 浏览器打开 http://localhost:8501
 ```
 
 ## 📁 项目结构
 
 ```
 NeuroSystem/
-├── main.py                 # 入口（一键启动 / api / ui / analyze / index / db）
-├── .env                    # 环境配置（密钥等）
-├── .gitignore              # 文件排除（含 .env 防泄漏）
+├── main.py                 # 入口
+├── .env                    # 环境配置
 ├── pyproject.toml          # pip install -e . 配置
-├── docs/
-│   ├── architecture.md     # 完整架构文档（含 Mermaid 图）
-│   └── task_rules.md       # 业务规则（自动导入 Chroma）
-├── scripts/                # 工具脚本（报表/规则导入/测试）
-├── tests/
-│   ├── smoke/              # 冒烟测试
-│   ├── integration/        # 集成测试
-│   ├── evaluation/         # 质量评测
-│   └── unit/               # 单元测试
 ├── src/
 │   ├── agents/             # 4 个 Agent
-│   │   ├── base_agent.py         # 抽象基类
-│   │   ├── coordinator.py        # v3 协调器（FC 路由 + 自省循环）
-│   │   ├── neuroscience_agent.py # NL2SQL Agent（100% 准确率）
-│   │   ├── flywire_agent.py      # FlyWire Agent + CAVE 查询
-│   │   ├── analysis_agent.py     # 架构分析 Agent
-│   │   └── chat_agent.py         # RAG 聊天 Agent
+│   │   ├── base_agent.py
+│   │   ├── coordinator.py        # v3 协调器
+│   │   ├── neuroscience_agent.py # NL2SQL
+│   │   ├── flywire_agent.py      # FlyWire + CAVE + 3D
+│   │   ├── analysis_agent.py     # 架构分析
+│   │   └── chat_agent.py         # RAG 聊天
 │   ├── llm/
-│   │   ├── client.py       # DeepSeek API 封装（含重试）
-│   │   ├── api.py          # FastAPI 网关（18 端点）
-│   │   └── prompts.py      # SQL 生成提示词
+│   │   ├── client.py       # DeepSeek API 封装
+│   │   ├── api.py          # FastAPI 网关
+│   │   └── prompts.py      # SQL 提示词
 │   ├── tools/
-│   │   ├── definitions.py  # FC 工具定义（6 个工具：含 cave_query）
-│   │   └── db_schema.py    # MySQL 结构获取（含缓存）
+│   │   ├── definitions.py  # FC 工具定义
+│   │   └── db_schema.py    # MySQL 结构
 │   ├── services/
-│   │   ├── sql_executor.py       # SELECT 执行器（含多语句防护）
-│   │   ├── flywire_service.py    # CAVEclient 封装（含通路/递质查询）
-│   │   ├── simulation_runner.py  # Brian2 仿真引擎
-│   │   ├── code_generator.py     # 仿真代码生成（exponential_euler）
-│   │   ├── parameter_mapping.py  # 31 种递质映射 + 生物多样性
-│   │   └── visualization_3d.py   # 3D 可视化
+│   │   ├── sql_executor.py       # SELECT 执行器（线程安全）
+│   │   ├── flywire_service.py    # CAVEclient 封装
+│   │   ├── simulation_runner.py  # Brian2 引擎（子进程）
+│   │   ├── code_generator.py     # 仿真代码生成
+│   │   ├── parameter_mapping.py  # 递质映射
+│   │   └── visualization_3d.py   # Plotly 3D 可视化
 │   ├── retrieval/
-│   │   ├── context_builder.py    # 三源 RAG 编排
-│   │   ├── retriever.py          # 代码块检索
-│   │   ├── memory_store.py       # 对话记忆
-│   │   ├── rule_store.py         # 业务规则存储
-│   │   └── mysql_schema.py       # 数据库结构索引
+│   │   ├── context_builder.py
+│   │   ├── memory_store.py
+│   │   └── rule_store.py
 │   ├── analysis/
-│   │   ├── arch_analyzer.py      # AST 架构分析
-│   │   └── code_indexer.py       # 代码分块
-│   ├── schemas/models.py         # Pydantic 模型
+│   │   └── arch_analyzer.py
+│   ├── schemas/models.py
 │   └── utils/
-│       ├── config.py             # 配置管理（pydantic-settings）
-│       ├── logger.py             # 日志（RotatingFileHandler）
-│       └── retry.py              # 重试装饰器
-└── ui/
-    └── app.py              # Streamlit 前端（含数据源切换）
+│       ├── config.py
+│       ├── logger.py       # GBK 兼容
+│       ├── auth.py         # 用户认证
+│       ├── persistence.py  # 对话持久化
+│       └── retry.py
+├── ui/app.py               # Streamlit 前端
+├── docs/
+│   ├── architecture.md
+│   └── task_rules.md
+├── scripts/                # 测试脚本
+├── tests/                  # 测试套件
+└── data/
+    ├── conversations/
+    ├── output/
+    ├── visualizations/
+    └── users.json
 ```
 
 ## 💬 测试查询
 
-| 查询 | 路由到 | 预期结果 | 数据源 |
-|------|--------|----------|--------|
-| `connection 表有多少条记录？` | nl2sql | `1,048,575` | MySQL |
-| `找出发射 GABA 的突触连接` | nl2sql | 含 GABA 的连接表 | MySQL |
-| **`AL脑区到MB脑区的通路`** | **nl2sql** | **30,263 条** | **MySQL(新表)** |
-| `AL脑区的神经递质分布` | cave_query | ACH 46.9% / GABA 16% | CAVE |
-| `神经元分类统计` | cave_query | 6,934 神经元 + 5 种分类 | CAVE |
-| `查询神经元 720575940630479697 的下游` | flywire_query | 118 条下游伙伴 | CAVE |
-| `为神经元 720575940630479697 运行仿真` | run_simulation | Brian2 仿真输出 | CAVE |
-| `分析项目的依赖关系` | analyze_architecture | 模块依赖图报告 | - |
-| `什么是突触可塑性？` | chat | RAG 增强回答 | - |
+| 查询 | 路由 | 数据源 |
+|------|------|--------|
+| `connection 表有多少条记录？` | nl2sql | MySQL |
+| `找出发射 GABA 的突触连接` | nl2sql | MySQL |
+| `AL脑区有多少突触` | nl2sql | MySQL |
+| `AL脑区的神经递质分布` | cave_query | CAVE |
+| `神经元分类统计` | cave_query | CAVE |
+| `查询神经元 720575940613865000` | cave_query | CAVE |
+| `分析项目的依赖关系` | analyze_architecture | 自动 |
+| `展示神经元 720575940613865000 的3D形态` | visualize_neuron | 自动 |
 
 ## 🎛️ 数据源切换
 
-UI 面板提供三种模式（输入框上方）：
-
-| 模式 | 说明 |
-|------|------|
-| **自动** | LLM 智能选择工具 |
-| **MySQL** | 强制走本地数据库（含 2200 万行 `connections_no_threshold` 表） |
-| **CAVE** | 强制走 FlyWire CAVE API（脑区通路/递质分布/分类统计） |
+UI 提供三种数据源模式：**自动**（LLM 智能路由）、**MySQL**（强制本地数据库）、**CAVE**（强制 FlyWire API）。
 
 ## ⚙️ 配置
 
-编辑 `.env` 文件（参考 `.env.example`）：
-
 ```env
-DEEPSEEK_API_KEY=sk-your-key     # 必需
-DB_PASSWORD=your-password        # MySQL 密码
-LLM_MODEL=deepseek-chat
-TEMPERATURE=0.1
-CHROMA_PERSIST_DIR=data/chroma
-CAVE_DATASTACK=flywire_fafb_public
+DEEPSEEK_API_KEY=sk-xxx       # 必需
+DB_PASSWORD=root123            # MySQL 密码
+ALLOW_TIMEOUT=true
+API_QUERY_TIMEOUT=300
 ```
 
 ## 🔧 子命令
 
 ```bash
-python main.py api       # 仅启动 API 后端
-python main.py ui        # 仅启动 Streamlit 前端
-python main.py analyze   # 运行架构分析并退出
-python main.py index     # 重建代码索引
-python main.py db        # 检查 MySQL 连接
-```
-
-## 🧪 测试
-
-```bash
-# 单元测试（pytest）
-pytest tests/unit/ -v
-
-# 全链路测试
-python scripts/test_full_chain.py
-python scripts/test_cave_full.py
-
-# 冒烟测试
-python tests/run_all.py
+python main.py api       # 仅 API 后端 (port 8000)
+python main.py ui        # 仅前端 (port 8501)
+python main.py analyze   # 架构分析
+python main.py db        # 检查 MySQL
 ```
 
 ## 📄 许可证

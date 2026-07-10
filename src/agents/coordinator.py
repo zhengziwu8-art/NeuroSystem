@@ -160,7 +160,10 @@ class Coordinator:
                 return f"LLM 无法为此查询生成有效 SQL: {response[:150]}"
 
         # 4. 结果中包含了错误/异常关键词
-        error_indicators = ["报错", "失败", "出错", "error", "exception", "traceback"]
+        # 排除架构分析报告（以 # 项目架构分析报告 开头）
+        if response.strip().startswith("# 项目架构分析报告"):
+            return None  # 架构报告直达，不做关键词检查
+        error_indicators = ["报错", "失败", "出错", "exception", "traceback"]
         if any(indicator in response.lower() for indicator in error_indicators):
             return f"回复疑似包含错误: {response[:150]}"
 
@@ -240,17 +243,17 @@ class Coordinator:
             if source == "cave":
                 tool_name = "cave_query"
                 args = {"query": query}
-                logger.info("  ⚡ 强制路由 → cave_query (source=cave)")
+                logger.info("  [强制路由] → cave_query (source=cave)")
             elif source == "mysql":
                 tool_name = "nl2sql"
                 args = {"query": query}
-                logger.info("  ⚡ 强制路由 → nl2sql (source=mysql)")
+                logger.info("  [强制路由] → nl2sql (source=mysql)")
             else:
                 llm = get_llm_client()
                 intent = llm.detect_intent(query, self._tools)
                 tool_name = intent.get("name", "chat")
                 args = intent.get("arguments", {})
-                logger.info(f"  LLM 选择工具 → {tool_name}")
+                logger.info(f"  [LLM选择] → {tool_name}")
 
             agent_key = _TOOL_TO_AGENT.get(tool_name, "chat")
             agent = self._get_agent(agent_key)

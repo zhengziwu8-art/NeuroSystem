@@ -11,25 +11,27 @@ from ..utils.logger import logger
 from ..utils.retry import retry
 
 
+import threading
+
 class SQLExecutor:
-    """MySQL SQL 执行器，只允许执行 SELECT 查询"""
+    """MySQL SQL 执行器，只允许执行 SELECT 查询（每查询新建连接，线程安全）"""
 
     def __init__(self):
-        self._conn: Optional[pymysql.Connection] = None
+        pass
 
     def _connect(self) -> pymysql.Connection:
-        if self._conn is None or not self._conn.open:
-            self._conn = pymysql.connect(
-                host=settings.DB_HOST,
-                port=settings.DB_PORT,
-                user=settings.DB_USER,
-                password=settings.DB_PASSWORD,
-                database=settings.DB_NAME,
-                charset="utf8mb4",
-                connect_timeout=5,
-                cursorclass=pymysql.cursors.DictCursor,
-            )
-        return self._conn
+        """每次调用创建新连接，避免线程安全问题"""
+        return pymysql.connect(
+            host=settings.DB_HOST,
+            port=settings.DB_PORT,
+            user=settings.DB_USER,
+            password=settings.DB_PASSWORD,
+            database=settings.DB_NAME,
+            charset="utf8mb4",
+            connect_timeout=5,
+            cursorclass=pymysql.cursors.DictCursor,
+            autocommit=True,
+        )
 
     @retry(max_retries=2, base_delay=1.0, exceptions=(pymysql.MySQLError, ConnectionError))
     def execute(self, sql: str, max_rows: int = 100) -> Dict[str, Any]:
@@ -53,6 +55,7 @@ class SQLExecutor:
         if dangerous_pattern.search(sql_no_strings):
             return {"success": False, "error": "疑似危险 SQL：包含非查询关键字", "rows": [], "columns": []}
 
+        conn = None
         try:
             conn = self._connect()
             with conn.cursor() as cursor:
@@ -76,6 +79,12 @@ class SQLExecutor:
         except pymysql.MySQLError as e:
             logger.error(f"SQL 执行失败: {e}")
             return {"success": False, "error": str(e), "rows": [], "columns": []}
+        finally:
+            if conn:
+                try:
+                    conn.close()
+                except Exception:
+                    pass
 
     def format_as_text(self, result: Dict[str, Any]) -> str:
         """将执行结果格式化为可读文本"""

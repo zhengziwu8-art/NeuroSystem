@@ -47,13 +47,13 @@ class LLMClient:
         if not self.api_key:
             logger.warning("未设置DeepSeek API密钥")
         
-        # 构建 timeout 参数：ALLOW_TIMEOUT=False → None（不限时）
-        if self.timeout is None and settings.ALLOW_TIMEOUT:
-            self.timeout = settings.API_QUERY_TIMEOUT
-        # 如果 timeout 仍为 None，传空字典让 OpenAI 使用默认值
-        client_kwargs = {}
-        if self.timeout is not None:
-            client_kwargs["timeout"] = self.timeout
+        # 构建 timeout 参数：始终使用 settings.API_QUERY_TIMEOUT 或默认 120s
+        if self.timeout is None:
+            if settings.ALLOW_TIMEOUT:
+                self.timeout = settings.API_QUERY_TIMEOUT
+            else:
+                self.timeout = 120  # 即使 ALLOW_TIMEOUT=False 也设默认超时防止挂死
+        client_kwargs = {"timeout": self.timeout}
         
         # DeepSeek API兼容OpenAI，使用OpenAI客户端
         self.client = OpenAI(
@@ -193,13 +193,22 @@ class LLMClient:
 
 # 全局LLM客户端
 _llm_client: Optional[LLMClient] = None
+_llm_client_settings_version: Optional[tuple] = None
+
+
+def _settings_version() -> tuple:
+    """返回当前设置的关键值，用于检测变化"""
+    return (settings.ALLOW_TIMEOUT, settings.API_QUERY_TIMEOUT, settings.LLM_MODEL, settings.DEEPSEEK_API_KEY, settings.TEMPERATURE, settings.MAX_TOKENS)
 
 
 def get_llm_client() -> LLMClient:
-    """获取全局LLM客户端"""
-    global _llm_client
-    if _llm_client is None:
+    """获取全局LLM客户端（按需重建以反映设置变化）"""
+    global _llm_client, _llm_client_settings_version
+    current_ver = _settings_version()
+    if _llm_client is None or _llm_client_settings_version != current_ver:
         _llm_client = LLMClient()
+        _llm_client_settings_version = current_ver
+        logger.info("LLM客户端已重建（设置变更）")
     return _llm_client
 
 

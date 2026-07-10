@@ -1,8 +1,9 @@
 # NeuroSystem 项目完整总结（供 AI 讨论用）
+> 📅 最后更新: 2026-07-10
 
 ## 一、项目定位
 
-**NeuroSystem** 是一个基于 **DeepSeek LLM** + **CAVEclient** + **Brian2** 的**神经科学 AI Agent 系统**，目标是通过自然语言对话完成果蝇连接组查询、神经仿真代码生成和 3D 可视化。
+**NeuroSystem** 是一个基于 **DeepSeek LLM** + **CAVEclient** + **Brian2** + **Plotly** 的**神经科学 AI Agent 系统**，目标是通过自然语言对话完成果蝇连接组查询、神经仿真代码生成和 3D 可视化。
 
 ---
 
