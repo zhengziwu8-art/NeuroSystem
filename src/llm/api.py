@@ -88,6 +88,7 @@ async def process_query(request: QueryRequest):
                 context=request.context,
                 source=request.source,
                 mysql_table=request.mysql_table,
+                mode=request.mode,
             )
 
         if settings.ALLOW_TIMEOUT:
@@ -226,6 +227,31 @@ async def visualize_skeleton(neuron_id: int):
     except Exception as e:
         logger.error(f"骨架可视化失败: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+# ---------- 新增：增强 3D 连接可视化端点 ----------
+@app.get("/visualize/connectivity/{neuron_id}")
+async def visualize_connectivity(
+    neuron_id: int,
+    mode: str = Query("auto"),
+    max_nodes: int = Query(200),
+):
+    """增强 3D 连接可视化（真实 CAVE 坐标 + MySQL 连接）
+    mode: auto / enhanced / webgl / demo
+    """
+    try:
+        logger.info(f"请求增强 3D 连接可视化: neuron={neuron_id}, mode={mode}")
+        from ..services.visualization_3d import visualize_neuron_3d_best
+        result = visualize_neuron_3d_best(neuron_id, mode=mode, max_nodes=max_nodes)
+        if result.get("status") == "success":
+            html_path = result.get("html_path")
+            if html_path and os.path.exists(html_path):
+                return FileResponse(html_path, media_type="text/html",
+                                    filename=f"connectivity_{neuron_id}_3d.html")
+        return result
+    except Exception as e:
+        logger.error(f"增强 3D 可视化失败: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 
 # ---------- 新增：架构分析端点 ----------
 @app.post("/analyze")

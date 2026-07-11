@@ -207,6 +207,7 @@ class Coordinator:
         context: Optional[Dict[str, Any]] = None,
         source: Optional[str] = None,
         mysql_table: Optional[str] = None,
+        mode: Optional[str] = None,
     ) -> Dict[str, Any]:
         """处理用户查询：记忆加载 → LLM 意图识别 → Agent 分配 → 自省执行 → 记忆保存。
 
@@ -239,8 +240,25 @@ class Coordinator:
             except Exception as e:
                 logger.warning(f"记忆加载失败（不影响主流程）: {e}")
 
-            # ── 意图路由 ────────────────────────────────────
-            if source == "cave":
+            # ── 意图路由 (mode 优先于 source) ────────────────
+            if source == "simulation":
+                tool_name = "run_simulation"
+                # 确保查询包含仿真关键词，让 FlyWireAgent 能正确路由
+                if not any(kw in query for kw in ["仿真", "模拟", "代码"]):
+                    query = f"仿真 {query}"
+                args = {"neuron_id": 0, "query": query}
+                logger.info("  [强制路由] → run_simulation (source=simulation)")
+            elif source == "viz3d":
+                tool_name = "visualize_neuron"
+                if not any(kw in query for kw in ["3d", "可视化", "形态", "展示"]):
+                    query = f"3D connectivity {query}"
+                args = {"neuron_id": 0, "query": query}
+                logger.info("  [强制路由] → visualize_neuron (source=viz3d)")
+            elif source == "analysis":
+                tool_name = "analyze_architecture"
+                args = {"task": query}
+                logger.info("  [强制路由] → analyze_architecture (source=analysis)")
+            elif source == "cave":
                 tool_name = "cave_query"
                 args = {"query": query}
                 logger.info("  [强制路由] → cave_query (source=cave)")

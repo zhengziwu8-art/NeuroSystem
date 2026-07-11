@@ -12986,3 +12986,1964 @@ z
 2026-07-09 18:57:00 - Neuroscience LLM Agent - INFO - ���� Streamlit ǰ��...
 2026-07-09 18:57:00 - Neuroscience LLM Agent - INFO - ���� API ������ 127.0.0.1:8000
 2026-07-09 18:59:03 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) ��ʼ�����
+2026-07-09 23:31:29 - Neuroscience LLM Agent - INFO - ���� API ���...
+2026-07-09 23:31:33 - Neuroscience LLM Agent - INFO - ���� Streamlit ǰ��...
+2026-07-09 23:31:36 - Neuroscience LLM Agent - INFO - ���� API ������ 127.0.0.1:8000
+2026-07-09 23:33:26 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) ��ʼ�����
+2026-07-09 23:33:29 - Neuroscience LLM Agent - INFO - AnalysisAgent �յ��ܹ���������
+2026-07-09 23:34:03 - Neuroscience LLM Agent - INFO -   ��⵽�ļ��仯������ȫ��������Ŀ...
+2026-07-09 23:41:08 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) ��ʼ�����
+2026-07-09 23:41:27 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 20260709115339230428, Query: �ҳ����� GABA ��ͻ������
+2026-07-09 23:41:27 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: �ҳ����� GABA ��ͻ������...
+2026-07-09 23:41:35 - Neuroscience LLM Agent - INFO - ��ʼ��DeepSeek LLM�ͻ���: deepseek-chat
+2026-07-09 23:41:42 - Neuroscience LLM Agent - INFO -   LLM ѡ�񹤾� �� nl2sql
+2026-07-09 23:41:42 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: �ҳ����� GABA ��ͻ������...
+2026-07-09 23:41:47 - Neuroscience LLM Agent - INFO - ��ʼ��DeepSeek LLM�ͻ���: deepseek-chat
+2026-07-09 23:41:53 - Neuroscience LLM Agent - ERROR - SQL ִ��ʧ��: (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] ����Ŀ�����������ܾ����޷����ӡ�)")
+2026-07-09 23:41:53 - Neuroscience LLM Agent - WARNING -   �� 1 �ν��������: �ظ����ư�������: ```sql
+SELECT c.id, c.pre_root_id, c.post_root_id, c.neuropil, c.syn_c...
+2026-07-09 23:41:53 - Neuroscience LLM Agent - INFO -   �� 2/3 �����ԣ�����: �ظ����ư�������: ```sql
+SELECT c.id, c.pre_root_id, c.post_root_id, c.neuropil, c.syn_c...
+2026-07-09 23:41:53 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: �ҳ����� GABA ��ͻ������...
+2026-07-09 23:42:03 - Neuroscience LLM Agent - ERROR - SQL ִ��ʧ��: (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] ����Ŀ�����������ܾ����޷����ӡ�)")
+2026-07-09 23:42:03 - Neuroscience LLM Agent - WARNING -   �� 2 �ν��������: �ظ����ư�������: ```sql
+SELECT c.id, c.pre_root_id, c.post_root_id, c.neuropil, c.syn_c...
+2026-07-09 23:42:03 - Neuroscience LLM Agent - INFO -   �� 3/3 �����ԣ�����: �ظ����ư�������: ```sql
+SELECT c.id, c.pre_root_id, c.post_root_id, c.neuropil, c.syn_c...
+2026-07-09 23:42:03 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: �ҳ����� GABA ��ͻ������...
+2026-07-09 23:42:15 - Neuroscience LLM Agent - ERROR - SQL ִ��ʧ��: (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] ����Ŀ�����������ܾ����޷����ӡ�)")
+2026-07-09 23:42:15 - Neuroscience LLM Agent - WARNING -   �� 3 �ν��������: �ظ����ư�������: ```sql
+SELECT c.id, c.pre_root_id, c.post_root_id, c.neuropil, c.syn_c...
+2026-07-09 23:45:58 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 20260709115339230428, Query: �ҳ����� GABA ��ͻ������
+2026-07-09 23:45:58 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: �ҳ����� GABA ��ͻ������...
+2026-07-09 23:46:03 - Neuroscience LLM Agent - INFO -   LLM ѡ�񹤾� �� nl2sql
+2026-07-09 23:46:03 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: �ҳ����� GABA ��ͻ������...
+2026-07-09 23:48:58 - Neuroscience LLM Agent - WARNING - ��ѯ��ʱ - Session: 20260709115339230428
+2026-07-09 23:54:16 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 01:22:40 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 76fde74c-44f5-467e-bd51-0879c51a4e4f, Query: connection ���ж�������¼��
+2026-07-10 01:22:40 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: connection ���ж�������¼��...
+2026-07-10 01:22:41 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: connection ���ж�������¼��...
+2026-07-10 01:22:50 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 01:22:50 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 397dd2ed-4198-411c-a6bb-af2fff5c327f, Query: connections_no_threshold ���ж�������¼��
+2026-07-10 01:22:50 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: connections_no_threshold ���ж�������¼��...
+2026-07-10 01:22:51 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: connections_no_threshold ���ж�������¼��...
+2026-07-10 01:23:12 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 01:23:12 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 1de6575f-deaa-479d-8991-33799a964168, Query: AL�����ж���ͻ��
+2026-07-10 01:23:12 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: AL�����ж���ͻ��...
+2026-07-10 01:23:13 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: AL�����ж���ͻ��...
+2026-07-10 01:23:56 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 01:23:57 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 439d49e1-a6f8-4079-bbbf-99b06f3dd4e9, Query: �ҳ����� GABA ��ͻ������
+2026-07-10 01:23:57 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: �ҳ����� GABA ��ͻ������...
+2026-07-10 01:23:57 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: �ҳ����� GABA ��ͻ������...
+2026-07-10 01:28:57 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 05ac1b92-22d1-4117-9c87-511433243fbb, Query: AL��MB��������ͨ·�ж�����
+2026-07-10 01:28:57 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: AL��MB��������ͨ·�ж�����...
+2026-07-10 01:28:57 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: AL��MB��������ͨ·�ж�����...
+2026-07-10 01:29:14 - Neuroscience LLM Agent - ERROR - SQL ִ��ʧ��: Packet sequence number wrong - got 54 expected 1
+2026-07-10 01:29:14 - Neuroscience LLM Agent - ERROR - SQL ִ��ʧ��: Packet sequence number wrong - got 69 expected 1
+2026-07-10 01:29:14 - Neuroscience LLM Agent - WARNING -   �� 1 �ν��������: �ظ����ư�������: ```sql
+SELECT COUNT(*) AS pathway_count
+FROM connections_no_threshold ...
+2026-07-10 01:29:15 - Neuroscience LLM Agent - WARNING -   �� 1 �ν��������: �ظ����ư�������: ```sql
+SELECT c.id, c.pre_root_id, c.post_root_id, c.neuropil, c.syn_c...
+2026-07-10 01:29:15 - Neuroscience LLM Agent - INFO -   �� 2/3 �����ԣ�����: �ظ����ư�������: ```sql
+SELECT COUNT(*) AS pathway_count
+FROM connections_no_threshold ...
+2026-07-10 01:29:15 - Neuroscience LLM Agent - INFO -   �� 2/3 �����ԣ�����: �ظ����ư�������: ```sql
+SELECT c.id, c.pre_root_id, c.post_root_id, c.neuropil, c.syn_c...
+2026-07-10 01:29:15 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: AL��MB��������ͨ·�ж�����...
+2026-07-10 01:29:15 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: �ҳ����� GABA ��ͻ������...
+2026-07-10 01:29:43 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 0baa19aa-6e5d-4eaa-a88f-ccc117614ed4, Query: connection ���ж�������¼��
+2026-07-10 01:29:43 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: connection ���ж�������¼��...
+2026-07-10 01:29:44 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: connection ���ж�������¼��...
+2026-07-10 01:42:22 - Neuroscience LLM Agent - INFO - 新查询 - Session: a05c464e-60f3-4f61-abe2-52fcb741840d, Query: connection 表有多少条记录？
+2026-07-10 01:42:28 - Neuroscience LLM Agent - WARNING - plotly 未安装，3D可视化功能受限
+2026-07-10 01:42:28 - Neuroscience LLM Agent - WARNING - 规则自动导入失败（不影响主流程）: No module named 'chromadb'
+2026-07-10 01:42:28 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-10 01:42:28 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connection 表有多少条记录？...
+2026-07-10 01:42:30 - Neuroscience LLM Agent - WARNING - 记忆加载失败（不影响主流程）: No module named 'chromadb'
+2026-07-10 01:42:30 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 01:42:30 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connection 表有多少条记录？...
+2026-07-10 01:42:32 - Neuroscience LLM Agent - WARNING - 规则检索失败（不影响主流程）: No module named 'chromadb'
+2026-07-10 01:42:32 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-07-10 01:42:35 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 01:42:36 - Neuroscience LLM Agent - WARNING - 记忆保存失败（不影响主流程）: No module named 'chromadb'
+2026-07-10 01:42:37 - Neuroscience LLM Agent - INFO - 新查询 - Session: fce83431-7d81-4bfe-81da-7f0714e20c06, Query: connections_no_threshold 表有多少条记录？
+2026-07-10 01:42:37 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connections_no_threshold 表有多少条记录？...
+2026-07-10 01:42:38 - Neuroscience LLM Agent - WARNING - 记忆加载失败（不影响主流程）: No module named 'chromadb'
+2026-07-10 01:42:38 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 01:42:38 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connections_no_threshold 表有多少条记录？...
+2026-07-10 01:42:47 - Neuroscience LLM Agent - WARNING - 规则检索失败（不影响主流程）: No module named 'chromadb'
+2026-07-10 01:42:56 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 01:42:58 - Neuroscience LLM Agent - WARNING - 记忆保存失败（不影响主流程）: No module named 'chromadb'
+2026-07-10 01:42:58 - Neuroscience LLM Agent - INFO - 新查询 - Session: 8ab0a6be-593b-4fa6-904a-a772998e8712, Query: AL脑区有多少突触
+2026-07-10 01:42:58 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: AL脑区有多少突触...
+2026-07-10 01:43:00 - Neuroscience LLM Agent - WARNING - 记忆加载失败（不影响主流程）: No module named 'chromadb'
+2026-07-10 01:43:00 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 01:43:00 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: AL脑区有多少突触...
+2026-07-10 01:43:00 - Neuroscience LLM Agent - WARNING - 规则检索失败（不影响主流程）: No module named 'chromadb'
+2026-07-10 01:43:39 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 01:43:40 - Neuroscience LLM Agent - WARNING - 记忆保存失败（不影响主流程）: No module named 'chromadb'
+2026-07-10 01:43:41 - Neuroscience LLM Agent - INFO - 新查询 - Session: 7bef482c-f3ce-4027-a550-8fa6dce655be, Query: 找出发射 GABA 的突触连接
+2026-07-10 01:43:41 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 找出发射 GABA 的突触连接...
+2026-07-10 01:43:42 - Neuroscience LLM Agent - WARNING - 记忆加载失败（不影响主流程）: No module named 'chromadb'
+2026-07-10 01:43:42 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 01:43:42 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 找出发射 GABA 的突触连接...
+2026-07-10 01:43:42 - Neuroscience LLM Agent - WARNING - 规则检索失败（不影响主流程）: No module named 'chromadb'
+2026-07-10 01:49:45 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 01:49:50 - Neuroscience LLM Agent - INFO - 新查询 - Session: aba67761-8c58-4dc6-ac35-d93cdb2b30b9, Query: AL到MB脑区的神经通路有多少条
+2026-07-10 01:49:50 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: AL到MB脑区的神经通路有多少条...
+2026-07-10 01:49:50 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 01:49:50 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: AL到MB脑区的神经通路有多少条...
+2026-07-10 01:53:27 - Neuroscience LLM Agent - INFO - 新查询 - Session: 7d874bf7-9521-4b92-8276-ba99308f2a58, Query: connection 表有多少条记录？
+2026-07-10 01:53:42 - Neuroscience LLM Agent - WARNING - plotly 未安装，3D可视化功能受限
+2026-07-10 01:53:46 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-10 01:53:46 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connection 表有多少条记录？...
+2026-07-10 01:53:49 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 01:53:49 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connection 表有多少条记录？...
+2026-07-10 01:53:56 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-07-10 01:54:10 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 01:54:14 - Neuroscience LLM Agent - INFO - 新查询 - Session: 11ac5b6b-a448-4d12-9cf9-11f59d5e7167, Query: connections_no_threshold 表有多少条记录？
+2026-07-10 01:54:14 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connections_no_threshold 表有多少条记录？...
+2026-07-10 01:54:16 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 01:54:16 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connections_no_threshold 表有多少条记录？...
+2026-07-10 01:55:54 - Neuroscience LLM Agent - INFO - 新查询 - Session: 95f8c5f9-e795-47d3-ae92-07b373472f40, Query: connection 表有多少条记录？
+2026-07-10 01:56:05 - Neuroscience LLM Agent - WARNING - plotly 未安装，3D可视化功能受限
+2026-07-10 01:56:08 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-10 01:56:08 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connection 表有多少条记录？...
+2026-07-10 01:56:10 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 01:56:10 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connection 表有多少条记录？...
+2026-07-10 01:56:19 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-07-10 01:56:23 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 01:56:26 - Neuroscience LLM Agent - INFO - 新查询 - Session: 9452840f-191b-4561-abe8-b93b2c0d655d, Query: connections_no_threshold 表有多少条记录？
+2026-07-10 01:56:26 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connections_no_threshold 表有多少条记录？...
+2026-07-10 01:56:28 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 01:56:28 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connections_no_threshold 表有多少条记录？...
+2026-07-10 01:57:12 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 01:57:15 - Neuroscience LLM Agent - INFO - 新查询 - Session: 240f5152-68fa-4f5a-b5bc-10201a372f32, Query: AL脑区有多少突触
+2026-07-10 01:57:15 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: AL脑区有多少突触...
+2026-07-10 01:57:16 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 01:57:16 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: AL脑区有多少突触...
+2026-07-10 01:57:34 - Neuroscience LLM Agent - INFO - 新查询 - Session: f2bf7232-bffd-40f1-a0a2-5396f8c41acb, Query: connection 表有多少条记录？
+2026-07-10 01:57:34 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connection 表有多少条记录？...
+2026-07-10 01:57:37 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 01:57:37 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connection 表有多少条记录？...
+2026-07-10 01:58:03 - Neuroscience LLM Agent - ERROR - 处理失败: read of closed file
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\neuroscience_agent.py", line 73, in execute
+    exec_result = executor.execute(sql)
+  File "F:\NeuroSystem\NeuroSystem\src\utils\retry.py", line 58, in wrapper
+    return func(*args, **kwargs)
+  File "F:\NeuroSystem\NeuroSystem\src\services\sql_executor.py", line 76, in execute
+    cursor.execute(sql)
+    ~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\cursors.py", line 159, in execute
+    result = self._query(query)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\cursors.py", line 330, in _query
+    conn.query(q)
+    ~~~~~~~~~~^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 582, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 847, in _read_query_result
+    result.read()
+    ~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1252, in read
+    self._read_result_packet(first_packet)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1328, in _read_result_packet
+    self._get_descriptions()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1413, in _get_descriptions
+    field = self.connection._read_packet(FieldDescriptorPacket)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 791, in _read_packet
+    recv_data = self._read_bytes(bytes_to_read)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 810, in _read_bytes
+    data = self._rfile.read(num_bytes)
+ValueError: read of closed file
+2026-07-10 01:58:03 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 执行失败: read of closed file...
+2026-07-10 01:58:03 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 执行失败: read of closed file...
+2026-07-10 01:58:03 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: AL脑区有多少突触...
+2026-07-10 01:58:05 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 01:58:07 - Neuroscience LLM Agent - INFO - 新查询 - Session: c87823ab-77e5-4cee-9ce4-33d20cbb0460, Query: connections_no_threshold 表有多少条记录？
+2026-07-10 01:58:07 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connections_no_threshold 表有多少条记录？...
+2026-07-10 01:58:09 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 01:58:09 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connections_no_threshold 表有多少条记录？...
+2026-07-10 01:59:15 - Neuroscience LLM Agent - WARNING - 查询超时 - Session: 240f5152-68fa-4f5a-b5bc-10201a372f32
+2026-07-10 01:59:34 - Neuroscience LLM Agent - ERROR - 处理失败: read of closed file
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\neuroscience_agent.py", line 73, in execute
+    exec_result = executor.execute(sql)
+  File "F:\NeuroSystem\NeuroSystem\src\utils\retry.py", line 58, in wrapper
+    return func(*args, **kwargs)
+  File "F:\NeuroSystem\NeuroSystem\src\services\sql_executor.py", line 76, in execute
+    cursor.execute(sql)
+    ~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\cursors.py", line 159, in execute
+    result = self._query(query)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\cursors.py", line 330, in _query
+    conn.query(q)
+    ~~~~~~~~~~^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 582, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 847, in _read_query_result
+    result.read()
+    ~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1252, in read
+    self._read_result_packet(first_packet)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1329, in _read_result_packet
+    self._read_rowdata_packet()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1376, in _read_rowdata_packet
+    packet = self.connection._read_packet()
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 791, in _read_packet
+    recv_data = self._read_bytes(bytes_to_read)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 810, in _read_bytes
+    data = self._rfile.read(num_bytes)
+ValueError: read of closed file
+2026-07-10 01:59:34 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 执行失败: read of closed file...
+2026-07-10 01:59:34 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 执行失败: read of closed file...
+2026-07-10 01:59:34 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: AL脑区有多少突触...
+2026-07-10 01:59:57 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:00:00 - Neuroscience LLM Agent - INFO - 新查询 - Session: 674adbe5-89d6-4778-92ae-f62ed4424fd5, Query: AL脑区有多少突触
+2026-07-10 02:00:00 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: AL脑区有多少突触...
+2026-07-10 02:00:04 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:00:04 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: AL脑区有多少突触...
+2026-07-10 02:00:48 - Neuroscience LLM Agent - ERROR - 处理失败: read of closed file
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\neuroscience_agent.py", line 73, in execute
+    exec_result = executor.execute(sql)
+  File "F:\NeuroSystem\NeuroSystem\src\utils\retry.py", line 58, in wrapper
+    return func(*args, **kwargs)
+  File "F:\NeuroSystem\NeuroSystem\src\services\sql_executor.py", line 76, in execute
+    cursor.execute(sql)
+    ~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\cursors.py", line 159, in execute
+    result = self._query(query)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\cursors.py", line 330, in _query
+    conn.query(q)
+    ~~~~~~~~~~^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 582, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 847, in _read_query_result
+    result.read()
+    ~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1245, in read
+    first_packet = self.connection._read_packet()
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 791, in _read_packet
+    recv_data = self._read_bytes(bytes_to_read)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 810, in _read_bytes
+    data = self._rfile.read(num_bytes)
+ValueError: read of closed file
+2026-07-10 02:00:48 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 执行失败: read of closed file...
+2026-07-10 02:01:30 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:01:32 - Neuroscience LLM Agent - INFO - 新查询 - Session: 94ce343b-813e-4c60-803e-790b4e736e8a, Query: 找出发射 GABA 的突触连接
+2026-07-10 02:01:32 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 找出发射 GABA 的突触连接...
+2026-07-10 02:01:33 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:01:33 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 找出发射 GABA 的突触连接...
+2026-07-10 02:03:32 - Neuroscience LLM Agent - WARNING - 查询超时 - Session: 94ce343b-813e-4c60-803e-790b4e736e8a
+2026-07-10 02:03:32 - Neuroscience LLM Agent - INFO - 新查询 - Session: 81a27005-6a45-4312-95c9-f3b7f8188100, Query: 连接数最多的前10个神经元
+2026-07-10 02:03:32 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 连接数最多的前10个神经元...
+2026-07-10 02:03:34 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:03:34 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 连接数最多的前10个神经元...
+2026-07-10 02:03:37 - Neuroscience LLM Agent - ERROR - 处理失败: 'NoneType' object has no attribute 'read'
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\neuroscience_agent.py", line 73, in execute
+    exec_result = executor.execute(sql)
+  File "F:\NeuroSystem\NeuroSystem\src\utils\retry.py", line 58, in wrapper
+    return func(*args, **kwargs)
+  File "F:\NeuroSystem\NeuroSystem\src\services\sql_executor.py", line 76, in execute
+    cursor.execute(sql)
+    ~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\cursors.py", line 159, in execute
+    result = self._query(query)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\cursors.py", line 330, in _query
+    conn.query(q)
+    ~~~~~~~~~~^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 582, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 847, in _read_query_result
+    result.read()
+    ~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1252, in read
+    self._read_result_packet(first_packet)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1329, in _read_result_packet
+    self._read_rowdata_packet()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1376, in _read_rowdata_packet
+    packet = self.connection._read_packet()
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 791, in _read_packet
+    recv_data = self._read_bytes(bytes_to_read)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 810, in _read_bytes
+    data = self._rfile.read(num_bytes)
+           ^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'read'
+2026-07-10 02:03:37 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 执行失败: 'NoneType' object has no attribute 'read'...
+2026-07-10 02:03:37 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 执行失败: 'NoneType' object has no attribute 'read'...
+2026-07-10 02:03:37 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 找出发射 GABA 的突触连接...
+2026-07-10 02:05:32 - Neuroscience LLM Agent - WARNING - 查询超时 - Session: 81a27005-6a45-4312-95c9-f3b7f8188100
+2026-07-10 02:05:33 - Neuroscience LLM Agent - INFO - 新查询 - Session: 94a5f99a-ec4c-4f6b-8580-9831b70104eb, Query: 找出发射多巴胺的神经元
+2026-07-10 02:05:33 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 找出发射多巴胺的神经元...
+2026-07-10 02:05:34 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:05:34 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 找出发射多巴胺的神经元...
+2026-07-10 02:07:33 - Neuroscience LLM Agent - WARNING - 查询超时 - Session: 94a5f99a-ec4c-4f6b-8580-9831b70104eb
+2026-07-10 02:07:34 - Neuroscience LLM Agent - INFO - 新查询 - Session: 8fd73aa5-69fd-4a81-864b-31812a06a7a3, Query: 统计各个脑区的突触数量
+2026-07-10 02:07:34 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 统计各个脑区的突触数量...
+2026-07-10 02:07:35 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:07:35 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 统计各个脑区的突触数量...
+2026-07-10 02:09:20 - Neuroscience LLM Agent - ERROR - SQL 执行失败: (1114, "The table 'C:\\WINDOWS\\TEMP\\#sql62b0_2a_0' is full")
+2026-07-10 02:09:20 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: ```sql
+SELECT c.pre_root_id AS neuron_id, n.name, SUM(c.syn_count) AS ...
+2026-07-10 02:09:20 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: ```sql
+SELECT c.pre_root_id AS neuron_id, n.name, SUM(c.syn_count) AS ...
+2026-07-10 02:09:20 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 连接数最多的前10个神经元...
+2026-07-10 02:09:20 - Neuroscience LLM Agent - ERROR - 处理失败: 'NoneType' object has no attribute 'settimeout'
+Traceback (most recent call last):
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 623, in ping
+    self._read_ok_packet()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 472, in _read_ok_packet
+    pkt = self._read_packet()
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 772, in _read_packet
+    packet_header = self._read_bytes(4)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 810, in _read_bytes
+    data = self._rfile.read(num_bytes)
+ValueError: PyMemoryView_FromBuffer(): info->buf must not be NULL
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\neuroscience_agent.py", line 73, in execute
+    exec_result = executor.execute(sql)
+  File "F:\NeuroSystem\NeuroSystem\src\utils\retry.py", line 58, in wrapper
+    return func(*args, **kwargs)
+  File "F:\NeuroSystem\NeuroSystem\src\services\sql_executor.py", line 74, in execute
+    conn = self._connect()
+  File "F:\NeuroSystem\NeuroSystem\src\services\sql_executor.py", line 36, in _connect
+    self._conn.ping(reconnect=True)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 626, in ping
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 702, in connect
+    self._request_authentication()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1000, in _request_authentication
+    auth_packet = self._read_packet()
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 772, in _read_packet
+    packet_header = self._read_bytes(4)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 807, in _read_bytes
+    self._sock.settimeout(self._read_timeout)
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'settimeout'
+2026-07-10 02:09:20 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 执行失败: 'NoneType' object has no attribute 'settimeout'...
+2026-07-10 02:09:20 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 执行失败: 'NoneType' object has no attribute 'settimeout'...
+2026-07-10 02:09:21 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 找出发射多巴胺的神经元...
+2026-07-10 02:09:34 - Neuroscience LLM Agent - WARNING - 查询超时 - Session: 8fd73aa5-69fd-4a81-864b-31812a06a7a3
+2026-07-10 02:09:34 - Neuroscience LLM Agent - INFO - 新查询 - Session: dd9f6ae7-98d7-47aa-996f-9a4cbcda241f, Query: 找出发射 GABA 的突触连接
+2026-07-10 02:10:24 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:10:25 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 找出发射 GABA 的突触连接...
+2026-07-10 02:10:27 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-07-10 02:10:27 - Neuroscience LLM Agent - INFO - LLM客户端已重建（设置变更）
+2026-07-10 02:10:28 - Neuroscience LLM Agent - INFO -   [LLM选择] → nl2sql
+2026-07-10 02:10:28 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 找出发射 GABA 的突触连接...
+2026-07-10 02:11:34 - Neuroscience LLM Agent - WARNING - 查询超时 - Session: dd9f6ae7-98d7-47aa-996f-9a4cbcda241f
+2026-07-10 02:11:35 - Neuroscience LLM Agent - INFO - 新查询 - Session: 8129ea4b-1a78-48c2-b822-e613a086b219, Query: AL脑区的神经递质分布
+2026-07-10 02:12:17 - Neuroscience LLM Agent - ERROR - 处理失败: read of closed file
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\neuroscience_agent.py", line 73, in execute
+    exec_result = executor.execute(sql)
+  File "F:\NeuroSystem\NeuroSystem\src\utils\retry.py", line 58, in wrapper
+    return func(*args, **kwargs)
+  File "F:\NeuroSystem\NeuroSystem\src\services\sql_executor.py", line 76, in execute
+    cursor.execute(sql)
+    ~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\cursors.py", line 159, in execute
+    result = self._query(query)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\cursors.py", line 330, in _query
+    conn.query(q)
+    ~~~~~~~~~~^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 582, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 847, in _read_query_result
+    result.read()
+    ~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1245, in read
+    first_packet = self.connection._read_packet()
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 791, in _read_packet
+    recv_data = self._read_bytes(bytes_to_read)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 810, in _read_bytes
+    data = self._rfile.read(num_bytes)
+ValueError: read of closed file
+2026-07-10 02:12:17 - Neuroscience LLM Agent - ERROR - 处理失败: read of closed file
+Traceback (most recent call last):
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 623, in ping
+    self._read_ok_packet()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 472, in _read_ok_packet
+    pkt = self._read_packet()
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 772, in _read_packet
+    packet_header = self._read_bytes(4)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 810, in _read_bytes
+    data = self._rfile.read(num_bytes)
+ValueError: PyMemoryView_FromBuffer(): info->buf must not be NULL
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\neuroscience_agent.py", line 73, in execute
+    exec_result = executor.execute(sql)
+  File "F:\NeuroSystem\NeuroSystem\src\utils\retry.py", line 58, in wrapper
+    return func(*args, **kwargs)
+  File "F:\NeuroSystem\NeuroSystem\src\services\sql_executor.py", line 74, in execute
+    conn = self._connect()
+  File "F:\NeuroSystem\NeuroSystem\src\services\sql_executor.py", line 36, in _connect
+    self._conn.ping(reconnect=True)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 626, in ping
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 701, in connect
+    self._get_server_information()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1141, in _get_server_information
+    packet = self._read_packet()
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 791, in _read_packet
+    recv_data = self._read_bytes(bytes_to_read)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 810, in _read_bytes
+    data = self._rfile.read(num_bytes)
+ValueError: read of closed file
+2026-07-10 02:12:17 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 执行失败: read of closed file...
+2026-07-10 02:12:17 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 执行失败: read of closed file...
+2026-07-10 02:12:17 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 执行失败: read of closed file...
+2026-07-10 02:12:17 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 执行失败: read of closed file...
+2026-07-10 02:12:17 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 找出发射 GABA 的突触连接...
+2026-07-10 02:12:17 - Neuroscience LLM Agent - ERROR - SQL 执行失败: (1054, "Unknown column 'n.name' in 'field list'")
+2026-07-10 02:12:17 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 找出发射 GABA 的突触连接...
+2026-07-10 02:12:17 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: ```sql
+SELECT DISTINCT n.root_id, n.name, n.`group`
+FROM neurons n
+WHE...
+2026-07-10 02:12:18 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: ```sql
+SELECT DISTINCT n.root_id, n.name, n.`group`
+FROM neurons n
+WHE...
+2026-07-10 02:12:18 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 找出发射多巴胺的神经元...
+2026-07-10 02:13:35 - Neuroscience LLM Agent - WARNING - 查询超时 - Session: 8129ea4b-1a78-48c2-b822-e613a086b219
+2026-07-10 02:13:35 - Neuroscience LLM Agent - INFO - 新查询 - Session: 6fbc43c1-05ab-469b-afa4-b1d3f3cc3ae8, Query: 神经元分类统计
+2026-07-10 02:15:35 - Neuroscience LLM Agent - WARNING - 查询超时 - Session: 6fbc43c1-05ab-469b-afa4-b1d3f3cc3ae8
+2026-07-10 02:15:36 - Neuroscience LLM Agent - INFO - 新查询 - Session: d150d51b-aa64-4616-a09e-444108c0df7e, Query: AL脑区有多少突触
+2026-07-10 02:17:36 - Neuroscience LLM Agent - WARNING - 查询超时 - Session: d150d51b-aa64-4616-a09e-444108c0df7e
+2026-07-10 02:17:36 - Neuroscience LLM Agent - INFO - 新查询 - Session: 385a0e01-5bee-40cb-87df-1ae54250927b, Query: 查询神经元 720575940613865000 的基本信息
+2026-07-10 02:18:08 - Neuroscience LLM Agent - ERROR - SQL 执行失败: Packet sequence number wrong - got 102 expected 2
+2026-07-10 02:18:08 - Neuroscience LLM Agent - ERROR - 处理失败: 'NoneType' object has no attribute 'settimeout'
+Traceback (most recent call last):
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 623, in ping
+    self._read_ok_packet()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 472, in _read_ok_packet
+    pkt = self._read_packet()
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 781, in _read_packet
+    raise err.OperationalError(
+    ...<2 lines>...
+    )
+pymysql.err.OperationalError: (2013, 'Lost connection to MySQL server during query')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\neuroscience_agent.py", line 73, in execute
+    exec_result = executor.execute(sql)
+  File "F:\NeuroSystem\NeuroSystem\src\utils\retry.py", line 58, in wrapper
+    return func(*args, **kwargs)
+  File "F:\NeuroSystem\NeuroSystem\src\services\sql_executor.py", line 74, in execute
+    conn = self._connect()
+  File "F:\NeuroSystem\NeuroSystem\src\services\sql_executor.py", line 36, in _connect
+    self._conn.ping(reconnect=True)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 626, in ping
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 702, in connect
+    self._request_authentication()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 941, in _request_authentication
+    self.write_packet(data_init)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 760, in write_packet
+    self._write_bytes(data)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 832, in _write_bytes
+    self._sock.settimeout(self._write_timeout)
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'settimeout'
+2026-07-10 02:18:08 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: ```sql
+SELECT c.pre_root_id AS neuron_id, n.name, SUM(c.syn_count) AS ...
+2026-07-10 02:18:09 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 执行失败: 'NoneType' object has no attribute 'settimeout'...
+2026-07-10 02:18:09 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: ```sql
+SELECT c.pre_root_id AS neuron_id, n.name, SUM(c.syn_count) AS ...
+2026-07-10 02:18:09 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 连接数最多的前10个神经元...
+2026-07-10 02:18:10 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 查询神经元 720575940613865000 的基本信息...
+2026-07-10 02:18:11 - Neuroscience LLM Agent - INFO -   SQL 返回 0 条，启动内部反思...
+2026-07-10 02:18:11 - Neuroscience LLM Agent - INFO -   [强制路由] → cave_query (source=cave)
+2026-07-10 02:18:11 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 查询神经元 720575940613865000 的基本信息...
+2026-07-10 02:18:14 - Neuroscience LLM Agent - INFO - 成功连接到 CAVE 数据栈: flywire_fafb_public
+2026-07-10 02:18:24 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 02:18:26 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 02:18:26 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:18:27 - Neuroscience LLM Agent - INFO - 新查询 - Session: a7bb7393-2f1b-44ef-8b59-8314e3e3aa60, Query: 找出发射乙酰胆碱的神经元
+2026-07-10 02:18:27 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 找出发射乙酰胆碱的神经元...
+2026-07-10 02:18:29 - Neuroscience LLM Agent - INFO -   [强制路由] → cave_query (source=cave)
+2026-07-10 02:18:29 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 找出发射乙酰胆碱的神经元...
+2026-07-10 02:18:29 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 执行失败: 无法从查询中识别神经元 ID 或操作类型...
+2026-07-10 02:18:29 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 执行失败: 无法从查询中识别神经元 ID 或操作类型...
+2026-07-10 02:18:29 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 找出发射乙酰胆碱的神经元...
+2026-07-10 02:18:29 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 执行失败: 无法从查询中识别神经元 ID 或操作类型...
+2026-07-10 02:18:29 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 执行失败: 无法从查询中识别神经元 ID 或操作类型...
+2026-07-10 02:18:29 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 找出发射乙酰胆碱的神经元...
+2026-07-10 02:18:29 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 执行失败: 无法从查询中识别神经元 ID 或操作类型...
+2026-07-10 02:18:31 - Neuroscience LLM Agent - INFO - 新查询 - Session: 5429897a-9941-4457-a71c-0f69c43e5649, Query: 神经元的类型分布
+2026-07-10 02:18:31 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 神经元的类型分布...
+2026-07-10 02:18:33 - Neuroscience LLM Agent - INFO -   [强制路由] → cave_query (source=cave)
+2026-07-10 02:18:33 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 神经元的类型分布...
+2026-07-10 02:18:33 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 执行失败: 无法从查询中识别神经元 ID 或操作类型...
+2026-07-10 02:18:33 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 执行失败: 无法从查询中识别神经元 ID 或操作类型...
+2026-07-10 02:18:33 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 神经元的类型分布...
+2026-07-10 02:18:33 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 执行失败: 无法从查询中识别神经元 ID 或操作类型...
+2026-07-10 02:18:33 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 执行失败: 无法从查询中识别神经元 ID 或操作类型...
+2026-07-10 02:18:33 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 神经元的类型分布...
+2026-07-10 02:18:33 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 执行失败: 无法从查询中识别神经元 ID 或操作类型...
+2026-07-10 02:18:35 - Neuroscience LLM Agent - INFO - 新查询 - Session: 7e0ed1d7-f6f2-4031-b611-1768446b9faf, Query: 为神经元 720575940613865000 生成 LIF 模型仿真代码
+2026-07-10 02:18:35 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 为神经元 720575940613865000 生成 LIF 模型仿真代码...
+2026-07-10 02:18:38 - Neuroscience LLM Agent - INFO -   [LLM选择] → run_simulation
+2026-07-10 02:18:38 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 02:18:39 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 02:18:40 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 02:18:40 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 02:18:40 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 02:18:40 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_021840.py
+2026-07-10 02:18:40 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_021840.py
+2026-07-10 02:18:40 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:18:40 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:18:40 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 02:18:41 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 02:18:44 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 02:18:44 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 02:18:44 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 02:18:44 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_021844.py
+2026-07-10 02:18:44 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_021844.py
+2026-07-10 02:18:44 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:18:44 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:18:44 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 02:18:47 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 02:18:50 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 02:18:50 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 02:18:50 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 02:18:50 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_021850.py
+2026-07-10 02:18:50 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_021850.py
+2026-07-10 02:18:50 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:18:52 - Neuroscience LLM Agent - INFO - 新查询 - Session: 2e070e60-8dc5-47e0-8822-8702443c2ff1, Query: 为神经元 720575940613865000 生成 AdEx 模型仿真代码
+2026-07-10 02:18:52 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 为神经元 720575940613865000 生成 AdEx 模型仿真代码...
+2026-07-10 02:18:55 - Neuroscience LLM Agent - INFO -   [LLM选择] → run_simulation
+2026-07-10 02:18:55 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 02:18:58 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 02:19:01 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 02:19:01 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 02:19:01 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 02:19:01 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_021901.py
+2026-07-10 02:19:01 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_021901.py
+2026-07-10 02:19:01 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:19:01 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:19:01 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 02:19:03 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 02:19:06 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 02:19:06 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 02:19:06 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 02:19:06 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_021906.py
+2026-07-10 02:19:06 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_021906.py
+2026-07-10 02:19:06 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:19:06 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:19:06 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 02:19:08 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 02:19:10 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 02:19:10 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 02:19:10 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 02:19:10 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_021910.py
+2026-07-10 02:19:10 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_021910.py
+2026-07-10 02:19:10 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:19:12 - Neuroscience LLM Agent - INFO - 新查询 - Session: c453f26b-a9af-4057-8d3a-828c084c3843, Query: 为神经元 720575940613865000 生成 Izhikevich 模型仿真代码
+2026-07-10 02:19:12 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 为神经元 720575940613865000 生成 Izhikevich 模型仿真代码...
+2026-07-10 02:19:15 - Neuroscience LLM Agent - INFO -   [LLM选择] → run_simulation
+2026-07-10 02:19:15 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 02:19:17 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 02:19:17 - Neuroscience LLM Agent - ERROR - SQL 执行失败: Packet sequence number wrong - got 146 expected 1
+2026-07-10 02:19:17 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: ```sql
+SELECT c.id, c.pre_root_id, c.post_root_id, c.neuropil, c.syn_c...
+2026-07-10 02:19:17 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: ```sql
+SELECT c.id, c.pre_root_id, c.post_root_id, c.neuropil, c.syn_c...
+2026-07-10 02:19:17 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 找出发射 GABA 的突触连接...
+2026-07-10 02:19:19 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 02:19:19 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 02:19:19 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 02:19:19 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_021919.py
+2026-07-10 02:19:19 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_021919.py
+2026-07-10 02:19:19 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:19:19 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:19:19 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 02:19:22 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 02:19:25 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 02:19:25 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 02:19:25 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 02:19:25 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_021925.py
+2026-07-10 02:19:25 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_021925.py
+2026-07-10 02:19:25 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:19:25 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:19:25 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 02:19:27 - Neuroscience LLM Agent - INFO -   诊断 SQL: SELECT DISTINCT nt_type FROM neurons;...
+2026-07-10 02:19:28 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 02:19:31 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 02:19:31 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 02:19:31 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 02:19:31 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_021931.py
+2026-07-10 02:19:31 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_021931.py
+2026-07-10 02:19:31 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:19:33 - Neuroscience LLM Agent - INFO - 新查询 - Session: c059fc61-0e9f-4520-87b6-67d60baa1dba, Query: 仿真神经元 720575940613865000
+2026-07-10 02:19:33 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 仿真神经元 720575940613865000...
+2026-07-10 02:19:35 - Neuroscience LLM Agent - INFO -   [LLM选择] → run_simulation
+2026-07-10 02:19:35 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 02:19:37 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 02:19:40 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 02:19:40 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 02:19:40 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 02:19:40 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_021940.py
+2026-07-10 02:19:40 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_021940.py
+2026-07-10 02:19:40 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:19:40 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:19:40 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 02:19:42 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 02:19:43 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 02:19:43 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 02:19:43 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 02:19:43 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_021943.py
+2026-07-10 02:19:43 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_021943.py
+2026-07-10 02:19:43 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:19:43 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:19:43 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 02:19:46 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 02:19:47 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 02:19:47 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 02:19:47 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 02:19:47 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_021947.py
+2026-07-10 02:19:47 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_021947.py
+2026-07-10 02:19:47 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:19:49 - Neuroscience LLM Agent - INFO - 新查询 - Session: 5d87f779-91b6-4155-adcf-260848aa42e0, Query: 基于神经元 720575940613865000 的连接生成突触网络仿真代码
+2026-07-10 02:19:49 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 基于神经元 720575940613865000 的连接生成突触网络仿真代码...
+2026-07-10 02:19:53 - Neuroscience LLM Agent - INFO -   [LLM选择] → run_simulation
+2026-07-10 02:19:53 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 02:19:54 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 02:19:55 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 02:19:55 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 02:19:55 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 02:19:55 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_021955.py
+2026-07-10 02:19:55 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_021955.py
+2026-07-10 02:19:55 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:19:56 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:19:56 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 02:19:57 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 02:19:59 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 02:19:59 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 02:19:59 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 02:19:59 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_021959.py
+2026-07-10 02:19:59 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_021959.py
+2026-07-10 02:19:59 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:19:59 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:19:59 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 02:20:01 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 02:20:03 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 02:20:03 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 02:20:03 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 02:20:03 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_022003.py
+2026-07-10 02:20:03 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_022003.py
+2026-07-10 02:20:03 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: No module named 'brian2'...
+2026-07-10 02:20:05 - Neuroscience LLM Agent - INFO - 新查询 - Session: 3669b641-da30-4a08-911b-c45f36d45b4f, Query: 展示神经元 720575940613865000 的3D形态
+2026-07-10 02:20:05 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 展示神经元 720575940613865000 的3D形态...
+2026-07-10 02:20:08 - Neuroscience LLM Agent - INFO -   [LLM选择] → visualize_neuron
+2026-07-10 02:20:08 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D connectivity 720575940613865000...
+2026-07-10 02:20:08 - Neuroscience LLM Agent - INFO - 3D可视化服务初始化 (plotly=False, meshparty=False)
+2026-07-10 02:20:08 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 执行失败: 3D 可视化失败: plotly 未安装...
+2026-07-10 02:20:08 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 执行失败: 3D 可视化失败: plotly 未安装...
+2026-07-10 02:20:08 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D connectivity 720575940613865000...
+2026-07-10 02:20:08 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 执行失败: 3D 可视化失败: plotly 未安装...
+2026-07-10 02:20:08 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 执行失败: 3D 可视化失败: plotly 未安装...
+2026-07-10 02:20:08 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D connectivity 720575940613865000...
+2026-07-10 02:20:08 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 执行失败: 3D 可视化失败: plotly 未安装...
+2026-07-10 02:20:11 - Neuroscience LLM Agent - INFO - 新查询 - Session: 7af6fc08-6081-4205-a4d2-9e9a1360f93f, Query: 可视化神经元 720575940613865000
+2026-07-10 02:20:11 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 可视化神经元 720575940613865000...
+2026-07-10 02:20:14 - Neuroscience LLM Agent - INFO -   [LLM选择] → visualize_neuron
+2026-07-10 02:20:14 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D connectivity 720575940613865000...
+2026-07-10 02:20:14 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 执行失败: 3D 可视化失败: plotly 未安装...
+2026-07-10 02:20:14 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 执行失败: 3D 可视化失败: plotly 未安装...
+2026-07-10 02:20:14 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D connectivity 720575940613865000...
+2026-07-10 02:20:14 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 执行失败: 3D 可视化失败: plotly 未安装...
+2026-07-10 02:20:14 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 执行失败: 3D 可视化失败: plotly 未安装...
+2026-07-10 02:20:14 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D connectivity 720575940613865000...
+2026-07-10 02:20:14 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 执行失败: 3D 可视化失败: plotly 未安装...
+2026-07-10 02:20:18 - Neuroscience LLM Agent - INFO - 新查询 - Session: 4f1c5f10-76e2-4aa0-9341-0dfcdf0626fd, Query: 展示神经元 720575940613865000 的3D连接图
+2026-07-10 02:20:18 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 展示神经元 720575940613865000 的3D连接图...
+2026-07-10 02:20:22 - Neuroscience LLM Agent - INFO -   [LLM选择] → visualize_neuron
+2026-07-10 02:20:22 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D connectivity 720575940613865000...
+2026-07-10 02:20:22 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 执行失败: 3D 可视化失败: plotly 未安装...
+2026-07-10 02:20:22 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 执行失败: 3D 可视化失败: plotly 未安装...
+2026-07-10 02:20:22 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D connectivity 720575940613865000...
+2026-07-10 02:20:22 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 执行失败: 3D 可视化失败: plotly 未安装...
+2026-07-10 02:20:22 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 执行失败: 3D 可视化失败: plotly 未安装...
+2026-07-10 02:20:22 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D connectivity 720575940613865000...
+2026-07-10 02:20:22 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 执行失败: 3D 可视化失败: plotly 未安装...
+2026-07-10 02:20:24 - Neuroscience LLM Agent - INFO - 新查询 - Session: d8c38fcf-0aa2-4017-920a-dfdb42f70359, Query: 用最新的3D技术展示神经元 720575940613865000
+2026-07-10 02:20:24 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 用最新的3D技术展示神经元 720575940613865000...
+2026-07-10 02:20:28 - Neuroscience LLM Agent - INFO -   [LLM选择] → visualize_neuron
+2026-07-10 02:20:28 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D connectivity 720575940613865000...
+2026-07-10 02:20:28 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 执行失败: 3D 可视化失败: plotly 未安装...
+2026-07-10 02:20:28 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 执行失败: 3D 可视化失败: plotly 未安装...
+2026-07-10 02:20:28 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D connectivity 720575940613865000...
+2026-07-10 02:20:28 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 执行失败: 3D 可视化失败: plotly 未安装...
+2026-07-10 02:20:28 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 执行失败: 3D 可视化失败: plotly 未安装...
+2026-07-10 02:20:28 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D connectivity 720575940613865000...
+2026-07-10 02:20:28 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 执行失败: 3D 可视化失败: plotly 未安装...
+2026-07-10 02:20:30 - Neuroscience LLM Agent - INFO - 新查询 - Session: 4c1abbfe-83e3-40f7-907b-434c41d2113f, Query: 可视化神经元 720575940613865000 及其上下游连接的3D展示
+2026-07-10 02:20:30 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 可视化神经元 720575940613865000 及其上下游连接的3D展示...
+2026-07-10 02:20:32 - Neuroscience LLM Agent - INFO -   [LLM选择] → flywire_query
+2026-07-10 02:20:32 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: info 720575940613865000...
+2026-07-10 02:20:35 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 02:20:37 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 02:20:37 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:20:39 - Neuroscience LLM Agent - INFO - 新查询 - Session: 7c6132a6-9dc6-4a7f-a89e-a48bcc67f5dc, Query: 分析项目的依赖关系
+2026-07-10 02:20:39 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 分析项目的依赖关系...
+2026-07-10 02:20:43 - Neuroscience LLM Agent - INFO -   [LLM选择] → analyze_architecture
+2026-07-10 02:20:43 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 02:20:53 - Neuroscience LLM Agent - INFO -   检测到文件变化，正在全量分析项目...
+2026-07-10 02:20:58 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:20:58 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:20:58 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 02:21:01 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 02:21:01 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:01 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:01 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 02:21:03 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 02:21:03 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:05 - Neuroscience LLM Agent - INFO - 新查询 - Session: f5665698-0638-487e-b72f-0d36be69bc13, Query: 项目的整体架构是什么样的
+2026-07-10 02:21:05 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 项目的整体架构是什么样的...
+2026-07-10 02:21:07 - Neuroscience LLM Agent - INFO -   [LLM选择] → analyze_architecture
+2026-07-10 02:21:07 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 02:21:10 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 02:21:10 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:10 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:10 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 02:21:13 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 02:21:13 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:13 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:13 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 02:21:15 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 02:21:15 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:17 - Neuroscience LLM Agent - INFO - 新查询 - Session: 7abaa89f-735d-4af7-9177-473358ca5220, Query: 统计项目的代码行数
+2026-07-10 02:21:17 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 统计项目的代码行数...
+2026-07-10 02:21:19 - Neuroscience LLM Agent - INFO -   [LLM选择] → analyze_architecture
+2026-07-10 02:21:19 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 02:21:22 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 02:21:22 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:22 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:22 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 02:21:24 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 02:21:24 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:24 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:24 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 02:21:27 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 02:21:27 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:29 - Neuroscience LLM Agent - INFO - 新查询 - Session: bed2f570-a5ae-415a-8b82-42ccfd14ec50, Query: 分析各个模块的职责
+2026-07-10 02:21:29 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 分析各个模块的职责...
+2026-07-10 02:21:31 - Neuroscience LLM Agent - INFO -   [LLM选择] → analyze_architecture
+2026-07-10 02:21:31 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 02:21:33 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 02:21:33 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:33 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:33 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 02:21:35 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 02:21:35 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:35 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:35 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 02:21:38 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 02:21:38 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:39 - Neuroscience LLM Agent - INFO - 新查询 - Session: f651089d-7147-40f8-8154-cf060414f3ec, Query: 分析项目使用的技术栈
+2026-07-10 02:21:40 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 分析项目使用的技术栈...
+2026-07-10 02:21:43 - Neuroscience LLM Agent - INFO -   [LLM选择] → analyze_architecture
+2026-07-10 02:21:43 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 02:21:46 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 02:21:46 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:46 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:46 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 02:21:48 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 02:21:48 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:48 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:21:48 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 02:21:50 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 02:21:50 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 107
+**总代码行...
+2026-07-10 02:25:32 - Neuroscience LLM Agent - ERROR - SQL 执行失败: (1114, "The table 'C:\\WINDOWS\\TEMP\\#sql62b0_3f_0' is full")
+2026-07-10 02:25:32 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: ```sql
+SELECT c.pre_root_id AS neuron_id, n.name, SUM(c.syn_count) AS ...
+2026-07-10 02:25:33 - Neuroscience LLM Agent - ERROR - 处理失败: PyMemoryView_FromBuffer(): info->buf must not be NULL
+Traceback (most recent call last):
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 623, in ping
+    self._read_ok_packet()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 472, in _read_ok_packet
+    pkt = self._read_packet()
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 772, in _read_packet
+    packet_header = self._read_bytes(4)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 810, in _read_bytes
+    data = self._rfile.read(num_bytes)
+ValueError: PyMemoryView_FromBuffer(): info->buf must not be NULL
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\neuroscience_agent.py", line 73, in execute
+    exec_result = executor.execute(sql)
+  File "F:\NeuroSystem\NeuroSystem\src\utils\retry.py", line 58, in wrapper
+    return func(*args, **kwargs)
+  File "F:\NeuroSystem\NeuroSystem\src\services\sql_executor.py", line 74, in execute
+    conn = self._connect()
+  File "F:\NeuroSystem\NeuroSystem\src\services\sql_executor.py", line 36, in _connect
+    self._conn.ping(reconnect=True)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 626, in ping
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 701, in connect
+    self._get_server_information()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1141, in _get_server_information
+    packet = self._read_packet()
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 791, in _read_packet
+    recv_data = self._read_bytes(bytes_to_read)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 810, in _read_bytes
+    data = self._rfile.read(num_bytes)
+ValueError: PyMemoryView_FromBuffer(): info->buf must not be NULL
+2026-07-10 02:25:33 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 执行失败: PyMemoryView_FromBuffer(): info->buf must not be NULL...
+2026-07-10 02:25:37 - Neuroscience LLM Agent - INFO -   诊断结果: | nt_type |
+| ------- |
+| None    |
+| ACH     |
+| DA      |
+| GABA    |
+| GLUT    |
+| OCT     |
+| SER     |
+
+共 7 条记录，显示 7 条...
+2026-07-10 02:25:38 - Neuroscience LLM Agent - INFO -   修正 SQL: SELECT DISTINCT n.root_id, n.`group`
+FROM neurons n
+WHERE n.nt_type = 'DA';...
+2026-07-10 02:25:38 - Neuroscience LLM Agent - INFO -   第 3 次结果满意
+2026-07-10 02:32:26 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-10 02:33:10 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-10 02:33:37 - Neuroscience LLM Agent - INFO - 新查询 - Session: 9635cb52-cfa3-412b-9bdb-f5187a5b3227, Query: connection 表有多少条记录？
+2026-07-10 02:33:37 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connection 表有多少条记录？...
+2026-07-10 02:33:39 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:33:39 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connection 表有多少条记录？...
+2026-07-10 02:33:45 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-07-10 02:33:50 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:33:52 - Neuroscience LLM Agent - INFO - 新查询 - Session: a4ebf5bd-224c-41b0-bc2c-ee6799f8f0e3, Query: connections_no_threshold 表有多少条记录？
+2026-07-10 02:33:52 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connections_no_threshold 表有多少条记录？...
+2026-07-10 02:33:53 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:33:53 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connections_no_threshold 表有多少条记录？...
+2026-07-10 02:34:22 - Neuroscience LLM Agent - INFO - 新查询 - Session: daf5a054-1046-478e-b1af-d977ff425ef8, Query: connection 表有多少条记录？
+2026-07-10 02:34:22 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connection 表有多少条记录？...
+2026-07-10 02:34:23 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:34:23 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connection 表有多少条记录？...
+2026-07-10 02:34:31 - Neuroscience LLM Agent - ERROR - 处理失败: read of closed file
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\neuroscience_agent.py", line 73, in execute
+    exec_result = executor.execute(sql)
+  File "F:\NeuroSystem\NeuroSystem\src\utils\retry.py", line 58, in wrapper
+    return func(*args, **kwargs)
+  File "F:\NeuroSystem\NeuroSystem\src\services\sql_executor.py", line 76, in execute
+    cursor.execute(sql)
+    ~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\cursors.py", line 159, in execute
+    result = self._query(query)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\cursors.py", line 330, in _query
+    conn.query(q)
+    ~~~~~~~~~~^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 582, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 847, in _read_query_result
+    result.read()
+    ~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1252, in read
+    self._read_result_packet(first_packet)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1328, in _read_result_packet
+    self._get_descriptions()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1443, in _get_descriptions
+    eof_packet = self.connection._read_packet()
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 791, in _read_packet
+    recv_data = self._read_bytes(bytes_to_read)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 810, in _read_bytes
+    data = self._rfile.read(num_bytes)
+ValueError: read of closed file
+2026-07-10 02:34:31 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 执行失败: read of closed file...
+2026-07-10 02:34:31 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 执行失败: read of closed file...
+2026-07-10 02:34:31 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connections_no_threshold 表有多少条记录？...
+2026-07-10 02:34:32 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:34:33 - Neuroscience LLM Agent - INFO - 新查询 - Session: 9702e7bd-f7c3-4351-9a21-8bb2924f9bbf, Query: connections_no_threshold 表有多少条记录？
+2026-07-10 02:34:33 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connections_no_threshold 表有多少条记录？...
+2026-07-10 02:34:34 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:34:34 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connections_no_threshold 表有多少条记录？...
+2026-07-10 02:35:35 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-10 02:36:07 - Neuroscience LLM Agent - INFO - 新查询 - Session: f83563a2-9f2b-4397-b611-e4441e5f2f19, Query: connection 表有多少条记录？
+2026-07-10 02:36:07 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connection 表有多少条记录？...
+2026-07-10 02:36:08 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:36:08 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connection 表有多少条记录？...
+2026-07-10 02:36:14 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-07-10 02:36:18 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:36:20 - Neuroscience LLM Agent - INFO - 新查询 - Session: e0dd5844-36b4-4d5c-b22a-3f3bf9e0e30e, Query: connections_no_threshold 表有多少条记录？
+2026-07-10 02:36:20 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connections_no_threshold 表有多少条记录？...
+2026-07-10 02:36:22 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:36:22 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connections_no_threshold 表有多少条记录？...
+2026-07-10 02:36:38 - Neuroscience LLM Agent - INFO - 新查询 - Session: f75725d8-86a6-4a80-9ee0-fffc352e93c8, Query: connection 表有多少条记录？
+2026-07-10 02:36:38 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connection 表有多少条记录？...
+2026-07-10 02:36:40 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:36:40 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connection 表有多少条记录？...
+2026-07-10 02:36:43 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:36:45 - Neuroscience LLM Agent - INFO - 新查询 - Session: 30c16d7a-5279-4b3c-8c00-7dba4f69f42f, Query: connections_no_threshold 表有多少条记录？
+2026-07-10 02:36:45 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connections_no_threshold 表有多少条记录？...
+2026-07-10 02:36:47 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:36:47 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connections_no_threshold 表有多少条记录？...
+2026-07-10 02:37:03 - Neuroscience LLM Agent - ERROR - 处理失败: read of closed file
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\neuroscience_agent.py", line 73, in execute
+    exec_result = executor.execute(sql)
+  File "F:\NeuroSystem\NeuroSystem\src\utils\retry.py", line 58, in wrapper
+    return func(*args, **kwargs)
+  File "F:\NeuroSystem\NeuroSystem\src\services\sql_executor.py", line 76, in execute
+    cursor.execute(sql)
+    ~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\cursors.py", line 159, in execute
+    result = self._query(query)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\cursors.py", line 330, in _query
+    conn.query(q)
+    ~~~~~~~~~~^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 582, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 847, in _read_query_result
+    result.read()
+    ~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1252, in read
+    self._read_result_packet(first_packet)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1328, in _read_result_packet
+    self._get_descriptions()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1413, in _get_descriptions
+    field = self.connection._read_packet(FieldDescriptorPacket)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 791, in _read_packet
+    recv_data = self._read_bytes(bytes_to_read)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 810, in _read_bytes
+    data = self._rfile.read(num_bytes)
+ValueError: read of closed file
+2026-07-10 02:37:03 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 执行失败: read of closed file...
+2026-07-10 02:37:03 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 执行失败: read of closed file...
+2026-07-10 02:37:03 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connections_no_threshold 表有多少条记录？...
+2026-07-10 02:37:19 - Neuroscience LLM Agent - ERROR - 处理失败: read of closed file
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\neuroscience_agent.py", line 73, in execute
+    exec_result = executor.execute(sql)
+  File "F:\NeuroSystem\NeuroSystem\src\utils\retry.py", line 58, in wrapper
+    return func(*args, **kwargs)
+  File "F:\NeuroSystem\NeuroSystem\src\services\sql_executor.py", line 76, in execute
+    cursor.execute(sql)
+    ~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\cursors.py", line 159, in execute
+    result = self._query(query)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\cursors.py", line 330, in _query
+    conn.query(q)
+    ~~~~~~~~~~^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 582, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 847, in _read_query_result
+    result.read()
+    ~~~~~~~~~~~^^
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 1245, in read
+    first_packet = self.connection._read_packet()
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 791, in _read_packet
+    recv_data = self._read_bytes(bytes_to_read)
+  File "C:\Users\we\AppData\Roaming\Python\Python313\site-packages\pymysql\connections.py", line 810, in _read_bytes
+    data = self._rfile.read(num_bytes)
+ValueError: read of closed file
+2026-07-10 02:37:19 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 执行失败: read of closed file...
+2026-07-10 02:37:19 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 执行失败: read of closed file...
+2026-07-10 02:37:19 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connections_no_threshold 表有多少条记录？...
+2026-07-10 02:37:35 - Neuroscience LLM Agent - INFO -   第 2 次结果满意
+2026-07-10 02:37:53 - Neuroscience LLM Agent - INFO -   第 2 次结果满意
+2026-07-10 02:37:55 - Neuroscience LLM Agent - INFO - 新查询 - Session: cac5024b-070f-4bcd-8316-9af5ed572d82, Query: AL脑区有多少突触
+2026-07-10 02:37:55 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: AL脑区有多少突触...
+2026-07-10 02:37:57 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:37:57 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: AL脑区有多少突触...
+2026-07-10 02:38:47 - Neuroscience LLM Agent - INFO - 新查询 - Session: d27edde3-3838-4552-97c9-6a017a7f4931, Query: connection 表有多少条记录？
+2026-07-10 02:38:58 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-10 02:38:58 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connection 表有多少条记录？...
+2026-07-10 02:39:00 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:39:00 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connection 表有多少条记录？...
+2026-07-10 02:39:04 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-07-10 02:39:07 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:39:09 - Neuroscience LLM Agent - INFO - 新查询 - Session: 061fa879-facb-46b8-809c-692c3d02ee6c, Query: connections_no_threshold 表有多少条记录？
+2026-07-10 02:39:09 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connections_no_threshold 表有多少条记录？...
+2026-07-10 02:39:10 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:39:10 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: connections_no_threshold 表有多少条记录？...
+2026-07-10 02:39:44 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:39:46 - Neuroscience LLM Agent - INFO - 新查询 - Session: c9577ed0-4dec-424f-b4f2-e7f77efdcd5c, Query: AL脑区有多少突触
+2026-07-10 02:39:46 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: AL脑区有多少突触...
+2026-07-10 02:39:48 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:39:48 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: AL脑区有多少突触...
+2026-07-10 02:40:33 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:40:35 - Neuroscience LLM Agent - INFO - 新查询 - Session: 18e83598-6056-45e6-9ce2-96242d86142f, Query: 找出发射 GABA 的突触连接
+2026-07-10 02:40:35 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 找出发射 GABA 的突触连接...
+2026-07-10 02:40:37 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:40:37 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 找出发射 GABA 的突触连接...
+2026-07-10 02:45:09 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:45:11 - Neuroscience LLM Agent - INFO - 新查询 - Session: d9c1a5c2-558f-44a6-9b6f-b1fb1a666cd1, Query: 连接数最多的前10个神经元
+2026-07-10 02:45:11 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 连接数最多的前10个神经元...
+2026-07-10 02:45:12 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:45:12 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 连接数最多的前10个神经元...
+2026-07-10 02:48:32 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:48:34 - Neuroscience LLM Agent - INFO - 新查询 - Session: 6eac9c05-b6a6-4090-925f-d755f54f1908, Query: 找出发射多巴胺的神经元
+2026-07-10 02:48:34 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 找出发射多巴胺的神经元...
+2026-07-10 02:48:34 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:48:34 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 找出发射多巴胺的神经元...
+2026-07-10 02:48:38 - Neuroscience LLM Agent - INFO -   SQL 返回 0 条，启动内部反思...
+2026-07-10 02:48:54 - Neuroscience LLM Agent - INFO -   诊断 SQL: SELECT DISTINCT nt_type FROM neurons;...
+2026-07-10 02:48:55 - Neuroscience LLM Agent - INFO -   诊断结果: | nt_type |
+| ------- |
+| None    |
+| ACH     |
+| DA      |
+| GABA    |
+| GLUT    |
+| OCT     |
+| SER     |
+
+共 7 条记录，显示 7 条...
+2026-07-10 02:48:55 - Neuroscience LLM Agent - INFO -   修正 SQL: SELECT DISTINCT n.root_id, n.name
+FROM neurons ne
+JOIN names n ON ne.root_id = n.root_id
+WHERE ne.nt...
+2026-07-10 02:48:56 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:48:58 - Neuroscience LLM Agent - INFO - 新查询 - Session: 39834995-131f-4d39-9f10-c829e7efaf95, Query: 统计各个脑区的突触数量
+2026-07-10 02:48:58 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 统计各个脑区的突触数量...
+2026-07-10 02:48:59 - Neuroscience LLM Agent - INFO -   [强制路由] → nl2sql (source=mysql)
+2026-07-10 02:48:59 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 统计各个脑区的突触数量...
+2026-07-10 02:50:30 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:50:32 - Neuroscience LLM Agent - INFO - 新查询 - Session: 7bbbca18-3ef5-497a-a7b6-665c585e5e5c, Query: 找出发射 GABA 的突触连接
+2026-07-10 02:50:32 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 找出发射 GABA 的突触连接...
+2026-07-10 02:50:33 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-07-10 02:50:33 - Neuroscience LLM Agent - INFO - LLM客户端已重建（设置变更）
+2026-07-10 02:50:35 - Neuroscience LLM Agent - INFO -   [LLM选择] → nl2sql
+2026-07-10 02:50:35 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 找出发射 GABA 的突触连接...
+2026-07-10 02:55:04 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:55:05 - Neuroscience LLM Agent - INFO - 新查询 - Session: c321d300-54e4-44a1-aeeb-848e423b6506, Query: AL脑区的神经递质分布
+2026-07-10 02:55:05 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: AL脑区的神经递质分布...
+2026-07-10 02:55:06 - Neuroscience LLM Agent - INFO -   [强制路由] → cave_query (source=cave)
+2026-07-10 02:55:06 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: AL脑区的神经递质分布...
+2026-07-10 02:55:08 - Neuroscience LLM Agent - INFO - 成功连接到 CAVE 数据栈: flywire_fafb_public
+2026-07-10 02:55:40 - Neuroscience LLM Agent - INFO - NT distribution: AL -> 3128 synapses
+2026-07-10 02:55:40 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:55:41 - Neuroscience LLM Agent - INFO - 新查询 - Session: 3f3e89c4-3c85-4f70-b488-ad11da48f0f9, Query: 神经元分类统计
+2026-07-10 02:55:41 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 神经元分类统计...
+2026-07-10 02:55:42 - Neuroscience LLM Agent - INFO -   [强制路由] → cave_query (source=cave)
+2026-07-10 02:55:42 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 神经元分类统计...
+2026-07-10 02:55:47 - Neuroscience LLM Agent - INFO - Annotation stats: 20000 annotations, 6934 neurons
+2026-07-10 02:55:47 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:55:49 - Neuroscience LLM Agent - INFO - 新查询 - Session: 2bd1a5fc-2057-4f09-af1f-aa53ca2f33fb, Query: AL脑区有多少突触
+2026-07-10 02:55:49 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: AL脑区有多少突触...
+2026-07-10 02:55:50 - Neuroscience LLM Agent - INFO -   [强制路由] → cave_query (source=cave)
+2026-07-10 02:55:50 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: AL脑区有多少突触...
+2026-07-10 02:55:50 - Neuroscience LLM Agent - INFO -   CAVE 分布查询: AL
+2026-07-10 02:59:39 - Neuroscience LLM Agent - INFO - Neuropil 通路: AL -> ALL: 0 共享神经元
+2026-07-10 02:59:39 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:59:40 - Neuroscience LLM Agent - INFO - 新查询 - Session: 48bc359a-040e-4349-a899-c2f252ed7685, Query: 查询神经元 720575940613865000 的基本信息
+2026-07-10 02:59:40 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 查询神经元 720575940613865000 的基本信息...
+2026-07-10 02:59:42 - Neuroscience LLM Agent - INFO -   [强制路由] → cave_query (source=cave)
+2026-07-10 02:59:42 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 查询神经元 720575940613865000 的基本信息...
+2026-07-10 02:59:45 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 02:59:45 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 02:59:45 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 02:59:47 - Neuroscience LLM Agent - INFO - 新查询 - Session: dd42078c-c293-47dd-8254-7143f89a41df, Query: 找出发射乙酰胆碱的神经元
+2026-07-10 02:59:47 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 找出发射乙酰胆碱的神经元...
+2026-07-10 02:59:48 - Neuroscience LLM Agent - INFO -   [强制路由] → cave_query (source=cave)
+2026-07-10 02:59:48 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 找出发射乙酰胆碱的神经元...
+2026-07-10 02:59:48 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 执行失败: 无法从查询中识别神经元 ID 或操作类型...
+2026-07-10 02:59:48 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 执行失败: 无法从查询中识别神经元 ID 或操作类型...
+2026-07-10 02:59:48 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 找出发射乙酰胆碱的神经元...
+2026-07-10 02:59:48 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 执行失败: 无法从查询中识别神经元 ID 或操作类型...
+2026-07-10 02:59:48 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 执行失败: 无法从查询中识别神经元 ID 或操作类型...
+2026-07-10 02:59:48 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 找出发射乙酰胆碱的神经元...
+2026-07-10 02:59:48 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 执行失败: 无法从查询中识别神经元 ID 或操作类型...
+2026-07-10 02:59:50 - Neuroscience LLM Agent - INFO - 新查询 - Session: 5d249627-c71f-4995-bb93-ff6bc5b9d4be, Query: 神经元的类型分布
+2026-07-10 02:59:50 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 神经元的类型分布...
+2026-07-10 02:59:51 - Neuroscience LLM Agent - INFO -   [强制路由] → cave_query (source=cave)
+2026-07-10 02:59:51 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 神经元的类型分布...
+2026-07-10 02:59:51 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 执行失败: 无法从查询中识别神经元 ID 或操作类型...
+2026-07-10 02:59:51 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 执行失败: 无法从查询中识别神经元 ID 或操作类型...
+2026-07-10 02:59:51 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 神经元的类型分布...
+2026-07-10 02:59:51 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 执行失败: 无法从查询中识别神经元 ID 或操作类型...
+2026-07-10 02:59:51 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 执行失败: 无法从查询中识别神经元 ID 或操作类型...
+2026-07-10 02:59:51 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 神经元的类型分布...
+2026-07-10 02:59:51 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 执行失败: 无法从查询中识别神经元 ID 或操作类型...
+2026-07-10 02:59:53 - Neuroscience LLM Agent - INFO - 新查询 - Session: 2bb86471-4df7-4a36-b0d6-3f993f11fe7b, Query: 为神经元 720575940613865000 生成 LIF 模型仿真代码
+2026-07-10 02:59:53 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 为神经元 720575940613865000 生成 LIF 模型仿真代码...
+2026-07-10 02:59:55 - Neuroscience LLM Agent - INFO -   [LLM选择] → run_simulation
+2026-07-10 02:59:55 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 02:59:56 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 02:59:56 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 02:59:56 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 02:59:56 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 02:59:56 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_025956.py
+2026-07-10 02:59:56 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_025956.py
+2026-07-10 03:00:04 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:04 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:05 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 03:00:05 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 03:00:06 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 03:00:06 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 03:00:06 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 03:00:06 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_030006.py
+2026-07-10 03:00:06 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_030006.py
+2026-07-10 03:00:06 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:06 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:06 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 03:00:06 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 03:00:07 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 03:00:07 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 03:00:07 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 03:00:07 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_030007.py
+2026-07-10 03:00:07 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_030007.py
+2026-07-10 03:00:07 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:10 - Neuroscience LLM Agent - INFO - 新查询 - Session: 2e35aad2-acc0-4f1d-a9f6-b3a510508793, Query: 为神经元 720575940613865000 生成 AdEx 模型仿真代码
+2026-07-10 03:00:10 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 为神经元 720575940613865000 生成 AdEx 模型仿真代码...
+2026-07-10 03:00:13 - Neuroscience LLM Agent - INFO -   [LLM选择] → run_simulation
+2026-07-10 03:00:13 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 03:00:14 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 03:00:14 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 03:00:14 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 03:00:14 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 03:00:14 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_030014.py
+2026-07-10 03:00:14 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_030014.py
+2026-07-10 03:00:14 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:14 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:14 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 03:00:15 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 03:00:16 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 03:00:16 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 03:00:16 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 03:00:16 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_030016.py
+2026-07-10 03:00:16 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_030016.py
+2026-07-10 03:00:16 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:16 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:16 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 03:00:17 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 03:00:17 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 03:00:17 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 03:00:17 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 03:00:17 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_030017.py
+2026-07-10 03:00:17 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_030017.py
+2026-07-10 03:00:17 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:20 - Neuroscience LLM Agent - INFO - 新查询 - Session: ed3b9141-eacc-4203-a5d2-695db1593708, Query: 为神经元 720575940613865000 生成 Izhikevich 模型仿真代码
+2026-07-10 03:00:20 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 为神经元 720575940613865000 生成 Izhikevich 模型仿真代码...
+2026-07-10 03:00:24 - Neuroscience LLM Agent - INFO -   [LLM选择] → run_simulation
+2026-07-10 03:00:24 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 03:00:25 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 03:00:26 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 03:00:26 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 03:00:26 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 03:00:26 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_030026.py
+2026-07-10 03:00:26 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_030026.py
+2026-07-10 03:00:27 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:27 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:27 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 03:00:28 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 03:00:29 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 03:00:29 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 03:00:29 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 03:00:29 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_030029.py
+2026-07-10 03:00:29 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_030029.py
+2026-07-10 03:00:29 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:29 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:29 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 03:00:30 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 03:00:30 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 03:00:30 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 03:00:30 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 03:00:31 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_030031.py
+2026-07-10 03:00:31 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_030031.py
+2026-07-10 03:00:31 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:34 - Neuroscience LLM Agent - INFO - 新查询 - Session: a1357432-8594-4a9d-9f16-7f64e1e16744, Query: 仿真神经元 720575940613865000
+2026-07-10 03:00:34 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 仿真神经元 720575940613865000...
+2026-07-10 03:00:38 - Neuroscience LLM Agent - INFO -   [LLM选择] → run_simulation
+2026-07-10 03:00:38 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 03:00:39 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 03:00:40 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 03:00:40 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 03:00:40 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 03:00:40 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_030040.py
+2026-07-10 03:00:40 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_030040.py
+2026-07-10 03:00:40 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:40 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:40 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 03:00:41 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 03:00:41 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 03:00:41 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 03:00:41 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 03:00:41 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_030041.py
+2026-07-10 03:00:41 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_030041.py
+2026-07-10 03:00:41 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:41 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:41 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 03:00:42 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 03:00:43 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 03:00:43 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 03:00:43 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 03:00:43 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_030043.py
+2026-07-10 03:00:43 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_030043.py
+2026-07-10 03:00:43 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:46 - Neuroscience LLM Agent - INFO - 新查询 - Session: d13b5ba2-7c01-4775-bd49-4c90d2774af9, Query: 基于神经元 720575940613865000 的连接生成突触网络仿真代码
+2026-07-10 03:00:46 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 基于神经元 720575940613865000 的连接生成突触网络仿真代码...
+2026-07-10 03:00:49 - Neuroscience LLM Agent - INFO -   [LLM选择] → run_simulation
+2026-07-10 03:00:49 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 03:00:50 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 03:00:51 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 03:00:51 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 03:00:51 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 03:00:51 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_030051.py
+2026-07-10 03:00:51 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_030051.py
+2026-07-10 03:00:51 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:51 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:51 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 03:00:52 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 03:00:53 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 03:00:53 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 03:00:53 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 03:00:53 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_030053.py
+2026-07-10 03:00:53 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_030053.py
+2026-07-10 03:00:53 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:53 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:53 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940613865000...
+2026-07-10 03:00:54 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-10 03:00:54 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-10 03:00:54 - Neuroscience LLM Agent - INFO - 映射完成: 30 个神经元, 33 个连接
+2026-07-10 03:00:54 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 30 神经元, 33 连接 (模型: lif)
+2026-07-10 03:00:54 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260710_030054.py
+2026-07-10 03:00:54 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260710_030054.py
+2026-07-10 03:00:54 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: ⚠️ 代码已生成但仿真执行失败: signal only works in main thread of the main interpre...
+2026-07-10 03:00:56 - Neuroscience LLM Agent - INFO - 新查询 - Session: aff8468c-e000-413e-81a8-e92f0ddaa94f, Query: 展示神经元 720575940613865000 的3D形态
+2026-07-10 03:00:56 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 展示神经元 720575940613865000 的3D形态...
+2026-07-10 03:00:59 - Neuroscience LLM Agent - INFO -   [LLM选择] → visualize_neuron
+2026-07-10 03:00:59 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D connectivity 720575940613865000...
+2026-07-10 03:01:22 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 03:01:23 - Neuroscience LLM Agent - INFO - 新查询 - Session: b9328c41-c7c2-46bd-ab99-7c4a00f25a3b, Query: 可视化神经元 720575940613865000
+2026-07-10 03:01:23 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 可视化神经元 720575940613865000...
+2026-07-10 03:01:26 - Neuroscience LLM Agent - INFO -   [LLM选择] → visualize_neuron
+2026-07-10 03:01:26 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D connectivity 720575940613865000...
+2026-07-10 03:01:40 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 03:01:42 - Neuroscience LLM Agent - INFO - 新查询 - Session: 9014d5c7-993b-415a-a6eb-d0098bbaf177, Query: 展示神经元 720575940613865000 的3D连接图
+2026-07-10 03:01:42 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 展示神经元 720575940613865000 的3D连接图...
+2026-07-10 03:01:44 - Neuroscience LLM Agent - INFO -   [LLM选择] → visualize_neuron
+2026-07-10 03:01:44 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D connectivity 720575940613865000...
+2026-07-10 03:01:56 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 03:01:58 - Neuroscience LLM Agent - INFO - 新查询 - Session: 26dd9402-75a8-45a4-980b-7530c10bf630, Query: 用最新的3D技术展示神经元 720575940613865000
+2026-07-10 03:01:58 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 用最新的3D技术展示神经元 720575940613865000...
+2026-07-10 03:02:00 - Neuroscience LLM Agent - INFO -   [LLM选择] → visualize_neuron
+2026-07-10 03:02:00 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D connectivity 720575940613865000...
+2026-07-10 03:02:17 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 03:02:18 - Neuroscience LLM Agent - INFO - 新查询 - Session: b1336fa7-0f44-4540-9a04-de2ef2332c94, Query: 可视化神经元 720575940613865000 及其上下游连接的3D展示
+2026-07-10 03:02:18 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 可视化神经元 720575940613865000 及其上下游连接的3D展示...
+2026-07-10 03:02:21 - Neuroscience LLM Agent - INFO -   [LLM选择] → visualize_neuron
+2026-07-10 03:02:21 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D connectivity 720575940613865000...
+2026-07-10 03:02:34 - Neuroscience LLM Agent - INFO -   第 1 次结果满意
+2026-07-10 03:02:36 - Neuroscience LLM Agent - INFO - 新查询 - Session: ca5facdb-dd7e-4cd0-85a0-d61c3f253b88, Query: 分析项目的依赖关系
+2026-07-10 03:02:36 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 分析项目的依赖关系...
+2026-07-10 03:02:38 - Neuroscience LLM Agent - INFO -   [LLM选择] → analyze_architecture
+2026-07-10 03:02:38 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 03:02:47 - Neuroscience LLM Agent - INFO -   检测到文件变化，正在全量分析项目...
+2026-07-10 03:02:52 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:02:52 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:02:52 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 03:02:54 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 03:02:54 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:02:54 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:02:54 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 03:02:57 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 03:02:57 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:02:58 - Neuroscience LLM Agent - INFO - 新查询 - Session: b1c3ef6a-f612-4b50-aa83-caaf2ae88853, Query: 项目的整体架构是什么样的
+2026-07-10 03:02:58 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 项目的整体架构是什么样的...
+2026-07-10 03:03:01 - Neuroscience LLM Agent - INFO -   [LLM选择] → analyze_architecture
+2026-07-10 03:03:01 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 03:03:04 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 03:03:04 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:03:04 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:03:04 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 03:03:06 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 03:03:06 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:03:06 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:03:06 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 03:03:08 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 03:03:08 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:03:10 - Neuroscience LLM Agent - INFO - 新查询 - Session: 15d2a705-864d-4482-8aa2-1a64e862344d, Query: 统计项目的代码行数
+2026-07-10 03:03:10 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 统计项目的代码行数...
+2026-07-10 03:03:12 - Neuroscience LLM Agent - INFO -   [LLM选择] → analyze_architecture
+2026-07-10 03:03:12 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 03:03:14 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 03:03:14 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:03:14 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:03:14 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 03:03:17 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 03:03:17 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:03:17 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:03:17 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 03:03:20 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 03:03:20 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:03:21 - Neuroscience LLM Agent - INFO - 新查询 - Session: 7d033c08-7091-4574-9c8c-672ee97a300e, Query: 分析各个模块的职责
+2026-07-10 03:03:21 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 分析各个模块的职责...
+2026-07-10 03:03:23 - Neuroscience LLM Agent - INFO -   [LLM选择] → analyze_architecture
+2026-07-10 03:03:23 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 03:03:25 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 03:03:25 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:03:25 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:03:25 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 03:03:28 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 03:03:28 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:03:28 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:03:28 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 03:03:31 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 03:03:31 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:03:32 - Neuroscience LLM Agent - INFO - 新查询 - Session: 7cd40b5c-cf2a-4636-b890-9f4be813bb55, Query: 分析项目使用的技术栈
+2026-07-10 03:03:32 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 分析项目使用的技术栈...
+2026-07-10 03:03:34 - Neuroscience LLM Agent - INFO -   [LLM选择] → analyze_architecture
+2026-07-10 03:03:34 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 03:03:37 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 03:03:37 - Neuroscience LLM Agent - WARNING -   第 1 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:03:37 - Neuroscience LLM Agent - INFO -   第 2/3 次重试，反馈: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:03:37 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 03:03:39 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 03:03:39 - Neuroscience LLM Agent - WARNING -   第 2 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:03:39 - Neuroscience LLM Agent - INFO -   第 3/3 次重试，反馈: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:03:39 - Neuroscience LLM Agent - INFO - AnalysisAgent 收到架构分析请求
+2026-07-10 03:03:41 - Neuroscience LLM Agent - INFO -   使用缓存的架构报告
+2026-07-10 03:03:41 - Neuroscience LLM Agent - WARNING -   第 3 次结果不满意: 回复疑似包含错误: # 项目架构分析报告
+
+**分析根目录**: F:\NeuroSystem\NeuroSystem
+**模块总数**: 122
+**总代码行...
+2026-07-10 03:04:29 - Neuroscience LLM Agent - INFO - 新查询 - Session: c43cd2c8-5bd0-4542-815e-570ecf6510bb, Query: ?????????
+2026-07-10 03:04:29 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: ?????????...
+2026-07-10 03:04:32 - Neuroscience LLM Agent - INFO -   [LLM选择] → chat
+2026-07-10 03:04:32 - Neuroscience LLM Agent - INFO - ChatAgent 处理查询: ?????????...
+2026-07-10 03:04:35 - Neuroscience LLM Agent - INFO - 构建项目代码索引 (AST 分块) ...
+2026-07-10 03:09:30 - Neuroscience LLM Agent - WARNING - 查询超时 - Session: c43cd2c8-5bd0-4542-815e-570ecf6510bb
+2026-07-10 08:19:10 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 4ebb422b-8552-469b-9e79-7fa3ec94c7e6, Query: connection ���ж�������¼��
+2026-07-10 08:19:38 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) ��ʼ�����
+2026-07-10 08:19:38 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: connection ���ж�������¼��...
+2026-07-10 08:19:42 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-10 08:19:42 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: connection ���ж�������¼��...
+2026-07-10 08:19:51 - Neuroscience LLM Agent - INFO - ��ʼ��DeepSeek LLM�ͻ���: deepseek-chat
+2026-07-10 08:19:57 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:20:01 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 3bc84d90-8d4e-4639-abcf-d7d4394bf7a9, Query: connections_no_threshold ���ж�������¼��
+2026-07-10 08:20:01 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: connections_no_threshold ���ж�������¼��...
+2026-07-10 08:20:04 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-10 08:20:04 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: connections_no_threshold ���ж�������¼��...
+2026-07-10 08:20:35 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:20:35 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: c62a8ac7-a38b-44a8-9f82-37eafa45148e, Query: AL�����ж���ͻ��
+2026-07-10 08:20:35 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: AL�����ж���ͻ��...
+2026-07-10 08:20:35 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-10 08:20:35 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: AL�����ж���ͻ��...
+2026-07-10 08:21:17 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:21:17 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: deecd413-7db0-4c7b-85e0-6b7164a7eff7, Query: �ҳ����� GABA ��ͻ������
+2026-07-10 08:21:17 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: �ҳ����� GABA ��ͻ������...
+2026-07-10 08:21:18 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-10 08:21:18 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: �ҳ����� GABA ��ͻ������...
+2026-07-10 08:26:17 - Neuroscience LLM Agent - WARNING - ��ѯ��ʱ - Session: deecd413-7db0-4c7b-85e0-6b7164a7eff7
+2026-07-10 08:26:31 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: f81f7414-54a3-4bbd-af6b-0bea6eee085b, Query: connection ���ж�������¼?
+2026-07-10 08:26:31 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: connection ���ж�������¼?...
+2026-07-10 08:26:32 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-10 08:26:32 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: connection ���ж�������¼?...
+2026-07-10 08:26:36 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:26:36 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 99d85fef-aa6e-4f1f-a0b0-0f7dafbeefb9, Query: AL�������񾭵��ʷֲ�
+2026-07-10 08:26:36 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: AL�������񾭵��ʷֲ�...
+2026-07-10 08:26:36 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� cave_query (source=cave)
+2026-07-10 08:26:36 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: AL�������񾭵��ʷֲ�...
+2026-07-10 08:26:38 - Neuroscience LLM Agent - INFO - �ɹ����ӵ� CAVE ����ջ: flywire_fafb_public
+2026-07-10 08:26:41 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:26:49 - Neuroscience LLM Agent - INFO - NT distribution: AL -> 3128 synapses
+2026-07-10 08:26:49 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:26:49 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: dde2c37f-4722-41d2-9dda-68a775b04430, Query: ��Ԫ����ͳ��
+2026-07-10 08:26:49 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: ��Ԫ����ͳ��...
+2026-07-10 08:26:49 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� cave_query (source=cave)
+2026-07-10 08:26:49 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: ��Ԫ����ͳ��...
+2026-07-10 08:26:52 - Neuroscience LLM Agent - INFO - Annotation stats: 20000 annotations, 6934 neurons
+2026-07-10 08:26:52 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:26:52 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 55f61db3-8165-43f7-818a-af03645c0196, Query: ��ѯ��Ԫ 720575940613865000 �Ļ�����Ϣ
+2026-07-10 08:26:52 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: ��ѯ��Ԫ 720575940613865000 �Ļ�����Ϣ...
+2026-07-10 08:26:52 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� cave_query (source=cave)
+2026-07-10 08:26:52 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: ��ѯ��Ԫ 720575940613865000 �Ļ�����Ϣ...
+2026-07-10 08:26:54 - Neuroscience LLM Agent - INFO - �ҵ� 15 ���������� (��ֵ=5)
+2026-07-10 08:26:55 - Neuroscience LLM Agent - INFO - �ҵ� 18 ���������� (��ֵ=5)
+2026-07-10 08:26:55 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:26:55 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 4f581838-1e74-4943-91a9-69ddc2274266, Query: չʾ��Ԫ 720575940613865000 ��3D��̬
+2026-07-10 08:26:55 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: չʾ��Ԫ 720575940613865000 ��3D��̬...
+2026-07-10 08:26:55 - Neuroscience LLM Agent - INFO - ��ʼ��DeepSeek LLM�ͻ���: deepseek-chat
+2026-07-10 08:26:55 - Neuroscience LLM Agent - INFO - LLM�ͻ������ؽ������ñ����
+2026-07-10 08:26:56 - Neuroscience LLM Agent - INFO -   [LLMѡ��] �� visualize_neuron
+2026-07-10 08:26:56 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: 3D connectivity 720575940613865000...
+2026-07-10 08:27:08 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:27:09 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 156ac9e9-9f91-478e-ac04-6039f78e9792, Query: Ϊ��Ԫ 720575940613865000 ���ɷ������
+2026-07-10 08:27:09 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: Ϊ��Ԫ 720575940613865000 ���ɷ������...
+2026-07-10 08:27:10 - Neuroscience LLM Agent - INFO -   [LLMѡ��] �� run_simulation
+2026-07-10 08:27:10 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: ���� 720575940613865000...
+2026-07-10 08:27:10 - Neuroscience LLM Agent - INFO - �ҵ� 18 ���������� (��ֵ=5)
+2026-07-10 08:27:11 - Neuroscience LLM Agent - INFO - �ҵ� 15 ���������� (��ֵ=5)
+2026-07-10 08:27:11 - Neuroscience LLM Agent - INFO - ӳ�����: 29 ����Ԫ, 33 ������
+2026-07-10 08:27:11 - Neuroscience LLM Agent - INFO - ���� Brian2 ����: 29 ��Ԫ, 33 ���� (ģ��: lif)
+2026-07-10 08:27:11 - Neuroscience LLM Agent - INFO - �����ѱ��浽: data\output\simulation_20260710_082711.py
+2026-07-10 08:27:11 - Neuroscience LLM Agent - INFO - ���������д��: data\output\simulation_20260710_082711.py
+2026-07-10 08:28:11 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: ���� 720575940613865000...
+2026-07-10 08:28:12 - Neuroscience LLM Agent - INFO - �ҵ� 18 ���������� (��ֵ=5)
+2026-07-10 08:28:12 - Neuroscience LLM Agent - INFO - �ҵ� 15 ���������� (��ֵ=5)
+2026-07-10 08:28:12 - Neuroscience LLM Agent - INFO - ӳ�����: 29 ����Ԫ, 33 ������
+2026-07-10 08:28:12 - Neuroscience LLM Agent - INFO - ���� Brian2 ����: 29 ��Ԫ, 33 ���� (ģ��: lif)
+2026-07-10 08:28:12 - Neuroscience LLM Agent - INFO - �����ѱ��浽: data\output\simulation_20260710_082812.py
+2026-07-10 08:28:12 - Neuroscience LLM Agent - INFO - ���������д��: data\output\simulation_20260710_082812.py
+2026-07-10 08:29:09 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: c3968525-e6f5-44c1-8bf9-e7789da0d405, Query: ������Ŀ��������ϵ
+2026-07-10 08:29:09 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: ������Ŀ��������ϵ...
+2026-07-10 08:29:10 - Neuroscience LLM Agent - INFO -   [LLMѡ��] �� analyze_architecture
+2026-07-10 08:29:10 - Neuroscience LLM Agent - INFO - AnalysisAgent �յ��ܹ���������
+2026-07-10 08:29:12 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: ���� 720575940613865000...
+2026-07-10 08:29:13 - Neuroscience LLM Agent - INFO - �ҵ� 18 ���������� (��ֵ=5)
+2026-07-10 08:29:13 - Neuroscience LLM Agent - INFO - �ҵ� 15 ���������� (��ֵ=5)
+2026-07-10 08:29:13 - Neuroscience LLM Agent - INFO - ӳ�����: 29 ����Ԫ, 33 ������
+2026-07-10 08:29:13 - Neuroscience LLM Agent - INFO - ���� Brian2 ����: 29 ��Ԫ, 33 ���� (ģ��: lif)
+2026-07-10 08:29:13 - Neuroscience LLM Agent - INFO - �����ѱ��浽: data\output\simulation_20260710_082913.py
+2026-07-10 08:29:13 - Neuroscience LLM Agent - INFO - ���������д��: data\output\simulation_20260710_082913.py
+2026-07-10 08:29:17 - Neuroscience LLM Agent - INFO -   ��⵽�ļ��仯������ȫ��������Ŀ...
+2026-07-10 08:29:20 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:29:20 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 5db793fa-e926-466d-ab72-69973ca95b2f, Query: ��Ŀ������ܹ���ʲô����
+2026-07-10 08:29:20 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: ��Ŀ������ܹ���ʲô����...
+2026-07-10 08:29:22 - Neuroscience LLM Agent - INFO -   [LLMѡ��] �� analyze_architecture
+2026-07-10 08:29:22 - Neuroscience LLM Agent - INFO - AnalysisAgent �յ��ܹ���������
+2026-07-10 08:29:24 - Neuroscience LLM Agent - INFO -   ʹ�û���ļܹ�����
+2026-07-10 08:29:24 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:29:25 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 63699c23-b18b-4d31-8a83-5c487e115322, Query: �ҳ����� GABA ��ͻ������
+2026-07-10 08:29:25 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: �ҳ����� GABA ��ͻ������...
+2026-07-10 08:29:25 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-10 08:29:25 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: �ҳ����� GABA ��ͻ������...
+2026-07-10 08:31:25 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: aadacd6b-ddfc-45e8-8e49-2945bb071749, Query: AL��MB��������ͨ·�ж�����
+2026-07-10 08:31:25 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: AL��MB��������ͨ·�ж�����...
+2026-07-10 08:31:26 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-10 08:31:26 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: AL��MB��������ͨ·�ж�����...
+2026-07-10 08:34:09 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:35:48 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:37:22 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 20260710083704582387, Query: connection ���ж�������¼��
+2026-07-10 08:37:22 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: connection ���ж�������¼��...
+2026-07-10 08:37:22 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-10 08:37:22 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: connection ���ж�������¼��...
+2026-07-10 08:37:42 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:38:09 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 20260710083704582387, Query: AL�����ж���ͻ��
+2026-07-10 08:38:09 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: AL�����ж���ͻ��...
+2026-07-10 08:38:10 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-10 08:38:10 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: AL�����ж���ͻ��...
+2026-07-10 08:38:42 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 71937e3c-db49-4db0-9763-73a6cf548b03, Query: connection ���ж�������¼?
+2026-07-10 08:38:42 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: connection ���ж�������¼?...
+2026-07-10 08:38:42 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-10 08:38:42 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: connection ���ж�������¼?...
+2026-07-10 08:38:46 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:38:47 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 96a01b72-1003-4d40-b614-99c927a746fc, Query: connections_no_threshold ���ж�������¼?
+2026-07-10 08:38:47 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: connections_no_threshold ���ж�������¼?...
+2026-07-10 08:38:47 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-10 08:38:47 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: connections_no_threshold ���ж�������¼?...
+2026-07-10 08:38:53 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:39:08 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:39:09 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 4100d72f-c22c-476d-876b-840b02b77122, Query: AL�����ж���ͻ��
+2026-07-10 08:39:09 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: AL�����ж���ͻ��...
+2026-07-10 08:39:09 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-10 08:39:09 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: AL�����ж���ͻ��...
+2026-07-10 08:40:01 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:40:02 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 9b630d4e-dfd4-49b9-8be6-2b72fdace5ca, Query: ����������ǰ10����Ԫ
+2026-07-10 08:40:02 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: ����������ǰ10����Ԫ...
+2026-07-10 08:40:02 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-10 08:40:02 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: ����������ǰ10����Ԫ...
+2026-07-10 08:41:10 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 20260710083704582387, Query: ����������ǰ10����Ԫ
+2026-07-10 08:41:10 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: ����������ǰ10����Ԫ...
+2026-07-10 08:41:10 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-10 08:41:10 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: ����������ǰ10����Ԫ...
+2026-07-10 08:42:41 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 20260710084222960055, Query: AL�������񾭵��ʷֲ�
+2026-07-10 08:42:41 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: AL�������񾭵��ʷֲ�...
+2026-07-10 08:42:42 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� cave_query (source=cave)
+2026-07-10 08:42:42 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: AL�������񾭵��ʷֲ�...
+2026-07-10 08:42:48 - Neuroscience LLM Agent - INFO - NT distribution: AL -> 3128 synapses
+2026-07-10 08:42:48 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:42:59 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 20260710084222960055, Query: ��Ԫ����ͳ��
+2026-07-10 08:42:59 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: ��Ԫ����ͳ��...
+2026-07-10 08:42:59 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� cave_query (source=cave)
+2026-07-10 08:42:59 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: ��Ԫ����ͳ��...
+2026-07-10 08:43:01 - Neuroscience LLM Agent - INFO - Annotation stats: 20000 annotations, 6934 neurons
+2026-07-10 08:43:01 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:43:14 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 20260710084222960055, Query: ��ѯ��Ԫ 720575940613865000 �Ļ�����Ϣ
+2026-07-10 08:43:14 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: ��ѯ��Ԫ 720575940613865000 �Ļ�����Ϣ...
+2026-07-10 08:43:15 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� cave_query (source=cave)
+2026-07-10 08:43:15 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: ��ѯ��Ԫ 720575940613865000 �Ļ�����Ϣ...
+2026-07-10 08:43:16 - Neuroscience LLM Agent - INFO - �ҵ� 15 ���������� (��ֵ=5)
+2026-07-10 08:43:16 - Neuroscience LLM Agent - ERROR - SQL ִ��ʧ��: (1114, "The table 'C:\\WINDOWS\\TEMP\\#sql62b0_78_0' is full")
+2026-07-10 08:43:16 - Neuroscience LLM Agent - WARNING -   �� 1 �ν��������: �ظ����ư�������: ```sql
+SELECT n.name, SUM(c.syn_count) AS total_synapses
+FROM connecti...
+2026-07-10 08:43:16 - Neuroscience LLM Agent - INFO -   �� 2/3 �����ԣ�����: �ظ����ư�������: ```sql
+SELECT n.name, SUM(c.syn_count) AS total_synapses
+FROM connecti...
+2026-07-10 08:43:16 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: ����������ǰ10����Ԫ...
+2026-07-10 08:43:17 - Neuroscience LLM Agent - INFO - �ҵ� 18 ���������� (��ֵ=5)
+2026-07-10 08:43:17 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:43:38 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 20260710084325970550, Query: չʾ��Ԫ 720575940613865000 ��3D��̬
+2026-07-10 08:43:38 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: չʾ��Ԫ 720575940613865000 ��3D��̬...
+2026-07-10 08:43:39 - Neuroscience LLM Agent - INFO -   [LLMѡ��] �� visualize_neuron
+2026-07-10 08:43:39 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: 3D connectivity 720575940613865000...
+2026-07-10 08:43:49 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:44:12 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 20260710084401248322, Query: ������Ŀ��������ϵ
+2026-07-10 08:44:12 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: ������Ŀ��������ϵ...
+2026-07-10 08:44:14 - Neuroscience LLM Agent - INFO -   [LLMѡ��] �� analyze_architecture
+2026-07-10 08:44:14 - Neuroscience LLM Agent - INFO - AnalysisAgent �յ��ܹ���������
+2026-07-10 08:44:20 - Neuroscience LLM Agent - INFO -   ��⵽�ļ��仯������ȫ��������Ŀ...
+2026-07-10 08:44:22 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-10 08:44:47 - Neuroscience LLM Agent - ERROR - SQL ִ��ʧ��: (1114, "The table 'C:\\WINDOWS\\TEMP\\#sql62b0_7a_0' is full")
+2026-07-10 08:44:47 - Neuroscience LLM Agent - WARNING -   �� 2 �ν��������: �ظ����ư�������: ```sql
+SELECT n.name, SUM(c.syn_count) AS total_synapses
+FROM connecti...
+2026-07-10 08:44:47 - Neuroscience LLM Agent - INFO -   �� 3/3 �����ԣ�����: �ظ����ư�������: ```sql
+SELECT n.name, SUM(c.syn_count) AS total_synapses
+FROM connecti...
+2026-07-10 08:44:47 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: ����������ǰ10����Ԫ...
+2026-07-10 08:45:02 - Neuroscience LLM Agent - WARNING - ��ѯ��ʱ - Session: 9b630d4e-dfd4-49b9-8be6-2b72fdace5ca
+2026-07-10 08:45:51 - Neuroscience LLM Agent - ERROR - SQL ִ��ʧ��: (1114, "The table 'C:\\WINDOWS\\TEMP\\#sql62b0_79_0' is full")
+2026-07-10 08:45:51 - Neuroscience LLM Agent - WARNING -   �� 1 �ν��������: �ظ����ư�������: ```sql
+SELECT n.name, SUM(c.syn_count) AS total_synapses
+FROM connecti...
+2026-07-10 08:45:51 - Neuroscience LLM Agent - INFO -   �� 2/3 �����ԣ�����: �ظ����ư�������: ```sql
+SELECT n.name, SUM(c.syn_count) AS total_synapses
+FROM connecti...
+2026-07-10 08:45:51 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: ����������ǰ10����Ԫ...
+2026-07-10 08:46:10 - Neuroscience LLM Agent - WARNING - ��ѯ��ʱ - Session: 20260710083704582387
+2026-07-10 08:47:58 - Neuroscience LLM Agent - ERROR - SQL ִ��ʧ��: (1114, "The table 'C:\\WINDOWS\\TEMP\\#sql62b0_7d_0' is full")
+2026-07-10 08:47:58 - Neuroscience LLM Agent - WARNING -   �� 3 �ν��������: �ظ����ư�������: ```sql
+SELECT n.name, SUM(c.syn_count) AS total_synapses
+FROM connecti...
+2026-07-10 08:53:03 - Neuroscience LLM Agent - ERROR - SQL ִ��ʧ��: (1114, "The table 'C:\\WINDOWS\\TEMP\\#sql62b0_7e_0' is full")
+2026-07-10 08:53:03 - Neuroscience LLM Agent - WARNING -   �� 2 �ν��������: �ظ����ư�������: ```sql
+SELECT n.name, SUM(c.syn_count) AS total_synapses
+FROM connecti...
+2026-07-10 08:53:03 - Neuroscience LLM Agent - INFO -   �� 3/3 �����ԣ�����: �ظ����ư�������: ```sql
+SELECT n.name, SUM(c.syn_count) AS total_synapses
+FROM connecti...
+2026-07-10 08:53:03 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: ����������ǰ10����Ԫ...
+2026-07-10 09:00:19 - Neuroscience LLM Agent - ERROR - SQL ִ��ʧ��: (1114, "The table 'C:\\WINDOWS\\TEMP\\#sql62b0_80_0' is full")
+2026-07-10 09:00:19 - Neuroscience LLM Agent - WARNING -   �� 3 �ν��������: �ظ����ư�������: ```sql
+SELECT n.name, SUM(c.syn_count) AS total_synapses
+FROM connecti...
+2026-07-11 10:07:33 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: ae1a751a-745f-4cde-841c-1125b0d9ab20, Query: ����������ǰ10����Ԫ
+2026-07-11 10:07:33 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: ����������ǰ10����Ԫ...
+2026-07-11 10:07:34 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-11 10:07:34 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: ����������ǰ10����Ԫ...
+2026-07-11 10:12:33 - Neuroscience LLM Agent - WARNING - ��ѯ��ʱ - Session: ae1a751a-745f-4cde-841c-1125b0d9ab20
+2026-07-11 10:13:44 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: c69dfb25-5c7a-4247-9917-0166a687f57e, Query: չʾ��Ԫ 720575940620554990 ��3D��̬
+2026-07-11 10:13:44 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: չʾ��Ԫ 720575940620554990 ��3D��̬...
+2026-07-11 10:13:47 - Neuroscience LLM Agent - INFO -   [LLMѡ��] �� visualize_neuron
+2026-07-11 10:13:47 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: 3D connectivity 720575940620554990...
+2026-07-11 10:14:05 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-11 10:14:06 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: e32b0726-fcac-4ce5-a28f-9df9a662530a, Query: չʾ��Ԫ 720575940614762898 ��3D��̬
+2026-07-11 10:14:06 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: չʾ��Ԫ 720575940614762898 ��3D��̬...
+2026-07-11 10:14:08 - Neuroscience LLM Agent - INFO -   [LLMѡ��] �� visualize_neuron
+2026-07-11 10:14:08 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: 3D connectivity 720575940614762898...
+2026-07-11 10:14:19 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-11 10:14:20 - Neuroscience LLM Agent - ERROR - SQL ִ��ʧ��: (1114, "The table 'C:\\WINDOWS\\TEMP\\#sql62b0_82_0' is full")
+2026-07-11 10:14:20 - Neuroscience LLM Agent - WARNING -   �� 1 �ν��������: �ظ����ư�������: ```sql
+SELECT n.name, SUM(c.syn_count) AS total_synapses
+FROM connecti...
+2026-07-11 10:14:20 - Neuroscience LLM Agent - INFO -   �� 2/3 �����ԣ�����: �ظ����ư�������: ```sql
+SELECT n.name, SUM(c.syn_count) AS total_synapses
+FROM connecti...
+2026-07-11 10:14:20 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: ����������ǰ10����Ԫ...
+2026-07-11 10:14:20 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 23e9aee0-c28e-4e38-95ff-9dbffeefe236, Query: չʾ��Ԫ 720575940630083710 ��3D��̬
+2026-07-11 10:14:20 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: չʾ��Ԫ 720575940630083710 ��3D��̬...
+2026-07-11 10:14:22 - Neuroscience LLM Agent - INFO -   [LLMѡ��] �� visualize_neuron
+2026-07-11 10:14:22 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: 3D connectivity 720575940630083710...
+2026-07-11 10:14:33 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-11 10:14:35 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: ae065f6f-fe4c-4459-8bf0-53f215335cd6, Query: չʾ��Ԫ 720575940629207963 ��3D��̬
+2026-07-11 10:14:35 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: չʾ��Ԫ 720575940629207963 ��3D��̬...
+2026-07-11 10:14:37 - Neuroscience LLM Agent - INFO -   [LLMѡ��] �� visualize_neuron
+2026-07-11 10:14:37 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: 3D connectivity 720575940629207963...
+2026-07-11 10:14:47 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-11 10:14:48 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 24166b22-b45f-476b-b72e-e0584b6c3f12, Query: չʾ��Ԫ 720575940621383540 ��3D��̬
+2026-07-11 10:14:48 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: չʾ��Ԫ 720575940621383540 ��3D��̬...
+2026-07-11 10:14:50 - Neuroscience LLM Agent - INFO -   [LLMѡ��] �� visualize_neuron
+2026-07-11 10:14:50 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: 3D connectivity 720575940621383540...
+2026-07-11 10:15:00 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-11 10:15:02 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 2cfb62e5-cede-4f91-8f54-4db9adef1695, Query: չʾ��Ԫ 720575940626341946 ��3D��̬
+2026-07-11 10:15:02 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: չʾ��Ԫ 720575940626341946 ��3D��̬...
+2026-07-11 10:15:04 - Neuroscience LLM Agent - INFO -   [LLMѡ��] �� visualize_neuron
+2026-07-11 10:15:04 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: 3D connectivity 720575940626341946...
+2026-07-11 10:15:15 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-11 10:15:17 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 13e4ec7f-d5b1-4963-8b50-ec4db8d3a691, Query: չʾ��Ԫ 720575940622117572 ��3D��̬
+2026-07-11 10:15:17 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: չʾ��Ԫ 720575940622117572 ��3D��̬...
+2026-07-11 10:15:19 - Neuroscience LLM Agent - INFO -   [LLMѡ��] �� visualize_neuron
+2026-07-11 10:15:19 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: 3D connectivity 720575940622117572...
+2026-07-11 10:15:28 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-11 10:15:29 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 950b17ff-2909-4152-883a-c2321a6b9c0c, Query: չʾ��Ԫ 720575940608580363 ��3D��̬
+2026-07-11 10:15:29 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: չʾ��Ԫ 720575940608580363 ��3D��̬...
+2026-07-11 10:15:31 - Neuroscience LLM Agent - INFO -   [LLMѡ��] �� visualize_neuron
+2026-07-11 10:15:32 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: 3D connectivity 720575940608580363...
+2026-07-11 10:15:40 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-11 10:15:41 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 0a4ade44-481b-4d94-9e8a-6a43fa98e91b, Query: չʾ��Ԫ 720575940635242906 ��3D��̬
+2026-07-11 10:15:41 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: չʾ��Ԫ 720575940635242906 ��3D��̬...
+2026-07-11 10:15:43 - Neuroscience LLM Agent - INFO -   [LLMѡ��] �� visualize_neuron
+2026-07-11 10:15:43 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: 3D connectivity 720575940635242906...
+2026-07-11 10:15:52 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-11 10:15:53 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: b00a0eab-fc29-4abe-9e59-c3a7bc6d5650, Query: չʾ��Ԫ 720575940619308109 ��3D��̬
+2026-07-11 10:15:53 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: չʾ��Ԫ 720575940619308109 ��3D��̬...
+2026-07-11 10:15:54 - Neuroscience LLM Agent - INFO -   [LLMѡ��] �� visualize_neuron
+2026-07-11 10:15:54 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: 3D connectivity 720575940619308109...
+2026-07-11 10:16:03 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-11 10:19:32 - Neuroscience LLM Agent - INFO - ���� API ���...
+2026-07-11 10:19:35 - Neuroscience LLM Agent - INFO - ���� Streamlit ǰ��...
+2026-07-11 10:19:38 - Neuroscience LLM Agent - INFO - ���� API ������ 127.0.0.1:8000
+2026-07-11 10:20:18 - Neuroscience LLM Agent - ERROR - SQL ִ��ʧ��: (1114, "The table 'C:\\WINDOWS\\TEMP\\#sql62b0_89_0' is full")
+2026-07-11 10:20:18 - Neuroscience LLM Agent - WARNING -   �� 2 �ν��������: �ظ����ư�������: ```sql
+SELECT n.name, SUM(c.syn_count) AS total_synapses
+FROM connecti...
+2026-07-11 10:20:18 - Neuroscience LLM Agent - INFO -   �� 3/3 �����ԣ�����: �ظ����ư�������: ```sql
+SELECT n.name, SUM(c.syn_count) AS total_synapses
+FROM connecti...
+2026-07-11 10:20:18 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: ����������ǰ10����Ԫ...
+2026-07-11 10:26:51 - Neuroscience LLM Agent - ERROR - SQL ִ��ʧ��: (1114, "The table 'C:\\WINDOWS\\TEMP\\#sql62b0_92_0' is full")
+2026-07-11 10:26:51 - Neuroscience LLM Agent - WARNING -   �� 3 �ν��������: �ظ����ư�������: ```sql
+SELECT n.name, SUM(c.syn_count) AS total_synapses
+FROM connecti...
+2026-07-11 10:45:05 - Neuroscience LLM Agent - INFO - NeuroSystem �ѹر�
+2026-07-11 11:00:47 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) ��ʼ�����
+2026-07-11 11:10:44 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) ��ʼ�����
+2026-07-11 11:43:16 - Neuroscience LLM Agent - INFO - ���� API ���...
+2026-07-11 11:43:19 - Neuroscience LLM Agent - INFO - ���� Streamlit ǰ��...
+2026-07-11 11:43:21 - Neuroscience LLM Agent - INFO - ���� API ������ 127.0.0.1:8000
+2026-07-11 11:44:01 - Neuroscience LLM Agent - INFO - ���ڹر�...
+2026-07-11 11:44:01 - Neuroscience LLM Agent - INFO - NeuroSystem �ѹر�
+2026-07-11 13:09:41 - Neuroscience LLM Agent - INFO - ���� API ���...
+2026-07-11 13:09:44 - Neuroscience LLM Agent - INFO - ���� Streamlit ǰ��...
+2026-07-11 13:09:45 - Neuroscience LLM Agent - INFO - ���� API ������ 127.0.0.1:8000
+2026-07-11 13:10:22 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) ��ʼ�����
+2026-07-11 13:10:56 - Neuroscience LLM Agent - INFO - ���ڹر�...
+2026-07-11 13:10:56 - Neuroscience LLM Agent - INFO - NeuroSystem �ѹر�
+2026-07-11 13:37:37 - Neuroscience LLM Agent - INFO - ���� API ���...
+2026-07-11 13:37:40 - Neuroscience LLM Agent - INFO - ���� Streamlit ǰ��...
+2026-07-11 13:37:42 - Neuroscience LLM Agent - INFO - ���� API ������ 127.0.0.1:8000
+2026-07-11 13:38:25 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) ��ʼ�����
+2026-07-11 13:38:51 - Neuroscience LLM Agent - INFO - ���ڹر�...
+2026-07-11 13:38:52 - Neuroscience LLM Agent - INFO - NeuroSystem �ѹر�
+2026-07-11 13:45:00 - Neuroscience LLM Agent - INFO - ���� API ���...
+2026-07-11 13:45:03 - Neuroscience LLM Agent - INFO - ���� Streamlit ǰ��...
+2026-07-11 13:45:05 - Neuroscience LLM Agent - INFO - ���� API ������ 127.0.0.1:8000
+2026-07-11 13:45:24 - Neuroscience LLM Agent - INFO - ���ڹر�...
+2026-07-11 13:45:24 - Neuroscience LLM Agent - INFO - NeuroSystem �ѹر�
+2026-07-11 13:45:28 - Neuroscience LLM Agent - INFO - ���� API ���...
+2026-07-11 13:45:31 - Neuroscience LLM Agent - INFO - ���� Streamlit ǰ��...
+2026-07-11 13:45:32 - Neuroscience LLM Agent - INFO - ���� API ������ 127.0.0.1:8000
+2026-07-11 13:51:25 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) ��ʼ�����
+2026-07-11 13:51:44 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 950afe4a-f661-4cce-a275-2e00ab5fd3ee, Query: ������Ŀ�ṹ
+2026-07-11 13:51:53 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) ��ʼ�����
+2026-07-11 13:51:53 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: ������Ŀ�ṹ...
+2026-07-11 13:51:56 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� analyze_architecture (source=analysis)
+2026-07-11 13:51:56 - Neuroscience LLM Agent - INFO - AnalysisAgent �յ��ܹ���������
+2026-07-11 13:52:08 - Neuroscience LLM Agent - INFO -   ��⵽�ļ��仯������ȫ��������Ŀ...
+2026-07-11 13:52:12 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-11 14:17:55 - Neuroscience LLM Agent - INFO - ���� API ���...
+2026-07-11 14:17:58 - Neuroscience LLM Agent - INFO - ���� Streamlit ǰ��...
+2026-07-11 14:17:59 - Neuroscience LLM Agent - INFO - ���� API ������ 127.0.0.1:8000
+2026-07-11 14:18:46 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) ��ʼ�����
+2026-07-11 14:20:04 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 20260709115339230428, Query: MB�����ж���ͨ·
+2026-07-11 14:20:04 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: MB�����ж���ͨ·...
+2026-07-11 14:20:07 - Neuroscience LLM Agent - INFO - ��ʼ��DeepSeek LLM�ͻ���: deepseek-chat
+2026-07-11 14:20:07 - Neuroscience LLM Agent - INFO - LLM�ͻ������ؽ������ñ����
+2026-07-11 14:20:11 - Neuroscience LLM Agent - INFO -   [LLMѡ��] �� cave_query
+2026-07-11 14:20:11 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: MB�����ж���ͨ·...
+2026-07-11 14:20:11 - Neuroscience LLM Agent - INFO -   CAVE �ֲ���ѯ: MB
+2026-07-11 14:20:13 - Neuroscience LLM Agent - INFO - �ɹ����ӵ� CAVE ����ջ: flywire_fafb_public
+2026-07-11 14:20:30 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 20260709115339230428, Query: MB�����ж���ͨ·
+2026-07-11 14:20:30 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: MB�����ж���ͨ·...
+2026-07-11 14:20:32 - Neuroscience LLM Agent - INFO -   [LLMѡ��] �� cave_query
+2026-07-11 14:20:32 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: MB�����ж���ͨ·...
+2026-07-11 14:20:32 - Neuroscience LLM Agent - INFO -   CAVE �ֲ���ѯ: MB
+2026-07-11 14:21:23 - Neuroscience LLM Agent - ERROR - Neuropil ͨ·��ѯʧ��: 502 Server Error: Bad Gateway for url: https://prod.flywire-daf.com/materialize/api/v3/datastack/flywire_fafb_public/version/783/query?return_pyarrow=True&arrow_format=True&split_positions=True&direct_sql_pandas=True content:b'<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n'
+2026-07-11 14:21:23 - Neuroscience LLM Agent - ERROR - Neuropil ͨ·��ѯʧ��: 502 Server Error: Bad Gateway for url: https://prod.flywire-daf.com/materialize/api/v3/datastack/flywire_fafb_public/version/783/query?return_pyarrow=True&arrow_format=True&split_positions=True&direct_sql_pandas=True content:b'<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n'
+2026-07-11 14:21:23 - Neuroscience LLM Agent - WARNING -   �� 1 �ν��������: ִ��ʧ��: CAVE ��ѯʧ��: 502 Server Error: Bad Gateway for url: https://prod.flywire-daf...
+2026-07-11 14:21:23 - Neuroscience LLM Agent - WARNING -   �� 1 �ν��������: ִ��ʧ��: CAVE ��ѯʧ��: 502 Server Error: Bad Gateway for url: https://prod.flywire-daf...
+2026-07-11 14:21:23 - Neuroscience LLM Agent - INFO -   �� 2/3 �����ԣ�����: ִ��ʧ��: CAVE ��ѯʧ��: 502 Server Error: Bad Gateway for url: https://prod.flywire-daf...
+2026-07-11 14:21:23 - Neuroscience LLM Agent - INFO -   �� 2/3 �����ԣ�����: ִ��ʧ��: CAVE ��ѯʧ��: 502 Server Error: Bad Gateway for url: https://prod.flywire-daf...
+2026-07-11 14:21:23 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: MB�����ж���ͨ·...
+2026-07-11 14:21:23 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: MB�����ж���ͨ·...
+2026-07-11 14:21:23 - Neuroscience LLM Agent - INFO -   CAVE �ֲ���ѯ: MB
+2026-07-11 14:21:23 - Neuroscience LLM Agent - INFO -   CAVE �ֲ���ѯ: MB
+2026-07-11 14:21:25 - Neuroscience LLM Agent - ERROR - Neuropil ͨ·��ѯʧ��: 502 Server Error: Bad Gateway for url: https://prod.flywire-daf.com/materialize/api/v3/datastack/flywire_fafb_public/version/783/query?return_pyarrow=True&arrow_format=True&split_positions=True&direct_sql_pandas=True content:b'<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n'
+2026-07-11 14:21:25 - Neuroscience LLM Agent - WARNING -   �� 2 �ν��������: ִ��ʧ��: CAVE ��ѯʧ��: 502 Server Error: Bad Gateway for url: https://prod.flywire-daf...
+2026-07-11 14:21:25 - Neuroscience LLM Agent - INFO -   �� 3/3 �����ԣ�����: ִ��ʧ��: CAVE ��ѯʧ��: 502 Server Error: Bad Gateway for url: https://prod.flywire-daf...
+2026-07-11 14:21:25 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: MB�����ж���ͨ·...
+2026-07-11 14:21:25 - Neuroscience LLM Agent - INFO -   CAVE �ֲ���ѯ: MB
+2026-07-11 14:21:25 - Neuroscience LLM Agent - ERROR - Neuropil ͨ·��ѯʧ��: 502 Server Error: Bad Gateway for url: https://prod.flywire-daf.com/materialize/api/v3/datastack/flywire_fafb_public/version/783/query?return_pyarrow=True&arrow_format=True&split_positions=True&direct_sql_pandas=True content:b'<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n'
+2026-07-11 14:21:25 - Neuroscience LLM Agent - WARNING -   �� 2 �ν��������: ִ��ʧ��: CAVE ��ѯʧ��: 502 Server Error: Bad Gateway for url: https://prod.flywire-daf...
+2026-07-11 14:21:25 - Neuroscience LLM Agent - INFO -   �� 3/3 �����ԣ�����: ִ��ʧ��: CAVE ��ѯʧ��: 502 Server Error: Bad Gateway for url: https://prod.flywire-daf...
+2026-07-11 14:21:25 - Neuroscience LLM Agent - INFO - FlyWireAgent �յ�����: MB�����ж���ͨ·...
+2026-07-11 14:21:25 - Neuroscience LLM Agent - INFO -   CAVE �ֲ���ѯ: MB
+2026-07-11 14:21:27 - Neuroscience LLM Agent - ERROR - Neuropil ͨ·��ѯʧ��: 503 Server Error: Service Temporarily Unavailable for url: https://prod.flywire-daf.com/materialize/api/v3/datastack/flywire_fafb_public/version/783/query?return_pyarrow=True&arrow_format=True&split_positions=True&direct_sql_pandas=True content:b'<html>\r\n<head><title>503 Service Temporarily Unavailable</title></head>\r\n<body>\r\n<center><h1>503 Service Temporarily Unavailable</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n'
+2026-07-11 14:21:27 - Neuroscience LLM Agent - ERROR - Neuropil ͨ·��ѯʧ��: 503 Server Error: Service Temporarily Unavailable for url: https://prod.flywire-daf.com/materialize/api/v3/datastack/flywire_fafb_public/version/783/query?return_pyarrow=True&arrow_format=True&split_positions=True&direct_sql_pandas=True content:b'<html>\r\n<head><title>503 Service Temporarily Unavailable</title></head>\r\n<body>\r\n<center><h1>503 Service Temporarily Unavailable</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n'
+2026-07-11 14:21:27 - Neuroscience LLM Agent - WARNING -   �� 3 �ν��������: ִ��ʧ��: CAVE ��ѯʧ��: 503 Server Error: Service Temporarily Unavailable for url: http...
+2026-07-11 14:21:27 - Neuroscience LLM Agent - WARNING -   �� 3 �ν��������: ִ��ʧ��: CAVE ��ѯʧ��: 503 Server Error: Service Temporarily Unavailable for url: http...
+2026-07-11 14:33:51 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 20260709115339230428, Query: MB�����ж���ͨ·
+2026-07-11 14:33:51 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: MB�����ж���ͨ·...
+2026-07-11 14:33:52 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-11 14:33:52 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: MB�����ж���ͨ·...
+2026-07-11 14:34:07 - Neuroscience LLM Agent - INFO - ��ʼ��DeepSeek LLM�ͻ���: deepseek-chat
+2026-07-11 14:36:51 - Neuroscience LLM Agent - WARNING - ��ѯ��ʱ - Session: 20260709115339230428
+2026-07-11 14:37:15 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 20260709115339230428, Query: MB�����ж���ͨ·
+2026-07-11 14:37:15 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: MB�����ж���ͨ·...
+2026-07-11 14:37:17 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-11 14:37:17 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: MB�����ж���ͨ·...
+2026-07-11 14:39:39 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-11 14:42:56 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-11 14:47:47 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 20260709115339230428, Query: ��ѯһ��MB����������Щ�񾭵��ʵĴ���
+2026-07-11 14:47:47 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: ��ѯһ��MB����������Щ�񾭵��ʵĴ���...
+2026-07-11 14:47:48 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-11 14:47:48 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: ��ѯһ��MB����������Щ�񾭵��ʵĴ���...
+2026-07-11 14:52:05 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-11 15:38:07 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 20260709115339230428, Query: AL Ͷ�䵽 MB ��ͨ·ǿ����ô��������ж��������ӣ�
+2026-07-11 15:38:07 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: AL Ͷ�䵽 MB ��ͨ·ǿ����ô��������ж��������ӣ�...
+2026-07-11 15:38:08 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-11 15:38:08 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: AL Ͷ�䵽 MB ��ͨ·ǿ����ô��������ж��������ӣ�...
+2026-07-11 15:42:53 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-11 15:43:34 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 20260709115339230428, Query: �Ӿ���·��ߣ�LO �� ME ����֮��������ж��٣�
+2026-07-11 15:43:34 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: �Ӿ���·��ߣ�LO �� ME ����֮��������ж��٣�...
+2026-07-11 15:43:35 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-11 15:43:35 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: �Ӿ���·��ߣ�LO �� ME ����֮��������ж��٣�...
+2026-07-11 15:48:18 - Neuroscience LLM Agent - INFO - �²�ѯ - Session: 20260709115339230428, Query: �Ӿ���·��ߣ�LO �� ME ����֮��������ж��٣�
+2026-07-11 15:48:18 - Neuroscience LLM Agent - INFO - Coordinator v3 ·�ɲ�ѯ: �Ӿ���·��ߣ�LO �� ME ����֮��������ж��٣�...
+2026-07-11 15:48:19 - Neuroscience LLM Agent - INFO -   [ǿ��·��] �� nl2sql (source=mysql)
+2026-07-11 15:48:19 - Neuroscience LLM Agent - INFO - �յ� NL2SQL ����: �Ӿ���·��ߣ�LO �� ME ����֮��������ж��٣�...
+2026-07-11 15:48:58 - Neuroscience LLM Agent - INFO -   �� 1 �ν������
+2026-07-11 15:53:51 - Neuroscience LLM Agent - INFO -   �� 1 �ν������

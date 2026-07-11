@@ -25,6 +25,7 @@ class QueryRequest(BaseModel):
     context: Optional[Dict[str, Any]] = Field(None, description="附加上下文")
     source: Optional[str] = Field(None, description="强制数据源: mysql / cave / auto")
     mysql_table: Optional[str] = Field(None, description="MySQL 表选择: new / old")
+    mode: Optional[str] = Field(None, description="查询模式: auto / nl2sql / cave / simulation / viz3d / analysis")
 
 
 class QueryResponse(BaseModel):

@@ -74,7 +74,7 @@ CSS = """
     }
     .stApp { background: var(--bg); }
     section[data-testid="stSidebar"] + div > div:first-child > div:first-child { padding-top: 0 !important; }
-    .main > .block-container { padding: 0 1.75rem 4rem !important; max-width: 1100px; }
+    .main > .block-container { padding: 0 1.75rem 12rem !important; max-width: 1100px; }
     div[data-testid="stVerticalBlock"]:has(> div > div[data-testid="stToggle"]) { position: relative; z-index: 99999 !important; }
     [data-testid="stSidebar"] { background: var(--side-bg); border-right: 1px solid var(--side-border); }
     [data-testid="stSidebar"] > div:first-child { max-height: 100vh; overflow-y: auto; }
@@ -119,10 +119,24 @@ CSS = """
     .info-row:last-child { border-bottom: none; }
     .info-row .label { color: var(--text2); }
     .info-row .value { color: var(--text); font-weight: 500; }
-    [data-testid="stBottom"] { background: var(--surface); border-top: 1px solid var(--border); padding: 6px 0; z-index: 99; }
+    /* ── 底部固定栏：输入框 + 模式按钮 ── */
+    /* stBottom 强制固定定位（left 由 JS 动态设置，对齐侧边栏） */
+    [data-testid="stBottom"] {
+        position: fixed !important;
+        bottom: 0 !important;
+        right: 0 !important;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 4px 0 6px 0;
+        z-index: 9999;
+        box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
     [data-testid="stBottom"] > div { max-width: 1100px; margin: 0 auto; padding: 0 1.75rem; }
+    /* 主内容区底部留出空间给固定栏 */
+    .main > .block-container { padding-bottom: 140px !important; }
     .stChatInputContainer { border: 1px solid var(--border) !important; border-radius: var(--r) !important; background: var(--surface) !important; }
     .stChatInputContainer:focus-within { border-color: var(--accent) !important; box-shadow: 0 0 0 2px rgba(79,110,247,0.12) !important; }
+
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #d0d2d9; border-radius: 3px; }
@@ -236,6 +250,7 @@ L10N = {
         "auto_routing": "🤖 LLM 智能路由",
         "loading": "加载中…",
         "header_subtitle": "Neuroscience AI Agent",
+        "simulation": "仿真",
         "no_description": "无描述",
     },
     "en": {
@@ -339,6 +354,7 @@ L10N = {
         "auto_routing": "🤖 LLM Smart Routing",
         "loading": "Loading…",
         "header_subtitle": "Neuroscience AI Agent",
+        "simulation": "Simulation",
         "no_description": "No description",
     },
 }
@@ -422,6 +438,8 @@ def init_state():
         st.session_state.pending_query = None
     if "data_source" not in st.session_state:
         st.session_state.data_source = "auto"  # auto / mysql / cave
+    if "query_mode" not in st.session_state:
+        st.session_state.query_mode = "auto"  # auto / nl2sql / cave / simulation / viz3d / analysis
     if "_ui_lang" not in st.session_state:
         # 从后端读取当前语言设置
         try:
@@ -494,6 +512,7 @@ def api_post_query(query: str, session_id: str, source: str = None, mysql_table:
             payload["source"] = source
         if mysql_table:
             payload["mysql_table"] = mysql_table
+        payload["mode"] = st.session_state.get("query_mode", "auto")
         # 获取超时设置
         cfg = api_get_settings().get("settings", {})
         allow_timeout = cfg.get("ALLOW_TIMEOUT", True)
@@ -557,6 +576,20 @@ def process_query(query: str, conv: dict):
     update_title(conv)
     src = st.session_state.get("data_source", "auto")
     tbl = st.session_state.get("mysql_table") if src == "mysql" else None
+    mode = st.session_state.get("query_mode", "auto")
+    # mode 覆盖数据源选择
+    if mode == "nl2sql":
+        src = "mysql"
+        if not tbl:
+            tbl = "new"
+    elif mode == "cave":
+        src = "cave"
+    elif mode == "simulation":
+        src = "simulation"
+    elif mode == "viz3d":
+        src = "viz3d"
+    elif mode == "analysis":
+        src = "analysis"
     with st.spinner(f"{_('searching')} ({src})..."):
         result = api_post_query(query, conv["id"], source=src, mysql_table=tbl)
     conv["messages"].append({
@@ -606,7 +639,7 @@ def render_chat_tab():
             st.markdown(content)
             _render_data(msg.get("data"))
     
-    # 数据源切换 — 放在输入框上方
+    # ── 数据源切换 ──
     c_ds1, c_ds2, c_ds3 = st.columns([2, 2, 6])
     with c_ds1:
         src = st.radio(_("data_source"), [_("auto"), _("mysql"), _("cave")], index=0, key="src_radio",
@@ -624,15 +657,23 @@ def render_chat_tab():
         else:
             st.caption(_("auto_routing"))
     
-    inp = st.chat_input(placeholder=_("chat_input_placeholder"))
-    if inp:
-        process_query(inp, conv)
-        st.rerun()
-    if st.session_state.pending_query:
-        pq = st.session_state.pending_query
-        st.session_state.pending_query = None
-        process_query(pq, conv)
-        st.rerun()
+    # ── 模式化按键 ──
+    _current_mode = st.session_state.get("query_mode", "auto")
+    modes = [_("auto"), "NL2SQL", "CAVE", _("simulation"), "3D Viz", _("analysis_title")]
+    mode_keys = ["auto", "nl2sql", "cave", "simulation", "viz3d", "analysis"]
+    cols = st.columns(len(modes))
+    for i, (md, mk) in enumerate(zip(modes, mode_keys)):
+        with cols[i]:
+            active = _current_mode == mk
+            btn_type = "primary" if active else "secondary"
+            if st.button(md, key=f"mode_{mk}", use_container_width=True, type=btn_type):
+                if _current_mode == mk:
+                    st.session_state.query_mode = "auto"
+                else:
+                    st.session_state.query_mode = mk
+                st.rerun()
+    
+    # ── 操作按钮 ──
     st.markdown("---")
     c1, c2, c3, _c4 = st.columns([1, 1, 1, 3])
     with c1:
@@ -643,6 +684,18 @@ def render_chat_tab():
         st.download_button(_("export_chat"), data=payload, file_name=f"chat_{conv['id'][:8]}.json", mime="application/json", use_container_width=True)
     with c3:
         st.markdown(f'<div style="font-size:11px;color:#9ca3af;padding-top:6px;">{_("session_label")} {conv["id"][:8]} · {conv["created_at"]}</div>', unsafe_allow_html=True)
+    
+    # ── 处理来自页面级 st.chat_input 的待处理查询 ──
+    if st.session_state.get("pending_chat_query"):
+        pq = st.session_state.pending_chat_query
+        st.session_state.pending_chat_query = None
+        process_query(pq, conv)
+        st.rerun()
+    if st.session_state.pending_query:
+        pq = st.session_state.pending_query
+        st.session_state.pending_query = None
+        process_query(pq, conv)
+        st.rerun()
 
 def render_analysis_tab():
     st.markdown(f'<div class="chat-topbar"><div class="chat-topbar-start"><h2>{_("analysis_title")}</h2><p>{_("analysis_subtitle")}</p></div></div>', unsafe_allow_html=True)
@@ -776,14 +829,22 @@ def _render_data(data: dict):
     if data.get("neuroglancer_url"):
         st.markdown(f"🔗 [{_('neuroglancer_link')}]({data['neuroglancer_url']})")
     if data.get("code"):
-        with st.expander(_("code_expander")):
+        with st.expander(_("code_expander"), expanded=True):
             st.code(data["code"], language="python")
+            st.download_button(
+                label="⬇️ Download .py",
+                data=data["code"],
+                file_name=f"brian2_simulation.py",
+                mime="text/x-python",
+                use_container_width=True,
+                key=f"dl_code_{id(data)}",
+            )
         if data.get("filepath"):
             st.caption(f"{_('saved_to')}: `{data['filepath']}`")
     if data.get("html_path") and os.path.exists(data["html_path"]):
-        with st.expander(_("viz_3d")):
+        with st.expander(_("viz_3d"), expanded=True):
             with open(data["html_path"], "r", encoding="utf-8") as f:
-                components.html(f.read(), height=500, scrolling=True)
+                components.html(f.read(), height=600, scrolling=True)
     if data.get("partners"):
         st.metric("Connections", len(data["partners"]))
 
@@ -952,7 +1013,52 @@ def main():
     window.addEventListener('resize', updatePosition);
 }})();
 </script>
+<script>
+// ── 底部输入框：对齐侧边栏、按 tab 隐藏 ──
+(function(){{
+    var d = window.parent.document;
+    
+    function getSidebarWidth() {{
+        var sb = d.querySelector('[data-testid="stSidebar"]');
+        if (sb && sb.offsetWidth > 10) return sb.offsetWidth;
+        return 250;
+    }}
+    
+    function updateBottomBar() {{
+        var bottom = d.querySelector('[data-testid="stBottom"]');
+        if (!bottom) return;
+        var sw = getSidebarWidth();
+        bottom.style.left = sw + 'px';
+        bottom.style.right = '0';
+        bottom.style.width = 'auto';
+        
+        var activeTab = d.querySelector('.ns-tab.active');
+        if (activeTab) {{
+            var idx = parseInt(activeTab.getAttribute('data-idx'));
+            bottom.style.display = (idx === 0) ? '' : 'none';
+        }}
+    }}
+    
+    updateBottomBar();
+    var observer = new MutationObserver(function() {{ updateBottomBar(); }});
+    var sb = d.querySelector('[data-testid="stSidebar"]');
+    if (sb) observer.observe(sb, {{ attributes:true, attributeFilter:['style','class'] }});
+    window.addEventListener('resize', updateBottomBar);
+    
+    d.addEventListener('click', function(e) {{
+        var btn = e.target.closest('.ns-tab');
+        if (btn) setTimeout(updateBottomBar, 50);
+    }});
+}})();
+</script>
+
 """, height=0, width=0)
+
+    # ── 页面级固定底部输入框（放在 tabs 外面，确保 stBottom 固定在页面底部） ──
+    inp = st.chat_input(placeholder=_("chat_input_placeholder"), key="global_chat_input")
+    if inp:
+        st.session_state.pending_chat_query = inp
+        st.rerun()
 
     tab1, tab2, tab3 = st.tabs([_("tab_chat"), _("tab_analysis"), _("tab_settings")])
     with tab1: render_chat_tab()

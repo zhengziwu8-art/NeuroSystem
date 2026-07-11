@@ -1,5 +1,243 @@
 [
   {
+    "id": "20260710084401248322",
+    "title": "分析项目的依赖关系",
+    "created_at": "07-10 08:44",
+    "messages": [
+      {
+        "role": "user",
+        "content": "分析项目的依赖关系"
+      },
+      {
+        "role": "assistant",
+        "content": "# 项目架构分析报告\n\n**分析根目录**: F:\\NeuroSystem\\NeuroSystem\n**模块总数**: 126\n**总代码行数**: 27978\n**独立类数量**: 43\n**独立函数数量**: 172\n\n## 模块清单\n\n### main.py (`main.py`, 94 行)\n- **函数** `run_api_server` (行 26), 参数: []\n- **函数** `run_streamlit_ui` (行 33), 参数: []\n- **函数** `run_analyze` (行 38), 参数: []\n- **函数** `run_reindex` (行 45), 参数: []\n- **函数** `run_all` (行 52), 参数: []\n\n### quick_validate.py (`quick_validate.py`, 31 行)\n- **函数** `t` (行 5), 参数: ['name', 'payload']\n\n### run_comprehensive_test.py (`run_comprehensive_test.py`, 192 行)\n- **函数** `is_timeout` (行 15), 参数: ['resp']\n- **函数** `run_test` (行 18), 参数: ['domain', 'name', 'payload', 'check_fn']\n- **函数** `check_has_table` (行 59), 参数: ['resp']\n- **函数** `check_has_code` (行 62), 参数: ['resp']\n- **函数** `report_domain` (行 65), 参数: ['domain', 'results']\n- **函数** `main` (行 75), 参数: []\n\n### tmp_chain_test.py (`tmp_chain_test.py`, 81 行)\n- **函数** `test` (行 9), 参数: ['name', 'payload']\n\n### tmp_db_check.py (`tmp_db_check.py`, 36 行)\n\n### tmp_positions.py (`tmp_positions.py`, 34 行)\n\n### tmp_test_3d.py (`tmp_test_3d.py`, 46 行)\n\n### data/output/simulation_20260709_134233.py (`data/output/simulation_20260709_134233.py`, 220 行)\n\n### data/output/simulation_20260709_135327.py (`data/output/simulation_20260709_135327.py`, 220 行)\n\n### data/output/simulation_20260709_143503.py (`data/output/simulation_20260709_143503.py`, 233 行)\n\n### data/output/simulation_20260709_162350.py (`data/output/simulation_20260709_162350.py`, 418 行)\n\n### data/output/simulation_20260709_162354.py (`data/output/simulation_20260709_162354.py`, 418 行)\n\n### data/output/simulation_20260709_162355.py (`data/output/simulation_20260709_162355.py`, 418 行)\n\n### data/output/simulation_20260710_021840.py (`data/output/simulation_20260710_021840.py`, 425 行)\n\n### data/output/simulation_20260710_021844.py (`data/output/simulation_20260710_021844.py`, 425 行)\n\n### data/output/simulation_20260710_021850.py (`data/output/simulation_20260710_021850.py`, 425 行)\n\n### data/output/simulation_20260710_021901.py (`data/output/simulation_20260710_021901.py`, 425 行)\n\n### data/output/simulation_20260710_021906.py (`data/output/simulation_20260710_021906.py`, 425 行)\n\n### data/output/simulation_20260710_021910.py (`data/output/simulation_20260710_021910.py`, 425 行)\n\n### data/output/simulation_20260710_021919.py (`data/output/simulation_20260710_021919.py`, 425 行)\n\n### data/output/simulation_20260710_021925.py (`data/output/simulation_20260710_021925.py`, 425 行)\n\n### data/output/simulation_20260710_021931.py (`data/output/simulation_20260710_021931.py`, 425 行)\n\n### data/output/simulation_20260710_021940.py (`data/output/simulation_20260710_021940.py`, 425 行)\n\n### data/output/simulation_20260710_021943.py (`data/output/simulation_20260710_021943.py`, 425 行)\n\n### data/output/simulation_20260710_021947.py (`data/output/simulation_20260710_021947.py`, 425 行)\n\n### data/output/simulation_20260710_021955.py (`data/output/simulation_20260710_021955.py`, 425 行)\n\n### data/output/simulation_20260710_021959.py (`data/output/simulation_20260710_021959.py`, 425 行)\n\n### data/output/simulation_20260710_022003.py (`data/output/simulation_20260710_022003.py`, 425 行)\n\n### data/output/simulation_20260710_025956.py (`data/output/simulation_20260710_025956.py`, 425 行)\n\n### data/output/simulation_20260710_030006.py (`data/output/simulation_20260710_030006.py`, 425 行)\n\n### data/output/simulation_20260710_030007.py (`data/output/simulation_20260710_030007.py`, 425 行)\n\n### data/output/simulation_20260710_030014.py (`data/output/simulation_20260710_030014.py`, 425 行)\n\n### data/output/simulation_20260710_030016.py (`data/output/simulation_20260710_030016.py`, 425 行)\n\n### data/output/simulation_20260710_030017.py (`data/output/simulation_20260710_030017.py`, 425 行)\n\n### data/output/simulation_20260710_030026.py (`data/output/simulation_20260710_030026.py`, 425 行)\n\n### data/output/simulation_20260710_030029.py (`data/output/simulation_20260710_030029.py`, 425 行)\n\n### data/output/simulation_20260710_030031.py (`data/output/simulation_20260710_030031.py`, 425 行)\n\n### data/output/simulation_20260710_030040.py (`data/output/simulation_20260710_030040.py`, 425 行)\n\n### data/output/simulation_20260710_030041.py (`data/output/simulation_20260710_030041.py`, 425 行)\n\n### data/output/simulation_20260710_030043.py (`data/output/simulation_20260710_030043.py`, 425 行)\n\n### data/output/simulation_20260710_030051.py (`data/output/simulation_20260710_030051.py`, 425 行)\n\n### data/output/simulation_20260710_030053.py (`data/output/simulation_20260710_030053.py`, 425 行)\n\n### data/output/simulation_20260710_030054.py (`data/output/simulation_20260710_030054.py`, 425 行)\n\n### data/output/simulation_20260710_082711.py (`data/output/simulation_20260710_082711.py`, 418 行)\n\n### data/output/simulation_20260710_082812.py (`data/output/simulation_20260710_082812.py`, 418 行)\n\n### data/output/simulation_20260710_082913.py (`data/output/simulation_20260710_082913.py`, 418 行)\n\n### scripts/check_all.py (`scripts/check_all.py`, 110 行)\n- **函数** `check` (行 14), 参数: ['name', 'ok', 'detail']\n\n### scripts/func_test.py (`scripts/func_test.py`, 155 行)\n- **类** `TestAgent` (行 86), 方法: execute\n- **函数** `flaky_fn` (行 12), 参数: []\n\n### scripts/index_and_query.py (`scripts/index_and_query.py`, 40 行)\n\n### scripts/report_charts.py (`scripts/report_charts.py`, 481 行)\n- **函数** `chart_module_distribution` (行 38), 参数: []\n- **函数** `chart_database_tables` (行 63), 参数: ['db_data']\n- **函数** `chart_test_results` (行 88), 参数: ['passed', 'errors']\n- **函数** `chart_rule_distribution` (行 128), 参数: []\n- **函数** `chart_architecture_overview` (行 154), 参数: []\n- **函数** `chart_timeline` (行 299), 参数: []\n- **函数** `chart_nl2sql_flow` (行 350), 参数: []\n- **函数** `chart_summary_card` (行 399), 参数: []\n\n### scripts/seed_rules.py (`scripts/seed_rules.py`, 67 行)\n- **函数** `parse_rules_from_md` (行 15), 参数: ['md_path']\n- **函数** `main` (行 42), 参数: []\n\n### scripts/test_cave_full.py (`scripts/test_cave_full.py`, 67 行)\n\n### scripts/test_cave_pathway.py (`scripts/test_cave_pathway.py`, 23 行)\n\n### scripts/test_cave_routing.py (`scripts/test_cave_routing.py`, 52 行)\n\n### scripts/test_cave_ui.py (`scripts/test_cave_ui.py`, 44 行)\n\n### scripts/test_flywire.py (`scripts/test_flywire.py`, 41 行)\n\n### scripts/test_full_chain.py (`scripts/test_full_chain.py`, 345 行)\n- **函数** `report` (行 5), 参数: ['name', 'status', 'detail']\n- **函数** `test_nl2sql_chain` (行 14), 参数: []\n- **函数** `test_flywire_chain` (行 67), 参数: []\n- **函数** `test_simulation_chain` (行 126), 参数: []\n- **函数** `test_rag_chain` (行 167), 参数: []\n- **函数** `test_coordinator` (行 203), 参数: []\n- **函数** `test_analysis_chain` (行 237), 参数: []\n- **函数** `test_chat_agent` (行 257), 参数: []\n- **函数** `test_llm_client` (行 276), 参数: []\n- **函数** `test_visualization` (行 298), 参数: []\n\n### scripts/test_new_table.py (`scripts/test_new_table.py`, 50 行)\n\n### scripts/test_nt_class.py (`scripts/test_nt_class.py`, 21 行)\n\n### scripts/test_schema.py (`scripts/test_schema.py`, 18 行)\n\n### scripts/test_table_select.py (`scripts/test_table_select.py`, 20 行)\n\n### scripts/verify_fixes.py (`scripts/verify_fixes.py`, 120 行)\n- **函数** `test_sql_executor` (行 6), 参数: []\n- **函数** `test_config` (行 35), 参数: []\n- **函数** `test_parameter_mapper` (行 57), 参数: []\n- **函数** `test_db_schema_cache` (行 83), 参数: []\n\n### scripts/_add_idx_post.py (`scripts/_add_idx_post.py`, 19 行)\n\n### src/__init__.py (`src/__init__.py`, 17 行)\n\n### src/agents/analysis_agent.py (`src/agents/analysis_agent.py`, 69 行)\n- **类** `AnalysisAgent` (行 16), 方法: __init__, execute, _get_latest_mtime\n\n### src/agents/base_agent.py (`src/agents/base_agent.py`, 107 行)\n- **类** `BaseAgent` (行 18), 方法: __init__, _truncate_history, execute, register_tool, list_tools\n\n### src/agents/chat_agent.py (`src/agents/chat_agent.py`, 114 行)\n- **类** `ChatAgent` (行 20), 方法: __init__, llm_client, context_builder, execute\n\n### src/agents/coordinator.py (`src/agents/coordinator.py`, 322 行)\n- **类** `Coordinator` (行 46), 方法: __init__, memory_store, _seed_rules, _get_agent, _is_unsatisfactory, _run_agent_once, process_query, get_agent_status\n\n### src/agents/flywire_agent.py (`src/agents/flywire_agent.py`, 319 行)\n- **类** `FlyWireAgent` (行 17), 方法: __init__, flywire_service, code_generator, execute, _extract_id, _handle_cave_query\n\n### src/agents/neuroscience_agent.py (`src/agents/neuroscience_agent.py`, 344 行)\n- **类** `NeuroscienceAgent` (行 28), 方法: __init__, llm_client, execute, _reflect_and_retry, _process_nl_to_sql, _extract_sql\n- **函数** `get_neuroscience_agent` (行 336), 参数: []\n\n### src/agents/__init__.py (`src/agents/__init__.py`, 16 行)\n\n### src/analysis/arch_analyzer.py (`src/analysis/arch_analyzer.py`, 294 行)\n- **类** `ProjectAnalyzer` (行 16), 方法: __init__, _rel_path_to_module_name, _build_module_map, _resolve_relative_import, _name, _analyze_file_imports, scan, detect_circular, generate_report\n- **函数** `dfs` (行 205), 参数: ['mod']\n\n### src/analysis/code_indexer.py (`src/analysis/code_indexer.py`, 183 行)\n- **函数** `is_excluded` (行 21), 参数: ['file_path', 'root', 'exclude_patterns']\n- **函数** `extract_code_chunks` (行 33), 参数: ['file_path']\n- **函数** `build_project_index` (行 108), 参数: ['root', 'exclude_patterns']\n- **函数** `push_chunks_to_chroma` (行 138), 参数: ['chunks', 'chroma_client', 'collection_name', 'embedding_text_fn']\n\n### src/analysis/__init__.py (`src/analysis/__init__.py`, 8 行)\n\n### src/llm/api.py (`src/llm/api.py`, 356 行)\n- **类** `_ChatRequest` (行 276), 方法: \n- **类** `_ChatResponse` (行 280), 方法: \n- **类** `_SettingsUpdate` (行 327), 方法: \n- **函数** `_get_coordinator` (行 43), 参数: []\n- **函数** `_get_viz_service` (行 50), 参数: []\n- **函数** `_run` (行 84), 参数: []\n\n### src/llm/client.py (`src/llm/client.py`, 240 行)\n- **类** `LLMClient` (行 15), 方法: __init__, generate, chat, chat_with_context, detect_intent\n- **函数** `_settings_version` (行 199), 参数: []\n- **函数** `get_llm_client` (行 204), 参数: []\n- **函数** `get_langchain_llm` (行 215), 参数: []\n\n### src/llm/prompts.py (`src/llm/prompts.py`, 160 行)\n- **函数** `get_sql_system_prompt` (行 95), 参数: ['user_input', 'mysql_table']\n- **函数** `get_analysis_system_prompt` (行 117), 参数: []\n- **函数** `get_chat_system_prompt` (行 136), 参数: []\n\n### src/llm/__init__.py (`src/llm/__init__.py`, 7 行)\n\n### src/retrieval/context_builder.py (`src/retrieval/context_builder.py`, 212 行)\n- **类** `ContextBuilder` (行 31), 方法: __init__, memory_store, code_retriever, _estimate_tokens, _truncate_by_budget, build, ensure_indexed\n\n### src/retrieval/memory_store.py (`src/retrieval/memory_store.py`, 87 行)\n- **类** `MemoryStore` (行 15), 方法: __init__, _get_chroma_client, _get_collection, save, query, count\n\n### src/retrieval/mysql_schema.py (`src/retrieval/mysql_schema.py`, 199 行)\n- **类** `MySQLSchemaIndexer` (行 13), 方法: __init__, _get_chroma_client, _get_collection, _fetch_and_index, ensure_indexed, query, is_indexed\n\n### src/retrieval/retriever.py (`src/retrieval/retriever.py`, 136 行)\n- **类** `CodeRetriever` (行 15), 方法: __init__, _get_embedding_model, _get_chroma_client, _get_collection, ensure_indexed, query, is_indexed, chunk_count\n\n### src/retrieval/rule_store.py (`src/retrieval/rule_store.py`, 100 行)\n- **类** `RuleStore` (行 12), 方法: __init__, _get_collection, store, retrieve, count\n- **函数** `get_rule_store` (行 96), 参数: []\n\n### src/retrieval/__init__.py (`src/retrieval/__init__.py`, 10 行)\n\n### src/schemas/models.py (`src/schemas/models.py`, 83 行)\n- **类** `TaskType` (行 12), 方法: \n- **类** `QueryRequest` (行 21), 方法: \n- **类** `QueryResponse` (行 30), 方法: \n- **类** `NeuronData` (行 38), 方法: \n- **类** `CodeGenerationRequest` (行 46), 方法: \n- **类** `CodeGenerationResponse` (行 54), 方法: \n- **类** `SynapticParameter` (行 62), 方法: \n- **类** `MemoryEntry` (行 69), 方法: \n- **类** `SessionState` (行 77), 方法: \n\n### src/schemas/__init__.py (`src/schemas/__init__.py`, 4 行)\n\n### src/services/code_generator.py (`src/services/code_generator.py`, 413 行)\n- **类** `Brian2CodeGenerator` (行 235), 方法: __init__, generate_code, _generate_fallback_code, generate_from_circuit_data, save_code\n- **函数** `get_code_generator` (行 408), 参数: []\n\n### src/services/flywire_service.py (`src/services/flywire_service.py`, 578 行)\n- **类** `SynapseConnection` (行 23), 方法: \n- **类** `NeuronLocation` (行 32), 方法: \n- **类** `FlyWireService` (行 41), 方法: __init__, client, _initialize_client, get_downstream_partners, get_upstream_partners, get_neuron_location, get_neuron_info, get_neuroglancer_url, query_neuropil_pathway, query_annotation_stats, query_neuropil_nt_distribution, get_circuit_data, _generate_mock_connections, _generate_mock_location\n- **函数** `get_flywire_service` (行 573), 参数: []\n\n### src/services/parameter_mapping.py (`src/services/parameter_mapping.py`, 356 行)\n- **类** `NeurotransmitterType` (行 15), 方法: \n- **类** `NeuronParameters` (行 23), 方法: __post_init__\n- **类** `MappedConnection` (行 70), 方法: \n- **类** `SimulationConfig` (行 82), 方法: to_dict\n- **类** `ParameterMapper` (行 123), 方法: __init__, map_synapse_count_to_weight, _get_nt_category, map_connections, create_simple_config\n- **函数** `get_parameter_mapper` (行 351), 参数: []\n\n### src/services/simulation_runner.py (`src/services/simulation_runner.py`, 95 行)\n- **类** `SimulationRunner` (行 17), 方法: __init__, run\n- **函数** `get_simulation_runner` (行 91), 参数: []\n\n### src/services/sql_executor.py (`src/services/sql_executor.py`, 137 行)\n- **类** `SQLExecutor` (行 16), 方法: __init__, _connect, execute, format_as_text, format_as_json\n- **函数** `get_sql_executor` (行 133), 参数: []\n\n### src/services/visualization_3d.py (`src/services/visualization_3d.py`, 1206 行)\n- **类** `Visualization3DService` (行 35), 方法: __init__, _get_cave_client, visualize_neuron_mesh, _fetch_neuron_mesh, _create_demo_neuron, visualize_neuron_with_synapses, visualize_neural_circuit, create_skeleton_visualization\n- **函数** `get_visualization_service` (行 515), 参数: []\n- **函数** `visualize_neuron_connectivity` (行 527), 参数: ['neuron_id', 'max_partners', 'depth', 'output_dir']\n- **函数** `visualize_connectivity_enhanced` (行 701), 参数: ['neuron_id', 'max_partners']\n- **函数** `visualize_multi_neuron_connectivity` (行 881), 参数: ['neuron_ids', 'max_partners']\n- **函数** `visualize_connectivity_webgl` (行 1019), 参数: ['neuron_id', 'max_nodes']\n- **函数** `visualize_neuron_3d_best` (行 1167), 参数: ['neuron_id', 'mode', 'max_nodes']\n- **函数** `create_branch` (行 420), 参数: ['start', 'direction', 'length', 'depth']\n\n### src/services/__init__.py (`src/services/__init__.py`, 30 行)\n\n### src/tools/db_schema.py (`src/tools/db_schema.py`, 149 行)\n- **函数** `get_db_schema` (行 19), 参数: ['host', 'user', 'password', 'database', 'tables']\n- **函数** `_fetch_table_schema` (行 90), 参数: ['cursor', 'database', 'table_name', 'schema_parts']\n\n### src/tools/definitions.py (`src/tools/definitions.py`, 154 行)\n- **函数** `get_tool_definitions` (行 10), 参数: []\n\n### src/tools/__init__.py (`src/tools/__init__.py`, 9 行)\n\n### src/utils/auth.py (`src/utils/auth.py`, 111 行)\n- **函数** `_hash_password` (行 22), 参数: ['password']\n- **函数** `_load_users` (行 27), 参数: []\n- **函数** `_save_users` (行 36), 参数: ['data']\n- **函数** `_load_sessions` (行 41), 参数: []\n- **函数** `_save_sessions` (行 50), 参数: ['data']\n- **函数** `_cleanup_expired_sessions` (行 55), 参数: []\n- **函数** `register` (行 63), 参数: ['username', 'password']\n- **函数** `login` (行 77), 参数: ['username', 'password']\n- **函数** `validate_token` (行 96), 参数: ['token']\n- **函数** `logout` (行 107), 参数: ['token']\n\n### src/utils/config.py (`src/utils/config.py`, 121 行)\n- **类** `Settings` (行 16), 方法: validate_required\n- **类** `Config` (行 92), 方法: \n- **函数** `get_settings` (行 114), 参数: []\n\n### src/utils/logger.py (`src/utils/logger.py`, 70 行)\n- **类** `GbkStreamHandler` (行 37), 方法: emit\n- **函数** `setup_logger` (行 13), 参数: ['name']\n\n### src/utils/persistence.py (`src/utils/persistence.py`, 42 行)\n- **函数** `_user_file` (行 14), 参数: ['username']\n- **函数** `load_conversations` (行 19), 参数: ['username']\n- **函数** `save_conversations` (行 30), 参数: ['username', 'conversations']\n- **函数** `export_conversation` (行 40), 参数: ['conversation']\n\n### src/utils/retry.py (`src/utils/retry.py`, 79 行)\n- **函数** `retry` (行 15), 参数: ['max_retries', 'base_delay', 'max_delay', 'exceptions', 'timeout']\n- **函数** `decorator` (行 37), 参数: ['func']\n- **函数** `wrapper` (行 39), 参数: []\n\n### src/utils/__init__.py (`src/utils/__init__.py`, 4 行)\n\n### tests/run_all.py (`tests/run_all.py`, 127 行)\n- **函数** `run` (行 78), 参数: []\n\n### tests/__init__.py (`tests/__init__.py`, 20 行)\n\n### tests/evaluation/evaluation_set.py (`tests/evaluation/evaluation_set.py`, 176 行)\n- **函数** `get_queries_by_category` (行 155), 参数: ['category']\n- **函数** `summary` (行 160), 参数: []\n\n### tests/evaluation/verify_nl2sql_accuracy.py (`tests/evaluation/verify_nl2sql_accuracy.py`, 258 行)\n- **函数** `normalize_sql` (行 53), 参数: ['sql']\n- **函数** `contains_keywords` (行 63), 参数: ['actual_sql', 'expected_hint']\n- **函数** `evaluate_sql_keyword_mode` (行 95), 参数: []\n- **函数** `evaluate_execution_mode` (行 131), 参数: []\n- **函数** `print_report` (行 184), 参数: ['results']\n- **函数** `run` (行 222), 参数: ['mode']\n\n### tests/evaluation/__init__.py (`tests/evaluation/__init__.py`, 1 行)\n\n### tests/integration/verify_coordinator.py (`tests/integration/verify_coordinator.py`, 52 行)\n- **函数** `run` (行 40), 参数: []\n\n### tests/integration/verify_coordinator_batch.py (`tests/integration/verify_coordinator_batch.py`, 220 行)\n- **函数** `load_queries_from_file` (行 55), 参数: ['filepath']\n- **函数** `truncate` (行 76), 参数: ['text', 'max_len']\n- **函数** `run_batch` (行 86), 参数: ['queries', 'coordinator', 'brief', 'output_file']\n- **函数** `main` (行 180), 参数: []\n\n### tests/integration/verify_neuroscience_agent.py (`tests/integration/verify_neuroscience_agent.py`, 42 行)\n- **函数** `run` (行 32), 参数: []\n\n### tests/integration/__init__.py (`tests/integration/__init__.py`, 1 行)\n\n### tests/smoke/verify_fafbseg.py (`tests/smoke/verify_fafbseg.py`, 132 行)\n- **函数** `test_fafbseg_import` (行 27), 参数: []\n- **函数** `test_connectivity_query` (行 43), 参数: ['flywire_module', 'neuron_id']\n- **函数** `test_neuroglancer_link` (行 70), 参数: ['flywire_module', 'neuron_id']\n- **函数** `test_batch_neurons` (行 97), 参数: ['flywire_module']\n- **函数** `run` (行 111), 参数: []\n\n### tests/smoke/verify_imports.py (`tests/smoke/verify_imports.py`, 51 行)\n- **函数** `run` (行 38), 参数: []\n\n### tests/smoke/verify_llm.py (`tests/smoke/verify_llm.py`, 40 行)\n- **函数** `run` (行 28), 参数: []\n\n### tests/smoke/verify_simulation_runner.py (`tests/smoke/verify_simulation_runner.py`, 42 行)\n- **函数** `run` (行 28), 参数: []\n\n### tests/smoke/verify_visualization_3d.py (`tests/smoke/verify_visualization_3d.py`, 79 行)\n- **函数** `run` (行 32), 参数: []\n\n### tests/smoke/__init__.py (`tests/smoke/__init__.py`, 1 行)\n\n### tests/unit/conftest.py (`tests/unit/conftest.py`, 12 行)\n\n### tests/unit/test_coordinator.py (`tests/unit/test_coordinator.py`, 124 行)\n- **函数** `coordinator` (行 10), 参数: []\n- **函数** `test_process_query_routes_to_chat` (行 15), 参数: ['mock_get_llm', 'coordinator']\n- **函数** `test_process_query_routes_to_nl2sql` (行 29), 参数: ['mock_get_llm', 'coordinator']\n- **函数** `test_process_query_llm_error_fallback` (行 45), 参数: ['mock_get_llm', 'coordinator']\n- **函数** `test_self_correction_retry_on_failure` (行 57), 参数: ['mock_get_llm', 'coordinator']\n- **函数** `test_self_correction_max_retries` (行 77), 参数: ['mock_get_llm', 'coordinator']\n- **函数** `test_self_correction_injects_feedback` (行 92), 参数: ['mock_get_llm', 'coordinator']\n- **函数** `test_empty_result_triggers_retry` (行 111), 参数: ['mock_get_llm', 'coordinator']\n\n### tests/unit/test_memory_store.py (`tests/unit/test_memory_store.py`, 50 行)\n- **函数** `mem_store` (行 11), 参数: []\n- **函数** `test_save_and_count` (行 18), 参数: ['mem_store']\n- **函数** `test_save_multiple` (行 23), 参数: ['mem_store']\n- **函数** `test_query_empty_store` (行 30), 参数: ['mem_store']\n- **函数** `test_query_returns_results` (行 35), 参数: ['mem_store']\n- **函数** `test_query_top_k` (行 43), 参数: ['mem_store']\n\n### tests/unit/test_retry.py (`tests/unit/test_retry.py`, 71 行)\n- **类** `TemporaryError` (行 8), 方法: \n- **类** `PermanentError` (行 13), 方法: \n- **函数** `test_retry_success_on_second_try` (行 18), 参数: []\n- **函数** `test_retry_exhausted` (行 34), 参数: []\n- **函数** `test_retry_unhandled_exception` (行 49), 参数: []\n- **函数** `test_retry_success_first_try` (行 64), 参数: []\n- **函数** `unstable` (行 23), 参数: []\n- **函数** `always_fails` (行 39), 参数: []\n- **函数** `raises_value_error` (行 54), 参数: []\n- **函数** `always_ok` (行 68), 参数: []\n\n### tests/unit/test_sql_executor.py (`tests/unit/test_sql_executor.py`, 66 行)\n- **函数** `executor` (行 10), 参数: []\n- **函数** `test_rejects_non_select` (行 14), 参数: ['executor']\n- **函数** `test_rejects_empty_input` (行 21), 参数: ['executor']\n- **函数** `test_execute_select` (行 28), 参数: ['mock_connect', 'executor']\n- **函数** `test_format_as_text` (行 47), 参数: ['mock_connect', 'executor']\n- **函数** `test_format_as_text_error` (行 62), 参数: ['executor']\n\n### tests/unit/__init__.py (`tests/unit/__init__.py`, 1 行)\n\n### tools/benchmark.py (`tools/benchmark.py`, 251 行)\n- **函数** `measure_resource_usage` (行 34), 参数: []\n- **函数** `benchmark_component` (行 57), 参数: ['component', 'setup_fn', 'run_fn', 'iterations']\n- **函数** `benchmark_sql` (行 79), 参数: []\n- **函数** `benchmark_llm` (行 97), 参数: []\n- **函数** `test_known_query` (行 126), 参数: ['query', 'expected_kw', 'description']\n- **函数** `measure_chroma_usage` (行 152), 参数: []\n- **函数** `main` (行 165), 参数: []\n\n### tools/show_3d.py (`tools/show_3d.py`, 135 行)\n- **函数** `open_html` (行 28), 参数: ['path']\n- **函数** `generate_neuron` (行 39), 参数: ['vis']\n- **函数** `generate_circuit` (行 53), 参数: ['vis']\n- **函数** `generate_synapse` (行 68), 参数: ['vis']\n- **函数** `generate_skeleton` (行 82), 参数: ['vis']\n- **函数** `main` (行 96), 参数: []\n\n### ui/app.py (`ui/app.py`, 967 行)\n- **函数** `_` (行 346), 参数: ['key']\n- **函数** `render_login_page` (行 355), 参数: []\n- **函数** `make_conversation` (行 406), 参数: ['title']\n- **函数** `init_state` (行 411), 参数: []\n- **函数** `get_current_conversation` (行 442), 参数: []\n- **函数** `update_title` (行 452), 参数: ['conv']\n- **函数** `api_get_health` (行 466), 参数: []\n- **函数** `api_get_settings` (行 473), 参数: []\n- **函数** `api_update_settings` (行 481), 参数: ['updates']\n- **函数** `api_post_query` (行 489), 参数: ['query', 'session_id', 'source', 'mysql_table']\n- **函数** `api_post_analyze` (行 513), 参数: []\n- **函数** `render_sidebar` (行 524), 参数: []\n- **函数** `process_query` (行 555), 参数: ['query', 'conv']\n- **函数** `render_chat_tab` (行 570), 参数: []\n- **函数** `render_analysis_tab` (行 647), 参数: []\n- **函数** `render_settings_tab` (行 684), 参数: []\n- **函数** `_render_data` (行 773), 参数: ['data']\n- **函数** `main` (行 794), 参数: []\n\n## 模块间依赖关系\n\n- `main.py` 依赖: src/agents/analysis_agent.py, src/utils/logger.py, src/utils/config.py, src/llm/api.py, src/retrieval/retriever.py\n- `tmp_db_check.py` 依赖: src/utils/config.py\n- `tmp_positions.py` 依赖: src/utils/config.py, src/services/flywire_service.py\n- `tmp_test_3d.py` 依赖: src/services/visualization_3d.py\n- `scripts/check_all.py` 依赖: src/tools/definitions.py, src/agents/coordinator.py, src/utils/config.py, src/services/flywire_service.py, src/services/sql_executor.py, src/tools/db_schema.py\n- `scripts/func_test.py` 依赖: src/utils/retry.py, src/agents/coordinator.py, src/utils/config.py, src/services/sql_executor.py, src/retrieval/memory_store.py, src/retrieval/rule_store.py, src/agents/base_agent.py\n- `scripts/index_and_query.py` 依赖: src/utils/config.py\n- `scripts/report_charts.py` 依赖: src/utils/config.py\n- `scripts/seed_rules.py` 依赖: src/retrieval/rule_store.py, src/utils/logger.py\n- `scripts/test_cave_full.py` 依赖: src/services/flywire_service.py, src/agents/coordinator.py\n- `scripts/test_cave_pathway.py` 依赖: src/services/flywire_service.py\n- `scripts/test_cave_routing.py` 依赖: src/agents/coordinator.py\n- `scripts/test_cave_ui.py` 依赖: src/agents/coordinator.py\n- `scripts/test_flywire.py` 依赖: src/services/flywire_service.py\n- `scripts/test_full_chain.py` 依赖: src/services/parameter_mapping.py, src/agents/analysis_agent.py, src/tools/definitions.py, src/agents/coordinator.py, src/llm/client.py, src/utils/config.py, src/services/flywire_service.py, src/agents/chat_agent.py, src/services/visualization_3d.py, src/services/sql_executor.py, src/retrieval/context_builder.py, src/tools/db_schema.py, src/retrieval/memory_store.py, src/retrieval/rule_store.py, src/services/code_generator.py, src/llm/prompts.py\n- `scripts/test_new_table.py` 依赖: src/utils/config.py\n- `scripts/test_nt_class.py` 依赖: src/services/flywire_service.py\n- `scripts/test_schema.py` 依赖: src/tools/db_schema.py\n- `scripts/test_table_select.py` 依赖: src/agents/neuroscience_agent.py\n- `scripts/verify_fixes.py` 依赖: src/utils/config.py, src/tools/db_schema.py, src/services/parameter_mapping.py, src/services/sql_executor.py\n- `scripts/_add_idx_post.py` 依赖: src/utils/config.py\n- `src/agents/__init__.py` 依赖: src/agents/analysis_agent.py, src/agents/flywire_agent.py, src/agents/coordinator.py, src/agents/chat_agent.py, src/agents/neuroscience_agent.py, src/agents/base_agent.py\n- `src/analysis/__init__.py` 依赖: src/analysis/code_indexer.py, src/analysis/arch_analyzer.py\n- `src/llm/__init__.py` 依赖: src/llm/client.py\n- `src/retrieval/__init__.py` 依赖: src/retrieval/memory_store.py, src/retrieval/retriever.py, src/retrieval/context_builder.py, src/retrieval/mysql_schema.py\n- `src/services/__init__.py` 依赖: src/services/parameter_mapping.py, src/services/flywire_service.py, src/services/visualization_3d.py, src/services/code_generator.py\n- `src/tools/__init__.py` 依赖: src/tools/db_schema.py, src/tools/definitions.py\n- `tests/evaluation/verify_nl2sql_accuracy.py` 依赖: tests/evaluation/evaluation_set.py, src/agents/neuroscience_agent.py\n- `tests/integration/verify_coordinator.py` 依赖: src/agents/coordinator.py\n- `tests/integration/verify_coordinator_batch.py` 依赖: src/utils/logger.py, src/agents/coordinator.py\n- `tests/integration/verify_neuroscience_agent.py` 依赖: src/agents/neuroscience_agent.py\n- `tests/smoke/verify_fafbseg.py` 依赖: src/services/flywire_service.py\n- `tests/smoke/verify_llm.py` 依赖: src/llm/client.py\n- `tests/smoke/verify_simulation_runner.py` 依赖: src/services/simulation_runner.py\n- `tests/smoke/verify_visualization_3d.py` 依赖: src/services/visualization_3d.py\n- `tests/unit/test_coordinator.py` 依赖: src/agents/coordinator.py\n- `tests/unit/test_memory_store.py` 依赖: src/retrieval/memory_store.py\n- `tests/unit/test_retry.py` 依赖: src/utils/retry.py\n- `tests/unit/test_sql_executor.py` 依赖: src/services/sql_executor.py\n- `tools/benchmark.py` 依赖: src/tools/definitions.py, src/agents/coordinator.py, src/llm/client.py, src/utils/config.py, src/services/sql_executor.py, src/retrieval/memory_store.py\n- `tools/show_3d.py` 依赖: src/services/visualization_3d.py\n- `ui/app.py` 依赖: src/utils/config.py, src/utils/persistence.py, src/retrieval/memory_store.py, src/utils/auth.py\n\n## ✅ 未检测到循环依赖\n\n## 过长文件（>300行）\n- `data/output/simulation_20260709_162350.py` (`data/output/simulation_20260709_162350.py`): 418 行\n- `data/output/simulation_20260709_162354.py` (`data/output/simulation_20260709_162354.py`): 418 行\n- `data/output/simulation_20260709_162355.py` (`data/output/simulation_20260709_162355.py`): 418 行\n- `data/output/simulation_20260710_021840.py` (`data/output/simulation_20260710_021840.py`): 425 行\n- `data/output/simulation_20260710_021844.py` (`data/output/simulation_20260710_021844.py`): 425 行\n- `data/output/simulation_20260710_021850.py` (`data/output/simulation_20260710_021850.py`): 425 行\n- `data/output/simulation_20260710_021901.py` (`data/output/simulation_20260710_021901.py`): 425 行\n- `data/output/simulation_20260710_021906.py` (`data/output/simulation_20260710_021906.py`): 425 行\n- `data/output/simulation_20260710_021910.py` (`data/output/simulation_20260710_021910.py`): 425 行\n- `data/output/simulation_20260710_021919.py` (`data/output/simulation_20260710_021919.py`): 425 行\n- `data/output/simulation_20260710_021925.py` (`data/output/simulation_20260710_021925.py`): 425 行\n- `data/output/simulation_20260710_021931.py` (`data/output/simulation_20260710_021931.py`): 425 行\n- `data/output/simulation_20260710_021940.py` (`data/output/simulation_20260710_021940.py`): 425 行\n- `data/output/simulation_20260710_021943.py` (`data/output/simulation_20260710_021943.py`): 425 行\n- `data/output/simulation_20260710_021947.py` (`data/output/simulation_20260710_021947.py`): 425 行\n- `data/output/simulation_20260710_021955.py` (`data/output/simulation_20260710_021955.py`): 425 行\n- `data/output/simulation_20260710_021959.py` (`data/output/simulation_20260710_021959.py`): 425 行\n- `data/output/simulation_20260710_022003.py` (`data/output/simulation_20260710_022003.py`): 425 行\n- `data/output/simulation_20260710_025956.py` (`data/output/simulation_20260710_025956.py`): 425 行\n- `data/output/simulation_20260710_030006.py` (`data/output/simulation_20260710_030006.py`): 425 行\n- `data/output/simulation_20260710_030007.py` (`data/output/simulation_20260710_030007.py`): 425 行\n- `data/output/simulation_20260710_030014.py` (`data/output/simulation_20260710_030014.py`): 425 行\n- `data/output/simulation_20260710_030016.py` (`data/output/simulation_20260710_030016.py`): 425 行\n- `data/output/simulation_20260710_030017.py` (`data/output/simulation_20260710_030017.py`): 425 行\n- `data/output/simulation_20260710_030026.py` (`data/output/simulation_20260710_030026.py`): 425 行\n- `data/output/simulation_20260710_030029.py` (`data/output/simulation_20260710_030029.py`): 425 行\n- `data/output/simulation_20260710_030031.py` (`data/output/simulation_20260710_030031.py`): 425 行\n- `data/output/simulation_20260710_030040.py` (`data/output/simulation_20260710_030040.py`): 425 行\n- `data/output/simulation_20260710_030041.py` (`data/output/simulation_20260710_030041.py`): 425 行\n- `data/output/simulation_20260710_030043.py` (`data/output/simulation_20260710_030043.py`): 425 行\n- `data/output/simulation_20260710_030051.py` (`data/output/simulation_20260710_030051.py`): 425 行\n- `data/output/simulation_20260710_030053.py` (`data/output/simulation_20260710_030053.py`): 425 行\n- `data/output/simulation_20260710_030054.py` (`data/output/simulation_20260710_030054.py`): 425 行\n- `data/output/simulation_20260710_082711.py` (`data/output/simulation_20260710_082711.py`): 418 行\n- `data/output/simulation_20260710_082812.py` (`data/output/simulation_20260710_082812.py`): 418 行\n- `data/output/simulation_20260710_082913.py` (`data/output/simulation_20260710_082913.py`): 418 行\n- `scripts/report_charts.py` (`scripts/report_charts.py`): 481 行\n- `scripts/test_full_chain.py` (`scripts/test_full_chain.py`): 345 行\n- `src/agents/coordinator.py` (`src/agents/coordinator.py`): 322 行\n- `src/agents/flywire_agent.py` (`src/agents/flywire_agent.py`): 319 行\n- `src/agents/neuroscience_agent.py` (`src/agents/neuroscience_agent.py`): 344 行\n- `src/llm/api.py` (`src/llm/api.py`): 356 行\n- `src/services/code_generator.py` (`src/services/code_generator.py`): 413 行\n- `src/services/flywire_service.py` (`src/services/flywire_service.py`): 578 行\n- `src/services/parameter_mapping.py` (`src/services/parameter_mapping.py`): 356 行\n- `src/services/visualization_3d.py` (`src/services/visualization_3d.py`): 1206 行\n- `ui/app.py` (`ui/app.py`): 967 行",
+        "data": {
+          "report": "# 项目架构分析报告\n\n**分析根目录**: F:\\NeuroSystem\\NeuroSystem\n**模块总数**: 126\n**总代码行数**: 27978\n**独立类数量**: 43\n**独立函数数量**: 172\n\n## 模块清单\n\n### main.py (`main.py`, 94 行)\n- **函数** `run_api_server` (行 26), 参数: []\n- **函数** `run_streamlit_ui` (行 33), 参数: []\n- **函数** `run_analyze` (行 38), 参数: []\n- **函数** `run_reindex` (行 45), 参数: []\n- **函数** `run_all` (行 52), 参数: []\n\n### quick_validate.py (`quick_validate.py`, 31 行)\n- **函数** `t` (行 5), 参数: ['name', 'payload']\n\n### run_comprehensive_test.py (`run_comprehensive_test.py`, 192 行)\n- **函数** `is_timeout` (行 15), 参数: ['resp']\n- **函数** `run_test` (行 18), 参数: ['domain', 'name', 'payload', 'check_fn']\n- **函数** `check_has_table` (行 59), 参数: ['resp']\n- **函数** `check_has_code` (行 62), 参数: ['resp']\n- **函数** `report_domain` (行 65), 参数: ['domain', 'results']\n- **函数** `main` (行 75), 参数: []\n\n### tmp_chain_test.py (`tmp_chain_test.py`, 81 行)\n- **函数** `test` (行 9), 参数: ['name', 'payload']\n\n### tmp_db_check.py (`tmp_db_check.py`, 36 行)\n\n### tmp_positions.py (`tmp_positions.py`, 34 行)\n\n### tmp_test_3d.py (`tmp_test_3d.py`, 46 行)\n\n### data/output/simulation_20260709_134233.py (`data/output/simulation_20260709_134233.py`, 220 行)\n\n### data/output/simulation_20260709_135327.py (`data/output/simulation_20260709_135327.py`, 220 行)\n\n### data/output/simulation_20260709_143503.py (`data/output/simulation_20260709_143503.py`, 233 行)\n\n### data/output/simulation_20260709_162350.py (`data/output/simulation_20260709_162350.py`, 418 行)\n\n### data/output/simulation_20260709_162354.py (`data/output/simulation_20260709_162354.py`, 418 行)\n\n### data/output/simulation_20260709_162355.py (`data/output/simulation_20260709_162355.py`, 418 行)\n\n### data/output/simulation_20260710_021840.py (`data/output/simulation_20260710_021840.py`, 425 行)\n\n### data/output/simulation_20260710_021844.py (`data/output/simulation_20260710_021844.py`, 425 行)\n\n### data/output/simulation_20260710_021850.py (`data/output/simulation_20260710_021850.py`, 425 行)\n\n### data/output/simulation_20260710_021901.py (`data/output/simulation_20260710_021901.py`, 425 行)\n\n### data/output/simulation_20260710_021906.py (`data/output/simulation_20260710_021906.py`, 425 行)\n\n### data/output/simulation_20260710_021910.py (`data/output/simulation_20260710_021910.py`, 425 行)\n\n### data/output/simulation_20260710_021919.py (`data/output/simulation_20260710_021919.py`, 425 行)\n\n### data/output/simulation_20260710_021925.py (`data/output/simulation_20260710_021925.py`, 425 行)\n\n### data/output/simulation_20260710_021931.py (`data/output/simulation_20260710_021931.py`, 425 行)\n\n### data/output/simulation_20260710_021940.py (`data/output/simulation_20260710_021940.py`, 425 行)\n\n### data/output/simulation_20260710_021943.py (`data/output/simulation_20260710_021943.py`, 425 行)\n\n### data/output/simulation_20260710_021947.py (`data/output/simulation_20260710_021947.py`, 425 行)\n\n### data/output/simulation_20260710_021955.py (`data/output/simulation_20260710_021955.py`, 425 行)\n\n### data/output/simulation_20260710_021959.py (`data/output/simulation_20260710_021959.py`, 425 行)\n\n### data/output/simulation_20260710_022003.py (`data/output/simulation_20260710_022003.py`, 425 行)\n\n### data/output/simulation_20260710_025956.py (`data/output/simulation_20260710_025956.py`, 425 行)\n\n### data/output/simulation_20260710_030006.py (`data/output/simulation_20260710_030006.py`, 425 行)\n\n### data/output/simulation_20260710_030007.py (`data/output/simulation_20260710_030007.py`, 425 行)\n\n### data/output/simulation_20260710_030014.py (`data/output/simulation_20260710_030014.py`, 425 行)\n\n### data/output/simulation_20260710_030016.py (`data/output/simulation_20260710_030016.py`, 425 行)\n\n### data/output/simulation_20260710_030017.py (`data/output/simulation_20260710_030017.py`, 425 行)\n\n### data/output/simulation_20260710_030026.py (`data/output/simulation_20260710_030026.py`, 425 行)\n\n### data/output/simulation_20260710_030029.py (`data/output/simulation_20260710_030029.py`, 425 行)\n\n### data/output/simulation_20260710_030031.py (`data/output/simulation_20260710_030031.py`, 425 行)\n\n### data/output/simulation_20260710_030040.py (`data/output/simulation_20260710_030040.py`, 425 行)\n\n### data/output/simulation_20260710_030041.py (`data/output/simulation_20260710_030041.py`, 425 行)\n\n### data/output/simulation_20260710_030043.py (`data/output/simulation_20260710_030043.py`, 425 行)\n\n### data/output/simulation_20260710_030051.py (`data/output/simulation_20260710_030051.py`, 425 行)\n\n### data/output/simulation_20260710_030053.py (`data/output/simulation_20260710_030053.py`, 425 行)\n\n### data/output/simulation_20260710_030054.py (`data/output/simulation_20260710_030054.py`, 425 行)\n\n### data/output/simulation_20260710_082711.py (`data/output/simulation_20260710_082711.py`, 418 行)\n\n### data/output/simulation_20260710_082812.py (`data/output/simulation_20260710_082812.py`, 418 行)\n\n### data/output/simulation_20260710_082913.py (`data/output/simulation_20260710_082913.py`, 418 行)\n\n### scripts/check_all.py (`scripts/check_all.py`, 110 行)\n- **函数** `check` (行 14), 参数: ['name', 'ok', 'detail']\n\n### scripts/func_test.py (`scripts/func_test.py`, 155 行)\n- **类** `TestAgent` (行 86), 方法: execute\n- **函数** `flaky_fn` (行 12), 参数: []\n\n### scripts/index_and_query.py (`scripts/index_and_query.py`, 40 行)\n\n### scripts/report_charts.py (`scripts/report_charts.py`, 481 行)\n- **函数** `chart_module_distribution` (行 38), 参数: []\n- **函数** `chart_database_tables` (行 63), 参数: ['db_data']\n- **函数** `chart_test_results` (行 88), 参数: ['passed', 'errors']\n- **函数** `chart_rule_distribution` (行 128), 参数: []\n- **函数** `chart_architecture_overview` (行 154), 参数: []\n- **函数** `chart_timeline` (行 299), 参数: []\n- **函数** `chart_nl2sql_flow` (行 350), 参数: []\n- **函数** `chart_summary_card` (行 399), 参数: []\n\n### scripts/seed_rules.py (`scripts/seed_rules.py`, 67 行)\n- **函数** `parse_rules_from_md` (行 15), 参数: ['md_path']\n- **函数** `main` (行 42), 参数: []\n\n### scripts/test_cave_full.py (`scripts/test_cave_full.py`, 67 行)\n\n### scripts/test_cave_pathway.py (`scripts/test_cave_pathway.py`, 23 行)\n\n### scripts/test_cave_routing.py (`scripts/test_cave_routing.py`, 52 行)\n\n### scripts/test_cave_ui.py (`scripts/test_cave_ui.py`, 44 行)\n\n### scripts/test_flywire.py (`scripts/test_flywire.py`, 41 行)\n\n### scripts/test_full_chain.py (`scripts/test_full_chain.py`, 345 行)\n- **函数** `report` (行 5), 参数: ['name', 'status', 'detail']\n- **函数** `test_nl2sql_chain` (行 14), 参数: []\n- **函数** `test_flywire_chain` (行 67), 参数: []\n- **函数** `test_simulation_chain` (行 126), 参数: []\n- **函数** `test_rag_chain` (行 167), 参数: []\n- **函数** `test_coordinator` (行 203), 参数: []\n- **函数** `test_analysis_chain` (行 237), 参数: []\n- **函数** `test_chat_agent` (行 257), 参数: []\n- **函数** `test_llm_client` (行 276), 参数: []\n- **函数** `test_visualization` (行 298), 参数: []\n\n### scripts/test_new_table.py (`scripts/test_new_table.py`, 50 行)\n\n### scripts/test_nt_class.py (`scripts/test_nt_class.py`, 21 行)\n\n### scripts/test_schema.py (`scripts/test_schema.py`, 18 行)\n\n### scripts/test_table_select.py (`scripts/test_table_select.py`, 20 行)\n\n### scripts/verify_fixes.py (`scripts/verify_fixes.py`, 120 行)\n- **函数** `test_sql_executor` (行 6), 参数: []\n- **函数** `test_config` (行 35), 参数: []\n- **函数** `test_parameter_mapper` (行 57), 参数: []\n- **函数** `test_db_schema_cache` (行 83), 参数: []\n\n### scripts/_add_idx_post.py (`scripts/_add_idx_post.py`, 19 行)\n\n### src/__init__.py (`src/__init__.py`, 17 行)\n\n### src/agents/analysis_agent.py (`src/agents/analysis_agent.py`, 69 行)\n- **类** `AnalysisAgent` (行 16), 方法: __init__, execute, _get_latest_mtime\n\n### src/agents/base_agent.py (`src/agents/base_agent.py`, 107 行)\n- **类** `BaseAgent` (行 18), 方法: __init__, _truncate_history, execute, register_tool, list_tools\n\n### src/agents/chat_agent.py (`src/agents/chat_agent.py`, 114 行)\n- **类** `ChatAgent` (行 20), 方法: __init__, llm_client, context_builder, execute\n\n### src/agents/coordinator.py (`src/agents/coordinator.py`, 322 行)\n- **类** `Coordinator` (行 46), 方法: __init__, memory_store, _seed_rules, _get_agent, _is_unsatisfactory, _run_agent_once, process_query, get_agent_status\n\n### src/agents/flywire_agent.py (`src/agents/flywire_agent.py`, 319 行)\n- **类** `FlyWireAgent` (行 17), 方法: __init__, flywire_service, code_generator, execute, _extract_id, _handle_cave_query\n\n### src/agents/neuroscience_agent.py (`src/agents/neuroscience_agent.py`, 344 行)\n- **类** `NeuroscienceAgent` (行 28), 方法: __init__, llm_client, execute, _reflect_and_retry, _process_nl_to_sql, _extract_sql\n- **函数** `get_neuroscience_agent` (行 336), 参数: []\n\n### src/agents/__init__.py (`src/agents/__init__.py`, 16 行)\n\n### src/analysis/arch_analyzer.py (`src/analysis/arch_analyzer.py`, 294 行)\n- **类** `ProjectAnalyzer` (行 16), 方法: __init__, _rel_path_to_module_name, _build_module_map, _resolve_relative_import, _name, _analyze_file_imports, scan, detect_circular, generate_report\n- **函数** `dfs` (行 205), 参数: ['mod']\n\n### src/analysis/code_indexer.py (`src/analysis/code_indexer.py`, 183 行)\n- **函数** `is_excluded` (行 21), 参数: ['file_path', 'root', 'exclude_patterns']\n- **函数** `extract_code_chunks` (行 33), 参数: ['file_path']\n- **函数** `build_project_index` (行 108), 参数: ['root', 'exclude_patterns']\n- **函数** `push_chunks_to_chroma` (行 138), 参数: ['chunks', 'chroma_client', 'collection_name', 'embedding_text_fn']\n\n### src/analysis/__init__.py (`src/analysis/__init__.py`, 8 行)\n\n### src/llm/api.py (`src/llm/api.py`, 356 行)\n- **类** `_ChatRequest` (行 276), 方法: \n- **类** `_ChatResponse` (行 280), 方法: \n- **类** `_SettingsUpdate` (行 327), 方法: \n- **函数** `_get_coordinator` (行 43), 参数: []\n- **函数** `_get_viz_service` (行 50), 参数: []\n- **函数** `_run` (行 84), 参数: []\n\n### src/llm/client.py (`src/llm/client.py`, 240 行)\n- **类** `LLMClient` (行 15), 方法: __init__, generate, chat, chat_with_context, detect_intent\n- **函数** `_settings_version` (行 199), 参数: []\n- **函数** `get_llm_client` (行 204), 参数: []\n- **函数** `get_langchain_llm` (行 215), 参数: []\n\n### src/llm/prompts.py (`src/llm/prompts.py`, 160 行)\n- **函数** `get_sql_system_prompt` (行 95), 参数: ['user_input', 'mysql_table']\n- **函数** `get_analysis_system_prompt` (行 117), 参数: []\n- **函数** `get_chat_system_prompt` (行 136), 参数: []\n\n### src/llm/__init__.py (`src/llm/__init__.py`, 7 行)\n\n### src/retrieval/context_builder.py (`src/retrieval/context_builder.py`, 212 行)\n- **类** `ContextBuilder` (行 31), 方法: __init__, memory_store, code_retriever, _estimate_tokens, _truncate_by_budget, build, ensure_indexed\n\n### src/retrieval/memory_store.py (`src/retrieval/memory_store.py`, 87 行)\n- **类** `MemoryStore` (行 15), 方法: __init__, _get_chroma_client, _get_collection, save, query, count\n\n### src/retrieval/mysql_schema.py (`src/retrieval/mysql_schema.py`, 199 行)\n- **类** `MySQLSchemaIndexer` (行 13), 方法: __init__, _get_chroma_client, _get_collection, _fetch_and_index, ensure_indexed, query, is_indexed\n\n### src/retrieval/retriever.py (`src/retrieval/retriever.py`, 136 行)\n- **类** `CodeRetriever` (行 15), 方法: __init__, _get_embedding_model, _get_chroma_client, _get_collection, ensure_indexed, query, is_indexed, chunk_count\n\n### src/retrieval/rule_store.py (`src/retrieval/rule_store.py`, 100 行)\n- **类** `RuleStore` (行 12), 方法: __init__, _get_collection, store, retrieve, count\n- **函数** `get_rule_store` (行 96), 参数: []\n\n### src/retrieval/__init__.py (`src/retrieval/__init__.py`, 10 行)\n\n### src/schemas/models.py (`src/schemas/models.py`, 83 行)\n- **类** `TaskType` (行 12), 方法: \n- **类** `QueryRequest` (行 21), 方法: \n- **类** `QueryResponse` (行 30), 方法: \n- **类** `NeuronData` (行 38), 方法: \n- **类** `CodeGenerationRequest` (行 46), 方法: \n- **类** `CodeGenerationResponse` (行 54), 方法: \n- **类** `SynapticParameter` (行 62), 方法: \n- **类** `MemoryEntry` (行 69), 方法: \n- **类** `SessionState` (行 77), 方法: \n\n### src/schemas/__init__.py (`src/schemas/__init__.py`, 4 行)\n\n### src/services/code_generator.py (`src/services/code_generator.py`, 413 行)\n- **类** `Brian2CodeGenerator` (行 235), 方法: __init__, generate_code, _generate_fallback_code, generate_from_circuit_data, save_code\n- **函数** `get_code_generator` (行 408), 参数: []\n\n### src/services/flywire_service.py (`src/services/flywire_service.py`, 578 行)\n- **类** `SynapseConnection` (行 23), 方法: \n- **类** `NeuronLocation` (行 32), 方法: \n- **类** `FlyWireService` (行 41), 方法: __init__, client, _initialize_client, get_downstream_partners, get_upstream_partners, get_neuron_location, get_neuron_info, get_neuroglancer_url, query_neuropil_pathway, query_annotation_stats, query_neuropil_nt_distribution, get_circuit_data, _generate_mock_connections, _generate_mock_location\n- **函数** `get_flywire_service` (行 573), 参数: []\n\n### src/services/parameter_mapping.py (`src/services/parameter_mapping.py`, 356 行)\n- **类** `NeurotransmitterType` (行 15), 方法: \n- **类** `NeuronParameters` (行 23), 方法: __post_init__\n- **类** `MappedConnection` (行 70), 方法: \n- **类** `SimulationConfig` (行 82), 方法: to_dict\n- **类** `ParameterMapper` (行 123), 方法: __init__, map_synapse_count_to_weight, _get_nt_category, map_connections, create_simple_config\n- **函数** `get_parameter_mapper` (行 351), 参数: []\n\n### src/services/simulation_runner.py (`src/services/simulation_runner.py`, 95 行)\n- **类** `SimulationRunner` (行 17), 方法: __init__, run\n- **函数** `get_simulation_runner` (行 91), 参数: []\n\n### src/services/sql_executor.py (`src/services/sql_executor.py`, 137 行)\n- **类** `SQLExecutor` (行 16), 方法: __init__, _connect, execute, format_as_text, format_as_json\n- **函数** `get_sql_executor` (行 133), 参数: []\n\n### src/services/visualization_3d.py (`src/services/visualization_3d.py`, 1206 行)\n- **类** `Visualization3DService` (行 35), 方法: __init__, _get_cave_client, visualize_neuron_mesh, _fetch_neuron_mesh, _create_demo_neuron, visualize_neuron_with_synapses, visualize_neural_circuit, create_skeleton_visualization\n- **函数** `get_visualization_service` (行 515), 参数: []\n- **函数** `visualize_neuron_connectivity` (行 527), 参数: ['neuron_id', 'max_partners', 'depth', 'output_dir']\n- **函数** `visualize_connectivity_enhanced` (行 701), 参数: ['neuron_id', 'max_partners']\n- **函数** `visualize_multi_neuron_connectivity` (行 881), 参数: ['neuron_ids', 'max_partners']\n- **函数** `visualize_connectivity_webgl` (行 1019), 参数: ['neuron_id', 'max_nodes']\n- **函数** `visualize_neuron_3d_best` (行 1167), 参数: ['neuron_id', 'mode', 'max_nodes']\n- **函数** `create_branch` (行 420), 参数: ['start', 'direction', 'length', 'depth']\n\n### src/services/__init__.py (`src/services/__init__.py`, 30 行)\n\n### src/tools/db_schema.py (`src/tools/db_schema.py`, 149 行)\n- **函数** `get_db_schema` (行 19), 参数: ['host', 'user', 'password', 'database', 'tables']\n- **函数** `_fetch_table_schema` (行 90), 参数: ['cursor', 'database', 'table_name', 'schema_parts']\n\n### src/tools/definitions.py (`src/tools/definitions.py`, 154 行)\n- **函数** `get_tool_definitions` (行 10), 参数: []\n\n### src/tools/__init__.py (`src/tools/__init__.py`, 9 行)\n\n### src/utils/auth.py (`src/utils/auth.py`, 111 行)\n- **函数** `_hash_password` (行 22), 参数: ['password']\n- **函数** `_load_users` (行 27), 参数: []\n- **函数** `_save_users` (行 36), 参数: ['data']\n- **函数** `_load_sessions` (行 41), 参数: []\n- **函数** `_save_sessions` (行 50), 参数: ['data']\n- **函数** `_cleanup_expired_sessions` (行 55), 参数: []\n- **函数** `register` (行 63), 参数: ['username', 'password']\n- **函数** `login` (行 77), 参数: ['username', 'password']\n- **函数** `validate_token` (行 96), 参数: ['token']\n- **函数** `logout` (行 107), 参数: ['token']\n\n### src/utils/config.py (`src/utils/config.py`, 121 行)\n- **类** `Settings` (行 16), 方法: validate_required\n- **类** `Config` (行 92), 方法: \n- **函数** `get_settings` (行 114), 参数: []\n\n### src/utils/logger.py (`src/utils/logger.py`, 70 行)\n- **类** `GbkStreamHandler` (行 37), 方法: emit\n- **函数** `setup_logger` (行 13), 参数: ['name']\n\n### src/utils/persistence.py (`src/utils/persistence.py`, 42 行)\n- **函数** `_user_file` (行 14), 参数: ['username']\n- **函数** `load_conversations` (行 19), 参数: ['username']\n- **函数** `save_conversations` (行 30), 参数: ['username', 'conversations']\n- **函数** `export_conversation` (行 40), 参数: ['conversation']\n\n### src/utils/retry.py (`src/utils/retry.py`, 79 行)\n- **函数** `retry` (行 15), 参数: ['max_retries', 'base_delay', 'max_delay', 'exceptions', 'timeout']\n- **函数** `decorator` (行 37), 参数: ['func']\n- **函数** `wrapper` (行 39), 参数: []\n\n### src/utils/__init__.py (`src/utils/__init__.py`, 4 行)\n\n### tests/run_all.py (`tests/run_all.py`, 127 行)\n- **函数** `run` (行 78), 参数: []\n\n### tests/__init__.py (`tests/__init__.py`, 20 行)\n\n### tests/evaluation/evaluation_set.py (`tests/evaluation/evaluation_set.py`, 176 行)\n- **函数** `get_queries_by_category` (行 155), 参数: ['category']\n- **函数** `summary` (行 160), 参数: []\n\n### tests/evaluation/verify_nl2sql_accuracy.py (`tests/evaluation/verify_nl2sql_accuracy.py`, 258 行)\n- **函数** `normalize_sql` (行 53), 参数: ['sql']\n- **函数** `contains_keywords` (行 63), 参数: ['actual_sql', 'expected_hint']\n- **函数** `evaluate_sql_keyword_mode` (行 95), 参数: []\n- **函数** `evaluate_execution_mode` (行 131), 参数: []\n- **函数** `print_report` (行 184), 参数: ['results']\n- **函数** `run` (行 222), 参数: ['mode']\n\n### tests/evaluation/__init__.py (`tests/evaluation/__init__.py`, 1 行)\n\n### tests/integration/verify_coordinator.py (`tests/integration/verify_coordinator.py`, 52 行)\n- **函数** `run` (行 40), 参数: []\n\n### tests/integration/verify_coordinator_batch.py (`tests/integration/verify_coordinator_batch.py`, 220 行)\n- **函数** `load_queries_from_file` (行 55), 参数: ['filepath']\n- **函数** `truncate` (行 76), 参数: ['text', 'max_len']\n- **函数** `run_batch` (行 86), 参数: ['queries', 'coordinator', 'brief', 'output_file']\n- **函数** `main` (行 180), 参数: []\n\n### tests/integration/verify_neuroscience_agent.py (`tests/integration/verify_neuroscience_agent.py`, 42 行)\n- **函数** `run` (行 32), 参数: []\n\n### tests/integration/__init__.py (`tests/integration/__init__.py`, 1 行)\n\n### tests/smoke/verify_fafbseg.py (`tests/smoke/verify_fafbseg.py`, 132 行)\n- **函数** `test_fafbseg_import` (行 27), 参数: []\n- **函数** `test_connectivity_query` (行 43), 参数: ['flywire_module', 'neuron_id']\n- **函数** `test_neuroglancer_link` (行 70), 参数: ['flywire_module', 'neuron_id']\n- **函数** `test_batch_neurons` (行 97), 参数: ['flywire_module']\n- **函数** `run` (行 111), 参数: []\n\n### tests/smoke/verify_imports.py (`tests/smoke/verify_imports.py`, 51 行)\n- **函数** `run` (行 38), 参数: []\n\n### tests/smoke/verify_llm.py (`tests/smoke/verify_llm.py`, 40 行)\n- **函数** `run` (行 28), 参数: []\n\n### tests/smoke/verify_simulation_runner.py (`tests/smoke/verify_simulation_runner.py`, 42 行)\n- **函数** `run` (行 28), 参数: []\n\n### tests/smoke/verify_visualization_3d.py (`tests/smoke/verify_visualization_3d.py`, 79 行)\n- **函数** `run` (行 32), 参数: []\n\n### tests/smoke/__init__.py (`tests/smoke/__init__.py`, 1 行)\n\n### tests/unit/conftest.py (`tests/unit/conftest.py`, 12 行)\n\n### tests/unit/test_coordinator.py (`tests/unit/test_coordinator.py`, 124 行)\n- **函数** `coordinator` (行 10), 参数: []\n- **函数** `test_process_query_routes_to_chat` (行 15), 参数: ['mock_get_llm', 'coordinator']\n- **函数** `test_process_query_routes_to_nl2sql` (行 29), 参数: ['mock_get_llm', 'coordinator']\n- **函数** `test_process_query_llm_error_fallback` (行 45), 参数: ['mock_get_llm', 'coordinator']\n- **函数** `test_self_correction_retry_on_failure` (行 57), 参数: ['mock_get_llm', 'coordinator']\n- **函数** `test_self_correction_max_retries` (行 77), 参数: ['mock_get_llm', 'coordinator']\n- **函数** `test_self_correction_injects_feedback` (行 92), 参数: ['mock_get_llm', 'coordinator']\n- **函数** `test_empty_result_triggers_retry` (行 111), 参数: ['mock_get_llm', 'coordinator']\n\n### tests/unit/test_memory_store.py (`tests/unit/test_memory_store.py`, 50 行)\n- **函数** `mem_store` (行 11), 参数: []\n- **函数** `test_save_and_count` (行 18), 参数: ['mem_store']\n- **函数** `test_save_multiple` (行 23), 参数: ['mem_store']\n- **函数** `test_query_empty_store` (行 30), 参数: ['mem_store']\n- **函数** `test_query_returns_results` (行 35), 参数: ['mem_store']\n- **函数** `test_query_top_k` (行 43), 参数: ['mem_store']\n\n### tests/unit/test_retry.py (`tests/unit/test_retry.py`, 71 行)\n- **类** `TemporaryError` (行 8), 方法: \n- **类** `PermanentError` (行 13), 方法: \n- **函数** `test_retry_success_on_second_try` (行 18), 参数: []\n- **函数** `test_retry_exhausted` (行 34), 参数: []\n- **函数** `test_retry_unhandled_exception` (行 49), 参数: []\n- **函数** `test_retry_success_first_try` (行 64), 参数: []\n- **函数** `unstable` (行 23), 参数: []\n- **函数** `always_fails` (行 39), 参数: []\n- **函数** `raises_value_error` (行 54), 参数: []\n- **函数** `always_ok` (行 68), 参数: []\n\n### tests/unit/test_sql_executor.py (`tests/unit/test_sql_executor.py`, 66 行)\n- **函数** `executor` (行 10), 参数: []\n- **函数** `test_rejects_non_select` (行 14), 参数: ['executor']\n- **函数** `test_rejects_empty_input` (行 21), 参数: ['executor']\n- **函数** `test_execute_select` (行 28), 参数: ['mock_connect', 'executor']\n- **函数** `test_format_as_text` (行 47), 参数: ['mock_connect', 'executor']\n- **函数** `test_format_as_text_error` (行 62), 参数: ['executor']\n\n### tests/unit/__init__.py (`tests/unit/__init__.py`, 1 行)\n\n### tools/benchmark.py (`tools/benchmark.py`, 251 行)\n- **函数** `measure_resource_usage` (行 34), 参数: []\n- **函数** `benchmark_component` (行 57), 参数: ['component', 'setup_fn', 'run_fn', 'iterations']\n- **函数** `benchmark_sql` (行 79), 参数: []\n- **函数** `benchmark_llm` (行 97), 参数: []\n- **函数** `test_known_query` (行 126), 参数: ['query', 'expected_kw', 'description']\n- **函数** `measure_chroma_usage` (行 152), 参数: []\n- **函数** `main` (行 165), 参数: []\n\n### tools/show_3d.py (`tools/show_3d.py`, 135 行)\n- **函数** `open_html` (行 28), 参数: ['path']\n- **函数** `generate_neuron` (行 39), 参数: ['vis']\n- **函数** `generate_circuit` (行 53), 参数: ['vis']\n- **函数** `generate_synapse` (行 68), 参数: ['vis']\n- **函数** `generate_skeleton` (行 82), 参数: ['vis']\n- **函数** `main` (行 96), 参数: []\n\n### ui/app.py (`ui/app.py`, 967 行)\n- **函数** `_` (行 346), 参数: ['key']\n- **函数** `render_login_page` (行 355), 参数: []\n- **函数** `make_conversation` (行 406), 参数: ['title']\n- **函数** `init_state` (行 411), 参数: []\n- **函数** `get_current_conversation` (行 442), 参数: []\n- **函数** `update_title` (行 452), 参数: ['conv']\n- **函数** `api_get_health` (行 466), 参数: []\n- **函数** `api_get_settings` (行 473), 参数: []\n- **函数** `api_update_settings` (行 481), 参数: ['updates']\n- **函数** `api_post_query` (行 489), 参数: ['query', 'session_id', 'source', 'mysql_table']\n- **函数** `api_post_analyze` (行 513), 参数: []\n- **函数** `render_sidebar` (行 524), 参数: []\n- **函数** `process_query` (行 555), 参数: ['query', 'conv']\n- **函数** `render_chat_tab` (行 570), 参数: []\n- **函数** `render_analysis_tab` (行 647), 参数: []\n- **函数** `render_settings_tab` (行 684), 参数: []\n- **函数** `_render_data` (行 773), 参数: ['data']\n- **函数** `main` (行 794), 参数: []\n\n## 模块间依赖关系\n\n- `main.py` 依赖: src/agents/analysis_agent.py, src/utils/logger.py, src/utils/config.py, src/llm/api.py, src/retrieval/retriever.py\n- `tmp_db_check.py` 依赖: src/utils/config.py\n- `tmp_positions.py` 依赖: src/utils/config.py, src/services/flywire_service.py\n- `tmp_test_3d.py` 依赖: src/services/visualization_3d.py\n- `scripts/check_all.py` 依赖: src/tools/definitions.py, src/agents/coordinator.py, src/utils/config.py, src/services/flywire_service.py, src/services/sql_executor.py, src/tools/db_schema.py\n- `scripts/func_test.py` 依赖: src/utils/retry.py, src/agents/coordinator.py, src/utils/config.py, src/services/sql_executor.py, src/retrieval/memory_store.py, src/retrieval/rule_store.py, src/agents/base_agent.py\n- `scripts/index_and_query.py` 依赖: src/utils/config.py\n- `scripts/report_charts.py` 依赖: src/utils/config.py\n- `scripts/seed_rules.py` 依赖: src/retrieval/rule_store.py, src/utils/logger.py\n- `scripts/test_cave_full.py` 依赖: src/services/flywire_service.py, src/agents/coordinator.py\n- `scripts/test_cave_pathway.py` 依赖: src/services/flywire_service.py\n- `scripts/test_cave_routing.py` 依赖: src/agents/coordinator.py\n- `scripts/test_cave_ui.py` 依赖: src/agents/coordinator.py\n- `scripts/test_flywire.py` 依赖: src/services/flywire_service.py\n- `scripts/test_full_chain.py` 依赖: src/services/parameter_mapping.py, src/agents/analysis_agent.py, src/tools/definitions.py, src/agents/coordinator.py, src/llm/client.py, src/utils/config.py, src/services/flywire_service.py, src/agents/chat_agent.py, src/services/visualization_3d.py, src/services/sql_executor.py, src/retrieval/context_builder.py, src/tools/db_schema.py, src/retrieval/memory_store.py, src/retrieval/rule_store.py, src/services/code_generator.py, src/llm/prompts.py\n- `scripts/test_new_table.py` 依赖: src/utils/config.py\n- `scripts/test_nt_class.py` 依赖: src/services/flywire_service.py\n- `scripts/test_schema.py` 依赖: src/tools/db_schema.py\n- `scripts/test_table_select.py` 依赖: src/agents/neuroscience_agent.py\n- `scripts/verify_fixes.py` 依赖: src/utils/config.py, src/tools/db_schema.py, src/services/parameter_mapping.py, src/services/sql_executor.py\n- `scripts/_add_idx_post.py` 依赖: src/utils/config.py\n- `src/agents/__init__.py` 依赖: src/agents/analysis_agent.py, src/agents/flywire_agent.py, src/agents/coordinator.py, src/agents/chat_agent.py, src/agents/neuroscience_agent.py, src/agents/base_agent.py\n- `src/analysis/__init__.py` 依赖: src/analysis/code_indexer.py, src/analysis/arch_analyzer.py\n- `src/llm/__init__.py` 依赖: src/llm/client.py\n- `src/retrieval/__init__.py` 依赖: src/retrieval/memory_store.py, src/retrieval/retriever.py, src/retrieval/context_builder.py, src/retrieval/mysql_schema.py\n- `src/services/__init__.py` 依赖: src/services/parameter_mapping.py, src/services/flywire_service.py, src/services/visualization_3d.py, src/services/code_generator.py\n- `src/tools/__init__.py` 依赖: src/tools/db_schema.py, src/tools/definitions.py\n- `tests/evaluation/verify_nl2sql_accuracy.py` 依赖: tests/evaluation/evaluation_set.py, src/agents/neuroscience_agent.py\n- `tests/integration/verify_coordinator.py` 依赖: src/agents/coordinator.py\n- `tests/integration/verify_coordinator_batch.py` 依赖: src/utils/logger.py, src/agents/coordinator.py\n- `tests/integration/verify_neuroscience_agent.py` 依赖: src/agents/neuroscience_agent.py\n- `tests/smoke/verify_fafbseg.py` 依赖: src/services/flywire_service.py\n- `tests/smoke/verify_llm.py` 依赖: src/llm/client.py\n- `tests/smoke/verify_simulation_runner.py` 依赖: src/services/simulation_runner.py\n- `tests/smoke/verify_visualization_3d.py` 依赖: src/services/visualization_3d.py\n- `tests/unit/test_coordinator.py` 依赖: src/agents/coordinator.py\n- `tests/unit/test_memory_store.py` 依赖: src/retrieval/memory_store.py\n- `tests/unit/test_retry.py` 依赖: src/utils/retry.py\n- `tests/unit/test_sql_executor.py` 依赖: src/services/sql_executor.py\n- `tools/benchmark.py` 依赖: src/tools/definitions.py, src/agents/coordinator.py, src/llm/client.py, src/utils/config.py, src/services/sql_executor.py, src/retrieval/memory_store.py\n- `tools/show_3d.py` 依赖: src/services/visualization_3d.py\n- `ui/app.py` 依赖: src/utils/config.py, src/utils/persistence.py, src/retrieval/memory_store.py, src/utils/auth.py\n\n## ✅ 未检测到循环依赖\n\n## 过长文件（>300行）\n- `data/output/simulation_20260709_162350.py` (`data/output/simulation_20260709_162350.py`): 418 行\n- `data/output/simulation_20260709_162354.py` (`data/output/simulation_20260709_162354.py`): 418 行\n- `data/output/simulation_20260709_162355.py` (`data/output/simulation_20260709_162355.py`): 418 行\n- `data/output/simulation_20260710_021840.py` (`data/output/simulation_20260710_021840.py`): 425 行\n- `data/output/simulation_20260710_021844.py` (`data/output/simulation_20260710_021844.py`): 425 行\n- `data/output/simulation_20260710_021850.py` (`data/output/simulation_20260710_021850.py`): 425 行\n- `data/output/simulation_20260710_021901.py` (`data/output/simulation_20260710_021901.py`): 425 行\n- `data/output/simulation_20260710_021906.py` (`data/output/simulation_20260710_021906.py`): 425 行\n- `data/output/simulation_20260710_021910.py` (`data/output/simulation_20260710_021910.py`): 425 行\n- `data/output/simulation_20260710_021919.py` (`data/output/simulation_20260710_021919.py`): 425 行\n- `data/output/simulation_20260710_021925.py` (`data/output/simulation_20260710_021925.py`): 425 行\n- `data/output/simulation_20260710_021931.py` (`data/output/simulation_20260710_021931.py`): 425 行\n- `data/output/simulation_20260710_021940.py` (`data/output/simulation_20260710_021940.py`): 425 行\n- `data/output/simulation_20260710_021943.py` (`data/output/simulation_20260710_021943.py`): 425 行\n- `data/output/simulation_20260710_021947.py` (`data/output/simulation_20260710_021947.py`): 425 行\n- `data/output/simulation_20260710_021955.py` (`data/output/simulation_20260710_021955.py`): 425 行\n- `data/output/simulation_20260710_021959.py` (`data/output/simulation_20260710_021959.py`): 425 行\n- `data/output/simulation_20260710_022003.py` (`data/output/simulation_20260710_022003.py`): 425 行\n- `data/output/simulation_20260710_025956.py` (`data/output/simulation_20260710_025956.py`): 425 行\n- `data/output/simulation_20260710_030006.py` (`data/output/simulation_20260710_030006.py`): 425 行\n- `data/output/simulation_20260710_030007.py` (`data/output/simulation_20260710_030007.py`): 425 行\n- `data/output/simulation_20260710_030014.py` (`data/output/simulation_20260710_030014.py`): 425 行\n- `data/output/simulation_20260710_030016.py` (`data/output/simulation_20260710_030016.py`): 425 行\n- `data/output/simulation_20260710_030017.py` (`data/output/simulation_20260710_030017.py`): 425 行\n- `data/output/simulation_20260710_030026.py` (`data/output/simulation_20260710_030026.py`): 425 行\n- `data/output/simulation_20260710_030029.py` (`data/output/simulation_20260710_030029.py`): 425 行\n- `data/output/simulation_20260710_030031.py` (`data/output/simulation_20260710_030031.py`): 425 行\n- `data/output/simulation_20260710_030040.py` (`data/output/simulation_20260710_030040.py`): 425 行\n- `data/output/simulation_20260710_030041.py` (`data/output/simulation_20260710_030041.py`): 425 行\n- `data/output/simulation_20260710_030043.py` (`data/output/simulation_20260710_030043.py`): 425 行\n- `data/output/simulation_20260710_030051.py` (`data/output/simulation_20260710_030051.py`): 425 行\n- `data/output/simulation_20260710_030053.py` (`data/output/simulation_20260710_030053.py`): 425 行\n- `data/output/simulation_20260710_030054.py` (`data/output/simulation_20260710_030054.py`): 425 行\n- `data/output/simulation_20260710_082711.py` (`data/output/simulation_20260710_082711.py`): 418 行\n- `data/output/simulation_20260710_082812.py` (`data/output/simulation_20260710_082812.py`): 418 行\n- `data/output/simulation_20260710_082913.py` (`data/output/simulation_20260710_082913.py`): 418 行\n- `scripts/report_charts.py` (`scripts/report_charts.py`): 481 行\n- `scripts/test_full_chain.py` (`scripts/test_full_chain.py`): 345 行\n- `src/agents/coordinator.py` (`src/agents/coordinator.py`): 322 行\n- `src/agents/flywire_agent.py` (`src/agents/flywire_agent.py`): 319 行\n- `src/agents/neuroscience_agent.py` (`src/agents/neuroscience_agent.py`): 344 行\n- `src/llm/api.py` (`src/llm/api.py`): 356 行\n- `src/services/code_generator.py` (`src/services/code_generator.py`): 413 行\n- `src/services/flywire_service.py` (`src/services/flywire_service.py`): 578 行\n- `src/services/parameter_mapping.py` (`src/services/parameter_mapping.py`): 356 行\n- `src/services/visualization_3d.py` (`src/services/visualization_3d.py`): 1206 行\n- `ui/app.py` (`ui/app.py`): 967 行",
+          "cached": false
+        },
+        "source_label": "auto",
+        "mysql_table": null
+      }
+    ]
+  },
+  {
+    "id": "20260710084325970550",
+    "title": "展示神经元 720575940613865000...",
+    "created_at": "07-10 08:43",
+    "messages": [
+      {
+        "role": "user",
+        "content": "展示神经元 720575940613865000 的3D形态"
+      },
+      {
+        "role": "assistant",
+        "content": "✅ 已生成神经元 720575940613865000 的 3D 可视化 [真实数据 (134 神经元, 1000 连接)]\n📁 文件: data/visualizations\\connectivity_720575940613865000_enhanced_3d.html",
+        "data": {
+          "html_path": "data/visualizations\\connectivity_720575940613865000_enhanced_3d.html",
+          "neuron_id": 720575940613865000,
+          "demo_mode": false,
+          "neuron_count": 134,
+          "connection_count": 1000
+        },
+        "source_label": "auto",
+        "mysql_table": null
+      }
+    ]
+  },
+  {
+    "id": "20260710084222960055",
+    "title": "AL脑区的神经递质分布",
+    "created_at": "07-10 08:42",
+    "messages": [
+      {
+        "role": "user",
+        "content": "AL脑区的神经递质分布"
+      },
+      {
+        "role": "assistant",
+        "content": "🧠 AL脑区递质分布 (CAVE API)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n  突触数: 3,128\n    ACH: 46.9% (1,468)\n    SER: 16.6% (519)\n    GABA: 16.0% (502)\n    DOP: 9.4% (294)\n    GLUT: 9.1% (285)\n    OCT: 1.9% (60)",
+        "data": {
+          "success": true,
+          "neuropil_prefix": "AL",
+          "synapse_count": 3128,
+          "neuron_count": 277,
+          "nt_distribution": {
+            "ACH": {
+              "count": 1468,
+              "pct": 46.9
+            },
+            "SER": {
+              "count": 519,
+              "pct": 16.6
+            },
+            "GABA": {
+              "count": 502,
+              "pct": 16.0
+            },
+            "DOP": {
+              "count": 294,
+              "pct": 9.4
+            },
+            "GLUT": {
+              "count": 285,
+              "pct": 9.1
+            },
+            "OCT": {
+              "count": 60,
+              "pct": 1.9
+            }
+          }
+        },
+        "source_label": "cave",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "神经元分类统计"
+      },
+      {
+        "role": "assistant",
+        "content": "🧠 神经元分类统计 (CAVE API)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n  [super_class] 6933 条标注\n    central: 5497\n    visual_projection: 1028\n    descending: 234\n    optic: 71\n    visual_centrifugal: 55\n  [flow] 6933 条标注\n    intrinsic: 6651\n    efferent: 275\n    afferent: 7\n  [cell_type] 3793 条标注\n    KCab: 279\n    KCapbp-ap1: 58\n    KCapbp-m: 57\n    KCapbp-ap2: 56\n    LC10a: 55\n  [cell_class] 1848 条标注\n    Kenyon_Cell: 841\n    CX: 510\n    ALPN: 112\n    LHLN: 90\n    ALLN: 66\n  [cell_sub_class] 493 条标注\n    columnar: 213\n    tangential: 90\n    ring neuron: 75\n    multiglomerular: 70\n    uniglomerular: 41",
+        "data": {
+          "success": true,
+          "total_annotations": 20000,
+          "unique_neurons": 6934,
+          "by_system": {
+            "super_class": {
+              "count": 6933,
+              "top_categories": {
+                "central": 5497,
+                "visual_projection": 1028,
+                "descending": 234,
+                "optic": 71,
+                "visual_centrifugal": 55
+              }
+            },
+            "flow": {
+              "count": 6933,
+              "top_categories": {
+                "intrinsic": 6651,
+                "efferent": 275,
+                "afferent": 7
+              }
+            },
+            "cell_type": {
+              "count": 3793,
+              "top_categories": {
+                "KCab": 279,
+                "KCapbp-ap1": 58,
+                "KCapbp-m": 57,
+                "KCapbp-ap2": 56,
+                "LC10a": 55
+              }
+            },
+            "cell_class": {
+              "count": 1848,
+              "top_categories": {
+                "Kenyon_Cell": 841,
+                "CX": 510,
+                "ALPN": 112,
+                "LHLN": 90,
+                "ALLN": 66
+              }
+            },
+            "cell_sub_class": {
+              "count": 493,
+              "top_categories": {
+                "columnar": 213,
+                "tangential": 90,
+                "ring neuron": 75,
+                "multiglomerular": 70,
+                "uniglomerular": 41
+              }
+            }
+          }
+        },
+        "source_label": "cave",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "查询神经元 720575940613865000 的基本信息"
+      },
+      {
+        "role": "assistant",
+        "content": "{'success': True, 'root_id': 720575940613865000, 'location': {'x': 72904.78652487903, 'y': 51640.18552364032, 'z': 3910.611991720084}, 'downstream_count': 15, 'upstream_count': 18, 'total_connections': 33}",
+        "data": {
+          "success": true,
+          "root_id": 720575940613865000,
+          "location": {
+            "x": 72904.78652487903,
+            "y": 51640.18552364032,
+            "z": 3910.611991720084
+          },
+          "downstream_count": 15,
+          "upstream_count": 18,
+          "total_connections": 33
+        },
+        "source_label": "cave",
+        "mysql_table": null
+      }
+    ]
+  },
+  {
+    "id": "20260710083704582387",
+    "title": "connection 表有多少条记录？",
+    "created_at": "07-10 08:37",
+    "messages": [
+      {
+        "role": "user",
+        "content": "connection 表有多少条记录？"
+      },
+      {
+        "role": "assistant",
+        "content": "```sql\nSELECT COUNT(*) AS total_records FROM connections_no_threshold;\n```\n\n| total_records |\n| ------------- |\n| 22285323      |\n\n共 1 条记录，显示 1 条",
+        "data": {
+          "success": true,
+          "columns": [
+            "total_records"
+          ],
+          "rows": [
+            [
+              22285323
+            ]
+          ],
+          "total": 1,
+          "returned": 1
+        },
+        "source_label": "mysql",
+        "mysql_table": "new"
+      },
+      {
+        "role": "user",
+        "content": "AL脑区有多少突触"
+      },
+      {
+        "role": "assistant",
+        "content": "```sql\nSELECT COUNT(*) AS synapse_count FROM connections_no_threshold WHERE neuropil LIKE 'AL%';\n```\n\n| synapse_count |\n| ------------- |\n| 409207        |\n\n共 1 条记录，显示 1 条",
+        "data": {
+          "success": true,
+          "columns": [
+            "synapse_count"
+          ],
+          "rows": [
+            [
+              409207
+            ]
+          ],
+          "total": 1,
+          "returned": 1
+        },
+        "source_label": "mysql",
+        "mysql_table": "new"
+      },
+      {
+        "role": "user",
+        "content": "连接数最多的前10个神经元"
+      }
+    ]
+  },
+  {
     "id": "20260709115339230428",
     "title": "AL脑区有多少突触",
     "created_at": "07-09 11:53",
@@ -108,6 +346,168 @@
         },
         "source_label": "auto",
         "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "找出发射 GABA 的突触连接"
+      },
+      {
+        "role": "assistant",
+        "content": "```sql\nSELECT c.id, c.pre_root_id, c.post_root_id, c.neuropil, c.syn_count\nFROM connections_no_threshold c\nJOIN neurons n ON c.pre_root_id = n.root_id\nWHERE n.nt_type = 'GABA';\n```\n\n❌ 执行失败: (2003, \"Can't connect to MySQL server on 'localhost' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)\")",
+        "data": {
+          "success": false,
+          "error": "(2003, \"Can't connect to MySQL server on 'localhost' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)\")",
+          "rows": [],
+          "columns": []
+        },
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "找出发射 GABA 的突触连接"
+      },
+      {
+        "role": "assistant",
+        "content": "请求失败: HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=180)",
+        "data": {
+          "response": "请求失败: HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=180)",
+          "task_type": "error"
+        },
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "MB脑区有多少通路"
+      },
+      {
+        "role": "user",
+        "content": "MB脑区有多少通路"
+      },
+      {
+        "role": "assistant",
+        "content": "CAVE 查询失败: 503 Server Error: Service Temporarily Unavailable for url: https://prod.flywire-daf.com/materialize/api/v3/datastack/flywire_fafb_public/version/783/query?return_pyarrow=True&arrow_format=True&split_positions=True&direct_sql_pandas=True content:b'<html>\\r\\n<head><title>503 Service Temporarily Unavailable</title></head>\\r\\n<body>\\r\\n<center><h1>503 Service Temporarily Unavailable</h1></center>\\r\\n<hr><center>nginx</center>\\r\\n</body>\\r\\n</html>\\r\\n'",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "MB脑区有多少通路"
+      },
+      {
+        "role": "assistant",
+        "content": "查询超时（180秒），请尝试简化查询或关闭超时限制",
+        "data": null,
+        "source_label": "mysql",
+        "mysql_table": "new"
+      },
+      {
+        "role": "user",
+        "content": "MB脑区有多少通路"
+      },
+      {
+        "role": "assistant",
+        "content": "```sql\nSELECT COUNT(*) AS pathway_count\nFROM connections_no_threshold c\nJOIN names n1 ON c.pre_root_id = n1.root_id AND n1.`group` LIKE 'MB%'\nJOIN names n2 ON c.post_root_id = n2.root_id AND n2.`group` LIKE 'MB%';\n```\n\n| pathway_count |\n| ------------- |\n| 1015548       |\n\n共 1 条记录，显示 1 条",
+        "data": {
+          "success": true,
+          "columns": [
+            "pathway_count"
+          ],
+          "rows": [
+            [
+              1015548
+            ]
+          ],
+          "total": 1,
+          "returned": 1
+        },
+        "source_label": "mysql",
+        "mysql_table": "new"
+      },
+      {
+        "role": "user",
+        "content": "查询一下MB脑区中有哪些神经递质的传输"
+      },
+      {
+        "role": "assistant",
+        "content": "```sql\nSELECT DISTINCT n.nt_type\nFROM connections_no_threshold c\nJOIN names n1 ON c.pre_root_id = n1.root_id AND n1.`group` LIKE 'MB%'\nJOIN neurons n ON c.pre_root_id = n.root_id\nWHERE n.nt_type IS NOT NULL;\n```\n\n| nt_type |\n| ------- |\n| ACH     |\n| DA      |\n| GABA    |\n| GLUT    |\n| SER     |\n\n共 5 条记录，显示 5 条",
+        "data": {
+          "success": true,
+          "columns": [
+            "nt_type"
+          ],
+          "rows": [
+            [
+              "ACH"
+            ],
+            [
+              "DA"
+            ],
+            [
+              "GABA"
+            ],
+            [
+              "GLUT"
+            ],
+            [
+              "SER"
+            ]
+          ],
+          "total": 5,
+          "returned": 5
+        },
+        "source_label": "mysql",
+        "mysql_table": "new"
+      },
+      {
+        "role": "user",
+        "content": "AL 投射到 MB 的通路强度怎么样？大概有多少条连接？"
+      },
+      {
+        "role": "assistant",
+        "content": "```sql\nSELECT COUNT(*) AS connection_count, SUM(c.syn_count) AS total_synapses\nFROM connections_no_threshold c\nJOIN names n1 ON c.pre_root_id = n1.root_id AND n1.`group` LIKE 'AL%'\nJOIN names n2 ON c.post_root_id = n2.root_id AND n2.`group` LIKE 'MB%';\n```\n\n| connection_count | total_synapses |\n| ---------------- | -------------- |\n| 30263            | 387452.0       |\n\n共 1 条记录，显示 1 条",
+        "data": {
+          "success": true,
+          "columns": [
+            "connection_count",
+            "total_synapses"
+          ],
+          "rows": [
+            [
+              30263,
+              387452.0
+            ]
+          ],
+          "total": 1,
+          "returned": 1
+        },
+        "source_label": "mysql",
+        "mysql_table": "new"
+      },
+      {
+        "role": "user",
+        "content": "视觉回路这边，LO 和 ME 脑区之间的连接有多少？"
+      },
+      {
+        "role": "assistant",
+        "content": "```sql\nSELECT COUNT(*) AS connection_count\nFROM connections_no_threshold c\nJOIN names n1 ON c.pre_root_id = n1.root_id AND n1.`group` LIKE 'LO%'\nJOIN names n2 ON c.post_root_id = n2.root_id AND n2.`group` LIKE 'ME%';\n```\n\n| connection_count |\n| ---------------- |\n| 953940           |\n\n共 1 条记录，显示 1 条",
+        "data": {
+          "success": true,
+          "columns": [
+            "connection_count"
+          ],
+          "rows": [
+            [
+              953940
+            ]
+          ],
+          "total": 1,
+          "returned": 1
+        },
+        "source_label": "mysql",
+        "mysql_table": "new"
       }
     ]
   }

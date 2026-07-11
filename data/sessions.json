@@ -1,16 +1,10 @@
 {
   "sessions": [
     {
-      "token": "03b6c2a7-b91f-44b6-82e9-821b7e4c2733",
+      "token": "856eeaf9-b4cd-40e4-a4f8-3c0bf586d905",
       "username": "testuser",
-      "created_at": 1783588094.8578959,
-      "expires_at": 1783588394.8578959
-    },
-    {
-      "token": "985f0b69-6fb6-4ec1-b82f-537ff3dfc3a8",
-      "username": "testuser",
-      "created_at": 1783594719.934833,
-      "expires_at": 1783595019.934833
+      "created_at": 1783756066.9976983,
+      "expires_at": 1783756366.9976983
     }
   ]
 }
