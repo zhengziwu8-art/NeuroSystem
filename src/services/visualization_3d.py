@@ -45,14 +45,18 @@ class Visualization3DService:
     
     def _get_cave_client(self):
         """获取CAVEclient实例"""
+        # 使用全局 FlyWireService 的 client，避免重复初始化并共享回退逻辑
         if self._cave_client is None:
             try:
-                from caveclient import CAVEclient
-                from ..utils.config import settings
-                self._cave_client = CAVEclient(settings.CAVE_DATASTACK)
-                logger.info("CAVEclient 初始化成功")
+                from ..services.flywire_service import get_flywire_service
+                svc = get_flywire_service()
+                self._cave_client = svc.client
+                if self._cave_client is not None:
+                    logger.info("从 FlyWireService 获取到 CAVEclient 实例")
+                else:
+                    logger.warning("FlyWireService 中未初始化 CAVEclient，使用降级模式")
             except Exception as e:
-                logger.warning(f"CAVEclient 初始化失败: {e}")
+                logger.warning(f"获取 CAVEclient 失败: {e}")
                 self._cave_client = None
         return self._cave_client
     
@@ -66,22 +70,48 @@ class Visualization3DService:
         """可视化单个神经元的3D形态"""
         if not PLOTLY_AVAILABLE:
             return {"status": "error", "error": "plotly 未安装"}
-        
         try:
-            # 尝试获取真实mesh数据
-            mesh_data = self._fetch_neuron_mesh(neuron_id)
-            
-            if mesh_data is None:
-                # 使用演示模式
+            # 尝试通过服务获取 mesh（服务中包含了回退逻辑）
+            mesh = self._fetch_neuron_mesh(neuron_id)
+
+            if mesh is None:
                 return self._create_demo_neuron(neuron_id, save_path)
-            
-            # 提取顶点和面
-            if hasattr(mesh_data, 'vertices') and hasattr(mesh_data, 'faces'):
-                vertices = np.array(mesh_data.vertices)
-                faces = np.array(mesh_data.faces)
-            else:
+
+            vertices = None
+            faces = None
+
+            # 多种 mesh 对象兼容性处理
+            try:
+                if TRIMESH_AVAILABLE and isinstance(mesh, trimesh.Trimesh):
+                    vertices = np.array(mesh.vertices)
+                    faces = np.array(mesh.faces)
+                elif hasattr(mesh, 'vertices') and hasattr(mesh, 'faces'):
+                    vertices = np.array(mesh.vertices)
+                    faces = np.array(mesh.faces)
+                elif hasattr(mesh, 'to_trimesh'):
+                    t = mesh.to_trimesh()
+                    vertices = np.array(t.vertices)
+                    faces = np.array(t.faces)
+                elif hasattr(mesh, 'mesh') and hasattr(mesh.mesh, 'vertices'):
+                    vertices = np.array(mesh.mesh.vertices)
+                    faces = np.array(mesh.mesh.faces)
+                else:
+                    # 试探性地从 dict-like 提取
+                    try:
+                        verts = mesh.get('vertices') if isinstance(mesh, dict) else None
+                        fcs = mesh.get('faces') if isinstance(mesh, dict) else None
+                        if verts is not None and fcs is not None:
+                            vertices = np.array(verts)
+                            faces = np.array(fcs)
+                    except Exception:
+                        pass
+            except Exception as e:
+                logger.warning(f"解析 mesh 时出现异常: {e}")
+
+            if vertices is None or faces is None or len(vertices) == 0 or len(faces) == 0:
+                logger.warning("无法从 CAVE 返回的对象中提取有效 mesh，降级到演示模式")
                 return self._create_demo_neuron(neuron_id, save_path)
-            
+
             # 创建3D图
             fig = go.Figure()
             fig.add_trace(go.Mesh3d(
@@ -95,7 +125,7 @@ class Visualization3DService:
                 opacity=opacity,
                 name=f"Neuron {neuron_id}"
             ))
-            
+
             fig.update_layout(
                 title=f"神经元 {neuron_id} 3D可视化",
                 scene=dict(
@@ -105,13 +135,13 @@ class Visualization3DService:
                     aspectmode='data'
                 )
             )
-            
+
             # 保存
             if save_path is None:
                 save_path = str(self.output_dir / f"neuron_{neuron_id}_3d.html")
-            
+
             fig.write_html(save_path)
-            
+
             return {
                 "status": "success",
                 "neuron_id": neuron_id,
@@ -119,7 +149,6 @@ class Visualization3DService:
                 "vertex_count": len(vertices),
                 "face_count": len(faces)
             }
-            
         except Exception as e:
             logger.error(f"可视化失败: {e}")
             return self._create_demo_neuron(neuron_id, save_path)
@@ -546,14 +575,16 @@ def visualize_neuron_connectivity(
     """
     if not PLOTLY_AVAILABLE:
         return {"status": "error", "error": "plotly 未安装"}
-
     try:
-        from caveclient import CAVEclient
         import pymysql
         from ..utils.config import settings as s
+        from ..services.flywire_service import get_flywire_service
 
-        # ── 1. 获取 CAVE 位置数据 ──
-        client = CAVEclient(s.CAVE_DATASTACK)
+        # ── 1. 获取 CAVE 位置数据（通过 FlyWireService 复用 client 和回退逻辑） ──
+        svc = get_flywire_service()
+        client = svc.client
+        if client is None:
+            return {"status": "error", "error": "CAVE 客户端不可用"}
         nuclei = client.materialize.query_table("nuclei_v1", limit=10000)
         if len(nuclei) == 0:
             return {"status": "error", "error": "nuclei_v1 表为空"}
@@ -705,14 +736,16 @@ def visualize_connectivity_enhanced(
     """迭代 2：按递质类型 + 连接数大小着色，含图例。"""
     if not PLOTLY_AVAILABLE:
         return {"status": "error", "error": "plotly 未安装"}
-
     try:
-        from caveclient import CAVEclient
         import pymysql
         import numpy as np
         from ..utils.config import settings as s
+        from ..services.flywire_service import get_flywire_service
 
-        client = CAVEclient(s.CAVE_DATASTACK)
+        svc = get_flywire_service()
+        client = svc.client
+        if client is None:
+            return {"status": "error", "error": "CAVE 客户端不可用"}
         nuclei = client.materialize.query_table("nuclei_v1", limit=10000)
 
         pos_map = {}
@@ -888,13 +921,16 @@ def visualize_multi_neuron_connectivity(
     """
     if not PLOTLY_AVAILABLE:
         return {"status": "error", "error": "plotly 未安装"}
-
     try:
-        from caveclient import CAVEclient
         import pymysql
         from ..utils.config import settings as s
+        from ..services.flywire_service import get_flywire_service
 
-        client = CAVEclient(s.CAVE_DATASTACK)
+        svc = get_flywire_service()
+        client = svc.client
+        if client is None:
+            return {"status": "error", "error": "CAVE 客户端不可用"}
+
         nuclei = client.materialize.query_table("nuclei_v1", limit=10000)
 
         pos_map = {}
@@ -1025,12 +1061,16 @@ def visualize_connectivity_webgl(
         return {"status": "error", "error": "plotly 未安装"}
 
     try:
-        from caveclient import CAVEclient
         import pymysql
         import numpy as np
         from ..utils.config import settings as s
+        from ..services.flywire_service import get_flywire_service
 
-        client = CAVEclient(s.CAVE_DATASTACK)
+        svc = get_flywire_service()
+        client = svc.client
+        if client is None:
+            return {"status": "error", "error": "CAVE 客户端不可用"}
+
         nuclei = client.materialize.query_table("nuclei_v1", limit=20000)
 
         pos_map = {}

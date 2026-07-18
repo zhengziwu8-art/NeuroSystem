@@ -57,7 +57,7 @@ class FlyWireAgent(BaseAgent):
 
         try:
             # --- CAVE 通用查询（脑区通路等）---
-            cave_keywords = ["通路", "脑区", "cave", "[使用cave", "分类", "递质",
+            cave_keywords = ["通路", "脑区", "cave", "使用cave", "分类", "递质",
                              "sensory", "motor", "interneuron", "细胞类型",
                              "super_class", "cell_type"]
             if any(kw in task_lower for kw in cave_keywords):
@@ -70,7 +70,6 @@ class FlyWireAgent(BaseAgent):
                 neuron_id = self._extract_id(task)
                 if neuron_id:
                     try:
-                        # 使用迭代5的最佳方案（自动选择：enhanced → webgl → demo）
                         from ..services.visualization_3d import visualize_neuron_3d_best
                         result = visualize_neuron_3d_best(neuron_id, mode='auto')
                         if result.get("status") == "success":
@@ -91,11 +90,11 @@ class FlyWireAgent(BaseAgent):
                         return {"success": False, "response": f"3D 可视化异常: {e}"}
                 return {"success": False, "response": "未找到有效的神经元 ID"}
 
-        # --- Neuroglancer link ---
+            # --- Neuroglancer link ---
             if "neuroglancer" in task_lower or "链接" in task_lower:
                 neuron_id = self._extract_id(task)
                 if neuron_id:
-                    url = self.flywire_service.get_neuroglancer_url(neuron_id)
+                    url = self.flywire_service.get_neuroglancer_url([neuron_id])
                     return {"success": True, "response": url, "data": {"neuroglancer_url": url}}
                 return {"success": False, "response": "未找到有效的神经元 ID"}
 
@@ -127,10 +126,9 @@ class FlyWireAgent(BaseAgent):
             if "仿真" in task_lower or "模拟" in task_lower or "代码" in task_lower:
                 neuron_id = self._extract_id(task)
                 if neuron_id:
-                    # 同时查询上下游，构建完整的电路数据
                     upstream = self.flywire_service.get_upstream_partners(neuron_id)
                     downstream = self.flywire_service.get_downstream_partners(neuron_id)
-                    
+
                     upstream_dicts = [
                         {"partner_id": p.partner_id, "synapse_count": p.synapse_count, "nt_type": p.nt_type}
                         for p in upstream
@@ -139,7 +137,7 @@ class FlyWireAgent(BaseAgent):
                         {"partner_id": p.partner_id, "synapse_count": p.synapse_count, "nt_type": p.nt_type}
                         for p in downstream
                     ]
-                    
+
                     circuit_data = {
                         "center_neuron": neuron_id,
                         "neuron_count": len(upstream) + len(downstream) + 1,
@@ -276,7 +274,7 @@ class FlyWireAgent(BaseAgent):
                     f"  目标脑区突触: {pathway['target_synapses']:,}\n"
                     f"  共享神经元: {pathway['shared_neurons']}\n"
                     f"  估计通路数: {pathway['pathway_count']:,}\n"
-                    f"  数据源: FlyWire CAVE API (fly_synapses_neuropil_v6)"
+                    f"  数据源: FlyWire CAVE API ({pathway.get('table', 'fly_synapses_neuropil')})"
                 )
                 if pathway.get('shared_neurons', 0) == 0:
                     msg += (
