@@ -10,7 +10,6 @@ from pathlib import Path
 
 from .neuroscience_agent import NeuroscienceAgent
 from .flywire_agent import FlyWireAgent
-from .analysis_agent import AnalysisAgent
 from .chat_agent import ChatAgent
 from ..llm.client import get_llm_client
 from ..tools.definitions import get_tool_definitions
@@ -27,18 +26,15 @@ _AGENT_MAP = {
     "run_simulation": FlyWireAgent,
     "cave_query": FlyWireAgent,
     "visualize_neuron": FlyWireAgent,
-    "analyze_architecture": AnalysisAgent,
     "chat": ChatAgent,
 }
 
-# tool 名称 → 应使用的 Agent 类
 _TOOL_TO_AGENT = {
     "nl2sql": "nl2sql",
     "flywire_query": "flywire",
     "run_simulation": "flywire",
     "cave_query": "flywire",
     "visualize_neuron": "flywire",
-    "analyze_architecture": "analysis",
     "chat": "chat",
 }
 
@@ -123,8 +119,6 @@ class Coordinator:
                 self._agents[name] = NeuroscienceAgent()
             elif name == "flywire":
                 self._agents[name] = FlyWireAgent()
-            elif name == "analysis":
-                self._agents[name] = AnalysisAgent(project_root=self.project_root)
             else:
                 self._agents[name] = ChatAgent(project_root=self.project_root)
         return self._agents[name]
@@ -160,9 +154,6 @@ class Coordinator:
                 return f"LLM 无法为此查询生成有效 SQL: {response[:150]}"
 
         # 4. 结果中包含了错误/异常关键词
-        # 排除架构分析报告（以 # 项目架构分析报告 开头）
-        if response.strip().startswith("# 项目架构分析报告"):
-            return None  # 架构报告直达，不做关键词检查
         error_indicators = ["报错", "失败", "出错", "exception", "traceback"]
         if any(indicator in response.lower() for indicator in error_indicators):
             return f"回复疑似包含错误: {response[:150]}"
@@ -190,7 +181,8 @@ class Coordinator:
             return agent.execute(enhanced_query, context)
         elif tool_name == "run_simulation" and agent_key == "flywire":
             nid = args.get("neuron_id", "")
-            enhanced_query = f"仿真 {nid}" if nid else query
+            model_type = args.get("model_type", "lif")
+            enhanced_query = f"仿真 {nid} 模型 {model_type}" if nid else query
             return agent.execute(enhanced_query, context)
         elif tool_name == "visualize_neuron" and agent_key == "flywire":
             nid = args.get("neuron_id", "")
@@ -240,38 +232,27 @@ class Coordinator:
             except Exception as e:
                 logger.warning(f"记忆加载失败（不影响主流程）: {e}")
 
-            # ── 意图路由 (mode 优先于 source) ────────────────
-            if source == "simulation":
-                tool_name = "run_simulation"
-                # 确保查询包含仿真关键词，让 FlyWireAgent 能正确路由
-                if not any(kw in query for kw in ["仿真", "模拟", "代码"]):
-                    query = f"仿真 {query}"
-                args = {"neuron_id": 0, "query": query}
-                logger.info("  [强制路由] → run_simulation (source=simulation)")
-            elif source == "viz3d":
-                tool_name = "visualize_neuron"
-                if not any(kw in query for kw in ["3d", "可视化", "形态", "展示"]):
-                    query = f"3D connectivity {query}"
-                args = {"neuron_id": 0, "query": query}
-                logger.info("  [强制路由] → visualize_neuron (source=viz3d)")
-            elif source == "analysis":
-                tool_name = "analyze_architecture"
-                args = {"task": query}
-                logger.info("  [强制路由] → analyze_architecture (source=analysis)")
-            elif source == "cave":
-                tool_name = "cave_query"
-                args = {"query": query}
-                logger.info("  [强制路由] → cave_query (source=cave)")
-            elif source == "mysql":
-                tool_name = "nl2sql"
-                args = {"query": query}
-                logger.info("  [强制路由] → nl2sql (source=mysql)")
-            else:
-                llm = get_llm_client()
-                intent = llm.detect_intent(query, self._tools)
-                tool_name = intent.get("name", "chat")
-                args = intent.get("arguments", {})
-                logger.info(f"  [LLM选择] → {tool_name}")
+            # ── 意图路由（始终由 LLM 判断，数据源仅作为提示）──
+            # 将用户选择的数据源注入查询，供 LLM 识别时参考
+            if source and source != "auto":
+                source_hints = {
+                    "mysql": " 【使用本地 MySQL 数据库查询】",
+                    "cave": " 【通过 FlyWire CAVE API 实时查询】",
+                    "simulation": " 【生成 Brian2 仿真】",
+                    "viz3d": " 【3D 可视化】",
+                }
+                hint = source_hints.get(source, "")
+                if hint:
+                    query = f"{query}{hint}"
+                context["preferred_source"] = source
+                logger.info(f"  [数据源] → {source}（注入查询作为 LLM 提示）")
+
+            # 始终通过 LLM 意图识别选择工具
+            llm = get_llm_client()
+            intent = llm.detect_intent(query, self._tools)
+            tool_name = intent.get("name", "chat")
+            args = intent.get("arguments", {})
+            logger.info(f"  [LLM选择] → {tool_name}")
 
             agent_key = _TOOL_TO_AGENT.get(tool_name, "chat")
             agent = self._get_agent(agent_key)
@@ -334,7 +315,7 @@ class Coordinator:
         status = {}
         for name, agent in self._agents.items():
             status[name] = {"name": agent.name, "tools": agent.list_tools(), "status": "active"}
-        for name in ["nl2sql", "flywire", "analysis", "chat"]:
+        for name in ["nl2sql", "flywire", "chat"]:
             if name not in status:
                 status[name] = {"name": name, "tools": [], "status": "lazy"}
         return {"agents": status}

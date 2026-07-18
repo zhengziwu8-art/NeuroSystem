@@ -11,6 +11,7 @@ from .base_agent import BaseAgent
 from ..services.flywire_service import get_flywire_service
 from ..services.code_generator import get_code_generator
 from ..services.simulation_runner import get_simulation_runner
+from ..llm.client import get_llm_client
 from ..utils.logger import logger
 
 
@@ -21,6 +22,30 @@ class FlyWireAgent(BaseAgent):
         super().__init__(name)
         self._flywire_service = None
         self._code_generator = None
+        self._llm_client = None
+
+    @property
+    def llm_client(self):
+        if self._llm_client is None:
+            self._llm_client = get_llm_client()
+        return self._llm_client
+
+    def _nl_wrap(self, task: str, raw_data: str, system_hint: str = "") -> str:
+        """用 LLM 将原始数据包装成自然语言回答。"""
+        try:
+            hint_text = f"\n{system_hint}" if system_hint else ""
+            prompt = (
+                f"用户问题：{task}\n\n"
+                f"系统查询到以下结果：{hint_text}\n{raw_data}\n\n"
+                f"请用自然语言回答用户，解释数据含义，语气专业、简洁。"
+            )
+            return self.llm_client.chat([
+                {"role": "system", "content": "你是一位果蝇神经科学 AI 助手，用自然语言解释查询结果。"},
+                {"role": "user", "content": prompt}
+            ])
+        except Exception as e:
+            logger.warning(f"LLM 自然语言包装失败: {e}")
+            return raw_data
 
     @property
     def flywire_service(self):
@@ -65,6 +90,8 @@ class FlyWireAgent(BaseAgent):
             if any(kw in task_lower for kw in cave_keywords):
                 result = self._handle_cave_query(task)
                 if result:
+                    raw_resp = result.get("response", "")
+                    result["response"] = self._nl_wrap(task, raw_resp, "(CAVE/FlyWire 实时查询)")
                     return result
 
             # --- 3D Visualization ---
@@ -81,9 +108,10 @@ class FlyWireAgent(BaseAgent):
                             c_count = result.get("connection_count", 0)
                             demo = result.get("demo_mode", True)
                             mode_str = "演示模式" if demo else f"真实数据 ({n_count} 神经元, {c_count} 连接)"
+                            raw = f"已生成神经元 {neuron_id} 的 3D 可视化 [{mode_str}]，HTML 文件: {html_path}"
                             return {
                                 "success": True,
-                                "response": f"✅ 已生成神经元 {neuron_id} 的 3D 可视化 [{mode_str}]\n📁 文件: {html_path}",
+                                "response": self._nl_wrap(task, raw, "(3D 可视化结果)"),
                                 "data": {"html_path": html_path, "neuron_id": neuron_id, "demo_mode": demo,
                                          "neuron_count": n_count, "connection_count": c_count},
                             }
@@ -98,7 +126,8 @@ class FlyWireAgent(BaseAgent):
                 neuron_id = self._extract_id(task)
                 if neuron_id:
                     url = self.flywire_service.get_neuroglancer_url(neuron_id)
-                    return {"success": True, "response": url, "data": {"neuroglancer_url": url}}
+                    raw = f"神经元 {neuron_id} 的 Neuroglancer 链接: {url}"
+                    return {"success": True, "response": self._nl_wrap(task, raw), "data": {"neuroglancer_url": url}}
                 return {"success": False, "response": "未找到有效的神经元 ID"}
 
             # --- Downstream partners ---
@@ -107,9 +136,10 @@ class FlyWireAgent(BaseAgent):
                 if neuron_id:
                     partners = self.flywire_service.get_downstream_partners(neuron_id)
                     count = len(partners)
+                    raw = f"神经元 {neuron_id} 有 {count} 个下游连接"
                     return {
                         "success": True,
-                        "response": f"神经元 {neuron_id} 有 {count} 个下游连接",
+                        "response": self._nl_wrap(task, raw, "(下游连接查询)"),
                         "data": {"partners": partners, "count": count}
                     }
 
@@ -119,9 +149,10 @@ class FlyWireAgent(BaseAgent):
                 if neuron_id:
                     partners = self.flywire_service.get_upstream_partners(neuron_id)
                     count = len(partners)
+                    raw = f"神经元 {neuron_id} 有 {count} 个上游连接"
                     return {
                         "success": True,
-                        "response": f"神经元 {neuron_id} 有 {count} 个上游连接",
+                        "response": self._nl_wrap(task, raw, "(上游连接查询)"),
                         "data": {"partners": partners, "count": count}
                     }
 
@@ -129,6 +160,19 @@ class FlyWireAgent(BaseAgent):
             if "仿真" in task_lower or "模拟" in task_lower or "代码" in task_lower:
                 neuron_id = self._extract_id(task)
                 if neuron_id:
+                    # 从 task 中解析 model_type（默认 lif）
+                    model_type = "lif"
+                    task_lower_full = task.lower()
+                    if "izhikevich" in task_lower_full:
+                        model_type = "izhikevich"
+                    elif "adex" in task_lower_full or "自适应" in task_lower_full:
+                        model_type = "adex"
+                    # 也支持 "模型 izhikevich" 或 "模型 adex" 格式
+                    import re
+                    mt_match = re.search(r'模型\s*(lif|izhikevich|adex)', task_lower_full)
+                    if mt_match:
+                        model_type = mt_match.group(1)
+                    
                     # 同时查询上下游，构建完整的电路数据
                     upstream = self.flywire_service.get_upstream_partners(neuron_id)
                     downstream = self.flywire_service.get_downstream_partners(neuron_id)
@@ -149,25 +193,30 @@ class FlyWireAgent(BaseAgent):
                         "downstream": downstream_dicts,
                     }
                     from ..utils.config import settings as neuro_settings
-                    code = self.code_generator.generate_from_circuit_data(circuit_data, chart_language=getattr(neuro_settings, 'CHART_LANGUAGE', 'zh'))
+                    logger.info(f"使用模型: {model_type} 仿真神经元 {neuron_id}")
+                    code = self.code_generator.generate_from_circuit_data(
+                        circuit_data, 
+                        model_type=model_type,
+                        chart_language=getattr(neuro_settings, 'CHART_LANGUAGE', 'zh')
+                    )
                     filepath = self.code_generator.save_code(code)
                     runner = get_simulation_runner()
                     sim_result = runner.run(code)
                     if sim_result["success"]:
-                        response = f"✅ 仿真完成\n```\n{sim_result['stdout'][:1000]}\n```"
+                        raw = f"仿真完成（模型: {model_type}）\n{sim_result['stdout'][:500]}"
                     else:
-                        response = f"⚠️ 代码已生成但仿真执行失败: {sim_result.get('error', '')}"
+                        raw = f"代码已生成但仿真执行失败: {sim_result.get('error', '')}"
                     return {
                         "success": True,
-                        "response": response,
-                        "data": {"code": code, "filepath": filepath, "simulation": sim_result},
+                        "response": self._nl_wrap(task, raw, f"(Brian2 仿真, 模型: {model_type})"),
+                        "data": {"code": code, "filepath": filepath, "simulation": sim_result, "model_type": model_type},
                     }
 
             # --- Fallback: general neuron info ---
             neuron_id = self._extract_id(task)
             if neuron_id:
                 info = self.flywire_service.get_neuron_info(neuron_id)
-                return {"success": True, "response": str(info), "data": info}
+                return {"success": True, "response": self._nl_wrap(task, str(info), "(神经元基本信息)"), "data": info}
 
             return {"success": False, "response": "无法从查询中识别神经元 ID 或操作类型"}
 

@@ -82,7 +82,24 @@ class NeuroscienceAgent(BaseAgent):
 
                 if exec_result and exec_result["success"]:
                     formatted = executor.format_as_text(exec_result)
-                    response_text = f"```sql\n{sql}\n```\n\n{formatted}"
+                    # 用 LLM 将原始结果包装成自然语言回答
+                    try:
+                        from ..llm.client import get_llm_client
+                        nl_client = get_llm_client()
+                        nl_prompt = (
+                            f"用户问题：{task}\n\n"
+                            f"系统从 MySQL 果蝇连接组数据库查询到以下结果：\n{formatted}\n\n"
+                            f"请用自然语言回答用户，解释数据含义（如涉及数字可给出解读），"
+                            f"语气专业、简洁。不要重复 SQL 语句。"
+                        )
+                        nl_response = nl_client.chat([
+                            {"role": "system", "content": "你是一位果蝇神经科学 AI 助手，用自然语言解释数据库查询结果。"},
+                            {"role": "user", "content": nl_prompt}
+                        ])
+                        response_text = f"{nl_response}\n\n<details><summary>查看 SQL</summary>\n\n```sql\n{sql}\n```\n</details>"
+                    except Exception as nl_e:
+                        logger.warning(f"LLM 自然语言包装失败，回退到原始格式: {nl_e}")
+                        response_text = f"```sql\n{sql}\n```\n\n{formatted}"
                 elif exec_result:
                     response_text = f"```sql\n{sql}\n```\n\n❌ 执行失败: {exec_result['error']}"
 

@@ -21,11 +21,7 @@ DB_KEYWORDS = [
     "数据库", "SELECT", "INSERT", "UPDATE", "DELETE", "JOIN", "建表",
 ]
 
-# Default keywords that trigger architecture report generation
-ARCHITECTURE_KEYWORDS = [
-    "架构", "结构", "设计", "依赖", "重构", "改进建议",
-    "分析项目", "循环依赖", "模块划分",
-]
+# (架构分析已移除)
 
 
 class ContextBuilder:

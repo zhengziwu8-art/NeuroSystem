@@ -1,7 +1,7 @@
 """
 [🔴 核心] BaseAgent 抽象基类
 重要性: ⭐⭐⭐ (所有 Agent 的父类)
-调用方: NeuroscienceAgent, FlyWireAgent, AnalysisAgent, ChatAgent
+ 调用方: NeuroscienceAgent, FlyWireAgent, ChatAgent
 调用链: (基类，被子类继承)
 功能: 定义 Agent 抽象接口，提供工具注册与管理通用功能
 """

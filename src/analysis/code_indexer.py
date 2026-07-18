@@ -1,10 +1,8 @@
-"""
-[🔴 核心] Code Indexer — AST 代码分块索引器
-重要性: ⭐⭐⭐ (分析层和检索层的共同基础，来自 step5)
-调用方: CodeRetriever, ProjectAnalyzer
-调用链: CodeRetriever/ProjectAnalyzer → code_indexer (AST parse → 分块)
-功能: 对 .py 文件做 AST 解析，按函数/类/方法边界切分代码块，支持 Chroma 持久化
-"""
+﻿"""
+[馃敶 鏍稿績] Code Indexer 鈥?AST 浠ｇ爜鍒嗗潡绱㈠紩鍣?閲嶈鎬? 猸愨瓙猸?(鍒嗘瀽灞傚拰妫€绱㈠眰鐨勫叡鍚屽熀纭€锛屾潵鑷?step5)
+璋冪敤鏂? CodeRetriever, ProjectAnalyzer
+璋冪敤閾? CodeRetriever/ProjectAnalyzer 鈫?code_indexer (AST parse 鈫?鍒嗗潡)
+鍔熻兘: 瀵?.py 鏂囦欢鍋?AST 瑙ｆ瀽锛屾寜鍑芥暟/绫?鏂规硶杈圭晫鍒囧垎浠ｇ爜鍧楋紝鏀寔 Chroma 鎸佷箙鍖?"""
 from pathlib import Path
 import ast
 from typing import List, Dict, Optional, Callable
@@ -181,3 +179,5 @@ def push_chunks_to_chroma(
         except Exception:
             continue
     return True
+
+

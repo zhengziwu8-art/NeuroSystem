@@ -66,27 +66,14 @@ def get_tool_definitions() -> List[Dict]:
                         "neuron_id": {
                             "type": "integer",
                             "description": "神经元的 root ID"
+                        },
+                        "model_type": {
+                            "type": "string",
+                            "enum": ["lif", "izhikevich", "adex"],
+                            "description": "神经元模型类型，可选：lif（默认）、izhikevich、adex"
                         }
                     },
                     "required": ["neuron_id"]
-                }
-            }
-        },
-        {
-            "type": "function",
-            "function": {
-                "name": "analyze_architecture",
-                "description": "对项目代码进行架构分析，生成模块依赖图、类清单、函数清单，并检测循环依赖。"
-                               "当用户询问项目结构、依赖关系、代码分析、类图等问题时使用。",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "task": {
-                            "type": "string",
-                            "description": "分析请求，原样传入即可"
-                        }
-                    },
-                    "required": ["task"]
                 }
             }
         },

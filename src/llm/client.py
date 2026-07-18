@@ -78,10 +78,8 @@ class LLMClient:
         
         try:
             messages = []
-            
             if system_prompt:
                 messages.append({"role": "system", "content": system_prompt})
-            
             messages.append({"role": "user", "content": prompt})
             
             response = self.client.chat.completions.create(
@@ -91,7 +89,6 @@ class LLMClient:
                 max_tokens=self.max_tokens,
                 **kwargs
             )
-            
             result = response.choices[0].message.content
             logger.debug(f"LLM生成内容长度: {len(result)}")
             return result
@@ -99,6 +96,39 @@ class LLMClient:
         except Exception as e:
             logger.error(f"LLM生成失败: {e}")
             raise
+
+    def generate_stream(
+        self,
+        prompt: str,
+        system_prompt: Optional[str] = None,
+    ):
+        """流式生成回复（逐 token 产出）"""
+        if not self.client:
+            logger.error("LLM客户端未初始化")
+            yield "错误: LLM客户端未初始化"
+            return
+        
+        try:
+            messages = []
+            if system_prompt:
+                messages.append({"role": "system", "content": system_prompt})
+            messages.append({"role": "user", "content": prompt})
+            
+            stream = self.client.chat.completions.create(
+                model=self.model,
+                messages=messages,
+                temperature=self.temperature,
+                max_tokens=self.max_tokens,
+                stream=True,
+            )
+            for chunk in stream:
+                if chunk.choices and len(chunk.choices) > 0:
+                    delta = chunk.choices[0].delta
+                    if delta and delta.content:
+                        yield delta.content
+        except Exception as e:
+            logger.error(f"LLM流式生成失败: {e}")
+            yield f"\n\n[错误: {e}]"
     
     @retry(max_retries=2, base_delay=2.0, exceptions=(ConnectionError, TimeoutError))
     def chat(

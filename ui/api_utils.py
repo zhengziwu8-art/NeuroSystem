@@ -1,0 +1,104 @@
+import json
+import requests
+import streamlit as st
+
+from ui.config import API_URL
+from ui.i18n import _
+
+
+def api_get_health() -> dict:
+    try:
+        r = requests.get(f"{API_URL}/health", timeout=3)
+        return r.json() if r.status_code == 200 else {"status": "error"}
+    except Exception:
+        return {"status": "unreachable"}
+
+
+def api_get_settings() -> dict:
+    try:
+        r = requests.get(f"{API_URL}/settings", timeout=5)
+        return r.json() if r.status_code == 200 else {"settings": {}}
+    except Exception:
+        return {"settings": {}}
+
+
+def api_update_settings(updates: dict) -> dict:
+    try:
+        r = requests.post(
+            f"{API_URL}/settings", json={"updates": updates}, timeout=10
+        )
+        return r.json() if r.status_code == 200 else {"status": "error"}
+    except Exception as e:
+        return {"status": "error", "detail": str(e)}
+
+
+def api_post_query(
+    query: str, session_id: str, source: str = None, mysql_table: str = None
+) -> dict:
+    try:
+        payload = {"query": query, "session_id": session_id}
+        if source and source != "auto":
+            payload["source"] = source
+        if mysql_table:
+            payload["mysql_table"] = mysql_table
+
+        cfg = api_get_settings().get("settings", {})
+        allow_timeout = cfg.get("ALLOW_TIMEOUT", True)
+        if not allow_timeout:
+            actual_timeout = None
+        elif source == "mysql" and mysql_table == "new":
+            actual_timeout = None
+        else:
+            actual_timeout = cfg.get("API_QUERY_TIMEOUT", 180)
+
+        r = requests.post(
+            f"{API_URL}/query", json=payload, timeout=actual_timeout
+        )
+        if r.status_code == 200:
+            return r.json()
+        return {
+            "response": f"{_('server_error')} ({r.status_code})",
+            "task_type": "error",
+        }
+    except requests.exceptions.ConnectionError:
+        return {"response": _("cannot_connect"), "task_type": "error"}
+    except Exception as e:
+        return {"response": f"{_('request_failed')}: {e}", "task_type": "error"}
+
+
+
+
+
+def api_post_query_stream(query: str, session_id: str):
+    """流式查询 — 逐 token 产出 SSE 事件字典"""
+    try:
+        payload = {"query": query, "session_id": session_id}
+        payload["mode"] = st.session_state.get("query_mode", "auto")
+        src = st.session_state.get("data_source", "auto")
+        if src != "auto":
+            payload["source"] = src
+        if src == "mysql":
+            payload["mysql_table"] = st.session_state.get("mysql_table", "new")
+
+        with requests.post(
+            f"{API_URL}/query/stream",
+            json=payload,
+            stream=True,
+            timeout=180,
+        ) as r:
+            if r.status_code != 200:
+                yield {"type": "error", "content": f"HTTP {r.status_code}"}
+                return
+            # 逐行读取 SSE，实现实时流式
+            for line in r.iter_lines(decode_unicode=True):
+                if not line:
+                    continue
+                if line.startswith("data: "):
+                    try:
+                        yield json.loads(line[6:])
+                    except json.JSONDecodeError:
+                        pass
+    except requests.exceptions.ConnectionError:
+        yield {"type": "error", "content": _("cannot_connect")}
+    except Exception as e:
+        yield {"type": "error", "content": str(e)}

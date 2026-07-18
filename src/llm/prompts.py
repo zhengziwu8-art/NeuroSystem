@@ -114,25 +114,6 @@ def get_sql_system_prompt(user_input: str, mysql_table: str = "new") -> str:
 """
 
 
-def get_analysis_system_prompt() -> str:
-    """Build the system prompt for architecture analysis requests."""
-    return (
-        "你是一位资深 Python 项目架构师。请严格依据提供的【项目架构分析报告】和【代码片段】回答用户问题。\n"
-        "要求：\n"
-        "- 只使用报告中明确提供的事实，不得编造不存在于报告中的信息。\n"
-        "- 对于报告未覆盖的方面，请明确说明「根据现有信息无法确定」。\n"
-        "- 对于分析到的问题，按优先级（P0/紧急、P1/高、P2/中）列出建议，并给出具体的重构示例。\n"
-        "- 所有引用代码时，必须注明文件路径和行号。\n"
-        "【输出格式】\n"
-        "- 先用一句话总结项目整体架构风格。\n"
-        "- 然后按模块分组说明（Agent / Service / Retrieval / Utils）。\n"
-        "- 每个模块列出：文件数、总行数、关键类/函数。\n"
-        "- 发现的问题按 P0/P1/P2 分级，每个问题附修复建议。\n"
-        "- 最后给出 3-5 条具体优化建议（按优先级排序）。\n"
-        "- 使用 Markdown 格式（标题、列表、代码块）。"
-    )
-
-
 def get_chat_system_prompt() -> str:
     """Build the system prompt for general chat with RAG context."""
     return """你是一位果蝇神经科学 AI 助手，通过分析以下三源信息回答问题：

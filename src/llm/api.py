@@ -3,16 +3,17 @@
 重要性: ⭐⭐⭐ (服务入口)
 调用方: main.py (api 子命令 → uvicorn)
 调用链: main.py → api.py → Coordinator → [各 Agent] → LLMClient + Visualization3DService
-功能: 提供 REST API：/query /chat /analyze /reindex /visualize/* /session/*
+ 功能: 提供 REST API：/query /chat /reindex /visualize/* /session/*
 """
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from typing import List, Optional, Dict, Any
 from pydantic import BaseModel
 import uuid
 import os
 import asyncio
+import json
 from concurrent.futures import ThreadPoolExecutor
 
 from ..schemas.models import QueryRequest, QueryResponse, TaskType
@@ -126,6 +127,47 @@ async def process_query(request: QueryRequest):
     except Exception as e:
         logger.error(f"查询处理异常: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+
+# ---------- 流式查询（SSE）----------
+@app.post("/query/stream")
+async def process_query_stream(request: QueryRequest):
+    """流式查询 — 通过 SSE 逐 token 返回 LLM 生成结果"""
+    query = request.query
+    session_id = request.session_id or str(uuid.uuid4())
+    logger.info(f"流式查询 - Session: {session_id}, Query: {query[:50]}")
+
+    async def event_generator():
+        try:
+            from ..llm.client import get_llm_client
+            llm = get_llm_client()
+            accumulated = ""
+
+            # 首帧：session 信息
+            yield f"data: {json.dumps({'type': 'meta', 'session_id': session_id})}\n\n"
+
+            # 逐 token 流式输出
+            for token in llm.generate_stream(query):
+                accumulated += token
+                yield f"data: {json.dumps({'type': 'token', 'content': token})}\n\n"
+
+            # 结束帧
+            yield f"data: {json.dumps({'type': 'done', 'full_content': accumulated})}\n\n"
+
+        except Exception as e:
+            logger.error(f"流式查询异常: {e}")
+            yield f"data: {json.dumps({'type': 'error', 'content': str(e)})}\n\n"
+
+    return StreamingResponse(
+        event_generator(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )
+
 
 # ---------- 会话管理 ----------
 @app.get("/session/{session_id}")
@@ -252,23 +294,6 @@ async def visualize_connectivity(
         logger.error(f"增强 3D 可视化失败: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
-
-# ---------- 新增：架构分析端点 ----------
-@app.post("/analyze")
-async def analyze_project():
-    """触发项目架构分析并返回分析报告"""
-    try:
-        from ..agents.analysis_agent import AnalysisAgent
-        agent = AnalysisAgent()
-        result = agent.execute("analyze")
-        return {
-            "status": "success" if result.get("success") else "error",
-            "response": result.get("response", ""),
-            "data": result.get("data"),
-        }
-    except Exception as e:
-        logger.error(f"架构分析失败: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
 
 # ---------- 新增：重建索引端点 ----------
 @app.post("/reindex")
