@@ -10,6 +10,7 @@ from pathlib import Path
 
 from .neuroscience_agent import NeuroscienceAgent
 from .flywire_agent import FlyWireAgent
+from .analysis_agent import AnalysisAgent
 from .chat_agent import ChatAgent
 from ..llm.client import get_llm_client
 from ..tools.definitions import get_tool_definitions
@@ -26,6 +27,7 @@ _AGENT_MAP = {
     "run_simulation": FlyWireAgent,
     "cave_query": FlyWireAgent,
     "visualize_neuron": FlyWireAgent,
+    "analyze_architecture": AnalysisAgent,
     "chat": ChatAgent,
 }
 
@@ -35,6 +37,7 @@ _TOOL_TO_AGENT = {
     "run_simulation": "flywire",
     "cave_query": "flywire",
     "visualize_neuron": "flywire",
+    "analyze_architecture": "analysis",
     "chat": "chat",
 }
 
@@ -119,6 +122,8 @@ class Coordinator:
                 self._agents[name] = NeuroscienceAgent()
             elif name == "flywire":
                 self._agents[name] = FlyWireAgent()
+            elif name == "analysis":
+                self._agents[name] = AnalysisAgent(project_root=self.project_root)
             else:
                 self._agents[name] = ChatAgent(project_root=self.project_root)
         return self._agents[name]

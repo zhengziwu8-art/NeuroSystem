@@ -35,6 +35,13 @@ def run_streamlit_ui():
                    cwd=Path(__file__).parent)
 
 
+def run_analyze():
+    from src.agents.analysis_agent import AnalysisAgent
+    agent = AnalysisAgent(project_root=Path(__file__).parent)
+    result = agent.execute("analyze")
+    print(result.get("response", "分析完成"))
+
+
 def run_reindex():
     from src.retrieval.retriever import CodeRetriever
     r = CodeRetriever(project_root=Path(__file__).parent)
@@ -76,6 +83,8 @@ if __name__ == "__main__":
             run_api_server()
         elif cmd == "ui":
             run_streamlit_ui()
+        elif cmd == "analyze":
+            run_analyze()
         elif cmd == "index":
             run_reindex()
         elif cmd == "db":
