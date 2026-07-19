@@ -206,10 +206,15 @@ class FlyWireAgent(BaseAgent):
                         raw = f"仿真完成（模型: {model_type}）\n{sim_result['stdout'][:500]}"
                     else:
                         raw = f"代码已生成但仿真执行失败: {sim_result.get('error', '')}"
+                    data = {"code": code, "filepath": filepath, "simulation": sim_result, "model_type": model_type}
+                    # 如果有仿真结果图片，一并返回
+                    png_path = sim_result.get("png_path", "")
+                    if png_path:
+                        data["png_path"] = png_path
                     return {
                         "success": True,
                         "response": self._nl_wrap(task, raw, f"(Brian2 仿真, 模型: {model_type})"),
-                        "data": {"code": code, "filepath": filepath, "simulation": sim_result, "model_type": model_type},
+                        "data": data,
                     }
 
             # --- Fallback: general neuron info ---

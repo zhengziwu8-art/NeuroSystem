@@ -195,6 +195,17 @@ async def clear_all():
     sessions = {}
     return {"status": "cleared", "count": count}
 
+# ---------- 仿真结果图片服务 ----------
+@app.get("/simulation/image/{filename}")
+async def simulation_image(filename: str):
+    """提供仿真结果图片（simulation_result.png 等）"""
+    from pathlib import Path
+    img_path = Path(settings.OUTPUT_DIR) / filename
+    if img_path.exists():
+        return FileResponse(str(img_path), media_type="image/png")
+    raise HTTPException(status_code=404, detail="仿真结果图片不存在")
+
+
 # ---------- 3D 可视化端点 ----------
 @app.get("/visualize/neuron/{neuron_id}")
 async def visualize_neuron(neuron_id: int, color: str = Query("blue")):

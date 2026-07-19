@@ -34,8 +34,14 @@ class SQLExecutor:
         )
 
     @retry(max_retries=2, base_delay=1.0, exceptions=(pymysql.MySQLError, ConnectionError))
-    def execute(self, sql: str, max_rows: int = 100) -> Dict[str, Any]:
-        """执行 SELECT 语句，返回格式化的结果"""
+    def execute(self, sql: str, max_rows: int = 100, query_timeout: int = 60) -> Dict[str, Any]:
+        """执行 SELECT 语句，返回格式化的结果。
+
+        Args:
+            sql: 要执行的 SQL 语句
+            max_rows: 最大返回行数
+            query_timeout: 查询超时秒数（默认 30s，超时则终止查询）
+        """
         sql_stripped = sql.strip().upper()
         if not sql_stripped.startswith("SELECT"):
             return {"success": False, "error": "只允许执行 SELECT 语句", "rows": [], "columns": []}
@@ -59,6 +65,8 @@ class SQLExecutor:
         try:
             conn = self._connect()
             with conn.cursor() as cursor:
+                # 设置 MySQL 查询超时（毫秒），COUNT(*) 等大表查询需要更长时间
+                cursor.execute(f"SET SESSION max_execution_time = {query_timeout * 1000}")
                 cursor.execute(sql)
                 rows = cursor.fetchmany(max_rows)
                 columns = [desc[0] for desc in cursor.description] if cursor.description else []
@@ -77,8 +85,17 @@ class SQLExecutor:
                 "returned": returned,
             }
         except pymysql.MySQLError as e:
+            error_msg = str(e)
+            # 超时错误友好提示
+            if "timeout" in error_msg.lower() or "max_execution_time" in error_msg.lower():
+                logger.warning(f"SQL 查询超时 ({query_timeout}s): {sql[:80]}...")
+                return {
+                    "success": False,
+                    "error": f"查询超时（超过 {query_timeout} 秒），请简化查询条件",
+                    "rows": [], "columns": []
+                }
             logger.error(f"SQL 执行失败: {e}")
-            return {"success": False, "error": str(e), "rows": [], "columns": []}
+            return {"success": False, "error": error_msg, "rows": [], "columns": []}
         finally:
             if conn:
                 try:

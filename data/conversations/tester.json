@@ -1,0 +1,13 @@
+[
+  {
+    "id": "20260718125129653714",
+    "title": "分类3: Brian2 仿真测试",
+    "created_at": "07-18 12:51",
+    "messages": [
+      {
+        "role": "user",
+        "content": "connection表总共有多少条记录"
+      }
+    ]
+  }
+]

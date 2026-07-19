@@ -173,21 +173,27 @@ response = llm_client.chat(messages)
 第二步：把原始数据塞给 LLM，让它用自然语言解释
 ```
 
-**实际代码**（`flywire_agent.py`，你的新改动）：
+**实际代码**（`flywire_agent.py`，`_nl_wrap` 方法）：
 
 ```python
-# 第一步：调 CAVE API 拿原始数据
-raw_data = "神经元 720575940613865000 有 15 个上游连接"
-
-# 第二步：让 LLM 用自然语言解释
-nl_response = llm_client.chat([
-    {"role": "system", "content": "你是一位果蝇神经科学 AI 助手，用自然语言解释查询结果。"},
-    {"role": "user",   "content": f"用户问题：{task}\n查询结果：{raw_data}"}
-])
+def _nl_wrap(self, task: str, raw_data: str, system_hint: str = "") -> str:
+    """用 LLM 将原始数据包装成自然语言回答。"""
+    hint_text = f"\n{system_hint}" if system_hint else ""
+    prompt = (
+        f"用户问题：{task}\n\n"
+        f"系统查询到以下结果：{hint_text}\n{raw_data}\n\n"
+        f"请用自然语言回答用户，解释数据含义，语气专业、简洁。"
+    )
+    return self.llm_client.chat([
+        {"role": "system", "content": "你是一位果蝇神经科学 AI 助手，用自然语言解释查询结果。"},
+        {"role": "user", "content": prompt}
+    ])
 # → LLM 返回："该神经元共有 15 个上游连接伙伴..."
 ```
 
-**用途**：你刚加的所有 Agent 的自然语言包装。
+**用途**：所有 Agent 的自然语言包装（FlyWireAgent 的 7 个分支 + NeuroscienceAgent 的 SQL 结果）。
+
+**⚠️ 注意：不要和下方的多步工具调用混淆。** 模式 C 是 Agent **内部**的单次 LLM 包装。多步工具调用是 Coordinator **外部**的循环——LLM 可以在多次迭代中反复调用不同工具，每次 Agent 内部的模式 C 只负责其中一步的结果包装。
 
 ---
 
@@ -254,27 +260,36 @@ results = chroma_collection.query(
 发给 LLM：原始文本（不是向量）
 ```
 
-### 1.4 当前的数据流向总图
+### 1.4 当前的数据流向总图（多步工具调用）
 
 ```
 用户说 "AL 脑区有多少突触？"
   │
-  ├─> Coordinator 意图识别
-  │     └─> LLM 调用（模式 A：纯提示词）               ← 1 次 LLM
+  ├─> Coordinator 构建消息列表
+  │     ├─> system prompt（多步调用的系统提示词）
+  │     ├─> 历史对话（如有）
+  │     └─> 用户问题
   │
-  ├─> NeuroscienceAgent 生成 SQL
-  │     ├─> 读取 Schema（当前：硬编码 3000 字 prompt）
-  │     │   （改进后：LLM 先 SHOW COLUMNS 探索 → 存 ChromaDB → 下次直接命中）
-  │     └─> LLM 调用（模式 A：纯提示词）               ← 1 次 LLM
+  ├─> 多步循环（最多 5 步）
+  │     │
+  │     ├── Step 1 ──────────────────────────────────
+  │     │  └─> LLM 决策（模式 A：纯提示词）          ← 1 次 LLM
+  │     │       └─> 选择了 cave_query 工具
+  │     │
+  │     ├── Step 2 ──────────────────────────────────
+  │     │  ├─> 执行 FlyWireAgent（CAVE 查询）
+  │     │  └─> LLM 自然语言包装（模式 C）            ← 1 次 LLM
+  │     │       └─> "AL 脑区共有 13,413 个突触..."
+  │     │
+  │     └── Step 3 ──────────────────────────────────
+  │        └─> LLM 看到结果，直接总结回答              ← 0 次 LLM
+  │             不需要再调工具
   │
-  ├─> SQLExecutor 执行 SQL
-  │     └─> MySQL 查询
-  │
-  └─> LLM 自然语言包装（模式 C）                       ← 1 次 LLM
-        └─> "AL 脑区共有 5,847 个突触连接..."
+  └─> 返回最终结果
+       "根据 CAVE/FlyWire 的实时查询，AL 脑区（触角叶）共有 13,413 个突触..."
 
-总共 3 次 LLM 调用
-整个过程中 ChromaDB 没有被 "发给 LLM"，只被检索了 0 次（当前 NL2SQL 不用 ChromaDB）
+总共 2 次 LLM 调用（多步循环中）
+ChromaDB 未参与此链路（NL2SQL 路径会涉及，但需要 MySQL 运行）
 ```
 
 ### 1.5 对比：ChatAgent 的数据流（用 ChromaDB）
@@ -282,18 +297,21 @@ results = chroma_collection.query(
 ```
 用户说 "项目的技术栈有哪些？"
   │
-  ├─> Coordinator 意图识别 → "chat"
+  ├─> 多步循环
+  │     └─> Step 1 ────────────────────────────────
+  │        └─> LLM 决策                             ← 1 次 LLM
+  │             └─> 不调工具，直接回答（chat 类型）
   │
   ├─> ChatAgent 构建 RAG 上下文
-  │     ├─> 搜 ChromaDB(对话记忆)  → 3 条                ← 搜 ChromaDB
-  │     ├─> 搜 ChromaDB(代码块)    → 3 条                ← 搜 ChromaDB
-  │     └─> 搜 ChromaDB(Schema)    → 3 条（如有 DB 关键词）← 搜 ChromaDB
+  │     ├─> 搜 ChromaDB(对话记忆)  → 3 条
+  │     ├─> 搜 ChromaDB(代码块)    → 3 条
+  │     └─> 搜 ChromaDB(Schema)    → 3 条（如有 DB 关键词）
   │
   ├─> 合并为 messages
   │     system + 9 条检索结果 + user_query
   │     总大小 ~2000 token
   │
-  └─> LLM 调用（模式 B：提示词 + 检索结果）              ← 1 次 LLM
+  └─> LLM 调用（模式 B：提示词 + 检索结果）             ← 1 次 LLM
         └─> "NeuroSystem 使用了 Streamlit、FastAPI..."
 
 总共 1 次 LLM 调用
@@ -309,6 +327,8 @@ ChromaDB 被检索了 3 次，但每次只取 3 条，共 9 条文本发给 LLM
 | 向量模型参与 LLM 调用吗？ | **不参与。** 只负责把文本转成向量供 ChromaDB 检索 |
 | NL2SQL 为什么不用 ChromaDB？ | 因为 Schema 是硬编码在 prompt 里的 3000 字。**这正是需要改进的地方** |
 | 改进后 NL2SQL 怎么用 ChromaDB？ | LLM 首次探索表结构 → 结果存 ChromaDB → 后续查询直接命中缓存，不再重复探索 |
+| **多步工具调用改了什么？** | **Coordinator 改为循环：LLM 决策 → 执行 → 结果喂回 → LLM 再决策。最多 5 步。** |
+| **模式 C 还准确吗？** | **准确，但注意范围。** 模式 C 是 Agent **内部**的单步包装。多步循环是 Coordinator **外部**的多步编排——两者是嵌套关系。 |
 | 缓存会过期吗？ | **当前不会。** 需要手动清除。正式使用时应加版本号或时间戳判断 |
 
 

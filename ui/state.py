@@ -69,3 +69,11 @@ def update_title(conv: dict):
             if t:
                 conv["title"] = t[:24] + ("..." if len(t) > 24 else "")
             return
+
+def rename_conversation(conv_id: str, new_title: str):
+    """重命名指定对话。"""
+    for conv in st.session_state.conversations:
+        if conv["id"] == conv_id and new_title.strip():
+            conv["title"] = new_title.strip()[:30]
+            return True
+    return False

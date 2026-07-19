@@ -221,6 +221,41 @@ class LLMClient:
             return {"name": "chat", "arguments": {"message": query}}
 
 
+    @retry(max_retries=2, base_delay=2.0, exceptions=(ConnectionError, TimeoutError))
+    def chat_with_tools(
+        self,
+        messages: list,
+        tools: Optional[list] = None,
+    ):
+        """发送消息给 LLM，支持多工具调用。返回原始 message 对象。
+
+        Args:
+            messages: 对话消息列表
+            tools: 可选的工具定义列表
+
+        Returns:
+            OpenAI ChatCompletion message 对象，包含 .content 和 .tool_calls
+        """
+        if not self.client:
+            return None
+
+        kwargs = {
+            "model": self.model,
+            "messages": messages,
+            "temperature": 0,
+        }
+        if tools:
+            kwargs["tools"] = tools
+            kwargs["tool_choice"] = "auto"
+
+        try:
+            response = self.client.chat.completions.create(**kwargs)
+            return response.choices[0].message
+        except Exception as e:
+            logger.error(f"chat_with_tools 调用失败: {e}")
+            raise
+
+
 # 全局LLM客户端
 _llm_client: Optional[LLMClient] = None
 _llm_client_settings_version: Optional[tuple] = None

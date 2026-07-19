@@ -30,6 +30,17 @@
       {
         "role": "user",
         "content": "仿真神经元 720575940613865000"
+      },
+      {
+        "role": "user",
+        "content": "\nAL 脑区有多少个突触？"
+      },
+      {
+        "role": "assistant",
+        "content": "LLM 调用失败",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
       }
     ]
   },

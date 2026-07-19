@@ -38,25 +38,33 @@ class SimulationRunner:
             return {"success": False, "error": f"写入文件失败: {e}"}
 
         # 在子进程中执行（避免 Brian2 的 signal 只能在主线程的问题）
+        # 设置 cwd 为 output_dir，让 simulation_result.png 输出到该目录
         try:
             result = subprocess.run(
                 [sys.executable, str(filepath)],
                 capture_output=True,
                 text=True,
                 timeout=60,
+                cwd=self.output_dir,  # ← 让 PNG 保存到 output_dir
             )
             stdout = result.stdout
             stderr = result.stderr
+            # 查找仿真结果图片
+            png_path = self.output_dir / "simulation_result.png"
+            png_exists = png_path.exists()
             if result.returncode == 0:
-                return {
+                ret = {
                     "success": True,
                     "stdout": stdout,
                     "stderr": stderr,
                     "returncode": 0,
                     "filepath": str(filepath.absolute()),
                 }
+                if png_exists:
+                    ret["png_path"] = str(png_path.absolute())
+                return ret
             else:
-                return {
+                ret = {
                     "success": False,
                     "error": f"仿真退出码 {result.returncode}",
                     "stdout": stdout,
@@ -64,6 +72,9 @@ class SimulationRunner:
                     "returncode": result.returncode,
                     "filepath": str(filepath.absolute()),
                 }
+                if png_exists:
+                    ret["png_path"] = str(png_path.absolute())
+                return ret
         except subprocess.TimeoutExpired:
             return {
                 "success": False,

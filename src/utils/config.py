@@ -75,7 +75,7 @@ class Settings(BaseSettings):
     OUTPUT_DIR: str = "data/output"            # .env: OUTPUT_DIR
 
     # ── UI / API 配置 ────────────────────────────────────
-    API_QUERY_TIMEOUT: int = 180               # .env: API_QUERY_TIMEOUT（默认查询超时秒数，MySQL新表时忽略）
+    API_QUERY_TIMEOUT: int = 300               # .env: API_QUERY_TIMEOUT（多步调用需更长超时）
     COORDINATOR_MAX_RETRIES: int = 3           # .env: COORDINATOR_MAX_RETRIES（Agent 自省重试次数）
     CAVE_QUERY_LIMIT: int = 200000             # .env: CAVE_QUERY_LIMIT（CAVE 神经纤维网查询行数上限）
     SQL_MAX_ROWS: int = 100                    # .env: SQL_MAX_ROWS（SQL 查询最大返回行数）

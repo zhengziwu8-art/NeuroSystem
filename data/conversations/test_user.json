@@ -1,0 +1,276 @@
+[
+  {
+    "id": "20260718171021456455",
+    "title": "路由验证",
+    "created_at": "07-18 17:10",
+    "messages": [
+      {
+        "role": "user",
+        "content": "你好，请介绍一下你自己"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是**果蝇神经科学 AI 专家**，我的专长领域包括：\n\n- **连接组学（Connectomics）**：分析果蝇大脑的神经回路与突触连接图谱。\n- **计算神经科学**：神经元建模（如 LIF 模型）、神经动力学仿真。\n- **FlyWire 数据平台**：查询果蝇大脑的神经元类型、连接数据、位置信息等。\n\n根据当前项目代码，我能够访问以下功能模块：\n- **Retrieval 引擎**（`src/retrieval/`）：三源检索引擎，用于检索代码、数据库模式等。\n- **Schemas 包**（`src/schemas/`）：定义数据结构，例如 `NeuronLocation` 类（包含 `root_id`、`x`、`y`、`z` 坐标等）。\n- **测试模块**：包括冒烟测试（`tests/smoke/`）和重试机制测试（`tests/unit/test_retry.py`）。\n\n如果你有关于果蝇神经科学、连接组分析或仿真建模的问题，欢迎随时提出！",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "用 Izhikevich 模型仿真神经元 720575940613865000"
+      },
+      {
+        "role": "assistant",
+        "content": "您好，关于您提出的问题，系统已尝试使用 **Izhikevich 模型** 对指定神经元（ID: 720575940613865000）进行仿真。具体结果如下：\n\n- **仿真环境**：基于 Brian2 框架。\n- **模型类型**：Izhikevich 神经元模型。\n- **执行状态**：代码已生成，但仿真执行**失败**，退出码为 **2**。\n\n**含义解释**：退出码 2 通常表示仿真过程中出现了输入参数错误、模型配置不兼容或环境依赖缺失等问题。代码虽已成功生成，但未能进入实际运算阶段。\n\n**建议**：请检查该神经元的参数设置（如膜电容、阈值电位等）是否在 Izhikevich 模型的有效范围内，或确认仿真环境（如 Brian2 版本、依赖库）是否完整。如需进一步排查，可提供详细错误日志。",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "查询 GABA 能神经元的数量"
+      },
+      {
+        "role": "assistant",
+        "content": "根据查询结果，果蝇（果蝇）全脑连接组中 GABA 能神经元的数量为 **16,017 个**。GABA 是主要的抑制性神经递质，这些神经元在果蝇神经系统中负责调节信号传递、维持兴奋与抑制的平衡，对控制行为和学习记忆等过程至关重要。该数据反映了果蝇大脑中抑制性神经元的规模，有助于理解其神经环路的功能组织。",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "查询神经元 720575940613865000 的上下游连接"
+      },
+      {
+        "role": "assistant",
+        "content": "❌ 查询执行失败: (3024, 'Query execution was interrupted, maximum statement execution time exceeded')",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "查询神经元 720575940613865000 的上下游连接"
+      },
+      {
+        "role": "assistant",
+        "content": "❌ 查询执行失败: (3024, 'Query execution was interrupted, maximum statement execution time exceeded')",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "你有什么功能"
+      },
+      {
+        "role": "assistant",
+        "content": "我是专为**果蝇神经科学**设计的 AI 助手，具备以下核心功能：\n\n---\n\n### 🔍 1. 自然语言数据库查询\n你可以用日常语言问我关于果蝇大脑连接组的问题，比如：\n- *\"AL 脑区有多少个突触？\"*\n- *\"connection 表有多少条记录？\"*\n- *\"哪些神经元同时具有大量输入和输出连接？\"*\n\n我会自动将你的问题转换为 SQL 查询，从本地数据库中获取答案。\n\n### 🧠 2. FlyWire 连接组查询\n通过 FlyWire API 实时查询神经元的：\n- **上下游连接**（哪些神经元连接到它，它连接到哪些神经元）\n- **位置信息**\n- **生成 Neuroglancer 可视化链接**\n\n### 🖥️ 3. 神经元 3D 可视化\n可以生成指定神经元的 **3D 形态可视化 HTML 页面**，直观展示神经元结构。\n\n### ⚡ 4. 神经元仿真\n支持对指定神经元运行 **Brian2 仿真**，可选模型包括：\n- LIF（漏积分模型）\n- Izhikevich 模型\n- AdEx（适应性指数模型）\n\n### 🧩 5. 跨脑区通路分析\n专门查询**脑区之间的通路**，例如：\n- *\"AL 到 MB 的通路有多少？\"*\n- *\"不同脑区的突触分布情况\"*\n\n### 💬 6. 神经科学知识问答\n对于一般性的神经科学概念、知识解释等问题，我也可以直接回答。\n\n---\n\n**简单说**：你想了解果蝇大脑的哪个方面？无论是查数据、看结构、做仿真，还是问知识，我都能帮忙！😊",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "AL 到 MB 的通路有多少"
+      },
+      {
+        "role": "assistant",
+        "content": "根据查询结果，**触角叶（AL）到蘑菇体（MB）** 之间约有 **20条神经通路**。\n\n具体数据如下：\n- **突触连接**：AL 发出 13,413 个突触，MB 接收 13,054 个突触\n- **共享神经元**：有 **4个神经元** 同时与 AL 和 MB 有直接突触联系\n- **估算通路数**：基于这些神经元的连接模式，系统估算出约 **20条不同的神经通路**\n\n简单来说，AL 到 MB 的信息传递主要由少数共享神经元介导，突触连接规模较大但相对集中。",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      }
+    ]
+  },
+  {
+    "id": "20260718120446029184",
+    "title": "分类1: MySQL/NL2SQL 数据库查询",
+    "created_at": "07-18 12:04",
+    "messages": [
+      {
+        "role": "user",
+        "content": "connection表总共有多少条记录"
+      },
+      {
+        "role": "assistant",
+        "content": "果蝇连接组数据库中的 `connection` 表共有 **22,285,323 条记录**（约 2,228 万条），代表了果蝇大脑中已识别的神经突触连接总数。",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "neurons表有多少个神经元"
+      },
+      {
+        "role": "assistant",
+        "content": "`neurons` 表中共有 **139,255 个神经元**。这是果蝇大脑完整连接组中已识别和注释的神经元总数。",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "connection表中突触前神经元最多的前10个神经元"
+      }
+    ]
+  },
+  {
+    "id": "20260718114932430390",
+    "title": "Connection表",
+    "created_at": "07-18 11:49",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Connection表总共有多少条记录"
+      },
+      {
+        "role": "assistant",
+        "content": "果蝇连接组数据库中的 **`connection` 表共有 22,285,323 条记录**（约 **2,228 万条**），代表了果蝇大脑中已识别的神经突触连接总数。",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      }
+    ]
+  },
+  {
+    "id": "20260718113804826825",
+    "title": "connection 表有多少条记录？",
+    "created_at": "07-18 11:38",
+    "messages": [
+      {
+        "role": "user",
+        "content": "connection 表有多少条记录？"
+      },
+      {
+        "role": "assistant",
+        "content": "果蝇连接组数据库中的 `connection` 表共有 **22,285,323 条记录**（约 2,228 万条），代表了果蝇大脑中已识别的神经突触连接总数。",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "你好"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是果蝇神经科学 AI 助手，很高兴为你服务！😊\n\n我可以帮你做以下事情：\n\n1. **查询神经元信息** - 查找特定神经元的上下游连接、位置信息等\n2. **脑区分析** - 查询脑区突触数量、跨脑区通路等\n3. **神经元可视化** - 生成 3D 形态可视化\n4. **神经仿真** - 为神经元生成并运行仿真代码\n5. **神经科学知识问答** - 解答果蝇神经科学相关问题\n\n请问有什么可以帮你的吗？比如你想查找某个神经元、了解某个脑区，或者有其他神经科学方面的问题？",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "什么是GABA"
+      },
+      {
+        "role": "assistant",
+        "content": "GABA（γ-氨基丁酸，gamma-aminobutyric acid）是果蝇（以及包括人类在内的所有动物）神经系统中一种重要的**抑制性神经递质**。\n\n以下是关于 GABA 的关键要点：\n\n1. **功能**：GABA 是中枢神经系统中主要的抑制性神经递质。当 GABA 与突触后神经元上的受体结合时，通常会使该神经元更难被兴奋（即产生动作电位），从而起到\"刹车\"的作用，调节神经回路的兴奋性。\n\n2. **在果蝇中的作用**：在果蝇大脑中，GABA 能神经元广泛分布，参与多种行为调控，包括嗅觉处理、视觉信息加工、睡眠调节、学习记忆等。GABA 能神经元通过释放 GABA 来抑制下游神经元的活动，维持神经回路的平衡。\n\n3. **相关神经元类型**：在 FlyWire 连接组数据中，您可以通过查询找到**发射 GABA 的神经元**（即 GABAergic neurons），这些神经元通常表达谷氨酸脱羧酶（GAD），负责合成 GABA。\n\n4. **与乙酰胆碱（ACh）的对比**：\n   - **乙酰胆碱** → 主要的**兴奋性**神经递质\n   - **GABA** → 主要的**抑制性**神经递质\n\n如果您想查询 FlyWire 数据库中发射 GABA 的神经元或相关连接，我可以帮您进行数据库检索！",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "果蝇有多少个神经元"
+      },
+      {
+        "role": "assistant",
+        "content": "果蝇（Drosophila melanogaster）的神经元数量因发育阶段和个体差异而有所不同。以下是公认的参考数据：\n\n- **成年果蝇大脑**：约有 **10万（100,000）个神经元**。\n- **果蝇整个神经系统（包括腹神经索）**：约有 **15万～20万（150,000～200,000）个神经元**。\n\n具体来说：\n- 成年果蝇的**大脑**（脑部中枢）大约包含 **100,000 个神经元**。\n- 加上**腹神经索**（相当于脊髓的部分），整个中枢神经系统总计约 **150,000～200,000 个神经元**。\n\n值得一提的是，FlyWire 项目已经完成了成年雌性果蝇大脑的完整连接组图谱，包含了约 **13万** 个神经元和数千万个突触连接，这是目前最完整的果蝇大脑连接组数据之一。\n\n如果你对果蝇特定脑区（如蘑菇体、视叶等）的神经元数量感兴趣，也可以告诉我！",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      }
+    ]
+  },
+  {
+    "id": "20260718110734409382",
+    "title": "基础测试",
+    "created_at": "07-18 11:07",
+    "messages": [
+      {
+        "role": "user",
+        "content": "connection 表有多少条记录？"
+      },
+      {
+        "role": "user",
+        "content": "AL脑区有多少个突触？"
+      },
+      {
+        "role": "user",
+        "content": "你好，请用中文回答，你能做什么？"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是果蝇神经科学 AI 助手，可以帮你做以下事情：\n\n## 🧠 我能做什么？\n\n### 1. 📊 数据库查询（本地 FlyWire 数据库）\n- 查询神经元数量、连接数、突触数等统计信息\n- 例如：\"connection 表有多少条记录？\"、\"查询所有神经元类型\"\n\n### 2. 🔗 连接组分析（FlyWire API）\n- 查询某个神经元的上游/下游连接\n- 获取神经元的基本信息\n- 生成 Neuroglancer 可视化链接\n- 例如：\"查询神经元 720575940621039145 的下游连接\"\n\n### 3. 🧬 脑区通路分析（CAVE API）\n- 查询跨脑区通路（如\"AL到MB的通路数\"）\n- 脑区分布统计\n- 例如：\"AL脑区有多少突触？\"\n\n### 4. 🔬 神经元仿真\n- 为指定神经元运行 Brian2 仿真\n- 支持 LIF、Izhikevich、AdEx 模型\n- 例如：\"对神经元 720575940621039145 进行仿真\"\n\n### 5. 🎨 3D 可视化\n- 生成神经元的 3D 形态展示\n- 例如：\"展示神经元 720575940621039145 的形态\"\n\n### 6. 💬 神经科学知识问答\n- 回答果蝇神经科学相关概念问题\n- 解释神经元类型、脑区功能等\n\n---\n\n**有什么我可以帮你的吗？** 比如查询某个神经元的信息、分析连接组数据，或者了解果蝇大脑的某个脑区？😊",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "找出发射 GABA 的神经元"
+      },
+      {
+        "role": "assistant",
+        "content": "好的，我已经获取了相关信息。以下是查询结果的总结：\n\n---\n\n## 🧬 发射 GABA 的神经元查询结果\n\n在果蝇（果蝇）连接组数据库中，共找到了 **16,017 个** 发射 **GABA（γ-氨基丁酸）** 的神经元。\n\n### 关于 GABA 神经元\n- **GABA** 是果蝇中枢神经系统中**主要的抑制性神经递质**\n- 这些神经元通过释放 GABA 来**抑制下游神经元**的活性，在调节神经环路活动和行为中发挥关键作用\n- 它们是抑制性神经元的重要组成部分\n\n### 示例神经元（部分 root_id）\n以下是其中一些 GABA 能神经元的 root ID：\n\n| 序号 | root_id |\n|:---:|:---:|\n| 1 | 720575940598267657 |\n| 2 | 720575940601712649 |\n| 3 | 720575940601736201 |\n| 4 | 720575940602380768 |\n| 5 | 720575940602415584 |\n| ... | ...（共 16,017 个） |\n\n### 进一步操作建议\n如果您想：\n- 🔍 **查看某个特定 GABA 神经元的连接**（上下游），请提供其 root_id\n- 🧠 **查看某个 GABA 神经元的 3D 形态**，请提供 root_id\n- ⚡ **为某个 GABA 神经元生成仿真代码**，请提供 root_id\n- 📊 **查询特定脑区的 GABA 神经元分布**，请告知具体脑区名称\n\n请问您需要进一步了解哪些信息？",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "你还能帮我做些什么"
+      },
+      {
+        "role": "assistant",
+        "content": "我来介绍一下我能帮你做些什么！作为果蝇神经科学 AI 助手，我具备以下能力：\n\n---\n\n## 🧠 我能帮你做的事情\n\n### 1️⃣ 数据库查询（本地 FlyWire 数据库）\n- **简单统计**：如「connection 表有多少条记录？」\n- **筛选查询**：如「找出发射 GABA 的突触连接」\n- **计数统计**：如「某个神经元有多少个下游连接」\n\n### 2️⃣ 实时连接组查询（CAVE / FlyWire API）\n- **上下游连接**：查询某个神经元的下游或上游连接\n- **神经元信息**：获取神经元的基本信息（位置、类型等）\n- **Neuroglancer 链接**：生成可视化链接，在 Neuroglancer 中查看神经元\n- **跨脑区通路**：如「AL 到 MB 的通路有多少条？」\n- **脑区分布统计**：如「AL 脑区有多少个突触？」\n\n### 3️⃣ 神经元仿真\n- 为指定神经元生成 **Brian2** 仿真代码并运行\n- 支持多种模型：**LIF**（默认）、**Izhikevich**、**AdEx**\n- 示例：「为神经元 720575940613865000 生成仿真代码」\n\n### 4️⃣ 3D 形态可视化\n- 生成神经元的 **3D 形态可视化 HTML 页面**\n- 可自定义显示颜色\n- 示例：「展示神经元 720575940613865000 的结构」\n\n### 5️⃣ 神经科学知识问答\n- 果蝇大脑结构、脑区功能\n- 神经元类型、神经递质\n- 连接组学相关概念\n\n---\n\n**有什么我可以帮你的吗？** 直接告诉我你想查什么、分析什么，或者问什么问题都可以！😊",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "我的意思是，如果我现在想要进一步对GABA神经元进行仿真，你能对这个神经元做哪些事情"
+      },
+      {
+        "role": "assistant",
+        "content": "好的！我来总结一下，如果您有一个具体的 **GABA 神经元**，我可以为您做以下事情：\n\n---\n\n## 🔬 我能为 GABA 神经元做的事情\n\n### 1️⃣ **仿真模拟** 🧠\n使用 `run_simulation` 工具，我可以为指定的 GABA 神经元生成 **Brian2 仿真代码**并执行。支持三种模型：\n- **LIF（漏积分模型）** — 基础模型\n- **Izhikevich（伊兹克维奇模型）** — 更丰富的放电模式\n- **AdEx（自适应指数模型）** — 更精细的动力学\n\n### 2️⃣ **3D 形态可视化** 🖼️\n使用 `visualize_neuron` 工具，我可以生成该神经元的 **3D 形态交互式可视化**，让您直观地看到它的结构。\n\n### 3️⃣ **查询连接组数据** 🔗\n使用 `flywire_query` 工具，我可以：\n- 查询该神经元的 **下游连接**（它连接到谁）\n- 查询该神经元的 **上游连接**（谁连接到它）\n- 获取其 **基本信息**（位置、类型等）\n- 生成 **Neuroglancer 链接**，在浏览器中查看\n\n### 4️⃣ **数据库查询** 📊\n使用 `nl2sql` 工具，我可以从本地数据库中查询该神经元的突触连接、伙伴等信息。\n\n---\n\n## ⚠️ 但前提是...\n\n**我需要您提供一个具体的 GABA 神经元 ID（root ID）！** 例如：\n\n> \"对 root ID 为 `720575940621039145` 的 GABA 神经元进行仿真\"\n\n或者您也可以告诉我：\n- 某个特定脑区的 GABA 神经元（如 \"MB 脑区的 GABA 神经元\"）\n- 某个已知名称的 GABA 神经元（如 \"MBON\" 等）\n\n**您有具体的 GABA 神经元 ID 吗？** 或者您想让我先帮您查找一些 GABA 神经元的 ID？",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "好的，现在请对 root ID 为 720575940621039145 的 GABA 神经元进行仿真"
+      },
+      {
+        "role": "assistant",
+        "content": "处理步骤过多，请简化您的问题（最多 5 步）",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      }
+    ]
+  },
+  {
+    "id": "20260718105913488027",
+    "title": "connection 表有多少条记录？",
+    "created_at": "07-18 10:59",
+    "messages": [
+      {
+        "role": "user",
+        "content": "connection 表有多少条记录？"
+      },
+      {
+        "role": "assistant",
+        "content": "LLM 调用失败",
+        "data": null,
+        "source_label": "auto",
+        "mysql_table": null
+      }
+    ]
+  }
+]

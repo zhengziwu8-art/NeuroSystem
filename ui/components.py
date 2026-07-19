@@ -1,5 +1,6 @@
 import os
 import json
+from pathlib import Path
 
 import streamlit as st
 import streamlit.components.v1 as components
@@ -9,7 +10,7 @@ from src.utils.persistence import load_conversations, save_conversations
 
 from ui.config import API_URL, CSS, EXAMPLES
 from ui.i18n import _
-from ui.state import make_conversation, get_current_conversation, update_title
+from ui.state import make_conversation, get_current_conversation, update_title, rename_conversation
 from ui.api_utils import api_get_health, api_get_settings, api_update_settings, api_post_query
 
 
@@ -143,12 +144,21 @@ def render_sidebar():
             active = conv["id"] == st.session_state.current_conversation_id
             prefix = "● " if active else "○ "
             if st.button(
-                prefix + conv["title"],
+                f"{prefix}{conv['title']}",
                 key=f"conv_{conv['id']}",
                 use_container_width=True,
             ):
                 st.session_state.current_conversation_id = conv["id"]
                 st.rerun()
+        st.markdown("---")
+        # 重命名 - 直接输入新名称即可
+        cur = get_current_conversation()
+        old = cur["title"]
+        inp = st.text_input("重命名", value=old, key="rename_simple",
+                             label_visibility="collapsed")
+        if inp != old and inp.strip():
+            rename_conversation(cur["id"], inp)
+            st.rerun()
         st.markdown("---")
         # 当前对话操作
         conv = get_current_conversation()
@@ -571,16 +581,25 @@ def render_data(data: dict):
     if data.get("code"):
         with st.expander(_("code_expander"), expanded=True):
             st.code(data["code"], language="python")
-            st.download_button(
-                label="⬇️ Download .py",
-                data=data["code"],
-                file_name="brian2_simulation.py",
-                mime="text/x-python",
-                use_container_width=True,
-                key=f"dl_code_{id(data)}",
-            )
-        if data.get("filepath"):
-            st.caption(f"{_('saved_to')}: `{data['filepath']}`")
+            c1, c2 = st.columns([1, 1])
+            with c1:
+                st.download_button(
+                    label="⬇️ Download .py",
+                    data=data["code"],
+                    file_name="brian2_simulation.py",
+                    mime="text/x-python",
+                    use_container_width=True,
+                    key=f"dl_code_{id(data)}",
+                )
+            with c2:
+                if data.get("filepath"):
+                    st.caption(f"📁 `{Path(data['filepath']).name}`")
+        # 显示仿真结果图片
+        png_path = data.get("png_path", "")
+        if png_path:
+            png_name = Path(png_path).name
+            img_url = f"{API_URL}/simulation/image/{png_name}"
+            st.image(img_url, caption=_("simulation_result"), use_column_width=True)
     if data.get("html_path") and os.path.exists(data["html_path"]):
         with st.expander(_("viz_3d"), expanded=True):
             with open(data["html_path"], "r", encoding="utf-8") as f:

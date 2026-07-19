@@ -164,6 +164,162 @@ class Coordinator:
 
         return None  # 满意
 
+    @staticmethod
+    def _multi_step_system_prompt() -> str:
+        """多步工具调用的系统提示词。"""
+        return """你是一位果蝇神经科学 AI 助手。你可以分步使用工具来回答用户的问题。
+
+关键规则：
+1. 尽可能用最少的步骤完成任务（通常 1-3 步即可）
+2. 每一步可以调用 1 个或多个工具来并行执行
+3. 一旦收集到足够的信息，立即给出最终回答——不要再调用额外工具
+4. 工具返回的结果已经包含了你需要的所有数据，直接使用它们来回答
+5. 不要在同一个工具上反复调用——如果某工具已经返回了有用的数据，就用这些数据回答
+6. 最多可以执行 8 步，但请尽量在 3 步内完成
+7. 如果工具返回了错误，告诉我错误内容即可，不要反复重试同一个工具
+"""
+
+    def _process_with_multi_step(
+        self,
+        query: str,
+        context: Dict[str, Any],
+        session_id: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """多步工具调用：LLM 分步决策 → 执行 → 结果喂回 → LLM 再决策。
+
+        Args:
+            query: 用户原始输入
+            context: 上下文
+            session_id: 会话 ID
+
+        Returns:
+            dict: {status, response, ...}
+        """
+        llm = get_llm_client()
+        max_steps = 8  # 复杂任务（如查数据→仿真→总结）可能需要更多步
+
+        # 初始化消息列表
+        messages = [{"role": "system", "content": self._multi_step_system_prompt()}]
+
+        # 注入历史对话
+        history = context.get("history_messages", [])
+        if history:
+            messages.extend(history)
+
+        # 注入数据源偏好
+        preferred_source = context.get("preferred_source")
+        user_query = query
+        if preferred_source:
+            user_query = query
+
+        messages.append({"role": "user", "content": user_query})
+
+        # 记录已调用的工具名称，用于检测重复调用
+        called_tools_history = []
+
+        for step in range(max_steps):
+            logger.info(f"  多步调用 — 第 {step + 1}/{max_steps} 步")
+
+            # 如果已经 >= 4 步且 LLM 一直在调用工具，注入 "强制总结" 提示
+            if step >= 4:
+                # 检查是否连续调用工具（没有直接回答）
+                if len(called_tools_history) >= 4:
+                    force_summary_msg = (
+                        "【系统提示】你已经执行了多步工具调用，现在信息已经足够。"
+                        "请立即根据已有信息给出最终回答，不要再调用任何工具。"
+                    )
+                    messages.append({"role": "system", "content": force_summary_msg})
+                    msg = llm.chat_with_tools(messages, tools=None)  # 不给工具，强制 LLM 直接回答
+                    if msg and msg.content:
+                        final_response = msg.content
+                        try:
+                            self.memory_store.save(query, final_response)
+                        except Exception as e:
+                            logger.warning(f"记忆保存失败: {e}")
+                        return {
+                            "status": "success",
+                            "response": final_response,
+                            "session_id": session_id,
+                            "agent_used": "multi_step",
+                        }
+                    # 如果 LLM 仍然拒绝回答，回退到错误消息
+                    return {
+                        "status": "error",
+                        "response": "处理步骤过多，请简化您的问题（最多 8 步）",
+                        "session_id": session_id,
+                        "agent_used": "multi_step",
+                    }
+
+            msg = llm.chat_with_tools(messages, tools=self._tools)
+
+            if msg is None:
+                return {"status": "error", "response": "LLM 调用失败", "session_id": session_id}
+
+            # LLM 直接回答，不调工具 → 结束
+            if not msg.tool_calls:
+                logger.info(f"  多步调用完成，LLM 直接回答")
+                final_response = msg.content or "处理完成。"
+                # 保存记忆
+                try:
+                    self.memory_store.save(query, final_response)
+                except Exception as e:
+                    logger.warning(f"记忆保存失败: {e}")
+                return {
+                    "status": "success",
+                    "response": final_response,
+                    "session_id": session_id,
+                    "agent_used": "multi_step",
+                }
+
+            # 先把 LLM 的回复（含 tool_calls）加入消息列表
+            messages.append(msg)
+
+            # 执行 LLM 选择的每个工具
+            for tc in msg.tool_calls:
+                tool_name = tc.function.name
+                import json
+                args = json.loads(tc.function.arguments)
+                logger.info(f"    执行工具: {tool_name}, 参数: {args}")
+                called_tools_history.append(tool_name)
+
+                agent_key = _TOOL_TO_AGENT.get(tool_name, "chat")
+                agent = self._get_agent(agent_key)
+
+                result = self._run_agent_once(agent, tool_name, query, context, args)
+
+                # 将工具执行结果喂回给 LLM
+                result_content = result.get("response", str(result))
+                # 去除容易导致编码问题的特殊字符（emoji等）
+                result_clean = result_content.replace('🟢', '[绿]').replace('🔴', '[红]').replace('🟡', '[黄]')
+                result_clean = result_clean.replace('✅', '[是]').replace('❌', '[否]').replace('⏹', '[停]')
+                result_clean = result_clean.replace('📊', '[图]').replace('📁', '[夹]').replace('🧬', '[DNA]')
+                result_clean = result_clean.replace('💬', '[聊]').replace('⚙️', '[设]').replace('🔹', '*')
+                result_clean = result_clean.replace('●', '*').replace('○', '*')
+                messages.append({
+                    "role": "tool",
+                    "tool_call_id": tc.id,
+                    "content": str(result_clean)[:2000],  # 截断防止超长
+                })
+
+            # 检测重复工具调用：如果同一个工具被调用了 2 次以上，强制推进
+            if len(called_tools_history) >= 2:
+                last_two = called_tools_history[-2:]
+                if len(last_two) == 2 and last_two[0] == last_two[1]:
+                    logger.warning(f"  检测到重复工具调用 {last_two[0]}，强制 LLM 总结")
+                    messages.append({
+                        "role": "system",
+                        "content": f"【注意】你已经连续两次调用了 {last_two[0]} 工具。"
+                        f"请立即根据已有信息给出最终回答，不要再调用这个工具。"
+                    })
+
+        # 超过最大步数
+        return {
+            "status": "error",
+            "response": "处理步骤过多，请简化您的问题（最多 8 步）",
+            "session_id": session_id,
+            "agent_used": "multi_step",
+        }
+
     def _run_agent_once(
         self,
         agent: Any,
@@ -232,8 +388,7 @@ class Coordinator:
             except Exception as e:
                 logger.warning(f"记忆加载失败（不影响主流程）: {e}")
 
-            # ── 意图路由（始终由 LLM 判断，数据源仅作为提示）──
-            # 将用户选择的数据源注入查询，供 LLM 识别时参考
+            # ── 注入数据源提示 ──
             if source and source != "auto":
                 source_hints = {
                     "mysql": " 【使用本地 MySQL 数据库查询】",
@@ -245,44 +400,18 @@ class Coordinator:
                 if hint:
                     query = f"{query}{hint}"
                 context["preferred_source"] = source
-                logger.info(f"  [数据源] → {source}（注入查询作为 LLM 提示）")
+                logger.info(f"  [数据源] → {source}")
 
-            # 始终通过 LLM 意图识别选择工具
-            llm = get_llm_client()
-            intent = llm.detect_intent(query, self._tools)
-            tool_name = intent.get("name", "chat")
-            args = intent.get("arguments", {})
-            logger.info(f"  [LLM选择] → {tool_name}")
-
-            agent_key = _TOOL_TO_AGENT.get(tool_name, "chat")
-            agent = self._get_agent(agent_key)
-
-            # ── 自省循环 ────────────────────────────────────────
-            result: Optional[Dict[str, Any]] = None
-            feedback: Optional[str] = None
-            iteration = 0
-
-            while iteration < self.MAX_RETRIES:
-                iteration += 1
-
-                # 将反馈注入 context
-                if feedback:
-                    context["_retry_feedback"] = feedback
-                    logger.info(f"  第 {iteration}/{self.MAX_RETRIES} 次重试，反馈: {feedback[:80]}...")
-                else:
-                    context.pop("_retry_feedback", None)
-
-                # 执行
-                result = self._run_agent_once(agent, tool_name, query, context, args)
-
-                # 评估
-                unsatisfactory_reason = self._is_unsatisfactory(result, query)
-                if unsatisfactory_reason is None:
-                    logger.info(f"  第 {iteration} 次结果满意")
-                    break
-
-                logger.warning(f"  第 {iteration} 次结果不满意: {unsatisfactory_reason[:80]}...")
-                feedback = unsatisfactory_reason
+            # ── 直接路由（优先于多步调用）────────────────────
+            # 检测明确的意图，跳过 LLM 多步循环直接分派
+            direct_result = self._try_direct_route(query, context, session_id, source)
+            if direct_result is not None:
+                logger.info(f"  → 直接路由成功，跳过多步调用")
+                result = direct_result
+            else:
+                # ── 多步工具调用 ────────────────────────────────
+                logger.info(f"  → 进入多步工具调用")
+                result = self._process_with_multi_step(query, context, session_id)
 
             # ── 保存对话记忆 ────────────────────────────────────
             if result:
@@ -294,10 +423,8 @@ class Coordinator:
                     logger.warning(f"记忆保存失败（不影响主流程）: {e}")
 
                 result["session_id"] = session_id
-                result["agent_used"] = tool_name
                 result["timestamp"] = __import__('time').time()
                 result["status"] = result.get("status", "success" if result.get("success") else "error")
-                result["retry_count"] = iteration - 1  # 重试次数（不含首次）
 
             return result or {"status": "error", "response": "处理失败（无结果）"}
 
@@ -310,6 +437,105 @@ class Coordinator:
                 "agent_used": None,
                 "timestamp": __import__('time').time(),
             }
+
+    def _try_direct_route(
+        self,
+        query: str,
+        context: Dict[str, Any],
+        session_id: Optional[str] = None,
+        source: Optional[str] = None,
+    ) -> Optional[Dict[str, Any]]:
+        """尝试直接路由：通过关键词检测明确意图，跳过多步 LLM 循环。
+
+        Returns:
+            dict 如果路由成功
+            None 如果意图不明确，需要多步循环
+        """
+        q = query.lower().strip()
+
+        # ── 仿真关键词 → 直接路由到 FlyWireAgent ────────────
+        sim_keywords = ["仿真", "模拟", "lif", "izhikevich", "adex", "brian2",
+                       "spiking", "发放", "神经元模型", "run simulation"]
+        if any(kw in q for kw in sim_keywords):
+            logger.info(f"  [直接路由] 检测到仿真意图")
+            agent = self._get_agent("flywire")
+            result = agent.execute(query, context)
+            if result.get("success", True):
+                return {
+                    "status": "success",
+                    "response": result.get("response", ""),
+                    "session_id": session_id,
+                    "agent_used": "flywire_simulation",
+                }
+
+        # ── 3D/可视化关键词 → 直接路由到 FlyWireAgent ───────
+        viz_keywords = ["3d", "可视化", "visualize", "neuroglancer", "三维",
+                       "形态", "skeleton", "mesh"]
+        if any(kw in q for kw in viz_keywords):
+            logger.info(f"  [直接路由] 检测到可视化意图")
+            agent = self._get_agent("flywire")
+            result = agent.execute(query, context)
+            if result.get("success", True):
+                return {
+                    "status": "success",
+                    "response": result.get("response", ""),
+                    "session_id": session_id,
+                    "agent_used": "flywire_viz",
+                }
+
+        # ── SQL/数据库查询关键词 → 直接路由到 NeuroscienceAgent ──
+        sql_keywords = ["表", "记录", "条", "count", "统计", "数量", "多少",
+                       "连接", "突触", "神经元", "gaba", "ach", "glut",
+                       "脑区", "半脑", "类型", "神经递质", "nt_type",
+                       "pre_pt", "post_pt", "root_id"]
+        sql_intent_count = sum(1 for kw in sql_keywords if kw in q)
+        if sql_intent_count >= 2 or source == "mysql":
+            logger.info(f"  [直接路由] 检测到数据库查询意图 (匹配{sql_intent_count}个关键词)")
+            agent = self._get_agent("nl2sql")
+            result = agent.execute(query, context)
+            if result.get("success", True):
+                return {
+                    "status": "success",
+                    "response": result.get("response", ""),
+                    "session_id": session_id,
+                    "agent_used": "nl2sql",
+                }
+
+        # ── CAVE/FlyWire 神经元查询 → 直接路由到 FlyWireAgent ──
+        cave_keywords = ["cave", "flywire", "神经元信息", "上游", "下游",
+                        "突触前", "突触后", "伙伴", "连接组",
+                        "7205759406", "root id"]
+        if any(kw in q for kw in cave_keywords):
+            logger.info(f"  [直接路由] 检测到 CAVE/FlyWire 查询")
+            agent = self._get_agent("flywire")
+            result = agent.execute(query, context)
+            if result.get("success", True):
+                return {
+                    "status": "success",
+                    "response": result.get("response", ""),
+                    "session_id": session_id,
+                    "agent_used": "flywire_cave",
+                }
+
+        # ── 常识/概念问答 → 直接路由到 ChatAgent ────────────
+        chat_keywords = ["什么是", "解释", "介绍", "概念", "定义", "含义",
+                        "what", "what is", "explain", "describe",
+                        "你好", "hello", "hi", "help", "帮助","能力","可以做什么"]
+        if any(kw in q for kw in chat_keywords):
+            logger.info(f"  [直接路由] 检测到常识问答")
+            agent = self._get_agent("chat")
+            result = agent.execute(query, context)
+            if result.get("success", True):
+                return {
+                    "status": "success",
+                    "response": result.get("response", ""),
+                    "session_id": session_id,
+                    "agent_used": "chat",
+                }
+
+        # 意图不明确 → 返回 None，走多步循环
+        logger.info(f"  [直接路由] 意图不明确，回退到多步调用")
+        return None
 
     def get_agent_status(self) -> Dict[str, Any]:
         status = {}
