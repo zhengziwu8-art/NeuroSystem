@@ -1,7 +1,7 @@
 """
 [🔴 核心] 应用主入口
 重要性: ⭐⭐⭐ (唯一启动点)
-调用链: main.py → [api/ui/analyze/index] 子命令，无参数→一键启动全部
+调用链: main.py → [api/ui/index] 子命令，无参数→一键启动全部
 功能: 双模式入口 — 无参数启动全部(API后台+UI前台)，有参数执行子命令
 """
 import sys
@@ -33,13 +33,6 @@ def run_api_server():
 def run_streamlit_ui():
     subprocess.run(["streamlit", "run", "ui/app.py", "--logger.level=info"],
                    cwd=Path(__file__).parent)
-
-
-def run_analyze():
-    from src.agents.analysis_agent import AnalysisAgent
-    agent = AnalysisAgent(project_root=Path(__file__).parent)
-    result = agent.execute("analyze")
-    print(result.get("response", "分析完成"))
 
 
 def run_reindex():
@@ -83,12 +76,10 @@ if __name__ == "__main__":
             run_api_server()
         elif cmd == "ui":
             run_streamlit_ui()
-        elif cmd == "analyze":
-            run_analyze()
         elif cmd == "index":
             run_reindex()
         elif cmd == "db":
             print("请手动碮认 MySQL 连接")
             print("可使用: mysql -u root -p -e 'SELECT 1' 测试")
         else:
-            print(f"未知命令: {cmd}，可用命令: api / ui / analyze / index / db")
+            print(f"未知命令: {cmd}，可用命令: api / ui / index / db")

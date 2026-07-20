@@ -1,34 +1,28 @@
 {
   "sessions": [
     {
-      "token": "1abfab77-ef4e-4f47-afa8-ed0d08a079df",
+      "token": "d5f1352b-26db-41a6-bc8b-87bca3e44630",
       "username": "test_user",
-      "created_at": 1784346976.3842795,
-      "expires_at": 1784347276.3842795
+      "created_at": 1784426073.1777217,
+      "expires_at": 1784426373.1777217
     },
     {
-      "token": "0535f4a5-8d07-4047-9244-88e27e6d6031",
-      "username": "tester",
-      "created_at": 1784350384.3887568,
-      "expires_at": 1784350684.3887568
+      "token": "647ebe38-7792-4709-bd77-4676c300956d",
+      "username": "test_user",
+      "created_at": 1784426505.9569197,
+      "expires_at": 1784426805.9569197
     },
     {
-      "token": "3932ec32-d995-4645-954d-5e7dd590b8f0",
+      "token": "456a7545-396b-4ea3-8918-8b621c906a95",
       "username": "test_user",
-      "created_at": 1784365813.5383742,
-      "expires_at": 1784366113.5383742
+      "created_at": 1784426751.7337961,
+      "expires_at": 1784427051.7337961
     },
     {
-      "token": "2be25911-d6ee-4fc6-a8f1-1e5c5afb96b0",
+      "token": "87467972-1a6d-42b3-a0d5-fc0f17dd36f0",
       "username": "test_user",
-      "created_at": 1784370512.7362568,
-      "expires_at": 1784370812.7362568
-    },
-    {
-      "token": "79d62092-f29e-4a7a-bdc4-857829da233e",
-      "username": "test_user",
-      "created_at": 1784372902.9190812,
-      "expires_at": 1784373202.9190812
+      "created_at": 1784542559.2120798,
+      "expires_at": 1784542859.2120798
     }
   ]
 }

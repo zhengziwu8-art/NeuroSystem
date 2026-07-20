@@ -3,7 +3,7 @@
 重要性: ⭐⭐ (重要但逻辑简单)
 调用方: NeuroscienceAgent, api.py
 调用链: NeuroscienceAgent → get_sql_system_prompt() 等
-功能: 提供 NL2SQL 提示词（保留 v1 的 schema 知识）、架构分析提示词、通用聊天提示词
+功能: 提供 NL2SQL 提示词（保留 v1 的 schema 知识）、通用聊天提示词
 """
 
 # ── Base system prompt（所有 Agent 的基础身份）─────────────────────────────────

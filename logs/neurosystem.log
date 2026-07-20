@@ -19002,3 +19002,170 @@ WHE...
 2026-07-18 19:10:08 - Neuroscience LLM Agent - INFO -   多步调用完成，LLM 直接回答
 2026-07-18 19:12:41 - Neuroscience LLM Agent - INFO - 正在关闭...
 2026-07-18 19:12:41 - Neuroscience LLM Agent - INFO - NeuroSystem 已关闭
+2026-07-19 09:53:37 - Neuroscience LLM Agent - INFO - 启动 API 后端...
+2026-07-19 09:53:40 - Neuroscience LLM Agent - INFO - 启动 Streamlit 前端...
+2026-07-19 09:53:41 - Neuroscience LLM Agent - INFO - 启动 API 服务器 127.0.0.1:8000
+2026-07-19 09:56:05 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260718171021456455, Query: 查询神经元720575940630479697的下游连接和上游连接
+2026-07-19 09:56:05 - Neuroscience LLM Agent - ERROR - 查询处理异常: No module named 'src.analysis.arch_analyzer'
+2026-07-19 09:56:35 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260718171021456455, Query: 查询神经元720575940630479697的下游连接和上游连接
+2026-07-19 09:56:35 - Neuroscience LLM Agent - ERROR - 查询处理异常: No module named 'src.analysis.arch_analyzer'
+2026-07-19 09:57:26 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260718171021456455, Query: 查询神经元720575940630479697的下游连接和上游连接
+2026-07-19 09:57:26 - Neuroscience LLM Agent - ERROR - 查询处理异常: No module named 'src.analysis.arch_analyzer'
+2026-07-19 09:57:34 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260718171021456455, Query: 查询神经元720575940630479697的下游连接和上游连接
+2026-07-19 09:57:34 - Neuroscience LLM Agent - ERROR - 查询处理异常: No module named 'src.analysis.arch_analyzer'
+2026-07-19 09:59:22 - Neuroscience LLM Agent - INFO - 成功连接到 CAVE 数据栈: flywire_fafb_public
+2026-07-19 09:59:22 - Neuroscience LLM Agent - WARNING - CAVEclient 不支持 mesh 属性（可能为 public 数据栈），将降级为模拟/位置数据
+2026-07-19 09:59:39 - Neuroscience LLM Agent - INFO - 成功连接到 CAVE 数据栈: flywire_fafb_public
+2026-07-19 09:59:39 - Neuroscience LLM Agent - WARNING - CAVEclient 不支持 mesh 属性（可能为 public 数据栈），将降级为模拟/位置数据
+2026-07-19 09:59:44 - Neuroscience LLM Agent - INFO - 找到 118 个下游连接 (阈值=1)
+2026-07-19 09:59:45 - Neuroscience LLM Agent - INFO - 找到 80 个上游连接 (阈值=1)
+2026-07-19 10:01:18 - Neuroscience LLM Agent - INFO - 正在关闭...
+2026-07-19 10:01:18 - Neuroscience LLM Agent - INFO - NeuroSystem 已关闭
+2026-07-19 10:01:23 - Neuroscience LLM Agent - INFO - 启动 API 后端...
+2026-07-19 10:01:26 - Neuroscience LLM Agent - INFO - 启动 API 服务器 127.0.0.1:8000
+2026-07-19 10:01:26 - Neuroscience LLM Agent - INFO - 启动 Streamlit 前端...
+2026-07-19 10:02:00 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260718171021456455, Query: 查询神经元720575940630479697的下游连接和上游连接
+2026-07-19 10:02:00 - Neuroscience LLM Agent - ERROR - 查询处理异常: No module named 'src.analysis.arch_analyzer'
+2026-07-19 10:03:12 - Neuroscience LLM Agent - INFO - 正在关闭...
+2026-07-19 10:03:12 - Neuroscience LLM Agent - INFO - NeuroSystem 已关闭
+2026-07-19 10:05:06 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-19 10:05:35 - Neuroscience LLM Agent - INFO - 启动 API 后端...
+2026-07-19 10:05:38 - Neuroscience LLM Agent - INFO - 启动 Streamlit 前端...
+2026-07-19 10:05:38 - Neuroscience LLM Agent - INFO - 启动 API 服务器 127.0.0.1:8000
+2026-07-19 10:05:58 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260718171021456455, Query: 查询神经元720575940630479697的下游连接和上游连接
+2026-07-19 10:05:58 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 查询神经元720575940630479697的下游连接和上游连接...
+2026-07-19 10:06:00 - Neuroscience LLM Agent - INFO -   [直接路由] 检测到数据库查询意图 (匹配2个关键词)
+2026-07-19 10:06:00 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 查询神经元720575940630479697的下游连接和上游连接...
+2026-07-19 10:06:11 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-07-19 10:07:15 - Neuroscience LLM Agent - ERROR - SQL 执行失败: (3024, 'Query execution was interrupted, maximum statement execution time exceeded')
+2026-07-19 10:07:15 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-19 10:07:37 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260718171021456455, Query: 查询神经元720575940630479697的下游连接和上游连接
+2026-07-19 10:07:37 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 查询神经元720575940630479697的下游连接和上游连接...
+2026-07-19 10:07:37 - Neuroscience LLM Agent - INFO -   [直接路由] 检测到数据库查询意图 (匹配2个关键词)
+2026-07-19 10:07:37 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 查询神经元720575940630479697的下游连接和上游连接...
+2026-07-19 10:08:40 - Neuroscience LLM Agent - ERROR - SQL 执行失败: (3024, 'Query execution was interrupted, maximum statement execution time exceeded')
+2026-07-19 10:08:40 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-19 10:11:14 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-19 10:16:12 - Neuroscience LLM Agent - INFO - 新查询 - Session: mysql_test, Query: GABA能神经元有多少
+2026-07-19 10:16:12 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: GABA能神经元有多少...
+2026-07-19 10:16:13 - Neuroscience LLM Agent - INFO -   [直接路由] 检测到数据库查询意图 (匹配3个关键词)
+2026-07-19 10:16:13 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: GABA能神经元有多少...
+2026-07-19 10:16:24 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-07-19 10:16:26 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-07-19 10:16:26 - Neuroscience LLM Agent - INFO - LLM客户端已重建（设置变更）
+2026-07-19 10:16:28 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-19 10:26:37 - Neuroscience LLM Agent - INFO - 正在关闭...
+2026-07-19 10:26:37 - Neuroscience LLM Agent - INFO - NeuroSystem 已关闭
+2026-07-20 18:15:25 - Neuroscience LLM Agent - INFO - 启动 API 后端...
+2026-07-20 18:15:28 - Neuroscience LLM Agent - INFO - 启动 Streamlit 前端...
+2026-07-20 18:15:30 - Neuroscience LLM Agent - INFO - 启动 API 服务器 127.0.0.1:8000
+2026-07-20 18:16:20 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-20 18:17:16 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260718171021456455, Query: 你好
+2026-07-20 18:17:16 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 你好...
+2026-07-20 18:17:18 - Neuroscience LLM Agent - INFO -   [直接路由] 检测到常识问答
+2026-07-20 18:17:18 - Neuroscience LLM Agent - INFO - ChatAgent 处理查询: 你好...
+2026-07-20 18:17:22 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-07-20 18:17:22 - Neuroscience LLM Agent - INFO - LLM客户端已重建（设置变更）
+2026-07-20 18:17:27 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-20 18:18:20 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260720181735849694, Query: 给出一个神经元3D可视化图的例子
+2026-07-20 18:18:20 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 给出一个神经元3D可视化图的例子...
+2026-07-20 18:18:21 - Neuroscience LLM Agent - INFO -   [直接路由] 检测到可视化意图
+2026-07-20 18:18:21 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 给出一个神经元3D可视化图的例子...
+2026-07-20 18:18:21 - Neuroscience LLM Agent - INFO -   [直接路由] 意图不明确，回退到多步调用
+2026-07-20 18:18:21 - Neuroscience LLM Agent - INFO -   → 进入多步工具调用
+2026-07-20 18:18:21 - Neuroscience LLM Agent - INFO -   多步调用 — 第 1/8 步
+2026-07-20 18:18:22 - Neuroscience LLM Agent - INFO -     执行工具: nl2sql, 参数: {'query': '随机找一个有数据的神经元ID'}
+2026-07-20 18:18:22 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 给出一个神经元3D可视化图的例子...
+2026-07-20 18:18:27 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-07-20 18:18:28 - Neuroscience LLM Agent - INFO -   多步调用 — 第 2/8 步
+2026-07-20 18:18:29 - Neuroscience LLM Agent - INFO -     执行工具: visualize_neuron, 参数: {'neuron_id': 720575940613865000, 'color': 'blue'}
+2026-07-20 18:18:29 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D connectivity 720575940613865000...
+2026-07-20 18:18:31 - Neuroscience LLM Agent - INFO - 成功连接到 CAVE 数据栈: flywire_fafb_public
+2026-07-20 18:18:31 - Neuroscience LLM Agent - WARNING - CAVEclient 不支持 mesh 属性（可能为 public 数据栈），将降级为模拟/位置数据
+2026-07-20 18:18:45 - Neuroscience LLM Agent - ERROR - Enhanced 3D 可视化失败: (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+2026-07-20 18:18:57 - Neuroscience LLM Agent - ERROR - WebGL 3D 可视化失败: (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+2026-07-20 18:18:57 - Neuroscience LLM Agent - INFO - 3D可视化服务初始化 (plotly=True, meshparty=True)
+2026-07-20 18:18:57 - Neuroscience LLM Agent - INFO - 从 FlyWireService 获取到 CAVEclient 实例
+2026-07-20 18:18:57 - Neuroscience LLM Agent - WARNING - CAVEclient 无 mesh 属性（public 数据栈限制）
+2026-07-20 18:19:00 - Neuroscience LLM Agent - INFO -   多步调用 — 第 3/8 步
+2026-07-20 18:19:03 - Neuroscience LLM Agent - INFO -     执行工具: flywire_query, 参数: {'action': 'info', 'neuron_id': 720575940613865000}
+2026-07-20 18:19:03 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: info 720575940613865000...
+2026-07-20 18:19:05 - Neuroscience LLM Agent - INFO - 找到 15 个下游连接 (阈值=5)
+2026-07-20 18:19:05 - Neuroscience LLM Agent - INFO - 找到 18 个上游连接 (阈值=5)
+2026-07-20 18:19:07 - Neuroscience LLM Agent - INFO -   多步调用 — 第 4/8 步
+2026-07-20 18:19:09 - Neuroscience LLM Agent - INFO -     执行工具: visualize_neuron, 参数: {'neuron_id': 720575940613865000, 'color': 'blue'}
+2026-07-20 18:19:09 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D connectivity 720575940613865000...
+2026-07-20 18:19:16 - Neuroscience LLM Agent - ERROR - Enhanced 3D 可视化失败: (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+2026-07-20 18:19:27 - Neuroscience LLM Agent - ERROR - WebGL 3D 可视化失败: (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+2026-07-20 18:19:27 - Neuroscience LLM Agent - WARNING - CAVEclient 无 mesh 属性（public 数据栈限制）
+2026-07-20 18:19:30 - Neuroscience LLM Agent - INFO -   多步调用 — 第 5/8 步
+2026-07-20 18:34:42 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260720181735849694, Query: 生成神经元 720575940613865000 的 Neuroglancer 链接
+2026-07-20 18:34:42 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 生成神经元 720575940613865000 的 Neuroglancer 链接...
+2026-07-20 18:34:43 - Neuroscience LLM Agent - INFO -   [直接路由] 检测到可视化意图
+2026-07-20 18:34:43 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 生成神经元 720575940613865000 的 Neuroglancer 链接...
+2026-07-20 18:34:47 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-20 18:58:56 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260720181735849694, Query: 你好
+2026-07-20 18:58:56 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 你好...
+2026-07-20 18:58:57 - Neuroscience LLM Agent - INFO -   [直接路由] 检测到常识问答
+2026-07-20 18:58:57 - Neuroscience LLM Agent - INFO - ChatAgent 处理查询: 你好...
+2026-07-20 18:58:59 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-20 18:59:07 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260720181735849694, Query: 生成神经元 720575940627499520 的 Neuroglancer 链接
+2026-07-20 18:59:07 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 生成神经元 720575940627499520 的 Neuroglancer 链接...
+2026-07-20 18:59:07 - Neuroscience LLM Agent - INFO -   [直接路由] 检测到可视化意图
+2026-07-20 18:59:07 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 生成神经元 720575940627499520 的 Neuroglancer 链接...
+2026-07-20 18:59:11 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-20 19:00:04 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260720181735849694, Query: 可视化神经元720575940627499520
+2026-07-20 19:00:04 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 可视化神经元720575940627499520...
+2026-07-20 19:00:05 - Neuroscience LLM Agent - INFO -   [直接路由] 检测到可视化意图
+2026-07-20 19:00:05 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 可视化神经元720575940627499520...
+2026-07-20 19:00:21 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-20 19:01:23 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260720181735849694, Query: 用 Izhikevich 模型仿真神经元 720575940627499520
+2026-07-20 19:01:23 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 用 Izhikevich 模型仿真神经元 720575940627499520...
+2026-07-20 19:01:24 - Neuroscience LLM Agent - INFO -   [直接路由] 检测到仿真意图
+2026-07-20 19:01:24 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 用 Izhikevich 模型仿真神经元 720575940627499520...
+2026-07-20 19:01:27 - Neuroscience LLM Agent - INFO - 找到 59 个上游连接 (阈值=5)
+2026-07-20 19:01:31 - Neuroscience LLM Agent - INFO - 找到 113 个下游连接 (阈值=5)
+2026-07-20 19:01:31 - Neuroscience LLM Agent - INFO - 使用模型: izhikevich 仿真神经元 720575940627499520
+2026-07-20 19:01:31 - Neuroscience LLM Agent - INFO - 映射完成: 126 个神经元, 172 个连接
+2026-07-20 19:01:31 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 126 神经元, 172 连接 (模型: izhikevich)
+2026-07-20 19:01:31 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260720_190131.py
+2026-07-20 19:01:31 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260720_190131.py
+2026-07-20 19:01:38 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-20 19:02:25 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260720181735849694, Query: 用LIF模型仿真神经元 720575940627499520
+2026-07-20 19:02:25 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 用LIF模型仿真神经元 720575940627499520...
+2026-07-20 19:02:26 - Neuroscience LLM Agent - INFO -   [直接路由] 检测到仿真意图
+2026-07-20 19:02:26 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 用LIF模型仿真神经元 720575940627499520...
+2026-07-20 19:02:29 - Neuroscience LLM Agent - INFO - 找到 59 个上游连接 (阈值=5)
+2026-07-20 19:02:30 - Neuroscience LLM Agent - INFO - 找到 113 个下游连接 (阈值=5)
+2026-07-20 19:02:30 - Neuroscience LLM Agent - INFO - 使用模型: lif 仿真神经元 720575940627499520
+2026-07-20 19:02:30 - Neuroscience LLM Agent - INFO - 映射完成: 126 个神经元, 172 个连接
+2026-07-20 19:02:30 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 126 神经元, 172 连接 (模型: lif)
+2026-07-20 19:02:30 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260720_190230.py
+2026-07-20 19:02:30 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260720_190230.py
+2026-07-20 19:02:36 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-20 19:03:27 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260720181735849694, Query: 请给出一个神经元仿真的例子
+2026-07-20 19:03:27 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 请给出一个神经元仿真的例子...
+2026-07-20 19:03:28 - Neuroscience LLM Agent - INFO -   [直接路由] 检测到仿真意图
+2026-07-20 19:03:28 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 请给出一个神经元仿真的例子...
+2026-07-20 19:03:28 - Neuroscience LLM Agent - INFO -   [直接路由] 意图不明确，回退到多步调用
+2026-07-20 19:03:28 - Neuroscience LLM Agent - INFO -   → 进入多步工具调用
+2026-07-20 19:03:28 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-chat
+2026-07-20 19:03:28 - Neuroscience LLM Agent - INFO - LLM客户端已重建（设置变更）
+2026-07-20 19:03:28 - Neuroscience LLM Agent - INFO -   多步调用 — 第 1/8 步
+2026-07-20 19:03:29 - Neuroscience LLM Agent - INFO -     执行工具: nl2sql, 参数: {'query': '找一个果蝇神经元的root ID，返回一个示例'}
+2026-07-20 19:03:29 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 请给出一个神经元仿真的例子...
+2026-07-20 19:03:40 - Neuroscience LLM Agent - INFO -   多步调用 — 第 2/8 步
+2026-07-20 19:03:42 - Neuroscience LLM Agent - INFO -     执行工具: run_simulation, 参数: {'neuron_id': 720575940621039145, 'model_type': 'lif'}
+2026-07-20 19:03:42 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 仿真 720575940621039145 模型 lif...
+2026-07-20 19:03:42 - Neuroscience LLM Agent - INFO - 找到 0 个上游连接 (阈值=5)
+2026-07-20 19:03:43 - Neuroscience LLM Agent - INFO - 找到 0 个下游连接 (阈值=5)
+2026-07-20 19:03:43 - Neuroscience LLM Agent - INFO - 使用模型: lif 仿真神经元 720575940621039145
+2026-07-20 19:03:43 - Neuroscience LLM Agent - INFO - 映射完成: 1 个神经元, 0 个连接
+2026-07-20 19:03:43 - Neuroscience LLM Agent - INFO - 生成 Brian2 代码: 1 神经元, 0 连接 (模型: lif)
+2026-07-20 19:03:43 - Neuroscience LLM Agent - INFO - 代码已保存到: data\output\simulation_20260720_190343.py
+2026-07-20 19:03:43 - Neuroscience LLM Agent - INFO - 仿真代码已写入: data\output\simulation_20260720_190343.py
+2026-07-20 19:03:48 - Neuroscience LLM Agent - INFO -   多步调用 — 第 3/8 步
+2026-07-20 19:03:50 - Neuroscience LLM Agent - INFO -     执行工具: chat, 参数: {'message': '请给我一个神经元仿真的例子，用LIF（Leaky Integrate-and-Fire）模型，包括模型原理、数学公式和一个简单的Python/Brian2代码示例。'}
+2026-07-20 19:03:50 - Neuroscience LLM Agent - INFO - ChatAgent 处理查询: 请给出一个神经元仿真的例子...
+2026-07-20 19:03:59 - Neuroscience LLM Agent - INFO -   多步调用 — 第 4/8 步
+2026-07-20 19:04:07 - Neuroscience LLM Agent - INFO -   多步调用完成，LLM 直接回答
