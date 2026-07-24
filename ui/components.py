@@ -11,7 +11,13 @@ from src.utils.persistence import load_conversations, save_conversations
 from ui.config import API_URL, CSS, EXAMPLES
 from ui.i18n import _
 from ui.state import make_conversation, get_current_conversation, update_title, rename_conversation
-from ui.api_utils import api_get_health, api_get_settings, api_update_settings, api_post_query
+from ui.api_utils import (
+    api_get_health,
+    api_get_settings,
+    api_post_query,
+    api_update_settings,
+    api_visualize_flywire,
+)
 
 
 def render_login_page():
@@ -381,26 +387,83 @@ def render_analysis_tab():
                     unsafe_allow_html=True,
                 )
         st.markdown("</div>", unsafe_allow_html=True)
-        st.markdown(
-            f'<div class="info-panel"><h4>{_("operations")}</h4>',
-            unsafe_allow_html=True,
+
+    st.markdown("### 🧠 FlyWire / Navis 可视化")
+    st.caption("真实 CAVE/fafbseg 数据；支持 mesh、骨架、突触、镜像和多神经元电路。")
+    with st.form("flywire_visualization_form"):
+        root_text = st.text_input(
+            "Root IDs",
+            value="720575940630479697",
+            help="多个 ID 使用逗号或空格分隔，最多 20 个。",
         )
-        if st.button(_("reindex_code"), use_container_width=True):
-            with st.spinner(_("reindexing")):
-                try:
-                    r = requests.post(
-                        f"{API_URL}/reindex",
-                        json={"rebuild_code": True},
-                        timeout=300,
-                    )
-                    st.success(
-                        _("reindex_done")
-                        if r.status_code == 200
-                        else f"{_('reindex_failed')}: {r.status_code}"
-                    )
-                except Exception as e:
-                    st.error(f"{_('request_failed')}: {e}")
-        st.markdown("</div>", unsafe_allow_html=True)
+        viz_c1, viz_c2, viz_c3 = st.columns(3)
+        with viz_c1:
+            viz_mode = st.selectbox(
+                "模式", ["mesh", "skeleton", "synapses", "mirror", "circuit"]
+            )
+            viz_lod = st.slider("Mesh LOD", 0, 3, 2)
+        with viz_c2:
+            viz_materialization = st.text_input("物化版本", value="latest")
+            viz_neuropils = st.text_input("Neuropils", placeholder="AL_L, AL_R")
+        with viz_c3:
+            viz_brain = st.checkbox("全脑背景", value=viz_mode == "mesh")
+            viz_mirror = st.checkbox("额外镜像", value=False)
+            viz_png = st.checkbox("导出 PNG", value=True)
+        viz_submit = st.form_submit_button("生成真实可视化", type="primary")
+    if viz_submit:
+        import re
+
+        try:
+            root_ids = [int(value) for value in re.findall(r"\d{15,}", root_text)]
+            if not root_ids:
+                raise ValueError("请输入至少一个有效的 FlyWire root ID")
+            materialization = (
+                int(viz_materialization)
+                if viz_materialization.strip().isdigit()
+                else viz_materialization.strip() or "latest"
+            )
+            payload = {
+                "root_ids": root_ids,
+                "mode": viz_mode,
+                "dataset": "public",
+                "materialization": materialization,
+                "lod": viz_lod,
+                "mirror": viz_mirror,
+                "include_brain": viz_brain,
+                "neuropils": [value.strip() for value in viz_neuropils.split(",") if value.strip()],
+                "export_html": True,
+                "export_png": viz_png,
+            }
+            with st.spinner("正在从 FlyWire 获取真实形态并渲染…"):
+                st.session_state.flywire_visualization = api_visualize_flywire(payload)
+        except Exception as exc:
+            st.session_state.flywire_visualization = {"status": "error", "error": str(exc)}
+    viz_result = st.session_state.get("flywire_visualization")
+    if viz_result:
+        if viz_result.get("status") == "error":
+            st.error(f"可视化失败: {viz_result.get('error')}")
+        else:
+            render_data(viz_result)
+    st.markdown(
+        f'<div class="info-panel"><h4>{_("operations")}</h4>',
+        unsafe_allow_html=True,
+    )
+    if st.button(_("reindex_code"), use_container_width=True):
+        with st.spinner(_("reindexing")):
+            try:
+                r = requests.post(
+                    f"{API_URL}/reindex",
+                    json={"rebuild_code": True},
+                    timeout=300,
+                )
+                st.success(
+                    _("reindex_done")
+                    if r.status_code == 200
+                    else f"{_('reindex_failed')}: {r.status_code}"
+                )
+            except Exception as e:
+                st.error(f"{_('request_failed')}: {e}")
+    st.markdown("</div>", unsafe_allow_html=True)
     with col_right:
         st.markdown(
             f'<div class="info-panel"><h4>ℹ️ {_("env_info")}</h4>',
@@ -600,9 +663,24 @@ def render_data(data: dict):
             png_name = Path(png_path).name
             img_url = f"{API_URL}/simulation/image/{png_name}"
             st.image(img_url, caption=_("simulation_result"), use_column_width=True)
-    if data.get("html_path") and os.path.exists(data["html_path"]):
+    artifact_urls = data.get("artifact_urls") or {}
+    if artifact_urls.get("html"):
+        with st.expander(_("viz_3d"), expanded=True):
+            components.iframe(f"{API_URL}{artifact_urls['html']}", height=650, scrolling=True)
+            st.markdown(f"[⬇️ 下载 HTML]({API_URL}{artifact_urls['html']})")
+    elif data.get("html_path") and os.path.exists(data["html_path"]):
         with st.expander(_("viz_3d"), expanded=True):
             with open(data["html_path"], "r", encoding="utf-8") as f:
                 components.html(f.read(), height=600, scrolling=True)
+    if artifact_urls.get("png"):
+        st.image(f"{API_URL}{artifact_urls['png']}", caption="FlyWire / Navis static render")
+        st.markdown(f"[⬇️ 下载 PNG]({API_URL}{artifact_urls['png']})")
+    elif data.get("png_path") and os.path.exists(data["png_path"]):
+        st.image(data["png_path"], caption="FlyWire / Navis static render")
+    if data.get("data_source"):
+        st.caption(
+            f"数据源: {data.get('data_source')} · dataset={data.get('dataset')} · "
+            f"materialization={data.get('materialization')} · demo={data.get('demo_mode', False)}"
+        )
     if data.get("partners"):
         st.metric("Connections", len(data["partners"]))

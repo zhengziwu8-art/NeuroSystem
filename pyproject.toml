@@ -6,14 +6,14 @@ build-backend = "setuptools.build_meta"
 name = "neurosystem"
 version = "1.0.0"
 description = "基于 DeepSeek LLM + CAVEclient + Brian2 的果蝇神经科学 AI Agent 系统"
-requires-python = ">=3.10"
+requires-python = ">=3.12,<3.14"
 readme = "README.md"
 license = {text = "MIT"}
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=7.0",
-    "pytest-mock",
+    "pytest>=7.4",
+    "pytest-mock>=3.12",
 ]
 
 [tool.setuptools.packages.find]
@@ -26,3 +26,6 @@ package-dir = {"" = "."}
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+markers = [
+    "live: requires network access to public FlyWire services",
+]

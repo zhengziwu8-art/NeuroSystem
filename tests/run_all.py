@@ -34,6 +34,10 @@ import importlib
 import traceback
 import site
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 # ── MySQL 自动启动 ────────────────────────────────────────
 # 已移除 MySQL 自动启动逻辑，请确保 MySQL 服务已启动
 
@@ -72,6 +76,8 @@ PYTEST_TARGETS = [
     ("记忆存储", "tests/unit/test_memory_store.py"),
     ("重试装饰器", "tests/unit/test_retry.py"),
     ("Coordinator mock 测试", "tests/unit/test_coordinator.py"),
+    ("FlyWire 数据服务", "tests/unit/test_flywire_service.py"),
+    ("FlyWire/Navis 可视化", "tests/unit/test_visualization_3d.py"),
 ]
 
 

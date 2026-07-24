@@ -12,7 +12,10 @@ def mem_store():
     """每个测试使用独立的临时 Chroma 目录"""
     with tempfile.TemporaryDirectory() as tmpdir:
         store = MemoryStore(chroma_persist_dir=tmpdir)
-        yield store
+        try:
+            yield store
+        finally:
+            store.close()
 
 
 def test_save_and_count(mem_store):

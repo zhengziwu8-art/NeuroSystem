@@ -16,7 +16,12 @@ import asyncio
 import json
 from concurrent.futures import ThreadPoolExecutor
 
-from ..schemas.models import QueryRequest, QueryResponse, TaskType
+from ..schemas.models import (
+    FlyWireVisualizationRequest,
+    QueryRequest,
+    QueryResponse,
+    TaskType,
+)
 from ..utils.config import settings
 from ..utils.logger import logger
 
@@ -207,6 +212,55 @@ async def simulation_image(filename: str):
 
 
 # ---------- 3D 可视化端点 ----------
+@app.post("/visualize/flywire")
+async def visualize_flywire(request: FlyWireVisualizationRequest):
+    """Unified real-data FlyWire rendering endpoint (fafbseg + Navis)."""
+    logger.info(
+        "FlyWire render request: roots=%s mode=%s dataset=%s materialization=%s",
+        request.root_ids,
+        request.mode.value,
+        request.dataset,
+        request.materialization,
+    )
+    loop = asyncio.get_running_loop()
+    result = await loop.run_in_executor(
+        _executor,
+        lambda: _get_viz_service().visualize(
+            request.root_ids,
+            mode=request.mode.value,
+            dataset=request.dataset,
+            materialization=request.materialization,
+            lod=request.lod,
+            mirror=request.mirror,
+            include_brain=request.include_brain,
+            neuropils=request.neuropils,
+            export_html=request.export_html,
+            export_png=request.export_png,
+        ),
+    )
+    if result.get("status") != "success":
+        raise HTTPException(status_code=502, detail=result)
+    artifact_urls: Dict[str, str] = {}
+    if result.get("html_path"):
+        artifact_urls["html"] = f"/visualize/artifact/{os.path.basename(result['html_path'])}"
+    if result.get("png_path"):
+        artifact_urls["png"] = f"/visualize/artifact/{os.path.basename(result['png_path'])}"
+    result["artifact_urls"] = artifact_urls
+    return result
+
+
+@app.get("/visualize/artifact/{filename}")
+async def visualization_artifact(filename: str):
+    """Serve a generated HTML or PNG visualization artifact."""
+    from pathlib import Path
+
+    artifact = Path("data/visualizations") / Path(filename).name
+    if not artifact.is_file():
+        raise HTTPException(status_code=404, detail="可视化文件不存在")
+    media_type = "text/html" if artifact.suffix.lower() == ".html" else "image/png"
+    return FileResponse(str(artifact), media_type=media_type, filename=artifact.name)
+
+
 @app.get("/visualize/neuron/{neuron_id}")
 async def visualize_neuron(neuron_id: int, color: str = Query("blue")):
     try:

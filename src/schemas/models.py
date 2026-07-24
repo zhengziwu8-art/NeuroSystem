@@ -44,6 +44,46 @@ class NeuronData(BaseModel):
     synapses: Optional[List[Dict[str, Any]]] = Field(None, description="突触信息")
 
 
+class VisualizationMode(str, Enum):
+    """FlyWire morphology representation rendered by Navis."""
+
+    MESH = "mesh"
+    SKELETON = "skeleton"
+    SYNAPSES = "synapses"
+    MIRROR = "mirror"
+    CIRCUIT = "circuit"
+
+
+class FlyWireVisualizationRequest(BaseModel):
+    """Unified request for real FlyWire morphology visualization."""
+
+    root_ids: List[int] = Field(..., min_length=1, max_length=20)
+    mode: VisualizationMode = VisualizationMode.MESH
+    dataset: str = "public"
+    materialization: int | str = "latest"
+    lod: int = Field(default=2, ge=0, le=3)
+    mirror: bool = False
+    include_brain: bool = False
+    neuropils: List[str] = Field(default_factory=list)
+    export_html: bool = True
+    export_png: bool = True
+
+
+class FlyWireVisualizationResponse(BaseModel):
+    """Artifact paths plus provenance needed to reproduce a render."""
+
+    status: str
+    root_ids: List[int] = Field(default_factory=list)
+    mode: str
+    html_path: Optional[str] = None
+    png_path: Optional[str] = None
+    data_source: Optional[str] = None
+    dataset: Optional[str] = None
+    materialization: Optional[int | str] = None
+    demo_mode: bool = False
+    error: Optional[str] = None
+
+
 class CodeGenerationRequest(BaseModel):
     """代码生成请求"""
     neuron_ids: List[int] = Field(..., description="神经元ID列表")

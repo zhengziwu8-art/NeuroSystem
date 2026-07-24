@@ -1,8 +1,8 @@
 # NeuroSystem — 神经科学 LLM Agent 系统
 
-> 📅 最后更新: 2026-07-10
+> 📅 最后更新: 2026-07-24
 
-基于 **DeepSeek LLM** + **Function Calling** + **CAVEclient** + **Brian2** 的果蝇（Drosophila）神经科学 AI Agent 系统。  
+基于 **DeepSeek LLM** + **Function Calling** + **CAVE/fafbseg** + **Navis** + **Brian2** 的果蝇（Drosophila）神经科学 AI Agent 系统。
 通过自然语言查询 FlyWire 连接组、运行 Brian2 仿真、分析项目结构。
 
 ## ✨ 功能特性
@@ -12,7 +12,7 @@
 - 🧠 **FlyWire 连接查询** — 查神经元上下游连接、生成 Neuroglancer 链接
 - ⚡ **Brian2 仿真** — 自动生成并执行神经回路仿真代码（子进程运行，避免线程冲突）
 - 📊 **架构分析** — AST 扫描项目代码，输出模块依赖图与循环检测报告
-- 🎨 **3D 可视化** — Plotly 交互式 3D 神经元连接图（真实 CAVE 坐标数据）
+- 🎨 **2D/3D 可视化** — 真实 FlyWire mesh、骨架、突触、镜像叠加和脑区背景；输出 Plotly HTML 与高清 PNG
 - 💬 **通用问答** — RAG 增强回答
 
 ## 🏗️ 系统架构
@@ -44,7 +44,7 @@ flowchart TB
     subgraph 外部
         M["DeepSeek API"]
         N["MySQL (localhost:3306)<br/>connection 105万<br/>connections_no_threshold 2200万"]
-        O["CAVEclient<br/>flywire_fafb_public"]
+        O["CAVEclient + fafbseg + Navis<br/>flywire_fafb_public"]
     end
 
     A --> B & C
@@ -61,8 +61,9 @@ flowchart TB
 ## 🚀 快速开始
 
 ```bash
-# 1. 安装依赖
-cd F:\NeuroSystem\NeuroSystem
+# 1. 使用 Python 3.12 创建隔离环境并安装依赖
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 pip install -e .
 
@@ -89,7 +90,6 @@ NeuroSystem/
 │   │   ├── coordinator.py        # v3 协调器
 │   │   ├── neuroscience_agent.py # NL2SQL
 │   │   ├── flywire_agent.py      # FlyWire + CAVE + 3D
-│   │   ├── analysis_agent.py     # 架构分析
 │   │   └── chat_agent.py         # RAG 聊天
 │   ├── llm/
 │   │   ├── client.py       # DeepSeek API 封装
@@ -104,13 +104,11 @@ NeuroSystem/
 │   │   ├── simulation_runner.py  # Brian2 引擎（子进程）
 │   │   ├── code_generator.py     # 仿真代码生成
 │   │   ├── parameter_mapping.py  # 递质映射
-│   │   └── visualization_3d.py   # Plotly 3D 可视化
+│   │   └── visualization_3d.py   # fafbseg/Navis 2D + Plotly 3D
 │   ├── retrieval/
 │   │   ├── context_builder.py
 │   │   ├── memory_store.py
 │   │   └── rule_store.py
-│   ├── analysis/
-│   │   └── arch_analyzer.py
 │   ├── schemas/models.py
 │   └── utils/
 │       ├── config.py
@@ -120,8 +118,8 @@ NeuroSystem/
 │       └── retry.py
 ├── ui/app.py               # Streamlit 前端
 ├── docs/
-│   ├── architecture.md
-│   └── task_rules.md
+│   ├── cave_visualization.md
+│   └── developer_guide.md
 ├── scripts/                # 测试脚本
 ├── tests/                  # 测试套件
 └── data/
@@ -133,16 +131,16 @@ NeuroSystem/
 
 ## 💬 测试查询
 
-| 查询 | 路由 | 数据源 |
-|------|------|--------|
-| `connection 表有多少条记录？` | nl2sql | MySQL |
-| `找出发射 GABA 的突触连接` | nl2sql | MySQL |
-| `AL脑区有多少突触` | nl2sql | MySQL |
-| `AL脑区的神经递质分布` | cave_query | CAVE |
-| `神经元分类统计` | cave_query | CAVE |
-| `查询神经元 720575940613865000` | cave_query | CAVE |
-| `分析项目的依赖关系` | analyze_architecture | 自动 |
-| `展示神经元 720575940613865000 的3D形态` | visualize_neuron | 自动 |
+| 查询                                                     | 路由             | 数据源 |
+| -------------------------------------------------------- | ---------------- | ------ |
+| `connection 表有多少条记录？`                          | nl2sql           | MySQL  |
+| `找出发射 GABA 的突触连接`                             | nl2sql           | MySQL  |
+| `AL脑区有多少突触`                                     | nl2sql           | MySQL  |
+| `AL脑区的神经递质分布`                                 | cave_query       | CAVE   |
+| `神经元分类统计`                                       | cave_query       | CAVE   |
+| `查询神经元 720575940630479697`                        | cave_query       | CAVE   |
+| `展示神经元 720575940630479697 的真实 mesh 和全脑背景` | visualize_neuron | CAVE   |
+| `镜像叠加神经元 720575940630479697 的骨架`             | visualize_neuron | CAVE   |
 
 ## 🎛️ 数据源切换
 
@@ -155,7 +153,28 @@ DEEPSEEK_API_KEY=sk-xxx       # 必需
 DB_PASSWORD=root123            # MySQL 密码
 ALLOW_TIMEOUT=true
 API_QUERY_TIMEOUT=300
+FLYWIRE_DATASET=public
+FLYWIRE_MATERIALIZATION=latest
+FLYWIRE_LOD=2
+CAVE_ALLOW_MOCK_DATA=False
+NEURO_DEBUG=False
 ```
+
+## 🧪 验证 CAVE 与可视化
+
+```bash
+# 离线单元测试（不访问 FlyWire）
+pytest tests/unit/test_flywire_service.py tests/unit/test_visualization_3d.py -q
+
+# 在线验证所有实际使用的 CAVE/fafbseg 功能
+set RUN_CAVE_LIVE=1
+pytest tests/integration/test_cave_live.py -v
+
+# 直接生成真实 mesh + 全脑背景
+python tools/show_3d.py 720575940630479697 --mode mesh --brain --open
+```
+
+实现原理、模式说明和故障排查见 [CAVE/FlyWire 可视化指南](docs/cave_visualization.md)。
 
 ## 🔧 子命令
 

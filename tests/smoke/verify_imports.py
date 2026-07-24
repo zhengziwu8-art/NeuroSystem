@@ -20,10 +20,14 @@
   - 语法错误或循环导入
   - 环境变量未配置导致模块内报错
 """
-from pathlib import Path
-
 from importlib import import_module
+from pathlib import Path
+import sys
 from typing import List
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 MODULES = [
     "src.llm.client",
@@ -47,5 +51,7 @@ def run() -> List[str]:
 
 
 if __name__ == "__main__":
-    for r in run():
+    results = run()
+    for r in results:
         print(r)
+    raise SystemExit(1 if any(result.startswith("FAIL:") for result in results) else 0)

@@ -154,7 +154,7 @@ class Coordinator:
                 return f"LLM 无法为此查询生成有效 SQL: {response[:150]}"
 
         # 4. 结果中包含了错误/异常关键词
-        error_indicators = ["报错", "失败", "出错", "exception", "traceback"]
+        error_indicators = ["报错", "失败", "出错", "failed", "exception", "traceback"]
         if any(indicator in response.lower() for indicator in error_indicators):
             return f"回复疑似包含错误: {response[:150]}"
 
@@ -342,9 +342,12 @@ class Coordinator:
             return agent.execute(enhanced_query, context)
         elif tool_name == "visualize_neuron" and agent_key == "flywire":
             nid = args.get("neuron_id", "")
-            color = args.get("color", "blue")
-            enhanced_query = f"3D connectivity {nid}" if nid else query
-            return agent.execute(enhanced_query, context)
+            root_ids = args.get("root_ids") or ([nid] if nid else [])
+            visualization_context = dict(context)
+            visualization_context["visualization"] = {**args, "root_ids": root_ids}
+            mode = args.get("mode", "mesh")
+            enhanced_query = f"3D {mode} {' '.join(map(str, root_ids))}" if root_ids else query
+            return agent.execute(enhanced_query, visualization_context)
         else:
             return agent.execute(query, context)
 
@@ -489,7 +492,8 @@ class Coordinator:
                        "脑区", "半脑", "类型", "神经递质", "nt_type",
                        "pre_pt", "post_pt", "root_id"]
         sql_intent_count = sum(1 for kw in sql_keywords if kw in q)
-        if sql_intent_count >= 2 or source == "mysql":
+        explicitly_cave = source == "cave" or "cave" in q or "flywire" in q
+        if (sql_intent_count >= 2 and not explicitly_cave) or source == "mysql":
             logger.info(f"  [直接路由] 检测到数据库查询意图 (匹配{sql_intent_count}个关键词)")
             agent = self._get_agent("nl2sql")
             result = agent.execute(query, context)

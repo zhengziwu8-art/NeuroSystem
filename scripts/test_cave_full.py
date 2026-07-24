@@ -2,6 +2,12 @@
 CAVE API 全能力测试 — 验证所有适合 NeuroSystem 的 CAVE 查询类型
 """
 from pathlib import Path
+import sys
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 from src.agents.coordinator import Coordinator
 from src.services.flywire_service import get_flywire_service
 
@@ -60,8 +66,14 @@ for name, query, source in TESTS:
     summary = " | ".join(key_info[:3]) if key_info else response[:120]
     
     status = "OK" if success else "FAIL"
+    if success:
+        passed += 1
+    else:
+        failed += 1
     print(f"  结果: {status} agent={agent}")
     print(f"  {summary}")
 
 print("\n" + "=" * 70)
 print("测试完成")
+print(f"通过: {passed}  失败: {failed}  总计: {passed + failed}")
+raise SystemExit(0 if failed == 0 else 1)

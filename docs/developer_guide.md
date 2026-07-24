@@ -83,7 +83,7 @@
 | **Neuropil** | 果蝇大脑中的神经纤维网区域，突触发生的地方。如 AL（触角叶）、MB（蘑菇体）等 | MySQL 表 `neuropil` 字段，79 种可能值 |
 | **Neurotransmitter / 递质** | 神经元间传递信号的化学物质（GABA、ACH、GLUT、多巴胺等） | `neurons.nt_type` 字段 |
 | **Neuroglancer** | Google 开发的 3D 神经元形态在线查看器 | `flywire_service.get_neuroglancer_url()` |
-| **Plotly** | 交互式图表库，支持 3D 渲染 | [`visualization_3d.py`](../src/services/visualization_3d.py) — 生成 3D HTML 文件 |
+| **fafbseg + Navis + Plotly** | 获取 FlyWire mesh/骨架/突触，做脑模板镜像，并生成静态 PNG 与交互式 3D HTML | [`visualization_3d.py`](../src/services/visualization_3d.py) |
 
 ### 0.5 架构与工程
 
@@ -425,7 +425,7 @@ NeuroSystem/
 | **🗄️ NL2SQL 链路** | 用户 → Coordinator → NeuroscienceAgent → sql_executor → MySQL | [`coordinator.py`](../src/agents/coordinator.py) → [`neuroscience_agent.py`](../src/agents/neuroscience_agent.py) → [`sql_executor.py`](../src/services/sql_executor.py) + [`tools/db_schema.py`](../src/tools/db_schema.py) + [`llm/prompts.py`](../src/llm/prompts.py) |
 | **🧠 仿真链路** | 用户 → Coordinator → FlyWireAgent → code_generator → simulation_runner → Brian2 | [`coordinator.py`](../src/agents/coordinator.py) → [`flywire_agent.py`](../src/agents/flywire_agent.py) → [`code_generator.py`](../src/services/code_generator.py) + [`simulation_runner.py`](../src/services/simulation_runner.py) + [`parameter_mapping.py`](../src/services/parameter_mapping.py) |
 | **💬 聊天链路** | 用户 → Coordinator → ChatAgent → ContextBuilder (RAG) → LLM | [`coordinator.py`](../src/agents/coordinator.py) → [`chat_agent.py`](../src/agents/chat_agent.py) → [`retrieval/`](../src/retrieval/) (retriever + memory_store + context_builder) |
-| **📊 3D 可视化** | 用户 → Coordinator → FlyWireAgent → visualization_3d → Plotly HTML | [`coordinator.py`](../src/agents/coordinator.py) → [`flywire_agent.py`](../src/agents/flywire_agent.py) → [`visualization_3d.py`](../src/services/visualization_3d.py) → 浏览器 |
+| **📊 FlyWire 可视化** | 用户 → Coordinator → FlyWireAgent → fafbseg/Navis → PNG + Plotly HTML | [`coordinator.py`](../src/agents/coordinator.py) → [`flywire_agent.py`](../src/agents/flywire_agent.py) → [`visualization_3d.py`](../src/services/visualization_3d.py) |
 
 ### [`main.py`](../main.py)
 
@@ -649,10 +649,10 @@ dv/dt = (v_rest - v + I) / tau : volt
   │
   ├─ flywire_agent.execute()
   │    │
-  │    ├─ visualize_neuron_3d_best(neuron_id, mode='auto')
-  │    │     ├─ 尝试 enhanced 模式（真实 CAVE 坐标 + MySQL 连接）
-  │    │     ├─ 回退 webgl 模式
-  │    │     └─ 回退 demo 模式（随机点云）
+  │    ├─ Visualization3DService.visualize(root_ids, mode=...)
+  │    │     ├─ fafbseg 获取真实 mesh / skeleton / synapses
+  │    │     ├─ navis.mirror_brain(template="FLYWIRE") 做镜像
+  │    │     └─ navis.plot2d + navis.plot3d 输出 PNG / HTML（失败明确报错）
   │    │
   │    ├─ 返回 {status, html_path, neuron_count, connection_count}
   │    │
@@ -846,7 +846,9 @@ chat                         →  ChatAgent
 | `/visualize/neuron/{neuron_id}/synapses` | GET | 3D 突触可视化 |
 | `/visualize/circuit` | POST | 3D 电路可视化 |
 | `/visualize/skeleton/{neuron_id}` | GET | 骨架 3D 可视化 |
-| `/visualize/connectivity/{neuron_id}` | GET | 增强 3D 连接可视化 |
+| `/visualize/connectivity/{neuron_id}` | GET | 兼容旧版的 3D 连接可视化 |
+| `/visualize/flywire` | POST | 统一真实数据接口：mesh/skeleton/synapses/mirror/circuit |
+| `/visualize/artifact/{filename}` | GET | 下载或展示生成的 HTML/PNG |
 
 | 关键函数 | 职责 |
 |---------|------|
@@ -904,7 +906,7 @@ chat                         →  ChatAgent
 
 **响应分支**（优先级从高到低）：
 1. CAVE 关键词匹配 → `_handle_cave_query`
-2. 3D/可视化 → `visualize_neuron_3d_best`
+2. 3D/可视化 → `Visualization3DService.visualize`（fafbseg/Navis）
 3. neuroglancer → `get_neuroglancer_url`
 4. 下游 → `get_downstream_partners`
 5. 上游 → `get_upstream_partners`
@@ -1273,7 +1275,7 @@ ChatAgent 的基础身份来自全局 `settings.SYSTEM_PROMPT`。与 Neuroscienc
 | `flywire_query` | "通过 FlyWire API 查询神经元的上下游连接、获取位置信息或生成 Neuroglancer 可视化链接。注意：如果只是查数据库中的数据，请用 nl2sql 工具。" | `action`（枚举：downstream/upstream/neuroglancer/info），`neuron_id` | CAVE 连接查询 |
 | `run_simulation` | "为指定神经元生成 Brian2 仿真代码并执行。用户问题中包含'仿真'、'模拟'、'运行'等关键词时使用。" | `neuron_id`，`model_type`（枚举：lif/izhikevich/adex） | Brian2 仿真 |
 | `cave_query` | "【脑区通路专用】通过 FlyWire CAVE API 实时查询跨脑区通路和脑区分布。'XX到XX脑区的通路/通路数/连接有多少'这类问题必须用此工具。" | `query`（用户原文） | CAVE 通路查询 |
-| `visualize_neuron` | "生成指定神经元的 3D 形态可视化 HTML 页面。当用户要求'展示神经元结构'、'3D 可视化'、'查看神经元形态'等时使用。" | `neuron_id`，`color`（default: blue） | 3D 可视化 |
+| `visualize_neuron` | "用 fafbseg/Navis 渲染真实 FlyWire 形态，不生成随机演示数据。" | `neuron_id/root_ids`、`mode`、`dataset`、`materialization`、`lod`、`mirror`、`include_brain`、`neuropils` | 2D/3D 可视化 |
 | `chat` | "通用聊天工具，用于回答神经科学知识问答、概念解释、一般性问题等。当用户的问题不涉及数据库查询、FlyWire 连接组或仿真时使用此工具。" | `message`（用户原文） | 通用聊天 |
 
 **🔍 作用详解：**

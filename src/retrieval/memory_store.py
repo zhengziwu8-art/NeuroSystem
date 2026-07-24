@@ -85,3 +85,18 @@ class MemoryStore:
     def count(self) -> int:
         col = self._get_collection()
         return col.count() if col is not None else 0
+
+    def close(self) -> None:
+        """Release Chroma/SQLite handles (required before deleting a store on Windows)."""
+        self._collection = None
+        client, self._chroma_client = self._chroma_client, None
+        if client is not None:
+            close = getattr(client, "close", None)
+            if callable(close):
+                close()
+
+    def __enter__(self) -> "MemoryStore":
+        return self
+
+    def __exit__(self, exc_type, exc, traceback) -> None:
+        self.close()

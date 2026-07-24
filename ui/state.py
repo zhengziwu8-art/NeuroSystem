@@ -33,6 +33,8 @@ def init_state():
         st.session_state.pending_chat_query = None
     if "data_source" not in st.session_state:
         st.session_state.data_source = "auto"
+    if "flywire_visualization" not in st.session_state:
+        st.session_state.flywire_visualization = None
     if "_ui_lang" not in st.session_state:
         try:
             _cfg = api_get_settings().get("settings", {})

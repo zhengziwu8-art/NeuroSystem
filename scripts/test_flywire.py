@@ -1,4 +1,10 @@
 """快速验证 FlyWire 连接"""
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.services.flywire_service import get_flywire_service
 
@@ -9,6 +15,7 @@ print(f"Datastack: {srv.datastack}")
 neuron_id = 720575940630479697
 print(f"\n查询神经元 {neuron_id} 的下游连接...")
 partners = srv.get_downstream_partners(neuron_id, threshold=1)
+assert all(p.partner_id not in {0, neuron_id} for p in partners)
 print(f"下游连接数: {len(partners)}")
 if partners:
     for i, p in enumerate(partners[:3]):
@@ -17,6 +24,7 @@ if partners:
 # 测试上游查询
 print(f"\n查询神经元 {neuron_id} 的上游连接...")
 upstream = srv.get_upstream_partners(neuron_id, threshold=1)
+assert all(p.partner_id not in {0, neuron_id} for p in upstream)
 print(f"上游连接数: {len(upstream)}")
 if upstream:
     for i, p in enumerate(upstream[:3]):

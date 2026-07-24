@@ -94,31 +94,64 @@ class FlyWireAgent(BaseAgent):
                     result["response"] = self._nl_wrap(task, raw_resp, "(CAVE/FlyWire 实时查询)")
                     return result
 
-            # --- 3D Visualization ---
-            if "3d" in task_lower or "可视化" in task_lower or "形态" in task_lower or "展示" in task_lower or "connectivity" in task_lower:
-                neuron_id = self._extract_id(task)
-                if neuron_id:
-                    try:
-                        from ..services.visualization_3d import visualize_neuron_3d_best
-                        result = visualize_neuron_3d_best(neuron_id, mode='auto')
-                        if result.get("status") == "success":
-                            html_path = result.get("html_path", "")
-                            n_count = result.get("neuron_count", 0)
-                            c_count = result.get("connection_count", 0)
-                            demo = result.get("demo_mode", True)
-                            mode_str = "演示模式" if demo else f"真实数据 ({n_count} 神经元, {c_count} 连接)"
-                            raw = f"已生成神经元 {neuron_id} 的 3D 可视化 [{mode_str}]，HTML 文件: {html_path}"
-                            return {
-                                "success": True,
-                                "response": self._nl_wrap(task, raw, "(3D 可视化结果)"),
-                                "data": {"html_path": html_path, "neuron_id": neuron_id, "demo_mode": demo,
-                                         "neuron_count": n_count, "connection_count": c_count},
-                            }
-                        return {"success": False, "response": f"3D 可视化失败: {result.get('error', '未知错误')}"}
-                    except Exception as e:
-                        logger.error(f"3D 可视化异常: {e}")
-                        return {"success": False, "response": f"3D 可视化异常: {e}"}
-                return {"success": False, "response": "未找到有效的神经元 ID"}
+            # --- Real FlyWire morphology visualization (fafbseg + Navis) ---
+            visualization_keywords = (
+                "3d", "visualize", "visualization", "connectivity", "mesh",
+                "skeleton", "synapse", "mirror", "可视化", "形态", "展示",
+                "骨架", "镜像", "突触",
+            )
+            if any(keyword in task_lower for keyword in visualization_keywords):
+                root_ids = self._extract_ids(task)
+                options = dict((context or {}).get("visualization", {}))
+                if not root_ids and options.get("root_ids"):
+                    root_ids = [int(value) for value in options["root_ids"]]
+                if not root_ids and options.get("neuron_id"):
+                    root_ids = [int(options["neuron_id"])]
+                if not root_ids:
+                    return {"success": False, "response": "未找到有效的 FlyWire root ID"}
+                mode = options.get("mode")
+                if not mode:
+                    if "mirror" in task_lower or "镜像" in task_lower:
+                        mode = "mirror"
+                    elif "synapse" in task_lower or "突触" in task_lower:
+                        mode = "synapses"
+                    elif "skeleton" in task_lower or "骨架" in task_lower:
+                        mode = "skeleton"
+                    elif len(root_ids) > 1:
+                        mode = "circuit"
+                    else:
+                        mode = "mesh"
+                try:
+                    from ..services.visualization_3d import get_visualization_service
+
+                    result = get_visualization_service().visualize(
+                        root_ids,
+                        mode=mode,
+                        dataset=options.get("dataset"),
+                        materialization=options.get("materialization"),
+                        lod=options.get("lod"),
+                        mirror=bool(options.get("mirror", False)),
+                        include_brain=bool(
+                            options.get("include_brain", "whole brain" in task_lower or "全脑" in task_lower)
+                        ),
+                        neuropils=options.get("neuropils"),
+                        export_png=bool(options.get("export_png", True)),
+                    )
+                except Exception as exc:
+                    logger.error("FlyWire visualization exception: %s", exc)
+                    return {"success": False, "response": f"FlyWire 可视化异常: {exc}"}
+                if result.get("status") != "success":
+                    return {
+                        "success": False,
+                        "response": f"FlyWire 可视化失败: {result.get('error', '未知错误')}",
+                        "data": result,
+                    }
+                raw = (
+                    f"已使用真实 FlyWire {result.get('representation')} 数据生成 {mode} 可视化。"
+                    f" HTML: {result.get('html_path')}; PNG: {result.get('png_path') or '未生成'}。"
+                    f" 数据集: {result.get('dataset')}, 物化版本: {result.get('materialization')}。"
+                )
+                return {"success": True, "response": raw, "data": result}
 
             # --- Neuroglancer link ---
             if "neuroglancer" in task_lower or "链接" in task_lower:
@@ -244,6 +277,18 @@ class FlyWireAgent(BaseAgent):
             return int(matches[0])
         return None
 
+    @staticmethod
+    def _extract_ids(text: str) -> list[int]:
+        """Extract unique FlyWire-sized root IDs while preserving order."""
+        import re
+
+        values: list[int] = []
+        for match in re.findall(r'(\d{15,})', text):
+            value = int(match)
+            if value not in values:
+                values.append(value)
+        return values
+
     def _handle_cave_query(self, task: str) -> Optional[Dict[str, Any]]:
         """处理 CAVE API 通用查询。
 
@@ -336,9 +381,10 @@ class FlyWireAgent(BaseAgent):
                     f"  源脑区突触: {pathway['source_synapses']:,}\n"
                     f"  目标脑区突触: {pathway['target_synapses']:,}\n"
                     f"  共享神经元: {pathway['shared_neurons']}\n"
-                    f"  估计通路数: {pathway['pathway_count']:,}\n"
+                    f"  投射候选神经元: {pathway['shared_neurons']:,}\n"
                     f"  数据源: FlyWire CAVE API ({pathway.get('table', 'fly_synapses_neuropil')})"
                 )
+                msg += f"\n  口径: {pathway.get('interpretation', pathway.get('method', 'CAVE server-filtered query'))}"
                 if pathway.get('shared_neurons', 0) == 0:
                     msg += (
                         f"\n\n⚠️ CAVE 公共数据栈数据有限。"

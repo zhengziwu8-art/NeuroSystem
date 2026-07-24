@@ -8,9 +8,11 @@
 import os
 
 try:
-    from pydantic_settings import BaseSettings
+    from pydantic_settings import BaseSettings, SettingsConfigDict
 except ImportError:
     from pydantic import BaseSettings
+    SettingsConfigDict = None
+from pydantic import Field
 
 
 class Settings(BaseSettings):
@@ -31,6 +33,16 @@ class Settings(BaseSettings):
     # ── CAVEclient 配置 ──────────────────────────────────
     CAVE_DATASTACK: str = "flywire_fafb_public"
     CAVE_TOKEN_PATH: str = os.path.expanduser("~/.cloudvolume/secrets/cave-secret.json")
+    FLYWIRE_DATASET: str = "public"
+    FLYWIRE_MATERIALIZATION: str = "latest"
+    FLYWIRE_LOD: int = 2
+    FLYWIRE_SKELETON_METHOD: str = "auto"
+    FLYWIRE_SKELETON_DATASET: int = 783
+    FLYWIRE_CACHE_DIR: str = "data/cache/flywire"
+    FLYWIRE_MIRROR_TEMPLATE: str = "FLYWIRE"
+    CAVE_PAGE_SIZE: int = 50000
+    CAVE_MAX_ROWS: int = 500000
+    CAVE_ALLOW_MOCK_DATA: bool = False
 
     # ── 向量数据库配置 ────────────────────────────────────
     VECTOR_DB_PATH: str = "data/vector_db"     # .env: VECTOR_DB_PATH
@@ -87,12 +99,21 @@ class Settings(BaseSettings):
     SYSTEM_PROMPT: str = "你是一位果蝇神经科学 AI 专家，精通连接组学（connectomics）、计算神经科学和 FlyWire 数据平台。请根据提供的上下文准确回答用户问题。"
 
     # ── 调试模式 ─────────────────────────────────────────
-    DEBUG: bool = False                        # .env: DEBUG
+    # DEBUG is commonly defined by IDEs as values such as "release".  Use an
+    # application-specific alias so those unrelated variables cannot break imports.
+    DEBUG: bool = Field(default=False, validation_alias="NEURO_DEBUG")
 
-    class Config:
-        env_file = ".env"
-        env_file_encoding = "utf-8"
-        extra = "ignore"
+    if SettingsConfigDict is not None:
+        model_config = SettingsConfigDict(
+            env_file=".env",
+            env_file_encoding="utf-8",
+            extra="ignore",
+        )
+    else:  # pragma: no cover - compatibility with legacy Pydantic deployments
+        class Config:
+            env_file = ".env"
+            env_file_encoding = "utf-8"
+            extra = "ignore"
 
     def validate_required(self) -> None:
         """启动时验证必要配置，缺少则给出明确提示（不阻断启动）"""

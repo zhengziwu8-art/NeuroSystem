@@ -12,6 +12,10 @@ import sys
 import io
 from pathlib import Path
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 # Windows GBK 终端兼容
 if sys.stdout.encoding and "gbk" in sys.stdout.encoding.lower():
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")

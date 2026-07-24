@@ -11,9 +11,16 @@
 验证内容:
   1. fafbseg 导入 + 初始化
   2. flywire.get_connectivity() 查询连接
-  3. flywire.get_neuroglancer_link() 生成 3D 链接
+  3. flywire.encode_url() 生成 Neuroglancer 链接
   4. 手动过滤突触权重
 """
+
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 # ──────────── 硬编码的可用神经元 ID 列表（从 flywire_fafb_public 中实际查询得到） ────────────
 KNOWN_NEURONS = [
@@ -73,9 +80,9 @@ def test_neuroglancer_link(flywire_module, neuron_id):
     print(f"[3/4] 生成 Neuroglancer 3D 可视化链接")
     print("=" * 60)
     try:
-        # 方法 1: 直接用 fafbseg 生成链接
-        if hasattr(flywire_module, 'get_neuroglancer_link'):
-            url = flywire_module.get_neuroglancer_link(neuron_id)
+        # 方法 1: fafbseg 当前 API
+        if hasattr(flywire_module, 'encode_url'):
+            url = flywire_module.encode_url(segments=[neuron_id], open=False)
             print(f"  ✅ Neuroglancer 链接已生成")
             print(f"  🔗 {url}")
             print(f"  💡 浏览器打开即可查看 3D 神经元形态")

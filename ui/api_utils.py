@@ -32,6 +32,23 @@ def api_update_settings(updates: dict) -> dict:
         return {"status": "error", "detail": str(e)}
 
 
+def api_visualize_flywire(payload: dict) -> dict:
+    """Create real FlyWire/Navis visualization artifacts."""
+    try:
+        r = requests.post(f"{API_URL}/visualize/flywire", json=payload, timeout=600)
+        if r.status_code == 200:
+            return r.json()
+        try:
+            detail = r.json().get("detail", r.text)
+        except Exception:
+            detail = r.text
+        return {"status": "error", "error": detail}
+    except requests.exceptions.ConnectionError:
+        return {"status": "error", "error": _("cannot_connect")}
+    except Exception as exc:
+        return {"status": "error", "error": str(exc)}
+
+
 def api_post_query(
     query: str, session_id: str, source: str = None, mysql_table: str = None
 ) -> dict:

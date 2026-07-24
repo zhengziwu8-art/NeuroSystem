@@ -1,6 +1,6 @@
 # 🚀 NeuroSystem 快速开始
 
-> 📅 最后更新: 2026-07-10
+> 📅 最后更新: 2026-07-24
 
 5 分钟内从零启动，完成第一条神经科学查询。
 
@@ -9,8 +9,8 @@
 ## 1️⃣ 环境准备
 
 ```bash
-# 使用项目虚拟环境（推荐）
-cd F:\NeuroSystem\NeuroSystem
+# 使用 Python 3.12 项目虚拟环境（推荐）
+python -m venv .venv
 .venv\Scripts\activate
 
 # 安装依赖
@@ -31,6 +31,10 @@ copy .env.example .env
 ```env
 DEEPSEEK_API_KEY=sk-你的密钥
 DB_PASSWORD=你的MySQL密码
+FLYWIRE_DATASET=public
+FLYWIRE_MATERIALIZATION=latest
+CAVE_ALLOW_MOCK_DATA=False
+NEURO_DEBUG=False
 ```
 
 ## 3️⃣ 一键启动
@@ -55,8 +59,8 @@ python main.py
 | **NL2SQL** | `AL脑区有多少突触` | MySQL |
 | **CAVE递质** | `AL脑区的神经递质分布` | CAVE |
 | **CAVE分类** | `神经元分类统计` | CAVE |
-| **3D可视化** | `展示神经元 720575940613865000 的3D形态` | 自动 |
-| **架构分析** | `分析项目的依赖关系` | 自动 |
+| **真实 Mesh** | `展示神经元 720575940630479697 的真实 mesh 和全脑背景` | CAVE |
+| **镜像骨架** | `镜像叠加神经元 720575940630479697 的骨架` | CAVE |
 
 ## 5️⃣ 子命令模式
 
@@ -84,10 +88,13 @@ curl -X POST http://localhost:8000/settings -H "Content-Type: application/json" 
 **Q: 旧表与新表有什么区别？**
 A: `connection` 表（105 万行）部分神经元无名称关联；`connections_no_threshold`（2200 万行）100% 关联名称表，推荐使用新表。
 
+**Q: 可视化为什么明确报错而不是显示演示神经元？**
+A: 新实现禁止随机形态冒充 FlyWire 数据。请检查 `fafbseg/navis/flybrains` 是否安装、网络是否可访问，以及 root ID 是否为当前版本；运行 `set RUN_CAVE_LIVE=1 && pytest tests/integration/test_cave_live.py -v` 可定位具体功能。
+
 ## 📚 了解更多
 
 - `README.md` — 完整项目文档
-- `docs/architecture.md` — 架构文档
+- `docs/cave_visualization.md` — CAVE/fafbseg/Navis 可视化与测试指南
 
 看到以下输出表示启动成功：
 
