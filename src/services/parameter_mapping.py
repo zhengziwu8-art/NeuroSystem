@@ -211,16 +211,19 @@ class ParameterMapper:
     ) -> SimulationConfig:
         """将环路数据映射为仿真配置"""
         config = SimulationConfig()
-        neuron_ids = set()
-        
-        neuron_ids.add(center_id)
+        # 保留 FlyWire 返回顺序，避免 set 迭代顺序让生成结果漂移。
+        neuron_ids = [center_id]
+
+        def remember_neuron(neuron_id: int) -> None:
+            if neuron_id not in neuron_ids:
+                neuron_ids.append(neuron_id)
         
         for conn_data in circuit_data.get("upstream", []):
             partner_id = conn_data["partner_id"]
             synapse_count = conn_data["synapse_count"]
             nt_type = conn_data.get("nt_type")
             
-            neuron_ids.add(partner_id)
+            remember_neuron(partner_id)
             
             weight = self.map_synapse_count_to_weight(synapse_count, nt_type)
             is_excitatory = weight > 0
@@ -241,7 +244,7 @@ class ParameterMapper:
             synapse_count = conn_data["synapse_count"]
             nt_type = conn_data.get("nt_type")
             
-            neuron_ids.add(partner_id)
+            remember_neuron(partner_id)
             
             weight = self.map_synapse_count_to_weight(synapse_count, nt_type)
             is_excitatory = weight > 0
@@ -284,11 +287,22 @@ class ParameterMapper:
                 neuron_nt_map[pid] = conn_data.get("nt_type")
                 neuron_is_input[pid] = False
         
+        # 同一个 circuit_data 每次映射应得到完全一致的参数，便于复现实验。
+        import numpy as np
+        rng = np.random.default_rng(center_id % (2 ** 32))
         for nid in neuron_ids:
+            nt_type = neuron_nt_map.get(nid)
+            is_input = neuron_is_input.get(nid, False)
+            base_tau = self.default_tau * (1.5 if nt_type and nt_type.upper() in ("GABA", "TAUR") else 1.0)
+            base_rest = settings.DEFAULT_V_REST + (rng.uniform(2, 5) if is_input else 0)
             neuron = NeuronParameters(
                 neuron_id=nid,
-                nt_type=neuron_nt_map.get(nid),
-                is_input=neuron_is_input.get(nid, False),
+                tau=float(base_tau * rng.uniform(0.7, 1.3)),
+                v_rest=float(base_rest + rng.uniform(-3, 3)),
+                v_threshold=float(settings.DEFAULT_V_THRESHOLD + rng.uniform(-4, 2)),
+                v_reset=float(settings.DEFAULT_V_RESET + rng.uniform(-2, 2)),
+                nt_type=nt_type,
+                is_input=is_input,
             )
             config.neurons.append(neuron)
         
@@ -309,25 +323,34 @@ class ParameterMapper:
         self,
         neuron_count: int = 10,
         connection_probability: float = 0.3,
-        duration_ms: float = 1000.0
+        duration_ms: float = 1000.0,
+        random_seed: int = 42,
     ) -> SimulationConfig:
         """创建简单的仿真配置（用于测试）"""
         import numpy as np
         
+        if neuron_count < 1:
+            raise ValueError("neuron_count 必须至少为 1")
+        if not 0 <= connection_probability <= 1:
+            raise ValueError("connection_probability 必须在 0 到 1 之间")
+        rng = np.random.default_rng(random_seed)
         config = SimulationConfig(duration_ms=duration_ms)
         
         for i in range(neuron_count):
             neuron = NeuronParameters(
                 neuron_id=i,
-                tau=self.default_tau + np.random.uniform(-2, 2)
+                tau=float(self.default_tau + rng.uniform(-2, 2)),
+                v_rest=float(settings.DEFAULT_V_REST + rng.uniform(-3, 3)),
+                v_threshold=float(settings.DEFAULT_V_THRESHOLD + rng.uniform(-4, 2)),
+                v_reset=float(settings.DEFAULT_V_RESET + rng.uniform(-2, 2)),
             )
             config.neurons.append(neuron)
         
         for i in range(neuron_count):
             for j in range(neuron_count):
-                if i != j and np.random.random() < connection_probability:
-                    weight = np.random.uniform(0.1, 2.0) * self.synapse_weight_scale
-                    is_excitatory = np.random.random() > 0.2
+                if i != j and rng.random() < connection_probability:
+                    weight = rng.uniform(0.1, 2.0) * self.synapse_weight_scale
+                    is_excitatory = rng.random() > 0.2
                     
                     connection = MappedConnection(
                         pre_id=i,

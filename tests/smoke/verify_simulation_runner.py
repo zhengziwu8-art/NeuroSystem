@@ -21,6 +21,11 @@
   - exec 执行环境异常
 """
 from pathlib import Path
+import sys
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.services.simulation_runner import SimulationRunner, get_simulation_runner
 
@@ -36,7 +41,8 @@ def run():
         print("error:", res.get("error"))
     else:
         print("stdout:", res.get("stdout"))
+    return bool(res.get("success"))
 
 
 if __name__ == "__main__":
-    run()
+    raise SystemExit(0 if run() else 1)

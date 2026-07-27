@@ -38,18 +38,20 @@ def get_tool_definitions() -> list[dict[str, Any]]:
             "type": "function",
             "function": {
                 "name": "run_simulation",
-                "description": "Generate and run a Brian2 simulation for a FlyWire neuron.",
+                "description": "Generate and run a Brian2 simulation from a FlyWire neuron or a local demonstration circuit.",
                 "parameters": {
                     "type": "object",
                     "properties": {
                         "neuron_id": {"type": "integer"},
+                        "neuron_count": {"type": "integer", "minimum": 1, "maximum": 500, "default": 10},
                         "model_type": {
                             "type": "string",
                             "enum": ["lif", "izhikevich", "adex"],
                             "default": "lif",
                         },
+                        "duration_ms": {"type": "number", "exclusiveMinimum": 0, "default": 100.0},
+                        "input_current": {"type": "number", "default": 20.0},
                     },
-                    "required": ["neuron_id"],
                 },
             },
         },

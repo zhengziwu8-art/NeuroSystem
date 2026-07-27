@@ -37,7 +37,7 @@
 | 术语 | 解释 | 在本项目中的位置 |
 |------|------|----------------|
 | **LLM** ⭐ | Large Language Model，大语言模型。能理解和生成自然文本的深度学习模型 | [`src/llm/client.py`](../src/llm/client.py) — 封装 DeepSeek API 调用 |
-| **DeepSeek** | 本项目使用的 LLM 服务商（deepseek-chat 模型），提供 OpenAI 兼容 API | [`.env`](../.env) 中配置 `DEEPSEEK_API_KEY` |
+| **DeepSeek** | 本项目使用的 LLM 服务商（deepseek-v4-flash 模型），提供 OpenAI 兼容 API | [`.env`](../.env) 中配置 `DEEPSEEK_API_KEY` |
 | **System Prompt** ⭐ | 系统级提示词，在对话开始时发给 LLM，定义其角色和行为规则 | [`src/llm/prompts.py`](../src/llm/prompts.py) — SQL 生成提示词；各 Agent execute() 中的 system message |
 | **Function Calling** ⭐ | LLM 的能力：根据用户输入，从预定义的工具列表中选择一个并提取参数。不是 LLM 直接调用函数，而是 LLM 返回"我想用哪个工具+参数"，由代码去执行 | [`src/tools/definitions.py`](../src/tools/definitions.py) — 6 个工具的 JSON Schema；[`coordinator.py`](../src/agents/coordinator.py) 中 `llm.detect_intent()` |
 | **Token** | LLM 的计量单位。1 token ≈ 0.75 个中文词或 0.25 个英文词。每次调用按 token 数计费 | [`base_agent.py`](../src/agents/base_agent.py) 中 `_truncate_history()` 做 token 预算控制 |

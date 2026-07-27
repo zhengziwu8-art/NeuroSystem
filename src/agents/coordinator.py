@@ -338,7 +338,17 @@ class Coordinator:
         elif tool_name == "run_simulation" and agent_key == "flywire":
             nid = args.get("neuron_id", "")
             model_type = args.get("model_type", "lif")
-            enhanced_query = f"仿真 {nid} 模型 {model_type}" if nid else query
+            parts = ["仿真"]
+            if nid:
+                parts.append(str(nid))
+            elif args.get("neuron_count"):
+                parts.append(f"{args['neuron_count']}个神经元")
+            parts.append(f"模型 {model_type}")
+            if args.get("duration_ms") is not None:
+                parts.append(f"{args['duration_ms']}ms")
+            if args.get("input_current") is not None:
+                parts.append(f"输入电流 {args['input_current']}pA")
+            enhanced_query = " ".join(parts) if len(parts) > 2 else query
             return agent.execute(enhanced_query, context)
         elif tool_name == "visualize_neuron" and agent_key == "flywire":
             nid = args.get("neuron_id", "")

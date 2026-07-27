@@ -6,12 +6,15 @@
 功能: 处理神经元连接组查询、Neuroglancer 链接生成、仿真代码生成
 """
 from typing import Dict, Any, Optional
+import re
 
 from .base_agent import BaseAgent
 from ..services.flywire_service import get_flywire_service
 from ..services.code_generator import get_code_generator
 from ..services.simulation_runner import get_simulation_runner
+from ..services.parameter_mapping import get_parameter_mapper
 from ..llm.client import get_llm_client
+from ..utils.config import settings
 from ..utils.logger import logger
 
 
@@ -189,22 +192,28 @@ class FlyWireAgent(BaseAgent):
                     }
 
             # --- Generate simulation code ---
-            if "仿真" in task_lower or "模拟" in task_lower or "代码" in task_lower:
+            if any(keyword in task_lower for keyword in (
+                "仿真", "模拟", "代码", "brian2", "spiking", "run simulation",
+                "lif", "izhikevich", "adex",
+            )):
                 neuron_id = self._extract_id(task)
+                model_type = "lif"
+                if "izhikevich" in task_lower:
+                    model_type = "izhikevich"
+                elif "adex" in task_lower or "自适应" in task_lower:
+                    model_type = "adex"
+                model_match = re.search(r"模型\s*(lif|izhikevich|adex)", task_lower)
+                if model_match:
+                    model_type = model_match.group(1)
+
+                duration_match = re.search(r"(\d+(?:\.\d+)?)\s*ms\b", task_lower)
+                current_match = re.search(r"(?:输入电流\s*)?(-?\d+(?:\.\d+)?)\s*pa\b", task_lower)
+                duration_ms = float(duration_match.group(1)) if duration_match else settings.DEFAULT_SIMULATION_DURATION
+                input_current = float(current_match.group(1)) if current_match else settings.DEFAULT_INPUT_CURRENT
+                if duration_ms <= 0:
+                    return {"success": False, "response": "仿真时长必须大于 0 ms。"}
+
                 if neuron_id:
-                    # 从 task 中解析 model_type（默认 lif）
-                    model_type = "lif"
-                    task_lower_full = task.lower()
-                    if "izhikevich" in task_lower_full:
-                        model_type = "izhikevich"
-                    elif "adex" in task_lower_full or "自适应" in task_lower_full:
-                        model_type = "adex"
-                    # 也支持 "模型 izhikevich" 或 "模型 adex" 格式
-                    import re
-                    mt_match = re.search(r'模型\s*(lif|izhikevich|adex)', task_lower_full)
-                    if mt_match:
-                        model_type = mt_match.group(1)
-                    
                     # 同时查询上下游，构建完整的电路数据
                     upstream = self.flywire_service.get_upstream_partners(neuron_id)
                     downstream = self.flywire_service.get_downstream_partners(neuron_id)
@@ -224,30 +233,67 @@ class FlyWireAgent(BaseAgent):
                         "upstream": upstream_dicts,
                         "downstream": downstream_dicts,
                     }
-                    from ..utils.config import settings as neuro_settings
                     logger.info(f"使用模型: {model_type} 仿真神经元 {neuron_id}")
                     code = self.code_generator.generate_from_circuit_data(
-                        circuit_data, 
+                        circuit_data,
+                        duration_ms=duration_ms,
+                        input_current=input_current,
                         model_type=model_type,
-                        chart_language=getattr(neuro_settings, 'CHART_LANGUAGE', 'zh')
+                        chart_language=getattr(settings, "CHART_LANGUAGE", "zh"),
                     )
-                    filepath = self.code_generator.save_code(code)
-                    runner = get_simulation_runner()
-                    sim_result = runner.run(code)
-                    if sim_result["success"]:
-                        raw = f"仿真完成（模型: {model_type}）\n{sim_result['stdout'][:500]}"
-                    else:
-                        raw = f"代码已生成但仿真执行失败: {sim_result.get('error', '')}"
-                    data = {"code": code, "filepath": filepath, "simulation": sim_result, "model_type": model_type}
-                    # 如果有仿真结果图片，一并返回
-                    png_path = sim_result.get("png_path", "")
-                    if png_path:
-                        data["png_path"] = png_path
-                    return {
-                        "success": True,
-                        "response": self._nl_wrap(task, raw, f"(Brian2 仿真, 模型: {model_type})"),
-                        "data": data,
-                    }
+                    data_source = "FlyWire CAVE connectivity"
+                    flywire_based = True
+                    neuron_count = len(circuit_data["upstream"]) + len(circuit_data["downstream"]) + 1
+                else:
+                    count_match = re.search(r"(\d+)\s*(?:个)?神经元", task_lower)
+                    neuron_count = int(count_match.group(1)) if count_match else 10
+                    if not 1 <= neuron_count <= settings.SIMULATION_MAX_NEURONS:
+                        return {
+                            "success": False,
+                            "response": f"本地演示电路的神经元数量必须在 1 到 {settings.SIMULATION_MAX_NEURONS} 之间。",
+                        }
+                    config = get_parameter_mapper().create_simple_config(
+                        neuron_count=neuron_count,
+                        connection_probability=0.15,
+                        duration_ms=duration_ms,
+                        random_seed=42,
+                    )
+                    code = self.code_generator.generate_code(
+                        config,
+                        input_current=input_current,
+                        model_type=model_type,
+                        chart_language=getattr(settings, "CHART_LANGUAGE", "zh"),
+                    )
+                    data_source = "locally generated Brian2 demonstration circuit"
+                    flywire_based = False
+
+                # Runner 同时负责保存与执行，避免生成两份时间戳脚本。
+                sim_result = get_simulation_runner().run(code)
+                succeeded = bool(sim_result.get("success"))
+                if succeeded:
+                    raw = f"仿真完成（模型: {model_type}，神经元: {neuron_count}）\n{sim_result.get('stdout', '')[:500]}"
+                else:
+                    stderr_tail = sim_result.get("stderr", "")[-1000:]
+                    raw = f"Brian2 仿真执行失败: {sim_result.get('error', '未知错误')}\n{stderr_tail}"
+                data = {
+                    "code": code,
+                    "filepath": sim_result.get("filepath", ""),
+                    "simulation": sim_result,
+                    "model_type": model_type,
+                    "duration_ms": duration_ms,
+                    "input_current_pA": input_current,
+                    "neuron_count": neuron_count,
+                    "data_source": data_source,
+                    "flywire_based": flywire_based,
+                }
+                if sim_result.get("png_path"):
+                    data["png_path"] = sim_result["png_path"]
+                return {
+                    "success": succeeded,
+                    "response": self._nl_wrap(task, raw, f"(Brian2 仿真, 模型: {model_type})"),
+                    "data": data,
+                    **({"error": sim_result.get("error", "仿真失败")} if not succeeded else {}),
+                }
 
             # --- Fallback: general neuron info ---
             neuron_id = self._extract_id(task)

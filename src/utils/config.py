@@ -24,7 +24,7 @@ class Settings(BaseSettings):
 
     # ── LLM 配置 (DeepSeek) ──────────────────────────────
     LLM_PROVIDER: str = "deepseek"
-    LLM_MODEL: str = "deepseek-chat"           # .env: LLM_MODEL
+    LLM_MODEL: str = "deepseek-v4-flash"       # .env: LLM_MODEL
     DEEPSEEK_API_KEY: str = ""                 # .env: 必需
     DEEPSEEK_BASE_URL: str = "https://api.deepseek.com"
     TEMPERATURE: float = 0.1                   # .env: TEMPERATURE
@@ -82,6 +82,8 @@ class Settings(BaseSettings):
     DEFAULT_SIMULATION_DURATION: float = 100.0 # .env: DEFAULT_SIMULATION_DURATION
     DEFAULT_SIMULATION_DT: float = 0.1         # .env: DEFAULT_SIMULATION_DT
     DEFAULT_INPUT_CURRENT: float = 20.0        # .env: DEFAULT_INPUT_CURRENT
+    SIMULATION_TIMEOUT_SECONDS: int = 120      # .env: 子进程运行超时
+    SIMULATION_MAX_NEURONS: int = 500          # .env: 本地演示电路规模上限
 
     # ── 输出目录 ─────────────────────────────────────────
     OUTPUT_DIR: str = "data/output"            # .env: OUTPUT_DIR

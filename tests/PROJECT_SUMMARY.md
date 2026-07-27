@@ -285,7 +285,7 @@ python tests/run_all.py --pytest-only  # 仅运行 pytest 单元测试
 │  NeuroSystem                                            │
 ├─────────────────────────────────────────────────────────┤
 │  编程语言: Python 3.10+                                  │
-│  LLM:      DeepSeek (deepseek-chat), OpenAI 兼容接口    │
+│  LLM:      DeepSeek (deepseek-v4-flash), OpenAI 兼容接口 │
 │  数据库:   MySQL 8.0 + ChromaDB (向量)                  │
 │  前端:     Streamlit + FastAPI                          │
 │  仿真:     Brian2 (通过 exec 执行)                      │

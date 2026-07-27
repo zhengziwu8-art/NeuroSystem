@@ -31,7 +31,7 @@ class LLMClient:
         
         Args:
             api_key: API密钥，默认使用DeepSeek密钥
-            model: 模型名称，默认使用deepseek-chat
+            model: 模型名称，默认使用 deepseek-v4-flash
             base_url: API基础URL，默认使用DeepSeek
             temperature: 温度参数
             max_tokens: 最大token数

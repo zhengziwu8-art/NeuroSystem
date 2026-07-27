@@ -6,8 +6,10 @@
 """
 import subprocess
 import sys
+import os
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timezone
+from time import perf_counter
 from typing import Dict, Any, Optional
 
 from ..utils.config import settings
@@ -18,21 +20,49 @@ class SimulationRunner:
     """执行 Brian2 仿真脚本并返回结果（子进程执行，避免线程信号问题）"""
 
     def __init__(self, output_dir: Optional[str] = None):
-        self.output_dir = Path(output_dir or settings.OUTPUT_DIR)
+        self.output_dir = Path(output_dir or settings.OUTPUT_DIR).resolve()
         self.output_dir.mkdir(parents=True, exist_ok=True)
 
-    def run(self, code: str, filename: Optional[str] = None) -> Dict[str, Any]:
+    def run(
+        self,
+        code: str,
+        filename: Optional[str] = None,
+        timeout_seconds: Optional[float] = None,
+    ) -> Dict[str, Any]:
         """在子进程中执行仿真代码，捕获 stdout/stderr"""
-        if not filename:
-            ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-            filename = f"simulation_{ts}.py"
+        if not isinstance(code, str) or not code.strip():
+            return {"success": False, "error": "仿真代码不能为空", "returncode": -1}
 
-        filepath = self.output_dir / filename
+        token = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        if not filename:
+            filename = f"simulation_{token}.py"
+        filename = Path(filename).name
+        if not filename.lower().endswith(".py"):
+            filename += ".py"
+
+        filepath = (self.output_dir / filename).resolve()
+        png_path = (self.output_dir / f"{filepath.stem}_result.png").resolve()
+        timeout = float(
+            timeout_seconds
+            if timeout_seconds is not None
+            else getattr(settings, "SIMULATION_TIMEOUT_SECONDS", 120)
+        )
+        if timeout <= 0:
+            return {
+                "success": False,
+                "error": "timeout_seconds 必须大于 0",
+                "returncode": -1,
+                "filepath": str(filepath),
+            }
+        before_pngs = {
+            path.resolve(): (path.stat().st_mtime_ns, path.stat().st_size)
+            for path in self.output_dir.glob("*.png")
+            if path.is_file()
+        }
 
         # 写入文件
         try:
-            with open(filepath, "w", encoding="utf-8") as f:
-                f.write(code)
+            filepath.write_text(code, encoding="utf-8")
             logger.info(f"仿真代码已写入: {filepath}")
         except Exception as e:
             return {"success": False, "error": f"写入文件失败: {e}"}
@@ -40,49 +70,57 @@ class SimulationRunner:
         # 在子进程中执行（避免 Brian2 的 signal 只能在主线程的问题）
         # 设置 cwd 为 output_dir，让 simulation_result.png 输出到该目录
         try:
+            env = os.environ.copy()
+            env["NEURO_SIMULATION_PNG"] = png_path.name
+            started = perf_counter()
             result = subprocess.run(
                 [sys.executable, str(filepath)],
                 capture_output=True,
                 text=True,
-                timeout=60,
-                cwd=self.output_dir,  # ← 让 PNG 保存到 output_dir
+                encoding="utf-8",
+                errors="replace",
+                timeout=timeout,
+                cwd=str(self.output_dir),
+                env=env,
             )
+            elapsed = perf_counter() - started
             stdout = result.stdout
             stderr = result.stderr
-            # 查找仿真结果图片
-            png_path = self.output_dir / "simulation_result.png"
-            png_exists = png_path.exists()
+            changed_pngs = []
+            for candidate in self.output_dir.glob("*.png"):
+                resolved = candidate.resolve()
+                state = (candidate.stat().st_mtime_ns, candidate.stat().st_size)
+                if before_pngs.get(resolved) != state:
+                    changed_pngs.append(resolved)
+            actual_png = png_path if png_path in changed_pngs else (
+                max(changed_pngs, key=lambda path: path.stat().st_mtime_ns)
+                if changed_pngs else None
+            )
+            common = {
+                "stdout": stdout,
+                "stderr": stderr,
+                "returncode": result.returncode,
+                "filepath": str(filepath),
+                "duration_seconds": round(elapsed, 3),
+                "generated_at": datetime.now(timezone.utc).isoformat(),
+            }
+            if actual_png is not None:
+                common["png_path"] = str(actual_png)
             if result.returncode == 0:
-                ret = {
-                    "success": True,
-                    "stdout": stdout,
-                    "stderr": stderr,
-                    "returncode": 0,
-                    "filepath": str(filepath.absolute()),
-                }
-                if png_exists:
-                    ret["png_path"] = str(png_path.absolute())
-                return ret
-            else:
-                ret = {
-                    "success": False,
-                    "error": f"仿真退出码 {result.returncode}",
-                    "stdout": stdout,
-                    "stderr": stderr,
-                    "returncode": result.returncode,
-                    "filepath": str(filepath.absolute()),
-                }
-                if png_exists:
-                    ret["png_path"] = str(png_path.absolute())
-                return ret
-        except subprocess.TimeoutExpired:
+                return {"success": True, **common}
             return {
                 "success": False,
-                "error": "仿真执行超时（>60秒）",
-                "stdout": "",
-                "stderr": "timeout",
+                "error": f"仿真退出码 {result.returncode}",
+                **common,
+            }
+        except subprocess.TimeoutExpired as exc:
+            return {
+                "success": False,
+                "error": f"仿真执行超时（>{timeout:g}秒）",
+                "stdout": (exc.stdout or "") if isinstance(exc.stdout, str) else "",
+                "stderr": (exc.stderr or "") if isinstance(exc.stderr, str) else "timeout",
                 "returncode": -1,
-                "filepath": str(filepath.absolute()),
+                "filepath": str(filepath),
             }
         except Exception as e:
             return {

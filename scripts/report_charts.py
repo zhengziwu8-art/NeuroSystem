@@ -231,7 +231,7 @@ def chart_architecture_overview():
                bgcolor=CLUSTER_BG, fontsize="11", fontcolor="#666666")
         c.node("mysql",   "MySQL\nconnection 104 万行", shape="cylinder", fillcolor=DATA_COLOR)
         c.node("chroma",  "ChromaDB\n对话 441 条 / 规则 35 条", shape="cylinder", fillcolor=DATA_COLOR)
-        c.node("deepseek","DeepSeek API\ndeepseek-chat", shape="cylinder", fillcolor=DATA_COLOR)
+        c.node("deepseek","DeepSeek API\ndeepseek-v4-flash", shape="cylinder", fillcolor=DATA_COLOR)
         c.node("flydb",   "FlyWire Cloud\n连接组数据", shape="cylinder", fillcolor=DATA_COLOR)
 
     # ── 连线 ────────────────────────────────────

@@ -150,7 +150,7 @@ src/tools/definitions.py 定义了 5 个 FC 工具:
 
 | # | 问题 | 说明 |
 |---|------|------|
-| 5 | **配置系统混乱** | config.yaml / Settings类 / .env 三种来源，值互不一致 (yaml 写 gpt-4, Settings 写 deepseek-chat) |
+| 5 | **配置系统混乱** | config.yaml / Settings类 / .env 三种来源，值可能互不一致（当前 Settings 默认 deepseek-v4-flash） |
 | 6 | **导入路径混用** | neuroscience_agent.py 中既有相对导入又有绝对导入 |
 | 7 | **run_simulation 工具参数校验** | 仿真参数传递需验证与 settings 一致性 |
 | 8 | **旧工具残留** | `langchain_tools.py` 已移除，但 `LocalPathwayQueryTool` 的脑区查询逻辑未迁移 |
