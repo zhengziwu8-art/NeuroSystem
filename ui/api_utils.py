@@ -6,6 +6,7 @@ from ui.config import API_URL
 from ui.i18n import _
 
 
+@st.cache_data(ttl=3, max_entries=4, show_spinner=False)
 def api_get_health() -> dict:
     try:
         r = requests.get(f"{API_URL}/health", timeout=3)
@@ -14,6 +15,7 @@ def api_get_health() -> dict:
         return {"status": "unreachable"}
 
 
+@st.cache_data(ttl=10, max_entries=4, show_spinner=False)
 def api_get_settings() -> dict:
     try:
         r = requests.get(f"{API_URL}/settings", timeout=5)
@@ -27,7 +29,9 @@ def api_update_settings(updates: dict) -> dict:
         r = requests.post(
             f"{API_URL}/settings", json={"updates": updates}, timeout=10
         )
-        return r.json() if r.status_code == 200 else {"status": "error"}
+        result = r.json() if r.status_code == 200 else {"status": "error"}
+        api_get_settings.clear()
+        return result
     except Exception as e:
         return {"status": "error", "detail": str(e)}
 
@@ -49,8 +53,29 @@ def api_visualize_flywire(payload: dict) -> dict:
         return {"status": "error", "error": str(exc)}
 
 
+def api_run_brian2(payload: dict) -> dict:
+    """Run a fully specified FlyWire/Brian2 simulation."""
+    try:
+        r = requests.post(f"{API_URL}/simulation/run", json=payload, timeout=600)
+        if r.status_code == 200:
+            return r.json()
+        try:
+            detail = r.json().get("detail", r.text)
+        except Exception:
+            detail = r.text
+        return {"success": False, "error": detail}
+    except requests.exceptions.ConnectionError:
+        return {"success": False, "error": _("cannot_connect")}
+    except Exception as exc:
+        return {"success": False, "error": str(exc)}
+
+
 def api_post_query(
-    query: str, session_id: str, source: str = None, mysql_table: str = None
+    query: str,
+    session_id: str,
+    source: str = None,
+    mysql_table: str = None,
+    history: list[dict] | None = None,
 ) -> dict:
     try:
         payload = {"query": query, "session_id": session_id}
@@ -58,6 +83,15 @@ def api_post_query(
             payload["source"] = source
         if mysql_table:
             payload["mysql_table"] = mysql_table
+        if history:
+            payload["context"] = {
+                "history_messages": [
+                    {"role": message.get("role"), "content": message.get("content", "")}
+                    for message in history[-12:]
+                    if message.get("role") in {"user", "assistant"}
+                    and isinstance(message.get("content"), str)
+                ]
+            }
 
         cfg = api_get_settings().get("settings", {})
         allow_timeout = cfg.get("ALLOW_TIMEOUT", True)

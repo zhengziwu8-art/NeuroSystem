@@ -48,7 +48,11 @@ def main():
 
     render_sidebar()
 
-    inp = st.chat_input(placeholder=_("chat_input_placeholder"), key="global_chat_input")
+    inp = st.chat_input(
+        placeholder=_("chat_input_placeholder"),
+        key="global_chat_input",
+        submit_mode="stop",
+    )
     if inp:
         # 立即将用户消息加入对话并 rerun，让气泡立刻显示
         conv = get_current_conversation()
@@ -57,13 +61,19 @@ def main():
         st.session_state._awaiting_response = True
         st.rerun()
 
-    tab1, tab2, tab3 = st.tabs([_("tab_chat"), _("tab_analysis"), _("tab_settings")])
-    with tab1:
-        render_chat_tab()
-    with tab2:
-        render_analysis_tab()
-    with tab3:
-        render_settings_tab()
+    tab1, tab2, tab3 = st.tabs(
+        [_("tab_chat"), _("tab_analysis"), _("tab_settings")],
+        on_change="rerun",
+    )
+    if tab1.open:
+        with tab1:
+            render_chat_tab()
+    if tab2.open:
+        with tab2:
+            render_analysis_tab()
+    if tab3.open:
+        with tab3:
+            render_settings_tab()
 
     if st.session_state.get("user"):
         save_conversations(st.session_state.user, st.session_state.conversations)

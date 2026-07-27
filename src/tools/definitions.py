@@ -38,20 +38,32 @@ def get_tool_definitions() -> list[dict[str, Any]]:
             "type": "function",
             "function": {
                 "name": "run_simulation",
-                "description": "Generate and run a Brian2 simulation from a FlyWire neuron or a local demonstration circuit.",
+                "description": "Generate and run a Brian2 simulation from real FlyWire connectivity. Never omit choices: no hidden model, duration, stimulus, or electrophysiology defaults are used.",
                 "parameters": {
                     "type": "object",
                     "properties": {
-                        "neuron_id": {"type": "integer"},
-                        "neuron_count": {"type": "integer", "minimum": 1, "maximum": 500, "default": 10},
+                        "root_id": {"type": "integer"},
                         "model_type": {
                             "type": "string",
                             "enum": ["lif", "izhikevich", "adex"],
-                            "default": "lif",
                         },
-                        "duration_ms": {"type": "number", "exclusiveMinimum": 0, "default": 100.0},
-                        "input_current": {"type": "number", "default": 20.0},
+                        "parameter_source": {
+                            "type": "string",
+                            "enum": ["published_flywire", "manual"],
+                            "description": "published_flywire is an explicitly selected Drosophila LIF calibration; AdEx and Izhikevich require manual.",
+                        },
+                        "duration_ms": {"type": "number", "exclusiveMinimum": 0},
+                        "stimulation_rate_hz": {"type": "number", "minimum": 0},
+                        "connectivity_threshold": {"type": "integer", "minimum": 1},
+                        "partner_limit": {"type": "integer", "minimum": 1, "maximum": 200},
+                        "dt_ms": {"type": "number", "exclusiveMinimum": 0},
+                        "model_parameters": {
+                            "type": "object",
+                            "additionalProperties": {"type": "number"},
+                            "description": "All model parameters; required when parameter_source=manual.",
+                        },
                     },
+                    "required": ["root_id", "model_type", "parameter_source", "duration_ms", "stimulation_rate_hz", "connectivity_threshold", "partner_limit", "dt_ms", "model_parameters"],
                 },
             },
         },
@@ -59,11 +71,53 @@ def get_tool_definitions() -> list[dict[str, Any]]:
             "type": "function",
             "function": {
                 "name": "cave_query",
-                "description": "Run server-filtered CAVE neuropil, annotation, or neurotransmitter queries against real FlyWire data.",
+                "description": (
+                    "Preferred read-only FlyWire data tool. Use live CAVE first and the "
+                    "official Codex FAFB release fallback when CAVE is unavailable. Supports "
+                    "cell metadata, connectivity, annotation search/stats, neuropils, NTs, and status."
+                ),
                 "parameters": {
                     "type": "object",
-                    "properties": {"query": {"type": "string"}},
-                    "required": ["query"],
+                    "properties": {
+                        "operation": {
+                            "type": "string",
+                            "enum": [
+                                "status", "neuron_info", "connectivity",
+                                "search_neurons", "annotation_stats",
+                                "neuropil_summary", "nt_distribution", "list_tables"
+                            ],
+                        },
+                        "root_id": {"type": "integer"},
+                        "direction": {
+                            "type": "string",
+                            "enum": ["upstream", "downstream", "both"],
+                            "default": "both",
+                        },
+                        "threshold": {"type": "integer", "minimum": 1, "default": 5},
+                        "limit": {"type": "integer", "minimum": 1, "maximum": 200, "default": 50},
+                        "source_neuropil": {"type": "string"},
+                        "target_neuropil": {"type": "string"},
+                        "nt_type": {"type": "string"},
+                        "field": {
+                            "type": "string",
+                            "enum": [
+                                "group", "nt_type", "flow", "super_class", "class",
+                                "sub_class", "hemilineage", "side", "nerve", "primary_type"
+                            ],
+                        },
+                        "value": {"type": "string"},
+                        "text": {"type": "string"},
+                        "filters": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "oneOf": [
+                                    {"type": "string"}, {"type": "integer"},
+                                    {"type": "array", "items": {"type": ["string", "integer"]}}
+                                ]
+                            },
+                        },
+                    },
+                    "required": ["operation"],
                 },
             },
         },

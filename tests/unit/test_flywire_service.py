@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import sys
+from types import SimpleNamespace
+
 import pandas as pd
 import pytest
 
@@ -67,6 +70,192 @@ def test_real_data_failure_never_returns_mock():
     )
     with pytest.raises(FlyWireDataError, match="network down"):
         service.get_downstream_partners(ROOT)
+
+
+def test_ssl_failure_uses_official_codex_fallback_and_enters_cooldown(monkeypatch):
+    service = FlyWireService(
+        client=FakeClient({"synapses_nt_v1": RuntimeError("SSL CERTIFICATE_VERIFY_FAILED")})
+    )
+    codex = type(
+        "FakeCodex",
+        (),
+        {
+            "get_partners": lambda self, *args, **kwargs: {
+                "partners": [{"partner_id": 42, "synapse_count": 7, "nt_type": "GABA"}]
+            }
+        },
+    )()
+    monkeypatch.setattr("src.services.flywire_service.get_codex_service", lambda: codex)
+
+    partners = service.get_downstream_partners(ROOT)
+
+    assert partners[0].partner_id == 42
+    assert partners[0].synapse_count == 7
+    assert service._last_live_error
+    assert service._live_disabled_until > 0
+
+
+def test_client_initialization_ssl_failure_is_not_lost(monkeypatch):
+    def fail_client(*args, **kwargs):
+        raise RuntimeError("SSL CERTIFICATE_VERIFY_FAILED during client initialization")
+
+    monkeypatch.setattr("src.services.flywire_service.CAVEclient", fail_client)
+    service = FlyWireService()
+
+    with pytest.raises(FlyWireDataError, match="CERTIFICATE_VERIFY_FAILED"):
+        service.require_client()
+
+    assert service._last_live_error
+    assert service._live_disabled_until > 0
+
+
+def test_mesh_ssl_failure_uses_official_flat_snapshot(monkeypatch):
+    class FakeFlyWireModule:
+        def __init__(self):
+            self.calls = []
+
+        def get_mesh_neuron(self, root_ids, **kwargs):
+            self.calls.append((root_ids, kwargs))
+            if kwargs.get("dataset") == "public":
+                raise RuntimeError("SSL CERTIFICATE_VERIFY_FAILED self-signed certificate")
+            return ["official-flat-mesh"]
+
+    flywire = FakeFlyWireModule()
+    service = FlyWireService(client=FakeClient())
+    service._flywire = flywire
+    monkeypatch.setattr(
+        "src.services.flywire_service.settings.FLYWIRE_MORPHOLOGY_FALLBACK_DATASET",
+        "flat_783",
+    )
+
+    meshes = service.get_mesh_neurons(ROOT, lod=3)
+
+    assert meshes == ["official-flat-mesh"]
+    assert [call[1]["dataset"] for call in flywire.calls] == ["public", "flat_783"]
+    provenance = service.visualization_provenance
+    assert provenance["dataset"] == "flat_783"
+    assert provenance["materialization"] == 783
+    assert provenance["snapshot"] == 783
+    assert provenance["live"] is False
+    assert provenance["morphology_fallback"] is True
+    assert provenance["segmentation_source"] == "precomputed://gs://flywire_v141_m783"
+
+
+def test_mesh_non_transport_error_does_not_switch_dataset(monkeypatch):
+    class FakeFlyWireModule:
+        def get_mesh_neuron(self, *args, **kwargs):
+            raise ValueError("root ID does not exist")
+
+    service = FlyWireService(client=FakeClient())
+    service._flywire = FakeFlyWireModule()
+    monkeypatch.setattr(
+        "src.services.flywire_service.settings.FLYWIRE_MORPHOLOGY_FALLBACK_DATASET",
+        "flat_783",
+    )
+
+    with pytest.raises(FlyWireDataError, match="root ID does not exist"):
+        service.get_mesh_neurons(ROOT)
+
+
+def test_precomputed_skeletons_are_fetched_as_scalars_without_cave_check(monkeypatch):
+    class FakeFlyWireModule:
+        def __init__(self):
+            self.calls = []
+
+        def get_skeletons(self, root_id, **kwargs):
+            assert isinstance(root_id, int)
+            self.calls.append((root_id, kwargs))
+            return SimpleNamespace(
+                id=root_id,
+                nodes=pd.DataFrame({"node_id": [1], "x": [0], "y": [0], "z": [0]}),
+            )
+
+    flywire = FakeFlyWireModule()
+    service = FlyWireService(client=FakeClient())
+    service._flywire = flywire
+    monkeypatch.setitem(sys.modules, "navis", SimpleNamespace(NeuronList=lambda values: list(values)))
+
+    result = service.get_skeletons([ROOT, ROOT + 1])
+
+    assert [neuron.id for neuron in result] == [ROOT, ROOT + 1]
+    assert [call[0] for call in flywire.calls] == [ROOT, ROOT + 1]
+    assert all(call[1]["dataset"] == 783 for call in flywire.calls)
+    assert service.visualization_provenance["skeleton_strategy"] == "precomputed_scalar"
+
+
+def test_missing_precomputed_skeleton_is_generated_from_real_mesh(monkeypatch):
+    first = SimpleNamespace(
+        id=ROOT,
+        nodes=pd.DataFrame({"node_id": [1], "x": [0], "y": [0], "z": [0]}),
+    )
+    generated = SimpleNamespace(
+        id=ROOT + 1,
+        nodes=pd.DataFrame({"node_id": [2], "x": [1], "y": [1], "z": [1]}),
+    )
+
+    class FakeFlyWireModule:
+        def get_skeletons(self, root_id, **kwargs):
+            if root_id == ROOT + 1:
+                raise RuntimeError("404 precomputed skeleton not found")
+            return first
+
+    service = FlyWireService(client=FakeClient())
+    service._flywire = FakeFlyWireModule()
+    mesh_calls = []
+    monkeypatch.setattr(
+        service,
+        "get_mesh_neurons",
+        lambda root_ids, lod=None: mesh_calls.append((root_ids, lod)) or ["real-mesh"],
+    )
+    monkeypatch.setitem(
+        sys.modules,
+        "navis",
+        SimpleNamespace(
+            NeuronList=lambda values: list(values),
+            skeletonize=lambda meshes: [generated],
+        ),
+    )
+
+    result = service.get_skeletons([ROOT, ROOT + 1])
+
+    assert [neuron.id for neuron in result] == [ROOT, ROOT + 1]
+    assert mesh_calls[0][0] == [ROOT + 1]
+    assert service.visualization_provenance["mesh_skeletonized_root_ids"] == [ROOT + 1]
+
+
+def test_synapse_ssl_failure_uses_official_codex_coordinates(monkeypatch):
+    class FakeFlyWireModule:
+        @staticmethod
+        def get_synapses(*args, **kwargs):
+            raise RuntimeError("SSL CERTIFICATE_VERIFY_FAILED self-signed certificate")
+
+    coordinates = pd.DataFrame(
+        {
+            "pre_root_id": [ROOT],
+            "post_root_id": [ROOT + 1],
+            "x": [1],
+            "y": [2],
+            "z": [3],
+            "site_type": ["pre"],
+        }
+    )
+    codex = SimpleNamespace(
+        dataset="fafb",
+        snapshot=783,
+        get_synapse_coordinates=lambda root_ids: coordinates.copy(),
+    )
+    service = FlyWireService(client=FakeClient())
+    service._flywire = FakeFlyWireModule()
+    monkeypatch.setattr("src.services.flywire_service.get_codex_service", lambda: codex)
+
+    result = service.get_synapses(ROOT)
+
+    assert result.equals(coordinates)
+    provenance = service.visualization_provenance
+    assert provenance["synapse_dataset"] == "fafb"
+    assert provenance["synapse_materialization"] == 783
+    assert provenance["synapse_live"] is False
+    assert provenance["synapse_fallback"] is True
 
 
 def test_location_empty_is_none_not_random():

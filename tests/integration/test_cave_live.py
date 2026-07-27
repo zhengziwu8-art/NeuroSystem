@@ -10,8 +10,8 @@ from src.services.flywire_service import FlyWireService, settings as flywire_set
 
 
 pytestmark = pytest.mark.skipif(
-    os.getenv("RUN_CAVE_LIVE") != "1",
-    reason="set RUN_CAVE_LIVE=1 to query the public FlyWire services",
+    os.getenv("RUN_CAVE_STRICT_LIVE") != "1",
+    reason="set RUN_CAVE_STRICT_LIVE=1 to require the live FlyWire services without fallback",
 )
 ROOT = 720575940630479697
 

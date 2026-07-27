@@ -5,6 +5,7 @@
 
 from .parameter_mapping import ParameterMapper, get_parameter_mapper
 from .code_generator import Brian2CodeGenerator, get_code_generator
+from .brian2_simulation_service import Brian2SimulationService, get_brian2_simulation_service
 
 try:
     from .flywire_service import FlyWireDataError, FlyWireService, get_flywire_service
@@ -27,6 +28,8 @@ __all__ = [
     "get_parameter_mapper",
     "Brian2CodeGenerator",
     "get_code_generator",
+    "Brian2SimulationService",
+    "get_brian2_simulation_service",
     "Visualization3DService",
     "get_visualization_service",
 ]

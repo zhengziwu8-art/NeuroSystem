@@ -38,11 +38,19 @@ class Settings(BaseSettings):
     FLYWIRE_LOD: int = 2
     FLYWIRE_SKELETON_METHOD: str = "auto"
     FLYWIRE_SKELETON_DATASET: int = 783
+    FLYWIRE_MORPHOLOGY_FALLBACK_DATASET: str = "flat_783"
     FLYWIRE_CACHE_DIR: str = "data/cache/flywire"
     FLYWIRE_MIRROR_TEMPLATE: str = "FLYWIRE"
     CAVE_PAGE_SIZE: int = 50000
     CAVE_MAX_ROWS: int = 500000
     CAVE_ALLOW_MOCK_DATA: bool = False
+    CAVE_FALLBACK_TO_CODEX: bool = True
+    CAVE_FAILURE_COOLDOWN_SECONDS: int = 300
+    CAVE_FAILURE_COOLDOWN_SECONDS: int = 300
+    CODEX_DATASET: str = "fafb"
+    CODEX_SNAPSHOT: int = 783
+    CODEX_CACHE_DIR: str = "data/cache/flywire/codex"
+    CODEX_DOWNLOAD_TIMEOUT: int = 300
 
     # ── 向量数据库配置 ────────────────────────────────────
     VECTOR_DB_PATH: str = "data/vector_db"     # .env: VECTOR_DB_PATH
@@ -98,7 +106,11 @@ class Settings(BaseSettings):
     CHART_LANGUAGE: str = "zh"                  # .env: CHART_LANGUAGE（图表语言: zh=中文, en=English）
 
     # ── 系统提示词 ───────────────────────────────────────
-    SYSTEM_PROMPT: str = "你是一位果蝇神经科学 AI 专家，精通连接组学（connectomics）、计算神经科学和 FlyWire 数据平台。请根据提供的上下文准确回答用户问题。"
+    SYSTEM_PROMPT: str = (
+        "你是一位果蝇神经科学 AI 专家，精通连接组学、计算神经科学、"
+        "FlyWire CAVE 与 Codex。请理解连续对话并主动完成可执行操作；"
+        "问题不在示例中时也要分析回答，真实数据必须注明来源且不得编造。"
+    )
 
     # ── 调试模式 ─────────────────────────────────────────
     # DEBUG is commonly defined by IDEs as values such as "release".  Use an

@@ -438,7 +438,7 @@ NeuroSystem/
 
 启动时序：
 1. `run_api_server()` → uvicorn 启动 FastAPI（[`src/llm/api.py`](../src/llm/api.py) 中的 `app` 对象）
-2. `run_streamlit_ui()` → subprocess 启动 `streamlit run [ui/app.py`](../ui/app.py)
+2. `run_streamlit_ui()` → 使用项目 `.venv` 执行 `python -m streamlit run` 启动 [ui/app.py](../ui/app.py)，避免命中 PATH 中的旧版 Streamlit
 
 ---
 

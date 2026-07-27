@@ -5,7 +5,9 @@ therefore distinguish a real empty result from an unavailable remote service.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
+from time import monotonic
 from typing import Any, Iterable, Optional, Sequence
 
 import pandas as pd
@@ -20,6 +22,7 @@ except ImportError:  # pragma: no cover - exercised in dependency diagnostics
 
 from ..utils.config import settings
 from ..utils.logger import logger
+from .codex_service import CodexDataError, get_codex_service
 
 
 class FlyWireDataError(RuntimeError):
@@ -83,6 +86,10 @@ class FlyWireService:
         self._initialized = client is not None
         self._flywire: Any = None
         self._neuropil_table: Optional[str] = None
+        self._last_live_error: Optional[str] = None
+        self._live_disabled_until: float = 0.0
+        self._morphology_provenance: dict[str, Any] = {}
+        self._synapse_provenance: dict[str, Any] = {}
 
     @property
     def client(self) -> Any:
@@ -105,6 +112,60 @@ class FlyWireService:
             "mock_data": False,
         }
 
+    @property
+    def visualization_provenance(self) -> dict[str, Any]:
+        """Return the source actually used for the most recent morphology fetch."""
+        return {
+            **self.provenance,
+            **self._morphology_provenance,
+            **self._synapse_provenance,
+        }
+
+    def _set_synapse_provenance(
+        self,
+        *,
+        data_source: str,
+        dataset: int | str,
+        materialization: int | str,
+        live: bool,
+        fallback: bool,
+        primary_error: Optional[str] = None,
+    ) -> None:
+        self._synapse_provenance = {
+            "synapse_data_source": data_source,
+            "synapse_dataset": dataset,
+            "synapse_materialization": materialization,
+            "synapse_snapshot": materialization if isinstance(materialization, int) else None,
+            "synapse_live": live,
+            "synapse_fallback": fallback,
+        }
+        if primary_error:
+            self._synapse_provenance["synapse_primary_error"] = primary_error
+
+    def _set_morphology_provenance(
+        self,
+        *,
+        data_source: str,
+        dataset: int | str,
+        materialization: int | str,
+        live: bool,
+        fallback: bool,
+        source: Optional[str] = None,
+        primary_error: Optional[str] = None,
+    ) -> None:
+        self._morphology_provenance = {
+            "data_source": data_source,
+            "dataset": dataset,
+            "materialization": materialization,
+            "snapshot": materialization if isinstance(materialization, int) else None,
+            "live": live,
+            "morphology_fallback": fallback,
+        }
+        if source:
+            self._morphology_provenance["segmentation_source"] = source
+        if primary_error:
+            self._morphology_provenance["morphology_primary_error"] = primary_error
+
     def _skeleton_dataset(self) -> int | str:
         """Return a release that has precomputed skeleton/L2 infrastructure."""
         if self.dataset in {"public", "flywire_public"}:
@@ -126,14 +187,71 @@ class FlyWireService:
             logger.info("Connected to CAVE datastack %s", self.datastack)
         except Exception as exc:
             self._client = None
+            self._use_codex_fallback(exc)
             logger.error("Unable to connect to CAVE datastack %s: %s", self.datastack, exc)
 
     def require_client(self) -> Any:
         if self.client is None:
+            detail = f": {self._last_live_error}" if self._last_live_error else ""
             raise FlyWireDataError(
-                f"CAVE datastack {self.datastack!r} is unavailable; no mock data was generated"
+                f"CAVE datastack {self.datastack!r} is unavailable{detail}; "
+                "no mock data was generated"
             )
         return self.client
+
+    @staticmethod
+    def _is_live_transport_error(exc: Exception) -> bool:
+        text = str(exc).lower()
+        return any(
+            marker in text
+            for marker in (
+                "ssl", "certificate_verify_failed", "self-signed certificate",
+                "connection", "timed out", "timeout", "502", "503", "504",
+                "ingress", "name resolution",
+            )
+        )
+
+    def _use_codex_fallback(self, exc: Exception) -> bool:
+        error_text = str(exc)
+        if "is in cooldown after a transport failure" not in error_text:
+            self._last_live_error = error_text
+        enabled = bool(settings.CAVE_FALLBACK_TO_CODEX)
+        if enabled and self._is_live_transport_error(exc):
+            self._live_disabled_until = monotonic() + max(
+                1, int(settings.CAVE_FAILURE_COOLDOWN_SECONDS)
+            )
+            logger.warning(
+                "CAVE live service unavailable; using official Codex v%s fallback: %s",
+                settings.CODEX_SNAPSHOT,
+                exc,
+            )
+            return True
+        return False
+
+    def connection_status(self) -> dict[str, Any]:
+        """Probe CAVE and report the safe official fallback without disabling TLS."""
+        try:
+            client = self.require_client()
+            versions = client.materialize.get_versions()
+            self._last_live_error = None
+            self._live_disabled_until = 0.0
+            return {
+                "success": True,
+                "live_cave": True,
+                "fallback_available": bool(settings.CAVE_FALLBACK_TO_CODEX),
+                "versions": list(versions)[-5:],
+                **self.provenance,
+            }
+        except Exception as exc:
+            self._use_codex_fallback(exc)
+            return {
+                "success": bool(settings.CAVE_FALLBACK_TO_CODEX),
+                "live_cave": False,
+                "fallback_available": bool(settings.CAVE_FALLBACK_TO_CODEX),
+                "error": str(exc),
+                "security": "TLS verification remains enabled; verify=False is never used",
+                **get_codex_service().provenance,
+            }
 
     def require_flywire(self) -> Any:
         if self._flywire is None:
@@ -161,14 +279,24 @@ class FlyWireService:
         return {}
 
     def _query_table(self, table: str, **kwargs: Any) -> pd.DataFrame:
+        if self._last_live_error and monotonic() < self._live_disabled_until:
+            raise FlyWireDataError(
+                f"CAVE live service is in cooldown after a transport failure: {self._last_live_error}"
+            )
         client = self.require_client()
         query_kwargs = {**self._materialization_kwargs(), **kwargs}
         try:
-            return client.materialize.query_table(table, **query_kwargs)
+            result = client.materialize.query_table(table, **query_kwargs)
+            self._last_live_error = None
+            self._live_disabled_until = 0.0
+            return result
         except TypeError:
             # Older clients may not accept materialization_version on public data.
             query_kwargs.pop("materialization_version", None)
-            return client.materialize.query_table(table, **query_kwargs)
+            result = client.materialize.query_table(table, **query_kwargs)
+            self._last_live_error = None
+            self._live_disabled_until = 0.0
+            return result
 
     def _query_pages(
         self,
@@ -230,18 +358,63 @@ class FlyWireService:
         flywire = self.require_flywire()
         kwargs = {"lod": settings.FLYWIRE_LOD if lod is None else int(lod), "dataset": self.dataset}
         try:
-            return flywire.get_mesh_neuron(ids, **kwargs)
-        except TypeError:
-            kwargs.pop("dataset", None)
-            return flywire.get_mesh_neuron(ids, **kwargs)
-        except Exception as exc:
-            raise FlyWireDataError(f"Failed to fetch FlyWire mesh: {exc}") from exc
+            try:
+                meshes = flywire.get_mesh_neuron(ids, **kwargs)
+            except TypeError:
+                legacy_kwargs = dict(kwargs)
+                legacy_kwargs.pop("dataset", None)
+                meshes = flywire.get_mesh_neuron(ids, **legacy_kwargs)
+            self._set_morphology_provenance(
+                data_source="FlyWire live public segmentation via fafbseg",
+                dataset=self.dataset,
+                materialization=self.materialization,
+                live=True,
+                fallback=False,
+            )
+            return meshes
+        except Exception as primary_exc:
+            fallback_dataset = str(settings.FLYWIRE_MORPHOLOGY_FALLBACK_DATASET).strip()
+            public_dataset = str(self.dataset).lower() in {"public", "flywire_public"}
+            if (
+                not fallback_dataset
+                or not public_dataset
+                or not self._is_live_transport_error(primary_exc)
+            ):
+                raise FlyWireDataError(f"Failed to fetch FlyWire mesh: {primary_exc}") from primary_exc
+            fallback_kwargs = dict(kwargs)
+            fallback_kwargs["dataset"] = fallback_dataset
+            logger.warning(
+                "Live FlyWire mesh endpoint unavailable; retrying official %s snapshot: %s",
+                fallback_dataset,
+                primary_exc,
+            )
+            try:
+                meshes = flywire.get_mesh_neuron(ids, **fallback_kwargs)
+            except Exception as fallback_exc:
+                raise FlyWireDataError(
+                    "Failed to fetch FlyWire mesh from both live public segmentation "
+                    f"and official {fallback_dataset} snapshot. Live error: {primary_exc}; "
+                    f"snapshot error: {fallback_exc}"
+                ) from fallback_exc
+            snapshot_match = re.search(r"(\d+)$", fallback_dataset)
+            snapshot = int(snapshot_match.group(1)) if snapshot_match else fallback_dataset
+            self._set_morphology_provenance(
+                data_source="FlyWire official public flat snapshot via fafbseg",
+                dataset=fallback_dataset,
+                materialization=snapshot,
+                live=False,
+                fallback=True,
+                source=f"precomputed://gs://flywire_v141_m{snapshot}",
+                primary_error=str(primary_exc),
+            )
+            return meshes
 
     def get_skeletons(self, root_ids: int | Iterable[int], method: Optional[str] = None) -> Any:
         ids = self.normalize_root_ids(root_ids)
         flywire = self.require_flywire()
         strategy = (method or settings.FLYWIRE_SKELETON_METHOD).lower()
         skeleton_dataset = self._skeleton_dataset()
+        self._morphology_provenance = {}
         try:
             use_l2 = strategy == "l2" or (
                 strategy == "auto" and skeleton_dataset not in {630, 783}
@@ -266,36 +439,98 @@ class FlyWireService:
                         skeleton_dataset,
                     )
             try:
-                skeletons = flywire.get_skeletons(
-                    ids, dataset=skeleton_dataset, omit_failures=False
-                )
-            except TypeError:
-                skeletons = flywire.get_skeletons(ids)
-            items = list(skeletons) if hasattr(skeletons, "__iter__") else [skeletons]
-            valid = [
-                neuron
-                for neuron in items
-                if hasattr(neuron, "nodes") and len(neuron.nodes) > 0
-            ]
-            if len(valid) == len(ids):
-                return skeletons
-
-            # Public IDs may be newer than the latest precomputed skeleton
-            # release (783).  Skeletonizing their real mesh keeps morphology
-            # truthful while avoiding an empty placeholder TreeNeuron.
-            logger.warning(
-                "No precomputed skeleton for %s in release %s; skeletonizing real mesh",
-                ids,
-                skeleton_dataset,
-            )
-            try:
                 import navis
             except ImportError as exc:
                 raise FlyWireDataError(
                     "navis is required to skeletonize current public FlyWire meshes"
                 ) from exc
-            meshes = self.get_mesh_neurons(ids, lod=settings.FLYWIRE_LOD)
-            return navis.skeletonize(meshes)
+
+            # fafbseg's multi-root branch validates every ID through CAVE before
+            # reading the public precomputed files.  A scalar request skips that
+            # unnecessary /materialize/version call, which is essential on
+            # networks whose proxy injects an untrusted certificate.
+            skeleton_by_id: dict[int, Any] = {}
+            precomputed_errors: dict[int, str] = {}
+            for root_id in ids:
+                kwargs = {
+                    "dataset": skeleton_dataset,
+                    "omit_failures": False,
+                    "progress": False,
+                }
+                try:
+                    try:
+                        fetched = flywire.get_skeletons(root_id, **kwargs)
+                    except TypeError:
+                        kwargs.pop("progress", None)
+                        fetched = flywire.get_skeletons(root_id, **kwargs)
+                    fetched_items = (
+                        list(fetched)
+                        if fetched.__class__.__name__ == "NeuronList"
+                        else list(fetched)
+                        if isinstance(fetched, (list, tuple))
+                        else [fetched]
+                    )
+                    neuron = next(
+                        (
+                            item
+                            for item in fetched_items
+                            if hasattr(item, "nodes") and len(item.nodes) > 0
+                        ),
+                        None,
+                    )
+                    if neuron is None:
+                        raise FlyWireDataError("precomputed skeleton is empty")
+                    skeleton_by_id[root_id] = neuron
+                except Exception as exc:
+                    precomputed_errors[root_id] = str(exc)
+
+            missing_ids = [root_id for root_id in ids if root_id not in skeleton_by_id]
+            if missing_ids:
+                logger.warning(
+                    "No usable precomputed skeleton for %s in release %s; "
+                    "skeletonizing their real FlyWire meshes",
+                    missing_ids,
+                    skeleton_dataset,
+                )
+                meshes = self.get_mesh_neurons(missing_ids, lod=settings.FLYWIRE_LOD)
+                generated = navis.skeletonize(meshes)
+                generated_items = (
+                    list(generated)
+                    if generated.__class__.__name__ == "NeuronList"
+                    else list(generated)
+                    if isinstance(generated, (list, tuple))
+                    else [generated]
+                )
+                if len(generated_items) != len(missing_ids):
+                    raise FlyWireDataError(
+                        "Mesh skeletonization returned "
+                        f"{len(generated_items)} neuron(s) for {len(missing_ids)} root ID(s)"
+                    )
+                for root_id, neuron in zip(missing_ids, generated_items):
+                    skeleton_by_id[root_id] = neuron
+                self._morphology_provenance.update(
+                    {
+                        "skeleton_strategy": "precomputed_then_mesh_skeletonization",
+                        "precomputed_skeleton_dataset": skeleton_dataset,
+                        "mesh_skeletonized_root_ids": missing_ids,
+                        "precomputed_skeleton_errors": precomputed_errors,
+                    }
+                )
+            else:
+                self._set_morphology_provenance(
+                    data_source="FlyWire official precomputed skeletons via fafbseg",
+                    dataset=skeleton_dataset,
+                    materialization=skeleton_dataset,
+                    live=False,
+                    fallback=str(self.dataset).lower() in {"public", "flywire_public"},
+                    source=(
+                        "https://flyem.mrc-lmb.cam.ac.uk/flyconnectome/"
+                        f"flywire_skeletons_{skeleton_dataset}"
+                    ),
+                )
+                self._morphology_provenance["skeleton_strategy"] = "precomputed_scalar"
+
+            return navis.NeuronList([skeleton_by_id[root_id] for root_id in ids])
         except Exception as exc:
             raise FlyWireDataError(f"Failed to fetch FlyWire skeleton: {exc}") from exc
 
@@ -309,6 +544,7 @@ class FlyWireService:
     ) -> Any:
         ids = self.normalize_root_ids(root_ids)
         flywire = self.require_flywire()
+        self._synapse_provenance = {}
         materialization: int | str = self.materialization
         if materialization == "latest":
             materialization = "auto"
@@ -317,14 +553,50 @@ class FlyWireService:
             "transmitters": transmitters,
             "neuropils": neuropils,
             "materialization": materialization,
+            "dataset": self.dataset,
+            "progress": False,
         }
         try:
-            return flywire.get_synapses(ids, **kwargs)
-        except TypeError:
-            kwargs.pop("materialization", None)
-            return flywire.get_synapses(ids, **kwargs)
-        except Exception as exc:
-            raise FlyWireDataError(f"Failed to fetch FlyWire synapses: {exc}") from exc
+            try:
+                result = flywire.get_synapses(ids, **kwargs)
+            except TypeError:
+                legacy_kwargs = dict(kwargs)
+                legacy_kwargs.pop("materialization", None)
+                legacy_kwargs.pop("dataset", None)
+                legacy_kwargs.pop("progress", None)
+                result = flywire.get_synapses(ids, **legacy_kwargs)
+            self._set_synapse_provenance(
+                data_source="FlyWire live CAVE synapses via fafbseg",
+                dataset=self.dataset,
+                materialization=self.materialization,
+                live=True,
+                fallback=False,
+            )
+            return result
+        except Exception as primary_exc:
+            public_dataset = str(self.dataset).lower() in {"public", "flywire_public"}
+            if not public_dataset or not self._use_codex_fallback(primary_exc):
+                raise FlyWireDataError(
+                    f"Failed to fetch FlyWire synapses: {primary_exc}"
+                ) from primary_exc
+            try:
+                codex = get_codex_service()
+                result = codex.get_synapse_coordinates(ids)
+            except Exception as fallback_exc:
+                raise FlyWireDataError(
+                    "Failed to fetch synapses from both live CAVE and the official "
+                    f"Codex v{settings.CODEX_SNAPSHOT} coordinate release. "
+                    f"CAVE error: {primary_exc}; Codex error: {fallback_exc}"
+                ) from fallback_exc
+            self._set_synapse_provenance(
+                data_source="FlyWire Codex official synapse coordinates",
+                dataset=codex.dataset,
+                materialization=codex.snapshot,
+                live=False,
+                fallback=True,
+                primary_error=str(primary_exc),
+            )
+            return result
 
     def get_neuropil_volumes(self, neuropils: Optional[str | Sequence[str]] = None) -> Any:
         flywire = self.require_flywire()
@@ -408,17 +680,52 @@ class FlyWireService:
         return sorted(connections, key=lambda item: item.synapse_count, reverse=True)
 
     def get_downstream_partners(self, root_id: int, threshold: int = 5) -> list[SynapseConnection]:
-        return self._connections(root_id, "downstream", threshold)
+        try:
+            return self._connections(root_id, "downstream", threshold)
+        except Exception as exc:
+            if not self._use_codex_fallback(exc):
+                raise
+            result = get_codex_service().get_partners(
+                root_id, direction="downstream", threshold=threshold
+            )
+            return [
+                SynapseConnection(
+                    item["partner_id"], item["synapse_count"], item.get("nt_type")
+                )
+                for item in result["partners"]
+            ]
 
     def get_upstream_partners(self, root_id: int, threshold: int = 5) -> list[SynapseConnection]:
-        return self._connections(root_id, "upstream", threshold)
+        try:
+            return self._connections(root_id, "upstream", threshold)
+        except Exception as exc:
+            if not self._use_codex_fallback(exc):
+                raise
+            result = get_codex_service().get_partners(
+                root_id, direction="upstream", threshold=threshold
+            )
+            return [
+                SynapseConnection(
+                    item["partner_id"], item["synapse_count"], item.get("nt_type")
+                )
+                for item in result["partners"]
+            ]
 
     def get_neuron_location(self, root_id: int) -> Optional[NeuronLocation]:
         root_id = self.normalize_root_ids(root_id)[0]
         try:
             table = self._query_table(self.NUCLEI_TABLE, filter_in_dict={"pt_root_id": [root_id]})
         except Exception as exc:
-            raise FlyWireDataError(f"Failed to query neuron location: {exc}") from exc
+            if not self._use_codex_fallback(exc):
+                raise FlyWireDataError(f"Failed to query neuron location: {exc}") from exc
+            fallback = get_codex_service().get_neuron_location(root_id)
+            if not fallback:
+                return None
+            return NeuronLocation(
+                root_id,
+                fallback["x"], fallback["y"], fallback["z"],
+                fallback.get("supervoxel_id"),
+            )
         if table.empty:
             return None
         row = table.iloc[0]
@@ -435,9 +742,17 @@ class FlyWireService:
         )
 
     def get_neuron_info(self, root_id: int) -> dict[str, Any]:
-        location = self.get_neuron_location(root_id)
-        downstream = self.get_downstream_partners(root_id)
-        upstream = self.get_upstream_partners(root_id)
+        try:
+            location = self.get_neuron_location(root_id)
+            downstream = self.get_downstream_partners(root_id)
+            upstream = self.get_upstream_partners(root_id)
+        except Exception as exc:
+            if self._use_codex_fallback(exc):
+                return get_codex_service().get_neuron_info(root_id)
+            raise
+        source_metadata = (
+            get_codex_service().provenance if self._last_live_error else self.provenance
+        )
         return {
             "success": True,
             "root_id": int(root_id),
@@ -447,7 +762,8 @@ class FlyWireService:
             "downstream_count": len(downstream),
             "upstream_count": len(upstream),
             "total_connections": len(downstream) + len(upstream),
-            **self.provenance,
+            **source_metadata,
+            **({"live_cave_error": self._last_live_error} if self._last_live_error else {}),
         }
 
     def _get_neuropil_table(self) -> Optional[str]:
@@ -555,6 +871,13 @@ class FlyWireService:
             return result
         except Exception as exc:
             logger.error("Neuropil pathway query failed: %s", exc)
+            if self._use_codex_fallback(exc):
+                try:
+                    return get_codex_service().neuropil_summary(
+                        source_neuropil, target_neuropil
+                    )
+                except CodexDataError as fallback_exc:
+                    return {"success": False, "error": str(fallback_exc), **self.provenance}
             return {"success": False, "error": str(exc), **self.provenance}
 
     def query_annotation_stats(self, classification_system: Optional[str] = None) -> dict[str, Any]:
@@ -590,6 +913,12 @@ class FlyWireService:
                         }
             return result
         except Exception as exc:
+            if self._use_codex_fallback(exc):
+                field = classification_system or "super_class"
+                try:
+                    return get_codex_service().annotation_stats(field)
+                except CodexDataError as fallback_exc:
+                    return {"success": False, "error": str(fallback_exc), **self.provenance}
             return {"success": False, "error": str(exc), **self.provenance}
 
     def query_neuropil_nt_distribution(
@@ -634,6 +963,22 @@ class FlyWireService:
                 )
             return result
         except Exception as exc:
+            if self._use_codex_fallback(exc):
+                try:
+                    summary = get_codex_service().neuropil_summary(
+                        neuropil_prefix, nt_type=nt_type
+                    )
+                    total = max(1, int(summary.get("synapse_count", 0)))
+                    summary["nt_distribution"] = {
+                        name: {
+                            "count": int(count),
+                            "pct": round(100 * int(count) / total, 2),
+                        }
+                        for name, count in summary.get("nt_distribution", {}).items()
+                    }
+                    return summary
+                except CodexDataError as fallback_exc:
+                    return {"success": False, "error": str(fallback_exc), **self.provenance}
             return {"success": False, "error": str(exc), **self.provenance}
 
     def get_circuit_data(

@@ -77,7 +77,11 @@ class ChatAgent(BaseAgent):
 
         try:
             # 0. Inject task rules into system prompt
-            system_content = settings.SYSTEM_PROMPT
+            system_content = settings.SYSTEM_PROMPT + (
+                "\n你要直接解决用户的问题。若问题超出内置示例，仍应运用神经科学知识进行推理；"
+                "需要真实 FlyWire 数值时明确建议或调用 CAVE 工具，不得编造数据。"
+                "结合本次会话历史理解省略、指代和追问。"
+            )
             try:
                 rules = get_rule_store().retrieve("chat", k=5)
                 if rules:
@@ -91,7 +95,14 @@ class ChatAgent(BaseAgent):
 
             # 2. Merge messages (使用基类的 _truncate_history 进行 token 预算控制)
             system_prompt = {"role": "system", "content": system_content}
-            full_messages = [system_prompt] + extra_context + self._truncate_history() + [
+            explicit_history = [
+                message for message in (context or {}).get("history_messages", [])
+                if isinstance(message, dict)
+                and message.get("role") in {"user", "assistant", "system"}
+                and isinstance(message.get("content"), str)
+            ][-12:]
+            recent_history = explicit_history or self._truncate_history()
+            full_messages = [system_prompt] + extra_context + recent_history + [
                 {"role": "user", "content": task}
             ]
 

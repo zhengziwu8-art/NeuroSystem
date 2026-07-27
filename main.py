@@ -9,6 +9,8 @@ import subprocess
 import time
 from pathlib import Path
 
+PROJECT_ROOT = Path(__file__).resolve().parent
+
 # Windows GBK 终端兼容
 if sys.stdout.encoding and "gbk" in sys.stdout.encoding.lower():
     import io
@@ -23,6 +25,30 @@ from src.utils.config import settings
 # MySQL 连接由外部确保，不再自动启动
 
 
+def _project_python() -> str:
+    """Return the project virtual-environment interpreter when it exists."""
+    candidates = (
+        PROJECT_ROOT / ".venv" / "Scripts" / "python.exe",
+        PROJECT_ROOT / ".venv" / "bin" / "python",
+    )
+    for candidate in candidates:
+        if candidate.is_file():
+            return str(candidate)
+    return sys.executable
+
+
+def _streamlit_command(*extra_args: str) -> list[str]:
+    """Build a Streamlit command that cannot resolve to a global installation."""
+    return [
+        _project_python(),
+        "-m",
+        "streamlit",
+        "run",
+        str(PROJECT_ROOT / "ui" / "app.py"),
+        *extra_args,
+    ]
+
+
 def run_api_server():
     from src.llm.api import app
     import uvicorn
@@ -31,8 +57,11 @@ def run_api_server():
 
 
 def run_streamlit_ui():
-    subprocess.run(["streamlit", "run", "ui/app.py", "--logger.level=info"],
-                   cwd=Path(__file__).parent)
+    subprocess.run(
+        _streamlit_command("--logger.level=info"),
+        cwd=PROJECT_ROOT,
+        check=False,
+    )
 
 
 def run_reindex():
@@ -44,8 +73,8 @@ def run_reindex():
 
 def run_all():
     """一键启动全部，日志全部显示在当前终端"""
-    python = sys.executable
-    root = Path(__file__).parent
+    python = _project_python()
+    root = PROJECT_ROOT
 
     # MySQL 连接由外部确保，不再自动启动
 
@@ -57,7 +86,7 @@ def run_all():
     # UI 前台启动（Ctrl+C 会传到这里）
     logger.info("启动 Streamlit 前端...")
     try:
-        subprocess.run(["streamlit", "run", "ui/app.py"], cwd=root)
+        subprocess.run(_streamlit_command(), cwd=root, check=False)
     except KeyboardInterrupt:
         logger.info("正在关闭...")
     finally:

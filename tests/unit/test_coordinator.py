@@ -1,4 +1,5 @@
 """Coordinator routing tests with all remote services mocked."""
+import json
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
@@ -37,6 +38,63 @@ def test_explicit_cave_source_wins_over_sql_keywords(coordinator):
             "AL脑区有多少神经元和突触记录", source="cave"
         )
     assert result["agent_used"] == "flywire_cave"
+
+
+def test_default_neuroscience_route_is_structured_cave_and_preserves_data(coordinator):
+    agent = MagicMock()
+    agent.execute.return_value = {
+        "success": True,
+        "response": "three partners",
+        "data": {"data_source": "FlyWire Codex official static release", "partners": [1, 2, 3]},
+    }
+    coordinator._agents["flywire"] = agent
+    result = coordinator.process_query("查询 720575940596125868 的下游伙伴")
+    _, context = agent.execute.call_args.args
+    assert context["cave_operation"]["operation"] == "connectivity"
+    assert context["cave_operation"]["direction"] == "downstream"
+    assert result["data"]["partners"] == [1, 2, 3]
+    assert result["agent_used"] == "flywire_cave"
+
+
+def test_followup_reuses_latest_root_id(coordinator):
+    agent = MagicMock()
+    agent.execute.return_value = {"success": True, "response": "continued", "data": {}}
+    coordinator._agents["flywire"] = agent
+    context = {
+        "history_messages": [
+            {"role": "user", "content": "查看 720575940596125868 的信息"},
+            {"role": "assistant", "content": "已经找到该神经元"},
+        ]
+    }
+    result = coordinator.process_query("它的上游呢？", context=context)
+    query, agent_context = agent.execute.call_args.args
+    assert "720575940596125868" in query
+    assert agent_context["cave_operation"]["root_id"] == 720575940596125868
+    assert agent_context["cave_operation"]["direction"] == "upstream"
+    assert result["status"] == "success"
+
+
+def test_common_filter_query_uses_deterministic_cave_operation(coordinator):
+    agent = MagicMock()
+    agent.execute.return_value = {
+        "success": True,
+        "response": "five neurons",
+        "data": {"results": [{"root_id": 1}], "returned": 1},
+    }
+    coordinator._agents["flywire"] = agent
+
+    result = coordinator.process_query(
+        "查找神经递质为GABA且super_class为sensory的神经元，列出前5个",
+        source="cave",
+    )
+
+    _, context = agent.execute.call_args.args
+    assert context["cave_operation"] == {
+        "operation": "search_neurons",
+        "filters": {"nt_type": "GABA", "super_class": "sensory"},
+        "limit": 5,
+    }
+    assert result["data"]["returned"] == 1
 
 
 def test_visualization_tool_passes_all_structured_options(coordinator):
@@ -79,3 +137,36 @@ def test_multi_step_direct_llm_answer(coordinator):
     assert result["status"] == "success"
     assert result["response"] == "direct answer"
     assert result["agent_used"] == "multi_step"
+
+
+def test_multi_step_preserves_structured_tool_result_for_ui(coordinator):
+    tool_call = SimpleNamespace(
+        id="call-1",
+        function=SimpleNamespace(
+            name="cave_query",
+            arguments=json.dumps({
+                "operation": "search_neurons",
+                "filters": {"nt_type": "GABA"},
+                "limit": 5,
+            }),
+        ),
+    )
+    llm = MagicMock()
+    llm.chat_with_tools.side_effect = [
+        SimpleNamespace(tool_calls=[tool_call], content=None),
+        SimpleNamespace(tool_calls=None, content="found five"),
+    ]
+    agent = MagicMock()
+    agent.execute.return_value = {
+        "success": True,
+        "response": "raw data",
+        "data": {"returned": 5, "results": [{"root_id": 1}]},
+    }
+    coordinator._agents["flywire"] = agent
+
+    with patch("src.agents.coordinator.get_llm_client", return_value=llm):
+        result = coordinator.process_query("perform an advanced biological selection")
+
+    assert result["response"] == "found five"
+    assert result["data"]["returned"] == 5
+    assert result["data"]["tool_trace"][0]["tool"] == "cave_query"

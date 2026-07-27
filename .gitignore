@@ -17,8 +17,10 @@ env/
 logs/
 *.log
 data/output/
+data/cache/
 chroma_memory/
 data/chroma/
+.pytest-*/
 
 # 敏感文件
 *.secret

@@ -7,6 +7,8 @@
 """
 from typing import Optional, Dict, Any
 from pathlib import Path
+import json
+import re
 
 from .neuroscience_agent import NeuroscienceAgent
 from .flywire_agent import FlyWireAgent
@@ -167,17 +169,161 @@ class Coordinator:
     @staticmethod
     def _multi_step_system_prompt() -> str:
         """多步工具调用的系统提示词。"""
-        return """你是一位果蝇神经科学 AI 助手。你可以分步使用工具来回答用户的问题。
+        return """你是一位果蝇神经科学 AI 助手。你必须理解上下文并通过工具执行用户要求，而不是只描述做法。
 
 关键规则：
-1. 尽可能用最少的步骤完成任务（通常 1-3 步即可）
-2. 每一步可以调用 1 个或多个工具来并行执行
-3. 一旦收集到足够的信息，立即给出最终回答——不要再调用额外工具
-4. 工具返回的结果已经包含了你需要的所有数据，直接使用它们来回答
-5. 不要在同一个工具上反复调用——如果某工具已经返回了有用的数据，就用这些数据回答
-6. 最多可以执行 8 步，但请尽量在 3 步内完成
-7. 如果工具返回了错误，告诉我错误内容即可，不要反复重试同一个工具
+1. 涉及 FlyWire 神经元、连接、突触、脑区、递质、注释或统计时，优先调用 cave_query；只有用户明确要求本地表时才用 nl2sql。
+2. CAVE 工具内部会在实时服务不可用时使用 FlyWire Codex 官方发布数据，不要自行伪造或猜测数值。
+3. 结合最近对话解析“它、这个神经元、继续、上一个”等指代；工具参数要沿用上下文中的 root ID、脑区和模型。
+4. 尽可能用 1-3 步完成任务；需要多个独立数据时可以并行调用工具。
+5. 工具返回的 structured_data 是事实来源。回答时说明数据源、版本/快照以及实时或静态属性。
+6. 工具失败时解释具体失败点，并给出可执行的替代动作；不要循环调用同一失败工具。
+7. 用户询问概念或开放问题时直接给出有帮助的神经科学回答，不得因“不在案例中”拒答。
+8. 最多执行 8 步，收集到足够信息后立即总结。
 """
+
+    @staticmethod
+    def _resolve_followup_query(query: str, context: Dict[str, Any]) -> str:
+        """Attach the latest concrete entities to short follow-up requests."""
+        history = context.get("history_messages", [])
+        if not history:
+            return query
+        history_text = "\n".join(
+            str(message.get("content", ""))
+            for message in history
+            if isinstance(message, dict)
+        )
+        additions: list[str] = []
+        if not re.search(r"\d{15,}", query):
+            ids = re.findall(r"\d{15,}", history_text)
+            if ids and any(
+                marker in query.lower()
+                for marker in (
+                    "它", "这个", "该神经元", "上一个", "继续", "下游", "上游",
+                    "位置", "信息", "连接", "突触", "可视化", "仿真", "root",
+                    "it", "that", "same", "previous", "downstream", "upstream",
+                )
+            ):
+                additions.append(f"上下文 root ID: {ids[-1]}")
+        region_pattern = r"(?<![A-Z0-9_])([A-Z]{2,}(?:_[LR])?)(?![A-Z0-9_])"
+        if not re.search(region_pattern, query):
+            regions = re.findall(region_pattern, history_text)
+            if regions and any(marker in query for marker in ("该脑区", "这个脑区", "那里", "继续")):
+                additions.append(f"上下文脑区: {regions[-1]}")
+        return f"{query}（{'；'.join(additions)}）" if additions else query
+
+    @staticmethod
+    def _direct_response(
+        result: Dict[str, Any], agent_used: str, session_id: Optional[str]
+    ) -> Dict[str, Any]:
+        success = bool(result.get("success", True))
+        return {
+            "status": "success" if success else "error",
+            "success": success,
+            "response": result.get("response", result.get("error", "")),
+            "data": result.get("data"),
+            "error": result.get("error") if not success else None,
+            "session_id": session_id,
+            "agent_used": agent_used,
+        }
+
+    @staticmethod
+    def _infer_cave_operation(query: str) -> Optional[Dict[str, Any]]:
+        """Map unambiguous natural-language requests to structured CAVE calls."""
+        q = query.lower()
+        ids = re.findall(r"\d{15,}", query)
+        root_id = int(ids[-1]) if ids else None
+        if any(marker in q for marker in ("cave状态", "cave连接", "连接状态", "服务状态")):
+            return {"operation": "status"}
+        if root_id and any(
+            marker in q for marker in ("上游", "下游", "伙伴", "连接", "突触", "connectivity", "upstream", "downstream")
+        ):
+            direction = "both"
+            if "上游" in q or "upstream" in q:
+                direction = "upstream"
+            elif "下游" in q or "downstream" in q:
+                direction = "downstream"
+            return {
+                "operation": "connectivity",
+                "root_id": root_id,
+                "direction": direction,
+                "threshold": 5,
+                "limit": 50,
+            }
+        if root_id:
+            return {"operation": "neuron_info", "root_id": root_id}
+        if any(marker in q for marker in ("查找", "查询", "搜索", "筛选", "列出", "find", "search")):
+            filters: Dict[str, str] = {}
+            for field in (
+                "nt_type", "super_class", "class", "sub_class", "cell_type",
+                "hemibrain_type", "side", "flow", "nerve",
+            ):
+                match = re.search(
+                    rf"(?<![A-Za-z0-9_]){re.escape(field)}\s*(?:为|是|=|:|：)\s*([A-Za-z0-9_./+-]+)",
+                    query,
+                    flags=re.IGNORECASE,
+                )
+                if match:
+                    filters[field] = match.group(1)
+            aliases = {
+                "nt_type": ("神经递质", "递质类型"),
+                "super_class": ("神经元大类", "超类"),
+                "cell_type": ("细胞类型",),
+                "side": ("侧别",),
+            }
+            for field, names in aliases.items():
+                if field in filters:
+                    continue
+                for alias in names:
+                    match = re.search(
+                        rf"{alias}\s*(?:为|是|=|:|：)\s*([A-Za-z0-9_./+-]+)",
+                        query,
+                        flags=re.IGNORECASE,
+                    )
+                    if match:
+                        filters[field] = match.group(1)
+                        break
+            if filters:
+                limit_match = re.search(
+                    r"(?:前|top\s*)(\d+)|(?:列出|返回|显示)\s*(\d+)\s*个",
+                    q,
+                    flags=re.IGNORECASE,
+                )
+                limit = int(next(group for group in limit_match.groups() if group)) if limit_match else 20
+                return {
+                    "operation": "search_neurons",
+                    "filters": filters,
+                    "limit": max(1, min(limit, 200)),
+                }
+        regions = []
+        for region in re.findall(
+            r"(?<![A-Z0-9_])([A-Z]{2,}(?:_[LR])?)(?![A-Z0-9_])", query
+        ):
+            if region not in {"CAVE", "GABA", "GLUT", "ACH", "DOP", "SER", "OCT"} and region not in regions:
+                regions.append(region)
+        if regions and any(marker in q for marker in ("递质", "gaba", "glut", "ach", "多巴胺", "neurotransmitter")):
+            nt_type = next(
+                (name for name in ("GABA", "GLUT", "ACH", "DOP", "SER", "OCT") if name.lower() in q),
+                None,
+            )
+            return {
+                "operation": "nt_distribution",
+                "source_neuropil": regions[0],
+                **({"nt_type": nt_type} if nt_type else {}),
+            }
+        if regions:
+            return {
+                "operation": "neuropil_summary",
+                "source_neuropil": regions[0],
+                **({"target_neuropil": regions[1]} if len(regions) > 1 else {}),
+            }
+        if any(marker in q for marker in ("分类统计", "annotation统计", "注释统计")):
+            field = next(
+                (name for name in ("super_class", "class", "sub_class", "side", "flow", "nt_type") if name in q),
+                "super_class",
+            )
+            return {"operation": "annotation_stats", "field": field}
+        return None
 
     def _process_with_multi_step(
         self,
@@ -216,6 +362,20 @@ class Coordinator:
 
         # 记录已调用的工具名称，用于检测重复调用
         called_tools_history = []
+        tool_results: list[Dict[str, Any]] = []
+
+        def collected_data() -> Optional[Dict[str, Any]]:
+            """Expose real tool output to API/UI instead of returning prose only."""
+            if not tool_results:
+                return None
+            if len(tool_results) == 1 and isinstance(tool_results[0]["data"], dict):
+                data = dict(tool_results[0]["data"])
+                data["tool_trace"] = [{
+                    "tool": tool_results[0]["tool"],
+                    "arguments": tool_results[0]["arguments"],
+                }]
+                return data
+            return {"tool_results": tool_results}
 
         for step in range(max_steps):
             logger.info(f"  多步调用 — 第 {step + 1}/{max_steps} 步")
@@ -239,6 +399,7 @@ class Coordinator:
                         return {
                             "status": "success",
                             "response": final_response,
+                            "data": collected_data(),
                             "session_id": session_id,
                             "agent_used": "multi_step",
                         }
@@ -267,6 +428,7 @@ class Coordinator:
                 return {
                     "status": "success",
                     "response": final_response,
+                    "data": collected_data(),
                     "session_id": session_id,
                     "agent_used": "multi_step",
                 }
@@ -277,7 +439,6 @@ class Coordinator:
             # 执行 LLM 选择的每个工具
             for tc in msg.tool_calls:
                 tool_name = tc.function.name
-                import json
                 args = json.loads(tc.function.arguments)
                 logger.info(f"    执行工具: {tool_name}, 参数: {args}")
                 called_tools_history.append(tool_name)
@@ -286,9 +447,23 @@ class Coordinator:
                 agent = self._get_agent(agent_key)
 
                 result = self._run_agent_once(agent, tool_name, query, context, args)
+                if result.get("data") is not None:
+                    tool_results.append({
+                        "tool": tool_name,
+                        "arguments": args,
+                        "data": result.get("data"),
+                    })
 
                 # 将工具执行结果喂回给 LLM
-                result_content = result.get("response", str(result))
+                result_payload = {
+                    "success": result.get("success", True),
+                    "summary": result.get("response", ""),
+                    "structured_data": result.get("data"),
+                    "error": result.get("error"),
+                }
+                result_content = json.dumps(
+                    result_payload, ensure_ascii=False, default=str
+                )
                 # 去除容易导致编码问题的特殊字符（emoji等）
                 result_clean = result_content.replace('🟢', '[绿]').replace('🔴', '[红]').replace('🟡', '[黄]')
                 result_clean = result_clean.replace('✅', '[是]').replace('❌', '[否]').replace('⏹', '[停]')
@@ -298,7 +473,7 @@ class Coordinator:
                 messages.append({
                     "role": "tool",
                     "tool_call_id": tc.id,
-                    "content": str(result_clean)[:2000],  # 截断防止超长
+                    "content": str(result_clean)[:12000],
                 })
 
             # 检测重复工具调用：如果同一个工具被调用了 2 次以上，强制推进
@@ -335,21 +510,14 @@ class Coordinator:
             nid = args.get("neuron_id", "")
             enhanced_query = f"{action} {nid}" if action and nid else query
             return agent.execute(enhanced_query, context)
+        elif tool_name == "cave_query" and agent_key == "flywire":
+            cave_context = dict(context)
+            cave_context["cave_operation"] = args
+            return agent.execute(query, cave_context)
         elif tool_name == "run_simulation" and agent_key == "flywire":
-            nid = args.get("neuron_id", "")
-            model_type = args.get("model_type", "lif")
-            parts = ["仿真"]
-            if nid:
-                parts.append(str(nid))
-            elif args.get("neuron_count"):
-                parts.append(f"{args['neuron_count']}个神经元")
-            parts.append(f"模型 {model_type}")
-            if args.get("duration_ms") is not None:
-                parts.append(f"{args['duration_ms']}ms")
-            if args.get("input_current") is not None:
-                parts.append(f"输入电流 {args['input_current']}pA")
-            enhanced_query = " ".join(parts) if len(parts) > 2 else query
-            return agent.execute(enhanced_query, context)
+            simulation_context = dict(context)
+            simulation_context["simulation"] = args
+            return agent.execute(query, simulation_context)
         elif tool_name == "visualize_neuron" and agent_key == "flywire":
             nid = args.get("neuron_id", "")
             root_ids = args.get("root_ids") or ([nid] if nid else [])
@@ -387,16 +555,24 @@ class Coordinator:
 
         try:
             # ── 初始化 context ──────────────────────────────────
-            context = context or {}
+            context = dict(context or {})
             if mysql_table:
                 context["mysql_table"] = mysql_table  # "new" / "old"
+            provided_history = [
+                message for message in context.get("history_messages", [])
+                if isinstance(message, dict)
+                and message.get("role") in {"user", "assistant", "system"}
+                and isinstance(message.get("content"), str)
+            ][-12:]
+            context["history_messages"] = provided_history
+            query = self._resolve_followup_query(query, context)
             try:
                 history = self.memory_store.query(query, k=3)
                 if history:
-                    context["history_messages"] = [
+                    context["history_messages"].extend([
                         {"role": "system", "content": f"[相关历史对话]\n{h}"}
                         for h in history
-                    ]
+                    ])
                 context["session_id"] = session_id
             except Exception as e:
                 logger.warning(f"记忆加载失败（不影响主流程）: {e}")
@@ -466,6 +642,15 @@ class Coordinator:
         """
         q = query.lower().strip()
 
+        # 概念/开放问答优先交给 ChatAgent，避免“什么是突触”被误判为数据查询。
+        chat_keywords = ["什么是", "解释", "介绍", "概念", "定义", "含义",
+                         "what", "what is", "explain", "describe",
+                         "你好", "hello", "hi", "help", "帮助", "能力", "可以做什么", "为什么", "如何理解"]
+        data_markers = ["多少", "统计", "查询", "查找", "列出", "上游", "下游", "root", "cave", "flywire", "720575"]
+        if any(kw in q for kw in chat_keywords) and not any(kw in q for kw in data_markers):
+            agent = self._get_agent("chat")
+            return self._direct_response(agent.execute(query, context), "chat", session_id)
+
         # ── 仿真关键词 → 直接路由到 FlyWireAgent ────────────
         sim_keywords = ["仿真", "模拟", "lif", "izhikevich", "adex", "brian2",
                        "spiking", "发放", "神经元模型", "run simulation"]
@@ -473,13 +658,7 @@ class Coordinator:
             logger.info(f"  [直接路由] 检测到仿真意图")
             agent = self._get_agent("flywire")
             result = agent.execute(query, context)
-            if result.get("success", True):
-                return {
-                    "status": "success",
-                    "response": result.get("response", ""),
-                    "session_id": session_id,
-                    "agent_used": "flywire_simulation",
-                }
+            return self._direct_response(result, "flywire_simulation", session_id)
 
         # ── 3D/可视化关键词 → 直接路由到 FlyWireAgent ───────
         viz_keywords = ["3d", "可视化", "visualize", "neuroglancer", "三维",
@@ -488,13 +667,28 @@ class Coordinator:
             logger.info(f"  [直接路由] 检测到可视化意图")
             agent = self._get_agent("flywire")
             result = agent.execute(query, context)
-            if result.get("success", True):
-                return {
-                    "status": "success",
-                    "response": result.get("response", ""),
-                    "session_id": session_id,
-                    "agent_used": "flywire_viz",
-                }
+            return self._direct_response(result, "flywire_viz", session_id)
+
+        # FlyWire/CAVE is the default scientific data path. Local SQL is opt-in.
+        cave_keywords = [
+            "cave", "flywire", "神经元", "神经元信息", "上游", "下游",
+            "突触", "突触前", "突触后", "伙伴", "连接组", "脑区", "递质",
+            "gaba", "ach", "glut", "分类", "cell_type", "super_class",
+            "root id", "7205759406", "通路", "neuropil", "annotation",
+        ]
+        explicit_mysql = source == "mysql" or any(
+            marker in q for marker in ("mysql", "本地表", "数据库表", "sql", "表有多少", "多少条记录")
+        )
+        if (source == "cave" or any(kw in q for kw in cave_keywords)) and not explicit_mysql:
+            operation = self._infer_cave_operation(query)
+            if operation:
+                logger.info("  [直接路由] CAVE-first 结构化查询: %s", operation)
+                agent = self._get_agent("flywire")
+                cave_context = dict(context)
+                cave_context["cave_operation"] = operation
+                result = agent.execute(query, cave_context)
+                return self._direct_response(result, "flywire_cave", session_id)
+            logger.info("  [CAVE-first] 复杂意图交由多步工具规划")
 
         # ── SQL/数据库查询关键词 → 直接路由到 NeuroscienceAgent ──
         sql_keywords = ["表", "记录", "条", "count", "统计", "数量", "多少",
@@ -502,8 +696,7 @@ class Coordinator:
                        "脑区", "半脑", "类型", "神经递质", "nt_type",
                        "pre_pt", "post_pt", "root_id"]
         sql_intent_count = sum(1 for kw in sql_keywords if kw in q)
-        explicitly_cave = source == "cave" or "cave" in q or "flywire" in q
-        if (sql_intent_count >= 2 and not explicitly_cave) or source == "mysql":
+        if explicit_mysql or (sql_intent_count >= 2 and source == "mysql"):
             logger.info(f"  [直接路由] 检测到数据库查询意图 (匹配{sql_intent_count}个关键词)")
             agent = self._get_agent("nl2sql")
             result = agent.execute(query, context)
@@ -516,25 +709,7 @@ class Coordinator:
                 }
 
         # ── CAVE/FlyWire 神经元查询 → 直接路由到 FlyWireAgent ──
-        cave_keywords = ["cave", "flywire", "神经元信息", "上游", "下游",
-                        "突触前", "突触后", "伙伴", "连接组",
-                        "7205759406", "root id"]
-        if any(kw in q for kw in cave_keywords):
-            logger.info(f"  [直接路由] 检测到 CAVE/FlyWire 查询")
-            agent = self._get_agent("flywire")
-            result = agent.execute(query, context)
-            if result.get("success", True):
-                return {
-                    "status": "success",
-                    "response": result.get("response", ""),
-                    "session_id": session_id,
-                    "agent_used": "flywire_cave",
-                }
-
-        # ── 常识/概念问答 → 直接路由到 ChatAgent ────────────
-        chat_keywords = ["什么是", "解释", "介绍", "概念", "定义", "含义",
-                        "what", "what is", "explain", "describe",
-                        "你好", "hello", "hi", "help", "帮助","能力","可以做什么"]
+        # ── 其余常识/概念问答 → 直接路由到 ChatAgent ────────
         if any(kw in q for kw in chat_keywords):
             logger.info(f"  [直接路由] 检测到常识问答")
             agent = self._get_agent("chat")

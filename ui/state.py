@@ -32,7 +32,7 @@ def init_state():
     if "pending_chat_query" not in st.session_state:
         st.session_state.pending_chat_query = None
     if "data_source" not in st.session_state:
-        st.session_state.data_source = "auto"
+        st.session_state.data_source = "cave"
     if "flywire_visualization" not in st.session_state:
         st.session_state.flywire_visualization = None
     if "_ui_lang" not in st.session_state:

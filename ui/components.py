@@ -1,9 +1,9 @@
-import os
+﻿import os
 import json
+import base64
 from pathlib import Path
 
 import streamlit as st
-import streamlit.components.v1 as components
 
 from src.utils.auth import login as auth_login, register as auth_register, logout as auth_logout
 from src.utils.persistence import load_conversations, save_conversations
@@ -17,6 +17,7 @@ from ui.api_utils import (
     api_post_query,
     api_update_settings,
     api_visualize_flywire,
+    api_run_brian2,
 )
 
 
@@ -50,7 +51,7 @@ def render_login_page():
                     _("password"), type="password", placeholder=_("password_placeholder")
                 )
                 if st.form_submit_button(
-                    _("login"), use_container_width=True, type="primary"
+                    _("login"), width="stretch", type="primary"
                 ):
                     if u and p:
                         result = auth_login(u, p)
@@ -77,7 +78,7 @@ def render_login_page():
                     type="password",
                     placeholder=_("confirm_password_placeholder"),
                 )
-                if st.form_submit_button(_("register"), use_container_width=True):
+                if st.form_submit_button(_("register"), width="stretch"):
                     if u2 and p2:
                         if p2 != p2c:
                             st.error(_("password_mismatch"))
@@ -111,7 +112,7 @@ def render_sidebar():
             if st.button(
                 "🇨🇳 中文",
                 key="lang_zh",
-                use_container_width=True,
+                width="stretch",
                 type="primary" if _cur_lang == "zh" else "secondary",
             ):
                 if _cur_lang != "zh":
@@ -122,7 +123,7 @@ def render_sidebar():
             if st.button(
                 "🇬🇧 EN",
                 key="lang_en",
-                use_container_width=True,
+                width="stretch",
                 type="primary" if _cur_lang == "en" else "secondary",
             ):
                 if _cur_lang != "en":
@@ -130,7 +131,7 @@ def render_sidebar():
                     api_update_settings({"CHART_LANGUAGE": "en"})
                     st.rerun()
 
-        if st.button(_("new_chat"), use_container_width=True, type="primary"):
+        if st.button(_("new_chat"), width="stretch", type="primary"):
             new_c = make_conversation()
             st.session_state.conversations.insert(0, new_c)
             st.session_state.current_conversation_id = new_c["id"]
@@ -152,7 +153,7 @@ def render_sidebar():
             if st.button(
                 f"{prefix}{conv['title']}",
                 key=f"conv_{conv['id']}",
-                use_container_width=True,
+                width="stretch",
             ):
                 st.session_state.current_conversation_id = conv["id"]
                 st.rerun()
@@ -170,7 +171,7 @@ def render_sidebar():
         conv = get_current_conversation()
         c1, c2 = st.columns([1, 1])
         with c1:
-            if st.button(_("clear_session"), use_container_width=True, key="sidebar_clear"):
+            if st.button(_("clear_session"), width="stretch", key="sidebar_clear"):
                 conv["messages"] = []
                 conv["title"] = _("new_conversation")
                 st.rerun()
@@ -181,11 +182,11 @@ def render_sidebar():
                 data=payload,
                 file_name=f"chat_{conv['id'][:8]}.json",
                 mime="application/json",
-                use_container_width=True,
+                width="stretch",
                 key="sidebar_export",
             )
         if st.session_state.get("_awaiting_response", False):
-            if st.button("⏹ " + _("stop_generating"), use_container_width=True, key="stop_gen"):
+            if st.button("⏹ " + _("stop_generating"), width="stretch", key="stop_gen"):
                 st.session_state._stop_requested = True
                 st.rerun()
         st.markdown("---")
@@ -236,11 +237,15 @@ def render_chat_tab():
             f'<p>{_("welcome_text")}</p></div>',
             unsafe_allow_html=True,
         )
-        cols = st.columns(2)
-        for i, ex in enumerate(EXAMPLES):
-            with cols[i % 2]:
-                if st.button(ex, key=f"ex_{i}", use_container_width=True):
-                    st.session_state.pending_query = ex
+        selected_example = st.pills(
+            "可以试试",
+            EXAMPLES,
+            label_visibility="collapsed",
+            key="chat_examples",
+        )
+        if selected_example:
+            st.session_state.pending_query = selected_example
+            st.rerun()
 
     for msg in conv["messages"]:
         avatar = "🧬" if msg["role"] == "assistant" else "👤"
@@ -280,38 +285,38 @@ def render_chat_tab():
     if st.session_state.get("_copy_content"):
         copy_text = st.session_state._copy_content
         st.session_state._copy_content = None
-        components.html(
-            f'<script>navigator.clipboard.writeText({json.dumps(copy_text)});</script>',
-            height=0,
-            width=0,
+        encoded = base64.b64encode(copy_text.encode("utf-8")).decode("ascii")
+        st.html(
+            f'<script>navigator.clipboard.writeText(new TextDecoder().decode(Uint8Array.from(atob("{encoded}"), c => c.charCodeAt(0))));</script>',
+            unsafe_allow_javascript=True,
         )
         st.toast(_("copied"), icon="📋")
 
-    c_ds1, c_ds2, c_ds3 = st.columns([2, 2, 6])
+    c_ds1, c_ds2, c_ds3 = st.columns([3, 2, 5])
     with c_ds1:
-        src = st.radio(
+        source_labels = {"auto": _("auto"), "mysql": _("mysql"), "cave": _("cave")}
+        current_source = st.session_state.get("data_source", "cave")
+        src = st.segmented_control(
             _("data_source"),
-            [_("auto"), _("mysql"), _("cave")],
-            index=0,
-            key="src_radio",
-            horizontal=True,
+            list(source_labels.values()),
+            default=source_labels.get(current_source, _("cave")),
+            key="source_selector",
         )
-        st.session_state.data_source = {_("auto"): "auto", _("mysql"): "mysql", _("cave"): "cave"}[
-            src
-        ]
+        st.session_state.data_source = {
+            label: value for value, label in source_labels.items()
+        }.get(src, "cave")
     with c_ds2:
-        if src == "MySQL":
-            tbl = st.radio(
-                "",
+        if st.session_state.data_source == "mysql":
+            tbl = st.segmented_control(
+                _("mysql"),
                 [_("old_table"), _("new_table")],
-                index=1,
-                horizontal=True,
+                default=_("new_table"),
                 label_visibility="collapsed",
             )
             st.session_state.mysql_table = {_("old_table"): "old", _("new_table"): "new"}[tbl]
             st.caption(f"📊 {tbl}")
-        elif src == "CAVE":
-            st.caption("🌐 FlyWire " + _("cave"))
+        elif st.session_state.data_source == "cave":
+            st.caption("FlyWire CAVE → Codex v783 后备")
         else:
             st.caption(_("auto_routing"))
 
@@ -332,8 +337,27 @@ def render_chat_tab():
             src = st.session_state.get("data_source", "auto")
             tbl = st.session_state.get("mysql_table") if src == "mysql" else None
             
-            result = api_post_query(last_user_msg, conv["id"], source=src, mysql_table=tbl)
+            status = st.status("正在理解意图并选择 FlyWire 工具…", expanded=True)
+            status.write(f"数据策略：{src}；优先使用 CAVE 实时接口")
+            result = api_post_query(
+                last_user_msg,
+                conv["id"],
+                source=src,
+                mysql_table=tbl,
+                history=conv["messages"][:-1],
+            )
             resp = result.get("response", result.get("message", ""))
+            if not resp:
+                resp = "后端没有返回有效回答，请展开状态或查看系统日志。"
+            failed = (
+                result.get("task_type") == "error"
+                or (result.get("metadata") or {}).get("status") == "error"
+            )
+            status.update(
+                label="处理失败" if failed else "查询与分析完成",
+                state="error" if failed else "complete",
+                expanded=failed,
+            )
             
             with st.chat_message("assistant", avatar="🧬"):
                 st.markdown(resp)
@@ -344,7 +368,10 @@ def render_chat_tab():
                 "role": "assistant",
                 "content": resp,
                 "data": result.get("data"),
-                "source_label": src,
+                "source_label": (
+                    (result.get("data") or {}).get("data_source")
+                    if isinstance(result.get("data"), dict) else None
+                ) or src,
                 "mysql_table": tbl if src == "mysql" else None,
             })
             st.rerun()
@@ -388,8 +415,153 @@ def render_analysis_tab():
                 )
         st.markdown("</div>", unsafe_allow_html=True)
 
+    st.markdown("### ⚡ FlyWire / Brian2 实时数据仿真")
+    st.caption(
+        "模型与刺激条件由你明确选择；连接结构、突触数、递质类型和形态统计在运行时读取。"
+        "FlyWire 不含膜阈值等电生理量，因此只能明确选择论文标定或完整手动参数。"
+    )
+    sim_model = st.segmented_control(
+        "仿真模型（必选）",
+        options=["lif", "adex", "izhikevich"],
+        default=None,
+        key="brian2_model_choice",
+    )
+    source_options = ["published_flywire", "manual"] if sim_model == "lif" else ["manual"]
+    sim_source = st.segmented_control(
+        "参数来源（必选）",
+        options=source_options,
+        default=None,
+        key=f"brian2_source_{sim_model or 'none'}",
+        format_func=lambda value: {
+            "published_flywire": "果蝇 FlyWire 论文标定",
+            "manual": "完整手动参数",
+        }[value],
+    )
+    if sim_source == "published_flywire":
+        st.info(
+            "当前明确选择的 LIF 标定：τ=20 ms、Vrest=-52 mV、阈值=-45 mV、重置=-52 mV、"
+            "不应期=2.2 ms、延迟=1.8 ms、每突触权重=0.275 mV、刺激事件权重=68.75 mV。"
+        )
+    if sim_model and sim_source:
+        with st.form("brian2_runtime_form"):
+            sim_root = st.text_input(
+                "FlyWire root ID（必填）",
+                value="",
+                placeholder="例如 720575940596125868",
+            )
+            s1, s2, s3 = st.columns(3)
+            with s1:
+                sim_duration = st.number_input(
+                    "仿真时长 (ms)", min_value=0.1, value=None, placeholder="例如 500"
+                )
+                sim_rate = st.number_input(
+                    "Poisson 刺激频率 (Hz)", min_value=0.0, value=None, placeholder="例如 150"
+                )
+            with s2:
+                sim_threshold = st.number_input(
+                    "连接突触阈值", min_value=1, step=1, value=None, placeholder="例如 5"
+                )
+                sim_limit = st.number_input(
+                    "每方向伙伴上限", min_value=1, max_value=200, step=1,
+                    value=None, placeholder="例如 50"
+                )
+            with s3:
+                sim_dt = st.number_input(
+                    "积分步长 (ms)", min_value=0.01, value=None, placeholder="例如 0.1"
+                )
+
+            manual_parameters = {}
+            if sim_source == "manual":
+                st.markdown("**模型参数（所有字段必填，不自动补值）**")
+                common_names = [
+                    ("tau_ms", "膜时间常数 τ (ms)"),
+                    ("v_rest_mv", "静息电位 (mV)"),
+                    ("v_threshold_mv", "阈值电位 (mV)"),
+                    ("v_reset_mv", "重置电位 (mV)"),
+                    ("delay_ms", "突触延迟 (ms)"),
+                    ("weight_per_synapse", "每突触权重"),
+                    ("stimulus_weight", "单次刺激事件权重"),
+                ]
+                if sim_model in {"lif", "adex"}:
+                    common_names.append(("refractory_ms", "不应期 (ms)"))
+                extra_names = {
+                    "lif": [],
+                    "adex": [
+                        ("capacitance_pf", "膜电容 (pF)"),
+                        ("leak_conductance_ns", "漏电导 (nS)"),
+                        ("delta_t_mv", "ΔT (mV)"),
+                        ("a_ns", "适应电导 a (nS)"),
+                        ("tau_w_ms", "适应时间常数 (ms)"),
+                        ("b_pa", "脉冲触发适应 b (pA)"),
+                    ],
+                    "izhikevich": [
+                        ("izh_a", "Izhikevich a"), ("izh_b", "Izhikevich b"),
+                        ("izh_c", "Izhikevich c"), ("izh_d", "Izhikevich d"),
+                        ("initial_v", "初始 v"),
+                    ],
+                }[sim_model]
+                fields = common_names + extra_names
+                param_columns = st.columns(3)
+                for idx, (name, label) in enumerate(fields):
+                    with param_columns[idx % 3]:
+                        manual_parameters[name] = st.number_input(
+                            label, value=None, key=f"brian2_param_{sim_model}_{name}"
+                        )
+            sim_submit = st.form_submit_button("运行真实数据仿真", type="primary")
+        if sim_submit:
+            try:
+                missing_inputs = [
+                    label for label, value in (
+                        ("root ID", sim_root.strip()), ("仿真时长", sim_duration),
+                        ("刺激频率", sim_rate), ("连接阈值", sim_threshold),
+                        ("伙伴上限", sim_limit), ("积分步长", sim_dt),
+                    ) if value in (None, "")
+                ]
+                if missing_inputs:
+                    raise ValueError("请填写：" + "、".join(missing_inputs))
+                if sim_source == "manual":
+                    missing_parameters = [name for name, value in manual_parameters.items() if value is None]
+                    if missing_parameters:
+                        raise ValueError("手动参数未填写完整：" + ", ".join(missing_parameters))
+                payload = {
+                    "root_id": int(sim_root.strip()),
+                    "model_type": sim_model,
+                    "parameter_source": sim_source,
+                    "duration_ms": sim_duration,
+                    "stimulation_rate_hz": sim_rate,
+                    "connectivity_threshold": int(sim_threshold),
+                    "partner_limit": int(sim_limit),
+                    "dt_ms": sim_dt,
+                    "chart_language": st.session_state.get("_ui_lang", "zh"),
+                    "model_parameters": manual_parameters if sim_source == "manual" else {},
+                }
+                with st.spinner("正在读取 FlyWire/CAVE/Codex 数据并执行 Brian2…"):
+                    st.session_state.brian2_result = api_run_brian2(payload)
+            except Exception as exc:
+                st.session_state.brian2_result = {"success": False, "error": str(exc)}
+    sim_result = st.session_state.get("brian2_result")
+    if sim_result:
+        if not sim_result.get("success"):
+            st.error(f"Brian2 仿真失败: {sim_result.get('error')}")
+        else:
+            metrics = sim_result.get("metrics") or {}
+            m1, m2, m3 = st.columns(3)
+            m1.metric("峰电位数", metrics.get("spike_count", "-"))
+            m2.metric("平均发放率", f"{metrics.get('mean_rate_hz', 0):.2f} Hz")
+            m3.metric("活跃神经元", f"{metrics.get('active_neurons', 0)}/{metrics.get('neuron_count', 0)}")
+            render_data(sim_result)
+            with st.expander("参数与数据来源", expanded=True):
+                st.json({
+                    "model_parameters": sim_result.get("model_parameters"),
+                    "parameter_source": sim_result.get("parameter_source"),
+                    "runtime_data": sim_result.get("runtime_data"),
+                })
+
     st.markdown("### 🧠 FlyWire / Navis 可视化")
-    st.caption("真实 CAVE/fafbseg 数据；支持 mesh、骨架、突触、镜像和多神经元电路。")
+    st.caption(
+        "真实 CAVE/fafbseg 数据；CAVE 连接失败时自动使用官方 v783 预计算骨架、"
+        "flat_783 mesh 与 Codex 突触坐标，不关闭 TLS 校验。"
+    )
     with st.form("flywire_visualization_form"):
         root_text = st.text_input(
             "Root IDs",
@@ -401,6 +573,8 @@ def render_analysis_tab():
             viz_mode = st.selectbox(
                 "模式", ["mesh", "skeleton", "synapses", "mirror", "circuit"]
             )
+            if viz_mode == "synapses":
+                st.caption("首次触发 Codex 回退会缓存约 317 MB 的官方 v783 坐标文件。")
             viz_lod = st.slider("Mesh LOD", 0, 3, 2)
         with viz_c2:
             viz_materialization = st.text_input("物化版本", value="latest")
@@ -448,7 +622,7 @@ def render_analysis_tab():
         f'<div class="info-panel"><h4>{_("operations")}</h4>',
         unsafe_allow_html=True,
     )
-    if st.button(_("reindex_code"), use_container_width=True):
+    if st.button(_("reindex_code"), width="stretch"):
         with st.spinner(_("reindexing")):
             try:
                 r = requests.post(
@@ -498,7 +672,7 @@ def render_settings_tab():
         f'<span class="value">{user}</span></div>',
         unsafe_allow_html=True,
     )
-    if st.button(_("logout"), use_container_width=True):
+    if st.button(_("logout"), width="stretch"):
         if st.session_state.get("session_token"):
             auth_logout(st.session_state.session_token)
         for k in [
@@ -601,7 +775,7 @@ def render_settings_tab():
         changed["CHART_LANGUAGE"] = lang_value
 
     if changed:
-        if st.button(_("save_settings"), type="primary", use_container_width=True):
+        if st.button(_("save_settings"), type="primary", width="stretch"):
             result = api_update_settings(changed)
             if result.get("status") == "success":
                 st.success(f"{_('saved')}: {', '.join(result.get('updated', []))}")
@@ -651,7 +825,7 @@ def render_data(data: dict):
                     data=data["code"],
                     file_name="brian2_simulation.py",
                     mime="text/x-python",
-                    use_container_width=True,
+                    width="stretch",
                     key=f"dl_code_{id(data)}",
                 )
             with c2:
@@ -662,25 +836,32 @@ def render_data(data: dict):
         if png_path:
             png_name = Path(png_path).name
             img_url = f"{API_URL}/simulation/image/{png_name}"
-            st.image(img_url, caption=_("simulation_result"), use_column_width=True)
+            st.image(img_url, caption=_("simulation_result"), width="stretch")
     artifact_urls = data.get("artifact_urls") or {}
     if artifact_urls.get("html"):
         with st.expander(_("viz_3d"), expanded=True):
-            components.iframe(f"{API_URL}{artifact_urls['html']}", height=650, scrolling=True)
+            st.iframe(f"{API_URL}{artifact_urls['html']}", height=650)
             st.markdown(f"[⬇️ 下载 HTML]({API_URL}{artifact_urls['html']})")
     elif data.get("html_path") and os.path.exists(data["html_path"]):
         with st.expander(_("viz_3d"), expanded=True):
             with open(data["html_path"], "r", encoding="utf-8") as f:
-                components.html(f.read(), height=600, scrolling=True)
+                st.html(f.read(), unsafe_allow_javascript=True)
     if artifact_urls.get("png"):
         st.image(f"{API_URL}{artifact_urls['png']}", caption="FlyWire / Navis static render")
         st.markdown(f"[⬇️ 下载 PNG]({API_URL}{artifact_urls['png']})")
-    elif data.get("png_path") and os.path.exists(data["png_path"]):
+    elif not data.get("code") and data.get("png_path") and os.path.exists(data["png_path"]):
         st.image(data["png_path"], caption="FlyWire / Navis static render")
     if data.get("data_source"):
         st.caption(
             f"数据源: {data.get('data_source')} · dataset={data.get('dataset')} · "
-            f"materialization={data.get('materialization')} · demo={data.get('demo_mode', False)}"
+            f"materialization={data.get('materialization')} · snapshot={data.get('snapshot')} · "
+            f"live={data.get('live', True)}"
         )
     if data.get("partners"):
         st.metric("Connections", len(data["partners"]))
+        st.dataframe(data["partners"], width="stretch")
+    for key in ("upstream", "downstream", "results"):
+        rows = data.get(key)
+        if isinstance(rows, list) and rows:
+            st.markdown(f"**{key}**")
+            st.dataframe(rows, width="stretch", key=f"data_{key}_{id(data)}")

@@ -13,6 +13,8 @@ from ..services.flywire_service import get_flywire_service
 from ..services.code_generator import get_code_generator
 from ..services.simulation_runner import get_simulation_runner
 from ..services.parameter_mapping import get_parameter_mapper
+from ..services.codex_service import get_codex_service
+from ..services.brian2_simulation_service import get_brian2_simulation_service
 from ..llm.client import get_llm_client
 from ..utils.config import settings
 from ..utils.logger import logger
@@ -84,6 +86,48 @@ class FlyWireAgent(BaseAgent):
         task_lower = task.lower()
 
         try:
+            structured_simulation = (context or {}).get("simulation")
+            if structured_simulation:
+                data = get_brian2_simulation_service().run(structured_simulation)
+                metrics = data.get("metrics") or {}
+                if data.get("success"):
+                    raw = (
+                        f"Brian2 simulation complete: model={data['model_type']}, "
+                        f"neurons={data['neuron_count']}, spikes={metrics.get('spike_count', 'n/a')}, "
+                        f"mean_rate={metrics.get('mean_rate_hz', 'n/a')} Hz."
+                    )
+                else:
+                    raw = f"Brian2 simulation failed: {data.get('error', 'unknown error')}"
+                return {
+                    "success": bool(data.get("success")),
+                    "response": self._nl_wrap(task, raw, "(Brian2; explicit parameters + FlyWire runtime data)"),
+                    "data": data,
+                    **({"error": data.get("error")} if not data.get("success") else {}),
+                }
+
+            if any(keyword in task_lower for keyword in (
+                "仿真", "模拟", "brian2", "run simulation", "spiking",
+                "lif", "izhikevich", "adex",
+            )):
+                return {
+                    "success": False,
+                    "response": (
+                        "Brian2 no longer fills missing values with hidden defaults. "
+                        "Please choose a FlyWire root ID, model, parameter source, duration, "
+                        "stimulation rate, connectivity threshold, and partner limit in the "
+                        "Brian2 simulation panel. AdEx and Izhikevich also require all manual model parameters."
+                    ),
+                    "data": {"requires_explicit_simulation_parameters": True},
+                }
+
+            structured_operation = (context or {}).get("cave_operation")
+            if structured_operation:
+                return self.execute_cave_operation(
+                    structured_operation,
+                    task,
+                    summarize_with_llm=bool((context or {}).get("summarize_structured_result", False)),
+                )
+
             # --- CAVE 通用查询（脑区通路等）---
             cave_keywords = ["通路", "脑区", "cave", "使用cave", "分类", "递质",
                              "sensory", "motor", "interneuron", "细胞类型",
@@ -190,110 +234,6 @@ class FlyWireAgent(BaseAgent):
                         "response": self._nl_wrap(task, raw, "(上游连接查询)"),
                         "data": {"partners": partners, "count": count}
                     }
-
-            # --- Generate simulation code ---
-            if any(keyword in task_lower for keyword in (
-                "仿真", "模拟", "代码", "brian2", "spiking", "run simulation",
-                "lif", "izhikevich", "adex",
-            )):
-                neuron_id = self._extract_id(task)
-                model_type = "lif"
-                if "izhikevich" in task_lower:
-                    model_type = "izhikevich"
-                elif "adex" in task_lower or "自适应" in task_lower:
-                    model_type = "adex"
-                model_match = re.search(r"模型\s*(lif|izhikevich|adex)", task_lower)
-                if model_match:
-                    model_type = model_match.group(1)
-
-                duration_match = re.search(r"(\d+(?:\.\d+)?)\s*ms\b", task_lower)
-                current_match = re.search(r"(?:输入电流\s*)?(-?\d+(?:\.\d+)?)\s*pa\b", task_lower)
-                duration_ms = float(duration_match.group(1)) if duration_match else settings.DEFAULT_SIMULATION_DURATION
-                input_current = float(current_match.group(1)) if current_match else settings.DEFAULT_INPUT_CURRENT
-                if duration_ms <= 0:
-                    return {"success": False, "response": "仿真时长必须大于 0 ms。"}
-
-                if neuron_id:
-                    # 同时查询上下游，构建完整的电路数据
-                    upstream = self.flywire_service.get_upstream_partners(neuron_id)
-                    downstream = self.flywire_service.get_downstream_partners(neuron_id)
-
-                    upstream_dicts = [
-                        {"partner_id": p.partner_id, "synapse_count": p.synapse_count, "nt_type": p.nt_type}
-                        for p in upstream
-                    ]
-                    downstream_dicts = [
-                        {"partner_id": p.partner_id, "synapse_count": p.synapse_count, "nt_type": p.nt_type}
-                        for p in downstream
-                    ]
-
-                    circuit_data = {
-                        "center_neuron": neuron_id,
-                        "neuron_count": len(upstream) + len(downstream) + 1,
-                        "upstream": upstream_dicts,
-                        "downstream": downstream_dicts,
-                    }
-                    logger.info(f"使用模型: {model_type} 仿真神经元 {neuron_id}")
-                    code = self.code_generator.generate_from_circuit_data(
-                        circuit_data,
-                        duration_ms=duration_ms,
-                        input_current=input_current,
-                        model_type=model_type,
-                        chart_language=getattr(settings, "CHART_LANGUAGE", "zh"),
-                    )
-                    data_source = "FlyWire CAVE connectivity"
-                    flywire_based = True
-                    neuron_count = len(circuit_data["upstream"]) + len(circuit_data["downstream"]) + 1
-                else:
-                    count_match = re.search(r"(\d+)\s*(?:个)?神经元", task_lower)
-                    neuron_count = int(count_match.group(1)) if count_match else 10
-                    if not 1 <= neuron_count <= settings.SIMULATION_MAX_NEURONS:
-                        return {
-                            "success": False,
-                            "response": f"本地演示电路的神经元数量必须在 1 到 {settings.SIMULATION_MAX_NEURONS} 之间。",
-                        }
-                    config = get_parameter_mapper().create_simple_config(
-                        neuron_count=neuron_count,
-                        connection_probability=0.15,
-                        duration_ms=duration_ms,
-                        random_seed=42,
-                    )
-                    code = self.code_generator.generate_code(
-                        config,
-                        input_current=input_current,
-                        model_type=model_type,
-                        chart_language=getattr(settings, "CHART_LANGUAGE", "zh"),
-                    )
-                    data_source = "locally generated Brian2 demonstration circuit"
-                    flywire_based = False
-
-                # Runner 同时负责保存与执行，避免生成两份时间戳脚本。
-                sim_result = get_simulation_runner().run(code)
-                succeeded = bool(sim_result.get("success"))
-                if succeeded:
-                    raw = f"仿真完成（模型: {model_type}，神经元: {neuron_count}）\n{sim_result.get('stdout', '')[:500]}"
-                else:
-                    stderr_tail = sim_result.get("stderr", "")[-1000:]
-                    raw = f"Brian2 仿真执行失败: {sim_result.get('error', '未知错误')}\n{stderr_tail}"
-                data = {
-                    "code": code,
-                    "filepath": sim_result.get("filepath", ""),
-                    "simulation": sim_result,
-                    "model_type": model_type,
-                    "duration_ms": duration_ms,
-                    "input_current_pA": input_current,
-                    "neuron_count": neuron_count,
-                    "data_source": data_source,
-                    "flywire_based": flywire_based,
-                }
-                if sim_result.get("png_path"):
-                    data["png_path"] = sim_result["png_path"]
-                return {
-                    "success": succeeded,
-                    "response": self._nl_wrap(task, raw, f"(Brian2 仿真, 模型: {model_type})"),
-                    "data": data,
-                    **({"error": sim_result.get("error", "仿真失败")} if not succeeded else {}),
-                }
 
             # --- Fallback: general neuron info ---
             neuron_id = self._extract_id(task)
@@ -462,3 +402,138 @@ class FlyWireAgent(BaseAgent):
             return {"success": False, "response": f"CAVE 查询失败: {dist.get('error')}"}
 
         return None  # 无匹配脑区，回退到其他处理
+
+    def execute_cave_operation(
+        self,
+        operation: Dict[str, Any],
+        original_query: str = "",
+        summarize_with_llm: bool = False,
+    ) -> Dict[str, Any]:
+        """Execute a structured, read-only CAVE/Codex operation.
+
+        Structured arguments make the LLM useful outside a short keyword list and
+        prevent it from constructing arbitrary server queries.
+        """
+        name = str(operation.get("operation", "neuron_info")).lower()
+        root_id = operation.get("root_id")
+        threshold = max(1, int(operation.get("threshold", 5)))
+        limit = max(1, min(int(operation.get("limit", 50)), 200))
+        try:
+            if name == "status":
+                data = self.flywire_service.connection_status()
+            elif name == "neuron_info":
+                if not root_id:
+                    raise ValueError("neuron_info requires root_id")
+                data = self.flywire_service.get_neuron_info(int(root_id))
+            elif name == "connectivity":
+                if not root_id:
+                    raise ValueError("connectivity requires root_id")
+                direction = str(operation.get("direction", "both")).lower()
+                data = {
+                    "success": True,
+                    "root_id": int(root_id),
+                    "direction": direction,
+                    **self.flywire_service.provenance,
+                }
+                if direction in {"both", "upstream"}:
+                    upstream = self.flywire_service.get_upstream_partners(
+                        int(root_id), threshold
+                    )[:limit]
+                    data["upstream"] = [item.__dict__ for item in upstream]
+                if direction in {"both", "downstream"}:
+                    downstream = self.flywire_service.get_downstream_partners(
+                        int(root_id), threshold
+                    )[:limit]
+                    data["downstream"] = [item.__dict__ for item in downstream]
+                if self.flywire_service._last_live_error:
+                    data.update(get_codex_service().provenance)
+                    data["live_cave_error"] = self.flywire_service._last_live_error
+            elif name == "search_neurons":
+                data = get_codex_service().search_neurons(
+                    operation.get("filters"),
+                    text=operation.get("text"),
+                    limit=limit,
+                )
+            elif name == "annotation_stats":
+                data = get_codex_service().annotation_stats(
+                    str(operation.get("field", "super_class")),
+                    operation.get("value"),
+                )
+            elif name == "neuropil_summary":
+                source = operation.get("source_neuropil")
+                if not source:
+                    raise ValueError("neuropil_summary requires source_neuropil")
+                data = self.flywire_service.query_neuropil_pathway(
+                    str(source), operation.get("target_neuropil"), limit
+                )
+            elif name == "nt_distribution":
+                source = operation.get("source_neuropil")
+                if not source:
+                    raise ValueError("nt_distribution requires source_neuropil")
+                data = self.flywire_service.query_neuropil_nt_distribution(
+                    str(source), operation.get("nt_type")
+                )
+            elif name == "list_tables":
+                try:
+                    tables = list(self.flywire_service.require_client().materialize.get_tables())
+                    data = {"success": True, "tables": tables, **self.flywire_service.provenance}
+                except Exception as exc:
+                    data = {
+                        "success": True,
+                        "tables": list(get_codex_service().RESOURCE_PRODUCTS),
+                        "live_cave_error": str(exc),
+                        **get_codex_service().provenance,
+                    }
+            else:
+                raise ValueError(f"Unsupported CAVE operation: {name}")
+
+            succeeded = bool(data.get("success", True))
+            source = data.get("data_source", "FlyWire CAVE/fafbseg")
+            if name == "connectivity":
+                up_count = len(data.get("upstream", []))
+                down_count = len(data.get("downstream", []))
+                top_rows = (data.get("upstream", []) + data.get("downstream", []))[:10]
+                top_text = "；".join(
+                    f"{row.get('partner_id')} ({row.get('synapse_count')} synapses, {row.get('nt_type') or 'NT unknown'})"
+                    for row in top_rows
+                )
+                raw = (
+                    f"查询完成：上游 {up_count} 个，下游 {down_count} 个。"
+                    f"主要伙伴：{top_text or '无满足阈值的连接'}。数据源：{source}。"
+                )
+            elif name == "search_neurons":
+                preview = data.get("results", [])[:5]
+                raw = (
+                    f"找到 {data.get('count', 0)} 个匹配神经元，返回 {data.get('returned', 0)} 个。"
+                    f"前几个结果：{preview}。数据源：{source}。"
+                )
+            elif name == "status":
+                raw = (
+                    "CAVE 实时连接正常。" if data.get("live_cave")
+                    else "CAVE 实时入口不可用，已启用 FlyWire Codex 官方静态发布后备源；TLS 校验未关闭。"
+                )
+            elif name == "neuron_info":
+                raw = f"神经元信息：{data.get('attributes', data)}。数据源：{source}。"
+            else:
+                raw = f"{name} 查询完成：{data}。数据源：{source}。"
+            return {
+                "success": succeeded,
+                "response": (
+                    self._nl_wrap(
+                        original_query or name,
+                        raw,
+                        "(结构化 FlyWire CAVE/Codex 查询)",
+                    )
+                    if summarize_with_llm else raw
+                ),
+                "data": data,
+                **({"error": data.get("error", "查询失败")} if not succeeded else {}),
+            }
+        except Exception as exc:
+            logger.error("Structured CAVE operation failed: %s", exc, exc_info=True)
+            return {
+                "success": False,
+                "error": str(exc),
+                "response": f"FlyWire 查询失败：{exc}",
+                "data": {"operation": operation},
+            }

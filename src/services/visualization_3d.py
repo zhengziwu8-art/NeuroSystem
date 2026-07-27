@@ -71,6 +71,20 @@ class Visualization3DService:
         if not isinstance(table, pd.DataFrame) or table.empty:
             return []
         sets: list[tuple[Any, str, str]] = []
+        if all(column in table for column in ("x", "y", "z", "site_type")):
+            site_styles = (
+                ("pre", "presynaptic sites", "#e31a1c"),
+                ("post", "postsynaptic sites", "#00bcd4"),
+                ("pre_post", "internal synapses", "#984ea3"),
+            )
+            for site_type, label, color in site_styles:
+                rows = table[table["site_type"].astype(str) == site_type]
+                if not rows.empty:
+                    sets.append(
+                        (rows.loc[:, ["x", "y", "z"]].to_numpy(dtype=float), label, color)
+                    )
+            if sets:
+                return sets
         candidates = (
             (("pre_x", "pre_y", "pre_z"), "presynaptic sites", "#e31a1c"),
             (("post_x", "post_y", "post_z"), "postsynaptic sites", "#00bcd4"),
@@ -188,9 +202,17 @@ class Visualization3DService:
             "mirrored": effective_mode in {"mirror", "overlay"},
             "morphology_count": len(neuron_items),
             "synapse_count": 0 if synapses is None else len(synapses),
+            "synapse_coordinate_source": (
+                None if synapses is None else synapses.attrs.get("source_format")
+            ),
             "brain_template": bool(include_brain),
             "neuropils": list(neuropils or []),
         }
+        if mode == "synapses" and synapses is not None and synapses.empty:
+            metadata["scene_warning"] = (
+                "No synapse coordinates were found for these root IDs in the official "
+                f"Codex v{settings.CODEX_SNAPSHOT} fallback snapshot; morphology was rendered."
+            )
         return objects, colors, synapses, metadata
 
     def _plot_interactive(
@@ -315,6 +337,9 @@ class Visualization3DService:
             )
             title = f"FlyWire {requested_mode}: {', '.join(map(str, root_id_list))}"
             warnings: list[str] = []
+            scene_warning = metadata.pop("scene_warning", None)
+            if scene_warning:
+                warnings.append(scene_warning)
             if export_html:
                 self._plot_interactive(objects, colors, synapses, title, html)
             if export_png:
@@ -323,6 +348,9 @@ class Visualization3DService:
                 except Exception as exc:
                     logger.warning("Static FlyWire render failed: %s", exc)
                     warnings.append(f"PNG export failed: {exc}")
+            provenance = getattr(
+                self.flywire, "visualization_provenance", self.flywire.provenance
+            )
             return {
                 "status": "success",
                 "root_ids": root_id_list,
@@ -335,16 +363,19 @@ class Visualization3DService:
                 "lod": settings.FLYWIRE_LOD if lod is None else int(lod),
                 "warnings": warnings,
                 **metadata,
-                **self.flywire.provenance,
+                **provenance,
             }
         except Exception as exc:
             logger.error("FlyWire visualization failed: %s", exc)
+            provenance = getattr(
+                self.flywire, "visualization_provenance", self.flywire.provenance
+            )
             return {
                 "status": "error",
                 "error": str(exc),
                 "mode": requested_mode,
                 "demo_mode": False,
-                **self.flywire.provenance,
+                **provenance,
             }
 
     def visualize_neuron_mesh(

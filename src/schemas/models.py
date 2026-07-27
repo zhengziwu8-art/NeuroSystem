@@ -4,7 +4,7 @@
 调用方: api.py, memory/*
 功能: 定义 QueryRequest/Response、TaskType、NeuronData 等 Pydantic 模型
 """
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Literal
 from pydantic import BaseModel, Field
 from enum import Enum
 
@@ -82,6 +82,21 @@ class FlyWireVisualizationResponse(BaseModel):
     materialization: Optional[int | str] = None
     demo_mode: bool = False
     error: Optional[str] = None
+
+
+class Brian2SimulationRequest(BaseModel):
+    """All choices needed for a provenance-aware FlyWire/Brian2 run."""
+
+    root_id: int
+    model_type: Literal["lif", "adex", "izhikevich"]
+    parameter_source: Literal["published_flywire", "manual"]
+    duration_ms: float = Field(..., gt=0)
+    stimulation_rate_hz: float = Field(..., ge=0)
+    connectivity_threshold: int = Field(..., ge=1)
+    partner_limit: int = Field(..., ge=1, le=200)
+    model_parameters: Dict[str, float]
+    dt_ms: float = Field(..., gt=0)
+    chart_language: Literal["zh", "en"] = "zh"
 
 
 class CodeGenerationRequest(BaseModel):

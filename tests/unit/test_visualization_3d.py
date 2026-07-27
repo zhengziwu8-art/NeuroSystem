@@ -85,6 +85,27 @@ def test_mesh_render_reports_real_provenance_and_writes_both_artifacts(tmp_path,
     assert Path(result["png_path"]).is_file()
 
 
+def test_visualization_reports_actual_morphology_fallback_provenance(tmp_path, monkeypatch):
+    service = _service(tmp_path, monkeypatch)
+    service.flywire.visualization_provenance = {
+        **service.flywire.provenance,
+        "data_source": "FlyWire official public flat snapshot via fafbseg",
+        "dataset": "flat_783",
+        "materialization": 783,
+        "snapshot": 783,
+        "live": False,
+        "morphology_fallback": True,
+    }
+
+    result = service.visualize(ROOT, mode="mesh", export_png=False)
+
+    assert result["status"] == "success"
+    assert result["dataset"] == "flat_783"
+    assert result["snapshot"] == 783
+    assert result["live"] is False
+    assert result["morphology_fallback"] is True
+
+
 def test_synapse_render_uses_real_synapse_table(tmp_path, monkeypatch):
     service = _service(tmp_path, monkeypatch)
     _, colors, _, _ = service._prepare_scene(
@@ -95,6 +116,26 @@ def test_synapse_render_uses_real_synapse_table(tmp_path, monkeypatch):
     assert result["synapse_count"] == 2
     assert result["representation"] == "skeleton"
     assert colors == ["#777777"]
+
+
+def test_codex_site_types_render_as_distinct_pre_and_post_sets():
+    table = pd.DataFrame(
+        {
+            "x": [1, 4, 7],
+            "y": [2, 5, 8],
+            "z": [3, 6, 9],
+            "site_type": ["pre", "post", "pre_post"],
+        }
+    )
+
+    sets = Visualization3DService._synapse_coordinate_sets(table)
+
+    assert [label for _, label, _ in sets] == [
+        "presynaptic sites",
+        "postsynaptic sites",
+        "internal synapses",
+    ]
+    assert [color for _, _, color in sets] == ["#e31a1c", "#00bcd4", "#984ea3"]
 
 
 def test_mirror_overlay_marks_result_and_doubles_scene_morphologies(tmp_path, monkeypatch):

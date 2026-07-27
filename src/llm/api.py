@@ -17,6 +17,7 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 
 from ..schemas.models import (
+    Brian2SimulationRequest,
     FlyWireVisualizationRequest,
     QueryRequest,
     QueryResponse,
@@ -119,7 +120,11 @@ async def process_query(request: QueryRequest):
             response=result.get("response", result.get("message", "")),
             task_type=task_type,
             data=result.get("data"),
-            metadata={"session_id": session_id}
+            metadata={
+                "session_id": session_id,
+                "status": result.get("status", "success"),
+                "agent_used": result.get("agent_used"),
+            }
         )
     except asyncio.TimeoutError:
         logger.warning(f"查询超时 - Session: {session_id}")
@@ -209,6 +214,24 @@ async def simulation_image(filename: str):
     if img_path.exists():
         return FileResponse(str(img_path), media_type="image/png")
     raise HTTPException(status_code=404, detail="仿真结果图片不存在")
+
+
+@app.post("/simulation/run")
+async def run_brian2_simulation(request: Brian2SimulationRequest):
+    """Run Brian2 only after every scientific choice has been supplied."""
+    from ..services.brian2_simulation_service import get_brian2_simulation_service
+
+    loop = asyncio.get_running_loop()
+    try:
+        return await loop.run_in_executor(
+            _executor,
+            lambda: get_brian2_simulation_service().run(request.model_dump()),
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except Exception as exc:
+        logger.error("Brian2 simulation failed: %s", exc, exc_info=True)
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
 
 
 # ---------- 3D 可视化端点 ----------
