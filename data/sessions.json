@@ -1,28 +1,16 @@
 {
   "sessions": [
     {
-      "token": "229e4770-bae0-472d-8194-4f5a954a7964",
+      "token": "6808c437-e452-4caf-8770-f6436d837d85",
       "username": "lzy",
-      "created_at": 1785148029.1269457,
-      "expires_at": 1785148329.1269457
+      "created_at": 1785478508.9160466,
+      "expires_at": 1785478808.9160466
     },
     {
-      "token": "5af1fbdb-ffbb-42fa-988e-2c5882a6c4a1",
+      "token": "c7e0bcdd-dca0-4ca2-af84-a8c292fc53be",
       "username": "lzy",
-      "created_at": 1785148122.5733588,
-      "expires_at": 1785148422.5733588
-    },
-    {
-      "token": "49c414c3-d902-486b-8417-001f4074649d",
-      "username": "lzy",
-      "created_at": 1785148577.6500168,
-      "expires_at": 1785148877.6500168
-    },
-    {
-      "token": "4d9a97ce-c9a1-4f19-bc9c-b6c8a51a1442",
-      "username": "lzy",
-      "created_at": 1785149128.176144,
-      "expires_at": 1785149428.176144
+      "created_at": 1785478831.1168113,
+      "expires_at": 1785479131.1168113
     }
   ]
 }

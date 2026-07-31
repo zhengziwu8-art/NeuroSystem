@@ -38,6 +38,15 @@ def api_update_settings(updates: dict) -> dict:
 
 def api_visualize_flywire(payload: dict) -> dict:
     """Create real FlyWire/Navis visualization artifacts."""
+    return api_visualize_flywire_payload(payload)
+
+
+def api_visualize_flywire_payload(payload: dict) -> dict:
+    """Thread-safe FlyWire visualization request helper.
+
+    This variant avoids Streamlit state/cache access so the UI can call it from
+    a background worker while the main thread refreshes an elapsed-time display.
+    """
     try:
         r = requests.post(f"{API_URL}/visualize/flywire", json=payload, timeout=600)
         if r.status_code == 200:
@@ -48,7 +57,7 @@ def api_visualize_flywire(payload: dict) -> dict:
             detail = r.text
         return {"status": "error", "error": detail}
     except requests.exceptions.ConnectionError:
-        return {"status": "error", "error": _("cannot_connect")}
+        return {"status": "error", "error": "无法连接后端服务"}
     except Exception as exc:
         return {"status": "error", "error": str(exc)}
 
@@ -102,19 +111,32 @@ def api_post_query(
         else:
             actual_timeout = cfg.get("API_QUERY_TIMEOUT", 180)
 
-        r = requests.post(
-            f"{API_URL}/query", json=payload, timeout=actual_timeout
-        )
-        if r.status_code == 200:
-            return r.json()
-        return {
-            "response": f"{_('server_error')} ({r.status_code})",
-            "task_type": "error",
-        }
+        return api_post_query_payload(payload, actual_timeout)
     except requests.exceptions.ConnectionError:
         return {"response": _("cannot_connect"), "task_type": "error"}
     except Exception as e:
         return {"response": f"{_('request_failed')}: {e}", "task_type": "error"}
+
+
+def api_post_query_payload(payload: dict, timeout=None) -> dict:
+    """Thread-safe /query request helper.
+
+    The regular ``api_post_query`` reads Streamlit settings and translations.
+    This helper only performs the HTTP request, which lets the caller compute
+    settings in the main Streamlit thread and run the network call in a worker.
+    """
+    try:
+        r = requests.post(f"{API_URL}/query", json=payload, timeout=timeout)
+        if r.status_code == 200:
+            return r.json()
+        return {
+            "response": f"后端服务返回错误 ({r.status_code})",
+            "task_type": "error",
+        }
+    except requests.exceptions.ConnectionError:
+        return {"response": "无法连接后端服务", "task_type": "error"}
+    except Exception as e:
+        return {"response": f"请求失败: {e}", "task_type": "error"}
 
 
 

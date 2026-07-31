@@ -127,8 +127,10 @@ def get_tool_definitions() -> list[dict[str, Any]]:
                 "name": "visualize_neuron",
                 "description": (
                     "Render real FlyWire morphology using fafbseg and Navis. Produces an "
-                    "interactive Plotly HTML file and an optional publication-style PNG; "
-                    "no random demo morphology is generated."
+                    "interactive Plotly HTML file for embedding in chat. PNG export is "
+                    "slow and should only be enabled when the user explicitly asks for a "
+                    "PNG, screenshot, static image, or export; no random demo morphology "
+                    "is generated."
                 ),
                 "parameters": {
                     "type": "object",
@@ -150,11 +152,11 @@ def get_tool_definitions() -> list[dict[str, Any]]:
                             "oneOf": [{"type": "integer"}, {"type": "string"}],
                             "default": "latest",
                         },
-                        "lod": {"type": "integer", "minimum": 0, "maximum": 3, "default": 2},
+                        "lod": {"type": "integer", "minimum": 0, "maximum": 3, "default": 3},
                         "mirror": {"type": "boolean", "default": False},
                         "include_brain": {"type": "boolean", "default": False},
                         "neuropils": {"type": "array", "items": {"type": "string"}},
-                        "export_png": {"type": "boolean", "default": True},
+                        "export_png": {"type": "boolean", "default": False},
                     },
                     "required": ["neuron_id"],
                 },

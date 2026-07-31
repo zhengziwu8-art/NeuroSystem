@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import os
+from time import perf_counter
 from pathlib import Path
 from typing import Any, Iterable, Optional, Sequence
 
@@ -320,6 +321,8 @@ class Visualization3DService:
         if requested_mode == "overlay":
             requested_mode = "mirror"
         try:
+            started = perf_counter()
+            timings_ms: dict[str, float] = {}
             root_id_list = self.flywire.normalize_root_ids(root_ids)
             if dataset is not None and dataset != self.flywire.dataset:
                 self.flywire.dataset = dataset
@@ -327,6 +330,55 @@ class Visualization3DService:
             if materialization is not None:
                 self.flywire.materialization = materialization
             html, png = self._artifact_paths(root_id_list, requested_mode, html_path, png_path)
+            default_lod = settings.FLYWIRE_LOD if lod is None else int(lod)
+            cache_safe = (
+                export_html
+                and not export_png
+                and html_path is None
+                and html.exists()
+                and requested_mode == "mesh"
+                and not mirror
+                and not include_brain
+                and not neuropils
+                and default_lod in {int(settings.FLYWIRE_LOD), 3}
+            )
+            if cache_safe:
+                total_ms = round((perf_counter() - started) * 1000, 2)
+                logger.info(
+                    "FlyWire visualization cache hit: roots=%s mode=%s html=%s total_ms=%s",
+                    root_id_list,
+                    requested_mode,
+                    html,
+                    total_ms,
+                )
+                return {
+                    "status": "success",
+                    "root_ids": root_id_list,
+                    "neuron_id": root_id_list[0] if len(root_id_list) == 1 else None,
+                    "mode": requested_mode,
+                    "html_path": str(html.resolve()),
+                    "png_path": None,
+                    "generated_at": datetime.fromtimestamp(
+                        html.stat().st_mtime, timezone.utc
+                    ).isoformat(),
+                    "demo_mode": False,
+                    "lod": default_lod,
+                    "warnings": ["已复用本地已生成的 3D HTML，可刷新生成最新版本。"],
+                    "representation": "mesh",
+                    "mirrored": False,
+                    "morphology_count": len(root_id_list),
+                    "synapse_count": 0,
+                    "brain_template": False,
+                    "neuropils": [],
+                    "artifact_cache_hit": True,
+                    "timings_ms": {"total_ms": total_ms, "cache_lookup_ms": total_ms},
+                    "data_source": "FlyWire cached 3D artifact from previous fafbseg/Navis render",
+                    "dataset": self.flywire.dataset,
+                    "datastack": getattr(self.flywire, "datastack", "flywire_fafb_public"),
+                    "materialization": self.flywire.materialization,
+                    "mock_data": False,
+                }
+            stage_start = perf_counter()
             objects, colors, synapses, metadata = self._prepare_scene(
                 root_id_list,
                 requested_mode,
@@ -335,21 +387,36 @@ class Visualization3DService:
                 include_brain=include_brain,
                 neuropils=neuropils,
             )
+            timings_ms["fetch_prepare_ms"] = round((perf_counter() - stage_start) * 1000, 2)
             title = f"FlyWire {requested_mode}: {', '.join(map(str, root_id_list))}"
             warnings: list[str] = []
             scene_warning = metadata.pop("scene_warning", None)
             if scene_warning:
                 warnings.append(scene_warning)
             if export_html:
+                stage_start = perf_counter()
                 self._plot_interactive(objects, colors, synapses, title, html)
+                timings_ms["html_render_ms"] = round((perf_counter() - stage_start) * 1000, 2)
             if export_png:
                 try:
+                    stage_start = perf_counter()
                     self._plot_static(objects, colors, synapses, title, png)
+                    timings_ms["png_render_ms"] = round((perf_counter() - stage_start) * 1000, 2)
                 except Exception as exc:
                     logger.warning("Static FlyWire render failed: %s", exc)
                     warnings.append(f"PNG export failed: {exc}")
+            else:
+                warnings.append("PNG 未自动导出；如需静态图，请明确要求导出 PNG。")
             provenance = getattr(
                 self.flywire, "visualization_provenance", self.flywire.provenance
+            )
+            timings_ms["total_ms"] = round((perf_counter() - started) * 1000, 2)
+            logger.info(
+                "FlyWire visualization completed: roots=%s mode=%s export_png=%s timings_ms=%s",
+                root_id_list,
+                requested_mode,
+                export_png,
+                timings_ms,
             )
             return {
                 "status": "success",
@@ -360,8 +427,10 @@ class Visualization3DService:
                 "png_path": str(png.resolve()) if export_png and png.exists() else None,
                 "generated_at": datetime.now(timezone.utc).isoformat(),
                 "demo_mode": False,
-                "lod": settings.FLYWIRE_LOD if lod is None else int(lod),
+                "lod": default_lod,
                 "warnings": warnings,
+                "artifact_cache_hit": False,
+                "timings_ms": timings_ms,
                 **metadata,
                 **provenance,
             }
@@ -394,6 +463,7 @@ class Visualization3DService:
             include_brain=include_brain,
             lod=lod,
             html_path=save_path,
+            export_png=False,
         )
 
     def visualize_neuron_with_synapses(
@@ -403,16 +473,16 @@ class Visualization3DService:
         show_post_synapses: bool = True,
     ) -> dict[str, Any]:
         del show_pre_synapses, show_post_synapses
-        return self.visualize(neuron_id, mode="synapses")
+        return self.visualize(neuron_id, mode="synapses", export_png=False)
 
     def visualize_neural_circuit(
         self, neuron_ids: Sequence[int], show_connections: bool = True
     ) -> dict[str, Any]:
         del show_connections
-        return self.visualize(neuron_ids, mode="circuit")
+        return self.visualize(neuron_ids, mode="circuit", export_png=False)
 
     def create_skeleton_visualization(self, neuron_id: int) -> dict[str, Any]:
-        return self.visualize(neuron_id, mode="skeleton")
+        return self.visualize(neuron_id, mode="skeleton", export_png=False)
 
 
 _visualization_service: Optional[Visualization3DService] = None
@@ -432,28 +502,30 @@ def visualize_neuron_connectivity(
     output_dir: str = "data/visualizations",
 ) -> dict[str, Any]:
     del max_partners, depth
-    return Visualization3DService(output_dir=output_dir).visualize(neuron_id, mode="synapses")
+    return Visualization3DService(output_dir=output_dir).visualize(
+        neuron_id, mode="synapses", export_png=False
+    )
 
 
 def visualize_connectivity_enhanced(neuron_id: int, max_partners: int = 80) -> dict[str, Any]:
     del max_partners
-    return get_visualization_service().visualize(neuron_id, mode="synapses")
+    return get_visualization_service().visualize(neuron_id, mode="synapses", export_png=False)
 
 
 def visualize_multi_neuron_connectivity(
     neuron_ids: list[int], max_partners: int = 50
 ) -> dict[str, Any]:
     del max_partners
-    return get_visualization_service().visualize(neuron_ids, mode="circuit")
+    return get_visualization_service().visualize(neuron_ids, mode="circuit", export_png=False)
 
 
 def visualize_connectivity_webgl(neuron_id: int, max_nodes: int = 200) -> dict[str, Any]:
     del max_nodes
-    return get_visualization_service().visualize(neuron_id, mode="skeleton")
+    return get_visualization_service().visualize(neuron_id, mode="skeleton", export_png=False)
 
 
 def visualize_neuron_3d_best(
     neuron_id: int, mode: str = "auto", max_nodes: int = 200
 ) -> dict[str, Any]:
     del max_nodes
-    return get_visualization_service().visualize(neuron_id, mode=mode)
+    return get_visualization_service().visualize(neuron_id, mode=mode, export_png=False)

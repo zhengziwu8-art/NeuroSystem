@@ -9,14 +9,13 @@ from typing import Optional, Dict, Any
 from pathlib import Path
 import json
 import re
+import time
 
 from .neuroscience_agent import NeuroscienceAgent
 from .flywire_agent import FlyWireAgent
 from .chat_agent import ChatAgent
 from ..llm.client import get_llm_client
 from ..tools.definitions import get_tool_definitions
-from ..retrieval.memory_store import MemoryStore
-from ..retrieval.rule_store import get_rule_store
 from ..utils.config import settings
 from ..utils.logger import logger
 
@@ -59,53 +58,15 @@ class Coordinator:
         self.project_root = project_root or Path.cwd()
         self._agents: Dict[str, Any] = {}
         self._tools = get_tool_definitions()
-        self._memory_store: Optional[MemoryStore] = None
-        self._seed_rules()
-        logger.info("Coordinator v3 (Function Calling) 初始化完成")
-
-    @property
-    def memory_store(self) -> MemoryStore:
-        """获取全局 MemoryStore 实例（延迟初始化，使用 settings.CHROMA_PERSIST_DIR）"""
-        if self._memory_store is None:
-            self._memory_store = MemoryStore(
-                chroma_persist_dir=settings.CHROMA_PERSIST_DIR
-            )
-        return self._memory_store
+        # RAG/Chroma rule seeding is intentionally kept out of the request path.
+        # Every user request is routed by the LLM first, then executed once by the
+        # selected business chain.
+        logger.info("Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成")
 
     @staticmethod
     def _seed_rules() -> None:
-        """启动时自动将 docs/task_rules.md 中的规则导入 Chroma（仅在首次运行时执行）。"""
-        try:
-            rule_store = get_rule_store()
-            if rule_store.count > 0:
-                return  # 已有规则，跳过
-
-            md_path = Path(__file__).parent.parent.parent / "docs" / "task_rules.md"
-            if not md_path.exists():
-                logger.warning("规则文件 docs/task_rules.md 不存在，跳过规则导入")
-                return
-
-            # 简易 Markdown 解析
-            import re
-            text = md_path.read_text(encoding="utf-8")
-            sections = re.split(r'\n## ', text)
-            for section in sections:
-                if not section.strip():
-                    continue
-                lines = section.strip().split('\n')
-                tool_name = lines[0].strip().lower().replace(' ', '_')
-                rule_idx = 0
-                for line in lines:
-                    line = line.strip()
-                    if line.startswith('- '):
-                        rule_text = line[2:].strip()
-                        rule_id = f"{tool_name}_{rule_idx:03d}"
-                        rule_store.store(tool_name, rule_text, rule_id)
-                        rule_idx += 1
-
-            logger.info(f"规则自动导入完成，共 {rule_store.count} 条")
-        except Exception as e:
-            logger.warning(f"规则自动导入失败（不影响主流程）: {e}")
+        """RAG rule seeding is disabled in the lightweight routing mode."""
+        return
 
     def _get_agent(self, name: str):
         """获取或延迟初始化指定名称的 Agent 实例。
@@ -392,10 +353,6 @@ class Coordinator:
                     msg = llm.chat_with_tools(messages, tools=None)  # 不给工具，强制 LLM 直接回答
                     if msg and msg.content:
                         final_response = msg.content
-                        try:
-                            self.memory_store.save(query, final_response)
-                        except Exception as e:
-                            logger.warning(f"记忆保存失败: {e}")
                         return {
                             "status": "success",
                             "response": final_response,
@@ -420,11 +377,6 @@ class Coordinator:
             if not msg.tool_calls:
                 logger.info(f"  多步调用完成，LLM 直接回答")
                 final_response = msg.content or "处理完成。"
-                # 保存记忆
-                try:
-                    self.memory_store.save(query, final_response)
-                except Exception as e:
-                    logger.warning(f"记忆保存失败: {e}")
                 return {
                     "status": "success",
                     "response": final_response,
@@ -511,14 +463,52 @@ class Coordinator:
             enhanced_query = f"{action} {nid}" if action and nid else query
             return agent.execute(enhanced_query, context)
         elif tool_name == "cave_query" and agent_key == "flywire":
+            if not args.get("operation"):
+                args = self._infer_cave_operation(query) or {
+                    "operation": "search_neurons",
+                    "text": query,
+                    "limit": 20,
+                }
+            elif args.get("operation") == "search_neurons" and not args.get("filters") and not args.get("text"):
+                args["text"] = query
             cave_context = dict(context)
             cave_context["cave_operation"] = args
             return agent.execute(query, cave_context)
         elif tool_name == "run_simulation" and agent_key == "flywire":
+            missing = self._missing_simulation_fields(args)
+            if missing:
+                return {
+                    "success": False,
+                    "response": (
+                        "Brian2 仿真不会自动补默认值。请补充这些显式参数后再运行："
+                        + "、".join(missing)
+                    ),
+                    "data": {
+                        "requires_explicit_simulation_parameters": True,
+                        "missing_fields": missing,
+                        "received_arguments": args,
+                    },
+                    "error": "missing explicit Brian2 simulation parameters",
+                }
             simulation_context = dict(context)
             simulation_context["simulation"] = args
             return agent.execute(query, simulation_context)
         elif tool_name == "visualize_neuron" and agent_key == "flywire":
+            if not args.get("neuron_id") and not args.get("root_ids"):
+                ids = [int(value) for value in re.findall(r"\d{15,}", query)]
+                if ids:
+                    args["neuron_id"] = ids[0]
+                    args["root_ids"] = ids[:20]
+            q_lower = query.lower()
+            if "lod" not in q_lower and not any(marker in query for marker in ("高清", "高精度", "精细")):
+                args["lod"] = 3
+            if not any(
+                marker in q_lower
+                for marker in ("png", "screenshot", "static", "export")
+            ) and not any(marker in query for marker in ("截图", "静态图", "图片", "导出")):
+                args["export_png"] = False
+            else:
+                args.setdefault("export_png", False)
             nid = args.get("neuron_id", "")
             root_ids = args.get("root_ids") or ([nid] if nid else [])
             visualization_context = dict(context)
@@ -529,6 +519,246 @@ class Coordinator:
         else:
             return agent.execute(query, context)
 
+    @staticmethod
+    def _json_for_prompt(value: Any, limit: int = 12000) -> str:
+        """Serialize structured tool output for the final LLM pass."""
+        try:
+            text = json.dumps(value, ensure_ascii=False, default=str, indent=2)
+        except Exception:
+            text = str(value)
+        return text[:limit]
+
+    def _finalize_chain_response(
+        self,
+        query: str,
+        result: Dict[str, Any],
+        context: Dict[str, Any],
+    ) -> Dict[str, Any]:
+        """Run the required final LLM pass after a business chain completes."""
+        if not result:
+            return result
+
+        agent_used = result.get("agent_used") or ""
+
+        metadata = dict(result.get("metadata") or {})
+        if metadata.get("final_llm_applied"):
+            return result
+
+        llm = get_llm_client()
+        if not getattr(llm, "client", None) and llm.__class__.__module__.startswith("src."):
+            metadata["final_llm_applied"] = False
+            metadata["final_llm_skipped"] = "LLM client is not configured"
+            result["metadata"] = metadata
+            return result
+
+        history = [
+            message for message in context.get("history_messages", [])
+            if isinstance(message, dict)
+            and message.get("role") in {"user", "assistant", "system"}
+            and isinstance(message.get("content"), str)
+        ][-8:]
+        raw_payload = {
+            "agent_used": agent_used,
+            "status": result.get("status"),
+            "success": result.get("success", True),
+            "raw_response": result.get("response", ""),
+            "error": result.get("error"),
+            "structured_data": result.get("data"),
+        }
+        messages = [
+            {
+                "role": "system",
+                "content": (
+                    "你是果蝇神经科学 AI 助手。现在已经完成工具链执行，"
+                    "请只基于给定结果做最后回答：像正常对话一样自然、简洁、专业；"
+                    "把结构化结果翻译成用户能直接看懂的中文，不要输出 JSON、代码块、字段名堆砌或调试信息；"
+                    "保留关键数值、数据源、失败原因和下一步建议；不要编造工具结果中没有的数据。"
+                ),
+            },
+            *history,
+            {
+                "role": "user",
+                "content": (
+                    f"用户问题：{query}\n\n"
+                    f"业务链执行结果：\n{self._json_for_prompt(raw_payload)}\n\n"
+                    "请生成最终给用户看的中文回答。"
+                ),
+            },
+        ]
+        try:
+            final_text = llm.chat(messages)
+        except Exception as exc:
+            logger.warning("Final LLM synthesis failed: %s", exc)
+            metadata["final_llm_applied"] = False
+            metadata["final_llm_error"] = str(exc)
+            result["metadata"] = metadata
+            return result
+        if final_text and final_text.strip():
+            result["response"] = final_text.strip()
+            metadata["final_llm_applied"] = True
+        result["metadata"] = metadata
+        return result
+
+    @staticmethod
+    def _routing_system_prompt() -> str:
+        """Prompt used for the single LLM routing decision."""
+        return (
+            "你是 NeuroSystem 的链路路由器。每次只做一件事：根据用户问题选择一个最合适的工具，"
+            "并提取必要参数；不要直接回答用户。\n\n"
+            "可选工具与边界：\n"
+            "- chat：寒暄、概念解释、项目能力说明、参数不足的请求。\n"
+            "- nl2sql：用户明确要求本地 MySQL/SQL/表/记录数/字段统计时使用。\n"
+            "- cave_query：FlyWire/CAVE/Codex 的神经元、连接、突触、脑区、递质、注释、统计查询。\n"
+            "- visualize_neuron：3D、mesh、skeleton、synapses、mirror、circuit、Neuroglancer/可视化请求。\n"
+            "- run_simulation：只有用户已显式给出 root_id、模型、参数来源、时长、刺激频率、连接阈值、伙伴上限、dt，"
+            "且 manual 参数完整时才选择；缺任何一项请选 chat 并要求补充，禁止偷偷补默认值。\n\n"
+            "路由原则：优先理解上下文中的 root ID 和指代；UI 的 source/mode 只是偏好提示，不是强制路由；"
+            "涉及真实数据必须选择数据或可视化/仿真工具，不能编造数据。必须通过 tool_call 返回一个工具。"
+        )
+
+    @staticmethod
+    def _tool_call_name(tool_call: Any) -> str:
+        return str(getattr(getattr(tool_call, "function", None), "name", "") or "chat")
+
+    @staticmethod
+    def _tool_call_arguments(tool_call: Any) -> Dict[str, Any]:
+        raw = getattr(getattr(tool_call, "function", None), "arguments", "{}") or "{}"
+        try:
+            args = json.loads(raw)
+            return args if isinstance(args, dict) else {}
+        except Exception as exc:
+            logger.warning("LLM route arguments parse failed: %s; raw=%r", exc, raw)
+            return {}
+
+    @staticmethod
+    def _agent_used_for_tool(tool_name: str) -> str:
+        return {
+            "nl2sql": "nl2sql",
+            "flywire_query": "flywire",
+            "cave_query": "flywire_cave",
+            "visualize_neuron": "flywire_viz",
+            "run_simulation": "flywire_simulation",
+            "chat": "chat",
+        }.get(tool_name, "chat")
+
+    @staticmethod
+    def _task_type_for_tool(tool_name: str) -> str:
+        return {
+            "nl2sql": "data_query",
+            "flywire_query": "data_query",
+            "cave_query": "data_query",
+            "visualize_neuron": "visualization",
+            "run_simulation": "code_generation",
+            "chat": "general",
+        }.get(tool_name, "general")
+
+    @staticmethod
+    def _missing_simulation_fields(args: Dict[str, Any]) -> list[str]:
+        required = [
+            "root_id",
+            "model_type",
+            "parameter_source",
+            "duration_ms",
+            "stimulation_rate_hz",
+            "connectivity_threshold",
+            "partner_limit",
+            "dt_ms",
+        ]
+        missing = [key for key in required if args.get(key) in (None, "")]
+        if str(args.get("parameter_source", "")).lower() == "manual" and not args.get("model_parameters"):
+            missing.append("model_parameters")
+        return missing
+
+    def _route_with_llm(
+        self,
+        query: str,
+        context: Dict[str, Any],
+        source: Optional[str] = None,
+        mysql_table: Optional[str] = None,
+        mode: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Ask the LLM to select exactly one business chain/tool."""
+        llm = get_llm_client()
+        history = [
+            message for message in context.get("history_messages", [])
+            if isinstance(message, dict)
+            and message.get("role") in {"user", "assistant", "system"}
+            and isinstance(message.get("content"), str)
+        ][-6:]
+        hint_payload = {
+            "preferred_source": source or context.get("preferred_source") or "auto",
+            "mysql_table": mysql_table or context.get("mysql_table") or "new",
+            "mode_hint": mode or context.get("mode_hint") or "auto",
+        }
+        messages = [
+            {"role": "system", "content": self._routing_system_prompt()},
+            *history,
+            {
+                "role": "user",
+                "content": (
+                    f"用户问题：{query}\n\n"
+                    f"路由偏好提示（仅供判断，不得绕过 LLM）："
+                    f"{json.dumps(hint_payload, ensure_ascii=False)}"
+                ),
+            },
+        ]
+        try:
+            msg = llm.chat_with_tools(messages, tools=self._tools)
+            if msg is not None and getattr(msg, "tool_calls", None):
+                tool_call = msg.tool_calls[0]
+                tool_name = self._tool_call_name(tool_call)
+                if tool_name not in _TOOL_TO_AGENT:
+                    tool_name = "chat"
+                args = self._tool_call_arguments(tool_call)
+                if tool_name == "chat":
+                    args.setdefault("message", query)
+                return {
+                    "tool": tool_name,
+                    "arguments": args,
+                    "fallback": False,
+                    "reason": (getattr(msg, "content", "") or "")[:500],
+                }
+            logger.warning("LLM route returned no tool_call; falling back to chat")
+            return {
+                "tool": "chat",
+                "arguments": {"message": query},
+                "fallback": True,
+                "reason": "LLM returned no tool_call",
+            }
+        except Exception as exc:
+            logger.warning("LLM route failed; falling back to chat: %s", exc)
+            return {
+                "tool": "chat",
+                "arguments": {"message": query},
+                "fallback": True,
+                "reason": f"LLM route failed: {exc}",
+            }
+
+    def _execute_route_decision(
+        self,
+        query: str,
+        context: Dict[str, Any],
+        session_id: Optional[str],
+        decision: Dict[str, Any],
+    ) -> Dict[str, Any]:
+        """Execute the single tool selected by the LLM router."""
+        tool_name = str(decision.get("tool") or "chat")
+        if tool_name not in _TOOL_TO_AGENT:
+            tool_name = "chat"
+        args = dict(decision.get("arguments") or {})
+        agent_key = _TOOL_TO_AGENT.get(tool_name, "chat")
+        agent = self._get_agent(agent_key)
+        result = self._run_agent_once(agent, tool_name, query, context, args)
+        response = self._direct_response(
+            result,
+            self._agent_used_for_tool(tool_name),
+            session_id,
+        )
+        if result.get("sql"):
+            response["sql"] = result["sql"]
+        response["task_type"] = result.get("task_type") or self._task_type_for_tool(tool_name)
+        return response
+
     def process_query(
         self,
         query: str,
@@ -538,26 +768,31 @@ class Coordinator:
         mysql_table: Optional[str] = None,
         mode: Optional[str] = None,
     ) -> Dict[str, Any]:
-        """处理用户查询：记忆加载 → LLM 意图识别 → Agent 分配 → 自省执行 → 记忆保存。
+        """Process a user query with mandatory LLM-first routing.
 
-        支持**自省循环**：若 Agent 返回不满意的结果（空回复/报错/无法生成 SQL），
-        自动收集反馈并重试，最多 MAX_RETRIES 次。
+        Flow:
+          1. Normalize current session context only (no vector/RAG retrieval).
+          2. Ask the LLM router to choose exactly one tool/chain.
+          3. Execute the selected chain once and return its structured data.
 
-        Args:
-            query: 用户输入的查询文本
-            session_id: 可选的会话 ID，不传则自动生成
-            context: 可选上下文 dict，执行过程中会注入 "history_messages" / "session_id" / "_retry_feedback"
-
-        Returns:
-            dict: { status, response, session_id, agent_used, timestamp, ... }
+        The old direct keyword router, multi-step tool loop, final LLM synthesis,
+        MemoryStore.query(), and MemoryStore.save() are intentionally not used on
+        this hot path to keep latency predictable and to honor the LLM-first
+        routing requirement.
         """
-        logger.info(f"Coordinator v3 路由查询: {query[:50]}...")
+        logger.info(f"Coordinator v4 LLM-first 路由查询: {query[:50]}...")
+        wall_timestamp = time.time()
+        total_start = time.perf_counter()
+        timings_ms: Dict[str, float] = {}
+        route_decision: Dict[str, Any] = {}
 
         try:
-            # ── 初始化 context ──────────────────────────────────
             context = dict(context or {})
             if mysql_table:
-                context["mysql_table"] = mysql_table  # "new" / "old"
+                context["mysql_table"] = mysql_table
+            if mode and mode != "auto":
+                context["mode_hint"] = mode
+
             provided_history = [
                 message for message in context.get("history_messages", [])
                 if isinstance(message, dict)
@@ -565,66 +800,102 @@ class Coordinator:
                 and isinstance(message.get("content"), str)
             ][-12:]
             context["history_messages"] = provided_history
-            query = self._resolve_followup_query(query, context)
-            try:
-                history = self.memory_store.query(query, k=3)
-                if history:
-                    context["history_messages"].extend([
-                        {"role": "system", "content": f"[相关历史对话]\n{h}"}
-                        for h in history
-                    ])
-                context["session_id"] = session_id
-            except Exception as e:
-                logger.warning(f"记忆加载失败（不影响主流程）: {e}")
+            context["session_id"] = session_id
 
-            # ── 注入数据源提示 ──
+            resolved_query = self._resolve_followup_query(query, context)
             if source and source != "auto":
-                source_hints = {
-                    "mysql": " 【使用本地 MySQL 数据库查询】",
-                    "cave": " 【通过 FlyWire CAVE API 实时查询】",
-                    "simulation": " 【生成 Brian2 仿真】",
-                    "viz3d": " 【3D 可视化】",
-                }
-                hint = source_hints.get(source, "")
-                if hint:
-                    query = f"{query}{hint}"
                 context["preferred_source"] = source
-                logger.info(f"  [数据源] → {source}")
+                logger.info("  [路由偏好] source=%s", source)
 
-            # ── 直接路由（优先于多步调用）────────────────────
-            # 检测明确的意图，跳过 LLM 多步循环直接分派
-            direct_result = self._try_direct_route(query, context, session_id, source)
-            if direct_result is not None:
-                logger.info(f"  → 直接路由成功，跳过多步调用")
-                result = direct_result
-            else:
-                # ── 多步工具调用 ────────────────────────────────
-                logger.info(f"  → 进入多步工具调用")
-                result = self._process_with_multi_step(query, context, session_id)
+            route_start = time.perf_counter()
+            route_decision = self._route_with_llm(
+                resolved_query,
+                context,
+                source=source,
+                mysql_table=mysql_table,
+                mode=mode,
+            )
+            timings_ms["route_ms"] = round((time.perf_counter() - route_start) * 1000, 2)
+            logger.info(
+                "  [LLM 路由] tool=%s args=%s fallback=%s",
+                route_decision.get("tool"),
+                route_decision.get("arguments"),
+                route_decision.get("fallback"),
+            )
 
-            # ── 保存对话记忆 ────────────────────────────────────
+            exec_start = time.perf_counter()
+            result = self._execute_route_decision(
+                resolved_query,
+                context,
+                session_id,
+                route_decision,
+            )
+            timings_ms["execution_ms"] = round((time.perf_counter() - exec_start) * 1000, 2)
+
+            finalize_start = time.perf_counter()
+            result = self._finalize_chain_response(resolved_query, result, context)
+            timings_ms["final_llm_ms"] = round((time.perf_counter() - finalize_start) * 1000, 2)
+            timings_ms["total_ms"] = round((time.perf_counter() - total_start) * 1000, 2)
+
             if result:
-                try:
-                    response_text = result.get("response", "")
-                    if response_text and query.strip():
-                        self.memory_store.save(query, response_text)
-                except Exception as e:
-                    logger.warning(f"记忆保存失败（不影响主流程）: {e}")
-
+                metadata = dict(result.get("metadata") or {})
+                metadata.update({
+                    "llm_first_routing": True,
+                    "rag_enabled": False,
+                    "route_decision": {
+                        "tool": route_decision.get("tool"),
+                        "arguments": route_decision.get("arguments") or {},
+                        "fallback": bool(route_decision.get("fallback", False)),
+                        "reason": route_decision.get("reason", ""),
+                    },
+                    "timings_ms": timings_ms,
+                    "source_hint": source or "auto",
+                    "mysql_table": mysql_table,
+                    "mode_hint": mode or "auto",
+                })
+                result["metadata"] = metadata
                 result["session_id"] = session_id
-                result["timestamp"] = __import__('time').time()
-                result["status"] = result.get("status", "success" if result.get("success") else "error")
+                result["timestamp"] = wall_timestamp
+                result["status"] = result.get(
+                    "status",
+                    "success" if result.get("success", True) else "error",
+                )
+                result.setdefault("success", result["status"] == "success")
 
-            return result or {"status": "error", "response": "处理失败（无结果）"}
+            logger.info(
+                "Coordinator v4 完成: tool=%s agent=%s timings=%s",
+                route_decision.get("tool"),
+                (result or {}).get("agent_used"),
+                timings_ms,
+            )
+            return result or {
+                "status": "error",
+                "success": False,
+                "response": "处理失败（无结果）",
+                "metadata": {
+                    "llm_first_routing": True,
+                    "rag_enabled": False,
+                    "route_decision": route_decision,
+                    "timings_ms": timings_ms,
+                },
+            }
 
         except Exception as e:
+            timings_ms["total_ms"] = round((time.perf_counter() - total_start) * 1000, 2)
             logger.error(f"Coordinator 处理失败: {e}", exc_info=True)
             return {
                 "status": "error",
+                "success": False,
                 "response": f"处理失败: {str(e)}",
                 "session_id": session_id,
                 "agent_used": None,
-                "timestamp": __import__('time').time(),
+                "timestamp": wall_timestamp,
+                "metadata": {
+                    "llm_first_routing": True,
+                    "rag_enabled": False,
+                    "route_decision": route_decision,
+                    "timings_ms": timings_ms,
+                },
             }
 
     def _try_direct_route(

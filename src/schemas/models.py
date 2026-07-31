@@ -61,12 +61,12 @@ class FlyWireVisualizationRequest(BaseModel):
     mode: VisualizationMode = VisualizationMode.MESH
     dataset: str = "public"
     materialization: int | str = "latest"
-    lod: int = Field(default=2, ge=0, le=3)
+    lod: int = Field(default=3, ge=0, le=3)
     mirror: bool = False
     include_brain: bool = False
     neuropils: List[str] = Field(default_factory=list)
     export_html: bool = True
-    export_png: bool = True
+    export_png: bool = False
 
 
 class FlyWireVisualizationResponse(BaseModel):

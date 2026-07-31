@@ -176,13 +176,13 @@ class FlyWireAgent(BaseAgent):
                         mode=mode,
                         dataset=options.get("dataset"),
                         materialization=options.get("materialization"),
-                        lod=options.get("lod"),
+                        lod=options.get("lod", 3),
                         mirror=bool(options.get("mirror", False)),
                         include_brain=bool(
                             options.get("include_brain", "whole brain" in task_lower or "全脑" in task_lower)
                         ),
                         neuropils=options.get("neuropils"),
-                        export_png=bool(options.get("export_png", True)),
+                        export_png=bool(options.get("export_png", False)),
                     )
                 except Exception as exc:
                     logger.error("FlyWire visualization exception: %s", exc)

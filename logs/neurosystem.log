@@ -24053,3 +24053,591 @@ src.services.flywire_service.FlyWireDataError: Failed to query neuron location: 
 2026-07-27 18:51:46 - Neuroscience LLM Agent - INFO - FlyWire render request: roots=[720575940620253063] mode=skeleton dataset=public materialization=latest
 2026-07-27 18:52:05 - Neuroscience LLM Agent - INFO - FlyWire render request: roots=[720575940620253063] mode=mesh dataset=public materialization=latest
 2026-07-27 18:52:06 - Neuroscience LLM Agent - WARNING - Live FlyWire mesh endpoint unavailable; retrying official flat_783 snapshot: HTTPSConnectionPool(host='prodv1.flywire-daf.com', port=443): Max retries exceeded with url: /segmentation/table/flywire_public/info (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1000)')))
+2026-07-31 09:17:38 - Neuroscience LLM Agent - INFO - 启动 API 后端...
+2026-07-31 09:17:41 - Neuroscience LLM Agent - INFO - 启动 Streamlit 前端...
+2026-07-31 09:17:51 - Neuroscience LLM Agent - INFO - 启动 API 服务器 127.0.0.1:8000
+2026-07-31 09:18:18 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:18:24 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260720181735849694, Query: 你好
+2026-07-31 09:18:24 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 你好...
+2026-07-31 09:18:27 - Neuroscience LLM Agent - INFO -   [数据源] → cave
+2026-07-31 09:18:27 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'neuropil_summary', 'source_neuropil': 'API'}
+2026-07-31 09:18:27 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 你好 【通过 FlyWire CAVE API 实时查询】...
+2026-07-31 09:18:29 - Neuroscience LLM Agent - INFO - Connected to CAVE datastack flywire_fafb_public
+2026-07-31 09:19:42 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:23:10 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260720181735849694, Query: 你好
+2026-07-31 09:23:10 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 你好...
+2026-07-31 09:23:11 - Neuroscience LLM Agent - INFO - ChatAgent 处理查询: 你好...
+2026-07-31 09:23:15 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-v4-flash
+2026-07-31 09:23:15 - Neuroscience LLM Agent - INFO - LLM客户端已重建（设置变更）
+2026-07-31 09:23:21 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:30:24 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260720181735849694, Query: 我想知道当前AL到MB脑区一共有多少条神经元通路
+2026-07-31 09:30:24 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 我想知道当前AL到MB脑区一共有多少条神经元通路...
+2026-07-31 09:30:25 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'neuropil_summary', 'source_neuropil': 'AL', 'target_neuropil': 'MB'}
+2026-07-31 09:30:25 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 我想知道当前AL到MB脑区一共有多少条神经元通路...
+2026-07-31 09:30:28 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: hi...
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connection 表有多少条记录？...
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   [直接路由] 检测到数据库查询意图 (匹配4个关键词)
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: AL脑区有多少神经元和突触记录...
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   [数据源] → cave
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'neuropil_summary', 'source_neuropil': 'AL', 'target_neuropil': 'API'}
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 查询 720575940596125868 的下游伙伴...
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'connectivity', 'root_id': 720575940596125868, 'direction': 'downstream', 'threshold': 5, 'limit': 50}
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 它的上游呢？...
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'connectivity', 'root_id': 720575940596125868, 'direction': 'upstream', 'threshold': 5, 'limit': 50}
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 查找神经递质为GABA且super_class为sensory的神经元，列出前5个...
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   [数据源] → cave
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'search_neurons', 'filters': {'super_class': 'sensory', 'nt_type': 'GABA'}, 'limit': 5}
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: a deliberately unmatched request...
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   [直接路由] 意图不明确，回退到多步调用
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   → 进入多步工具调用
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   多步调用 — 第 1/8 步
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   多步调用完成，LLM 直接回答
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: perform an advanced biological selection...
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   [直接路由] 意图不明确，回退到多步调用
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   → 进入多步工具调用
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   多步调用 — 第 1/8 步
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -     执行工具: cave_query, 参数: {'operation': 'search_neurons', 'filters': {'nt_type': 'GABA'}, 'limit': 5}
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   多步调用 — 第 2/8 步
+2026-07-31 09:37:31 - Neuroscience LLM Agent - INFO -   多步调用完成，LLM 直接回答
+2026-07-31 09:37:31 - Neuroscience LLM Agent - WARNING - CAVE live service unavailable; using official Codex v783 fallback: Failed to query downstream partners: SSL CERTIFICATE_VERIFY_FAILED
+2026-07-31 09:37:31 - Neuroscience LLM Agent - WARNING - CAVE live service unavailable; using official Codex v783 fallback: SSL CERTIFICATE_VERIFY_FAILED during client initialization
+2026-07-31 09:37:31 - Neuroscience LLM Agent - ERROR - Unable to connect to CAVE datastack flywire_fafb_public: SSL CERTIFICATE_VERIFY_FAILED during client initialization
+2026-07-31 09:37:31 - Neuroscience LLM Agent - WARNING - Live FlyWire mesh endpoint unavailable; retrying official flat_783 snapshot: SSL CERTIFICATE_VERIFY_FAILED self-signed certificate
+2026-07-31 09:37:31 - Neuroscience LLM Agent - WARNING - No usable precomputed skeleton for [720575940630479698] in release 783; skeletonizing their real FlyWire meshes
+2026-07-31 09:37:31 - Neuroscience LLM Agent - WARNING - CAVE live service unavailable; using official Codex v783 fallback: SSL CERTIFICATE_VERIFY_FAILED self-signed certificate
+2026-07-31 09:41:17 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:41:17 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: hi...
+2026-07-31 09:41:17 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:41:17 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:41:17 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connection 表有多少条记录？...
+2026-07-31 09:41:17 - Neuroscience LLM Agent - INFO -   [直接路由] 检测到数据库查询意图 (匹配4个关键词)
+2026-07-31 09:41:17 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:41:17 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-v4-flash
+2026-07-31 09:41:17 - Neuroscience LLM Agent - INFO - LLM客户端已重建（设置变更）
+2026-07-31 09:41:21 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:41:21 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: AL脑区有多少神经元和突触记录...
+2026-07-31 09:41:21 - Neuroscience LLM Agent - INFO -   [数据源] → cave
+2026-07-31 09:41:21 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'neuropil_summary', 'source_neuropil': 'AL', 'target_neuropil': 'API'}
+2026-07-31 09:41:21 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:41:24 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:41:24 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 查询 720575940596125868 的下游伙伴...
+2026-07-31 09:41:24 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'connectivity', 'root_id': 720575940596125868, 'direction': 'downstream', 'threshold': 5, 'limit': 50}
+2026-07-31 09:41:24 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:41:27 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:41:27 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 它的上游呢？...
+2026-07-31 09:41:27 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'connectivity', 'root_id': 720575940596125868, 'direction': 'upstream', 'threshold': 5, 'limit': 50}
+2026-07-31 09:41:27 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:41:30 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:41:30 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 查找神经递质为GABA且super_class为sensory的神经元，列出前5个...
+2026-07-31 09:41:30 - Neuroscience LLM Agent - INFO -   [数据源] → cave
+2026-07-31 09:41:30 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'search_neurons', 'filters': {'super_class': 'sensory', 'nt_type': 'GABA'}, 'limit': 5}
+2026-07-31 09:41:30 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:41:33 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:41:33 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:41:33 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: a deliberately unmatched request...
+2026-07-31 09:41:33 - Neuroscience LLM Agent - INFO -   [直接路由] 意图不明确，回退到多步调用
+2026-07-31 09:41:33 - Neuroscience LLM Agent - INFO -   → 进入多步工具调用
+2026-07-31 09:41:33 - Neuroscience LLM Agent - INFO -   多步调用 — 第 1/8 步
+2026-07-31 09:41:33 - Neuroscience LLM Agent - INFO -   多步调用完成，LLM 直接回答
+2026-07-31 09:41:33 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:41:33 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: perform an advanced biological selection...
+2026-07-31 09:41:33 - Neuroscience LLM Agent - INFO -   [直接路由] 意图不明确，回退到多步调用
+2026-07-31 09:41:33 - Neuroscience LLM Agent - INFO -   → 进入多步工具调用
+2026-07-31 09:41:33 - Neuroscience LLM Agent - INFO -   多步调用 — 第 1/8 步
+2026-07-31 09:41:33 - Neuroscience LLM Agent - INFO -     执行工具: cave_query, 参数: {'operation': 'search_neurons', 'filters': {'nt_type': 'GABA'}, 'limit': 5}
+2026-07-31 09:41:33 - Neuroscience LLM Agent - INFO -   多步调用 — 第 2/8 步
+2026-07-31 09:41:33 - Neuroscience LLM Agent - INFO -   多步调用完成，LLM 直接回答
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: hi...
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connection 表有多少条记录？...
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   [直接路由] 检测到数据库查询意图 (匹配4个关键词)
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: AL脑区有多少神经元和突触记录...
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   [数据源] → cave
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'neuropil_summary', 'source_neuropil': 'AL', 'target_neuropil': 'API'}
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 查询 720575940596125868 的下游伙伴...
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'connectivity', 'root_id': 720575940596125868, 'direction': 'downstream', 'threshold': 5, 'limit': 50}
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 它的上游呢？...
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'connectivity', 'root_id': 720575940596125868, 'direction': 'upstream', 'threshold': 5, 'limit': 50}
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 查找神经递质为GABA且super_class为sensory的神经元，列出前5个...
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   [数据源] → cave
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'search_neurons', 'filters': {'super_class': 'sensory', 'nt_type': 'GABA'}, 'limit': 5}
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: a deliberately unmatched request...
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   [直接路由] 意图不明确，回退到多步调用
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   → 进入多步工具调用
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   多步调用 — 第 1/8 步
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   多步调用完成，LLM 直接回答
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: perform an advanced biological selection...
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   [直接路由] 意图不明确，回退到多步调用
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   → 进入多步工具调用
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   多步调用 — 第 1/8 步
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -     执行工具: cave_query, 参数: {'operation': 'search_neurons', 'filters': {'nt_type': 'GABA'}, 'limit': 5}
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   多步调用 — 第 2/8 步
+2026-07-31 09:42:27 - Neuroscience LLM Agent - INFO -   多步调用完成，LLM 直接回答
+2026-07-31 09:42:27 - Neuroscience LLM Agent - WARNING - CAVE live service unavailable; using official Codex v783 fallback: Failed to query downstream partners: SSL CERTIFICATE_VERIFY_FAILED
+2026-07-31 09:42:27 - Neuroscience LLM Agent - WARNING - CAVE live service unavailable; using official Codex v783 fallback: SSL CERTIFICATE_VERIFY_FAILED during client initialization
+2026-07-31 09:42:27 - Neuroscience LLM Agent - ERROR - Unable to connect to CAVE datastack flywire_fafb_public: SSL CERTIFICATE_VERIFY_FAILED during client initialization
+2026-07-31 09:42:27 - Neuroscience LLM Agent - WARNING - Live FlyWire mesh endpoint unavailable; retrying official flat_783 snapshot: SSL CERTIFICATE_VERIFY_FAILED self-signed certificate
+2026-07-31 09:42:27 - Neuroscience LLM Agent - WARNING - No usable precomputed skeleton for [720575940630479698] in release 783; skeletonizing their real FlyWire meshes
+2026-07-31 09:42:27 - Neuroscience LLM Agent - WARNING - CAVE live service unavailable; using official Codex v783 fallback: SSL CERTIFICATE_VERIFY_FAILED self-signed certificate
+2026-07-31 09:42:42 - Neuroscience LLM Agent - INFO - Connected to CAVE datastack flywire_fafb_public
+2026-07-31 09:43:03 - Neuroscience LLM Agent - INFO - Connected to CAVE datastack flywire_fafb_public
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: hi...
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connection 表有多少条记录？...
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   [直接路由] 检测到数据库查询意图 (匹配4个关键词)
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: AL脑区有多少神经元和突触记录...
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   [数据源] → cave
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'neuropil_summary', 'source_neuropil': 'AL', 'target_neuropil': 'API'}
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 查询 720575940596125868 的下游伙伴...
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'connectivity', 'root_id': 720575940596125868, 'direction': 'downstream', 'threshold': 5, 'limit': 50}
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 它的上游呢？...
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'connectivity', 'root_id': 720575940596125868, 'direction': 'upstream', 'threshold': 5, 'limit': 50}
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 查找神经递质为GABA且super_class为sensory的神经元，列出前5个...
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   [数据源] → cave
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'search_neurons', 'filters': {'super_class': 'sensory', 'nt_type': 'GABA'}, 'limit': 5}
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: a deliberately unmatched request...
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   [直接路由] 意图不明确，回退到多步调用
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   → 进入多步工具调用
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   多步调用 — 第 1/8 步
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   多步调用完成，LLM 直接回答
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: perform an advanced biological selection...
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   [直接路由] 意图不明确，回退到多步调用
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   → 进入多步工具调用
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   多步调用 — 第 1/8 步
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -     执行工具: cave_query, 参数: {'operation': 'search_neurons', 'filters': {'nt_type': 'GABA'}, 'limit': 5}
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   多步调用 — 第 2/8 步
+2026-07-31 09:43:31 - Neuroscience LLM Agent - INFO -   多步调用完成，LLM 直接回答
+2026-07-31 09:43:31 - Neuroscience LLM Agent - WARNING - CAVE live service unavailable; using official Codex v783 fallback: Failed to query downstream partners: SSL CERTIFICATE_VERIFY_FAILED
+2026-07-31 09:43:31 - Neuroscience LLM Agent - WARNING - CAVE live service unavailable; using official Codex v783 fallback: SSL CERTIFICATE_VERIFY_FAILED during client initialization
+2026-07-31 09:43:31 - Neuroscience LLM Agent - ERROR - Unable to connect to CAVE datastack flywire_fafb_public: SSL CERTIFICATE_VERIFY_FAILED during client initialization
+2026-07-31 09:43:31 - Neuroscience LLM Agent - WARNING - Live FlyWire mesh endpoint unavailable; retrying official flat_783 snapshot: SSL CERTIFICATE_VERIFY_FAILED self-signed certificate
+2026-07-31 09:43:31 - Neuroscience LLM Agent - WARNING - No usable precomputed skeleton for [720575940630479698] in release 783; skeletonizing their real FlyWire meshes
+2026-07-31 09:43:31 - Neuroscience LLM Agent - WARNING - CAVE live service unavailable; using official Codex v783 fallback: SSL CERTIFICATE_VERIFY_FAILED self-signed certificate
+2026-07-31 09:43:31 - Neuroscience LLM Agent - ERROR - FlyWire visualization failed: CAVE unavailable
+2026-07-31 09:44:01 - Neuroscience LLM Agent - INFO - 正在关闭...
+2026-07-31 09:44:01 - Neuroscience LLM Agent - INFO - NeuroSystem 已关闭
+2026-07-31 09:47:34 - Neuroscience LLM Agent - INFO - 启动 API 后端...
+2026-07-31 09:47:37 - Neuroscience LLM Agent - INFO - 启动 Streamlit 前端...
+2026-07-31 09:47:38 - Neuroscience LLM Agent - INFO - 启动 API 服务器 127.0.0.1:8000
+2026-07-31 09:48:05 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 09:48:11 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260731094529793723, Query: 找出发射 GABA 的突触连接
+2026-07-31 09:48:11 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 找出发射 GABA 的突触连接...
+2026-07-31 09:48:14 - Neuroscience LLM Agent - INFO -   [CAVE-first] 复杂意图交由多步工具规划
+2026-07-31 09:48:14 - Neuroscience LLM Agent - INFO -   [直接路由] 意图不明确，回退到多步调用
+2026-07-31 09:48:14 - Neuroscience LLM Agent - INFO -   → 进入多步工具调用
+2026-07-31 09:48:14 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-v4-flash
+2026-07-31 09:48:14 - Neuroscience LLM Agent - INFO - LLM客户端已重建（设置变更）
+2026-07-31 09:48:14 - Neuroscience LLM Agent - INFO -   多步调用 — 第 1/8 步
+2026-07-31 09:48:21 - Neuroscience LLM Agent - INFO -     执行工具: cave_query, 参数: {'operation': 'status'}
+2026-07-31 09:48:21 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 找出发射 GABA 的突触连接...
+2026-07-31 09:48:22 - Neuroscience LLM Agent - INFO - Connected to CAVE datastack flywire_fafb_public
+2026-07-31 09:48:25 - Neuroscience LLM Agent - INFO -     执行工具: cave_query, 参数: {'operation': 'nt_distribution', 'nt_type': 'GABA', 'limit': 50}
+2026-07-31 09:48:25 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 找出发射 GABA 的突触连接...
+2026-07-31 09:48:25 - Neuroscience LLM Agent - ERROR - Structured CAVE operation failed: nt_distribution requires source_neuropil
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\flywire_agent.py", line 472, in execute_cave_operation
+    raise ValueError("nt_distribution requires source_neuropil")
+ValueError: nt_distribution requires source_neuropil
+2026-07-31 09:48:25 - Neuroscience LLM Agent - WARNING -   检测到重复工具调用 cave_query，强制 LLM 总结
+2026-07-31 09:48:25 - Neuroscience LLM Agent - INFO -   多步调用 — 第 2/8 步
+2026-07-31 09:48:28 - Neuroscience LLM Agent - INFO -     执行工具: cave_query, 参数: {'operation': 'neuropil_summary', 'limit': 20}
+2026-07-31 09:48:28 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 找出发射 GABA 的突触连接...
+2026-07-31 09:48:28 - Neuroscience LLM Agent - ERROR - Structured CAVE operation failed: neuropil_summary requires source_neuropil
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\flywire_agent.py", line 465, in execute_cave_operation
+    raise ValueError("neuropil_summary requires source_neuropil")
+ValueError: neuropil_summary requires source_neuropil
+2026-07-31 09:48:28 - Neuroscience LLM Agent - INFO -     执行工具: cave_query, 参数: {'operation': 'search_neurons', 'field': 'nt_type', 'value': 'GABA', 'limit': 50}
+2026-07-31 09:48:28 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 找出发射 GABA 的突触连接...
+2026-07-31 09:48:28 - Neuroscience LLM Agent - INFO - Downloading official FlyWire Codex resource: neurons
+2026-07-31 09:48:35 - Neuroscience LLM Agent - INFO - Downloading official FlyWire Codex resource: classification
+2026-07-31 09:48:38 - Neuroscience LLM Agent - INFO - Downloading official FlyWire Codex resource: consolidated_cell_types
+2026-07-31 09:48:40 - Neuroscience LLM Agent - WARNING -   检测到重复工具调用 cave_query，强制 LLM 总结
+2026-07-31 09:48:40 - Neuroscience LLM Agent - INFO -   多步调用 — 第 3/8 步
+2026-07-31 09:48:47 - Neuroscience LLM Agent - INFO -     执行工具: cave_query, 参数: {'field': 'nt_type', 'operation': 'annotation_stats', 'value': 'GABA'}
+2026-07-31 09:48:47 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 找出发射 GABA 的突触连接...
+2026-07-31 09:48:47 - Neuroscience LLM Agent - INFO -     执行工具: cave_query, 参数: {'nt_type': 'GABA', 'operation': 'nt_distribution', 'source_neuropil': 'ME', 'limit': 20}
+2026-07-31 09:48:47 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 找出发射 GABA 的突触连接...
+2026-07-31 09:52:55 - Neuroscience LLM Agent - WARNING -   检测到重复工具调用 cave_query，强制 LLM 总结
+2026-07-31 09:52:55 - Neuroscience LLM Agent - INFO -   多步调用 — 第 4/8 步
+2026-07-31 09:53:01 - Neuroscience LLM Agent - INFO -     执行工具: cave_query, 参数: {'operation': 'connectivity', 'root_id': 720575940598267657, 'direction': 'downstream', 'threshold': 5, 'limit': 20}
+2026-07-31 09:53:01 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 找出发射 GABA 的突触连接...
+2026-07-31 09:53:04 - Neuroscience LLM Agent - INFO -     执行工具: cave_query, 参数: {'operation': 'neuron_info', 'root_id': 720575940598267657}
+2026-07-31 09:53:04 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 找出发射 GABA 的突触连接...
+2026-07-31 09:53:08 - Neuroscience LLM Agent - WARNING -   检测到重复工具调用 cave_query，强制 LLM 总结
+2026-07-31 09:53:08 - Neuroscience LLM Agent - INFO -   多步调用 — 第 5/8 步
+2026-07-31 09:53:11 - Neuroscience LLM Agent - WARNING - 查询超时 - Session: 20260731094529793723
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: hi...
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: connection 表有多少条记录？...
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   [直接路由] 检测到数据库查询意图 (匹配4个关键词)
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: AL脑区有多少神经元和突触记录...
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   [数据源] → cave
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'neuropil_summary', 'source_neuropil': 'AL', 'target_neuropil': 'API'}
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 查询 720575940596125868 的下游伙伴...
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'connectivity', 'root_id': 720575940596125868, 'direction': 'downstream', 'threshold': 5, 'limit': 50}
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 它的上游呢？...
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'connectivity', 'root_id': 720575940596125868, 'direction': 'upstream', 'threshold': 5, 'limit': 50}
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: 查找神经递质为GABA且super_class为sensory的神经元，列出前5个...
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   [数据源] → cave
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   [直接路由] CAVE-first 结构化查询: {'operation': 'search_neurons', 'filters': {'super_class': 'sensory', 'nt_type': 'GABA'}, 'limit': 5}
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   → 直接路由成功，跳过多步调用
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: a deliberately unmatched request...
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   [直接路由] 意图不明确，回退到多步调用
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   → 进入多步工具调用
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   多步调用 — 第 1/8 步
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   多步调用完成，LLM 直接回答
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO - Coordinator v3 (Function Calling) 初始化完成
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO - Coordinator v3 路由查询: perform an advanced biological selection...
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   [直接路由] 意图不明确，回退到多步调用
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   → 进入多步工具调用
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   多步调用 — 第 1/8 步
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -     执行工具: cave_query, 参数: {'operation': 'search_neurons', 'filters': {'nt_type': 'GABA'}, 'limit': 5}
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   多步调用 — 第 2/8 步
+2026-07-31 10:06:52 - Neuroscience LLM Agent - INFO -   多步调用完成，LLM 直接回答
+2026-07-31 10:54:33 - Neuroscience LLM Agent - INFO - 正在关闭...
+2026-07-31 10:54:33 - Neuroscience LLM Agent - INFO - NeuroSystem 已关闭
+2026-07-31 10:54:41 - Neuroscience LLM Agent - INFO - 启动 API 后端...
+2026-07-31 10:54:44 - Neuroscience LLM Agent - INFO - 启动 API 服务器 127.0.0.1:8000
+2026-07-31 10:54:44 - Neuroscience LLM Agent - INFO - 启动 Streamlit 前端...
+2026-07-31 10:59:04 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-07-31 10:59:13 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260731094529793723, Query: 你好
+2026-07-31 10:59:13 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 你好...
+2026-07-31 10:59:13 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-v4-flash
+2026-07-31 10:59:13 - Neuroscience LLM Agent - INFO - LLM客户端已重建（设置变更）
+2026-07-31 10:59:18 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=chat args={'message': '你好！我是 NeuroSystem 的链路路由器，可以帮你查询 FlyWire 果蝇大脑数据、做 3D 可视化或运行神经环路仿真。你想做什么？'} fallback=False
+2026-07-31 10:59:18 - Neuroscience LLM Agent - INFO - ChatAgent processing query: 你好...
+2026-07-31 10:59:41 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 5493.83, 'execution_ms': 16996.45, 'final_llm_ms': 5836.36, 'total_ms': 28330.19}
+2026-07-31 11:00:25 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260731110008981380, Query: 你好
+2026-07-31 11:00:25 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 你好...
+2026-07-31 11:00:27 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=chat args={'message': '你好！我是 NeuroSystem 的链路路由器，可以帮你查询 FlyWire 神经元数据、做 3D 可视化、跑仿真，或回答神经科学概念问题。请问有什么可以帮你的？'} fallback=False
+2026-07-31 11:00:27 - Neuroscience LLM Agent - INFO - ChatAgent processing query: 你好...
+2026-07-31 11:00:35 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 2781.62, 'execution_ms': 4363.93, 'final_llm_ms': 2862.49, 'total_ms': 10009.38}
+2026-07-31 11:01:16 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260731110008981380, Query: 我现在想要得到一个3D可视化神经元
+2026-07-31 11:01:16 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 我现在想要得到一个3D可视化神经元...
+2026-07-31 11:01:21 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=chat args={'message': '很高兴为你生成 3D 神经元可视化！为了渲染真实的 FlyWire 神经元形态（基于 fafbseg + Navis，不会生成虚构数据），我需要你提供以下信息：\n\n1. **神经元 ID（root_id）**：必需，例如 `720575940621039145`。可以是一个或多个（最多 20 个）用于对比。\n\n2. **可视化模式**（可选，默认 mesh）：\n   - `mesh`：表面网格（默认）\n   - `skeleton`：骨架线\n   - `synapses`：突触位置\n   - `mirror`：镜像对比（对侧同源神经元）\n   - `circuit`：局部回路\n\n3. **其他可选参数**：LOD 精细度（0–3）、是否包含脑区背景、是否导出 PNG 等，不指定则使用合理默认值。\n\n请把你想可视化的神经元 root_id 发给我，我马上开始渲染！'} fallback=False
+2026-07-31 11:01:21 - Neuroscience LLM Agent - INFO - ChatAgent processing query: 我现在想要得到一个3D可视化神经元...
+2026-07-31 11:01:46 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 4782.11, 'execution_ms': 17787.72, 'final_llm_ms': 6943.07, 'total_ms': 29514.2}
+2026-07-31 11:02:57 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260731110008981380, Query: 我手头上没有具体的神经元ID，请你帮我随机生成一个神经元ID的3D可视化图像
+2026-07-31 11:02:57 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 我手头上没有具体的神经元ID，请你帮我随机生成一个神经元ID的3D可视化图像...
+2026-07-31 11:03:08 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=chat args={'message': '抱歉，这一点我无法照做：我不能“随机生成”一个神经元 ID 来做 3D 可视化——我的可视化工具只会渲染 FlyWire 里真实存在的神经元（fafbseg + Navis），如果给一个编造的 ID，既拉不到真实形态数据，也不符合"不编造数据"的原则，最终只会得到空结果或报错。\n\n要给你一个真实的 3D 神经元图，我只需要一个真实的 ID 或一条筛选条件。你可以任选其一告诉我：\n\n1. 直接给我一个 root ID（FlyWire 里的一串数字）。\n2. 给我一个搜索条件，我从真实数据里帮你挑一个神经元，例如：\n   - 细胞类型/名称关键字（如某类视觉、嗅觉、运动神经元）\n   - 所在脑区（如 mushroom body、optic lobe、VNC）\n   - 神经递质（如 GABA 能、胆碱能、谷氨酸能）\n   - 或者"已知的明星神经元"（比如 Kenyon cell、H1 视觉神经元、DAN 多巴胺能神经元）\n\n只要给我任意一条线索，我就能先去 CAVE 里查到一个真实 ID，然后立刻生成它的 3D 可视化。你更偏好哪种方式？'} fallback=False
+2026-07-31 11:03:08 - Neuroscience LLM Agent - INFO - ChatAgent processing query: 我手头上没有具体的神经元ID，请你帮我随机生成一个神经元ID的3D可视化图像...
+2026-07-31 11:04:10 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 10990.61, 'execution_ms': 47499.37, 'final_llm_ms': 14548.49, 'total_ms': 73041.87}
+2026-07-31 11:06:13 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260731110008981380, Query: 那你帮我随机可视化一个真实神经元把
+2026-07-31 11:06:13 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 那你帮我随机可视化一个真实神经元把...
+2026-07-31 11:06:22 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=nl2sql args={'query': '随机选择一列真实存在的神经元，返回其 root_id（以及名称/注释等基本信息）'} fallback=False
+2026-07-31 11:06:22 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 那你帮我随机可视化一个真实神经元把...
+2026-07-31 11:06:27 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-v4-flash
+2026-07-31 11:06:48 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=nl2sql agent=nl2sql timings={'route_ms': 9098.8, 'execution_ms': 13354.17, 'final_llm_ms': 12081.38, 'total_ms': 34536.17}
+2026-07-31 11:07:23 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260731110008981380, Query: 帮我随机可视化一个真实神经元
+2026-07-31 11:07:23 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 帮我随机可视化一个真实神经元...
+2026-07-31 11:07:23 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 11:07:30 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=cave_query args={'operation': 'search_neurons', 'text': 'MBON', 'limit': 5} fallback=False
+2026-07-31 11:07:30 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 帮我随机可视化一个真实神经元...
+2026-07-31 11:07:45 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=cave_query agent=flywire_cave timings={'route_ms': 6783.52, 'execution_ms': 2171.86, 'final_llm_ms': 12857.22, 'total_ms': 21819.83}
+2026-07-31 11:10:30 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260731110008981380, Query: 我对第四个比较感兴趣，帮我可视化这个
+2026-07-31 11:10:30 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 我对第四个比较感兴趣，帮我可视化这个...
+2026-07-31 11:10:30 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 11:10:33 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=visualize_neuron args={'neuron_id': 720575940610647416, 'mode': 'mesh', 'include_brain': False, 'export_png': True} fallback=False
+2026-07-31 11:10:33 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D mesh 720575940610647416...
+2026-07-31 11:11:03 - Neuroscience LLM Agent - ERROR - FlyWire visualization failed: Failed to fetch FlyWire mesh: Expecting value: line 1 column 1 (char 0)
+2026-07-31 11:11:10 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=visualize_neuron agent=flywire_viz timings={'route_ms': 3430.43, 'execution_ms': 29867.91, 'final_llm_ms': 6958.64, 'total_ms': 40261.02}
+2026-07-31 11:17:49 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260731110008981380, Query: 换一个ID试一下
+2026-07-31 11:17:49 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 换一个ID试一下...
+2026-07-31 11:17:49 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 11:17:52 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=visualize_neuron args={'neuron_id': 720575940606953858, 'mode': 'mesh', 'dataset': 'public', 'export_png': True} fallback=False
+2026-07-31 11:17:52 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D mesh 720575940606953858...
+2026-07-31 11:17:52 - Neuroscience LLM Agent - ERROR - FlyWire visualization failed: Failed to fetch FlyWire mesh: Expecting value: line 1 column 1 (char 0)
+2026-07-31 11:17:59 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=visualize_neuron agent=flywire_viz timings={'route_ms': 3097.52, 'execution_ms': 4.24, 'final_llm_ms': 6435.87, 'total_ms': 9539.15}
+2026-07-31 11:18:38 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-07-31 11:18:38 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: hi...
+2026-07-31 11:18:38 - Neuroscience LLM Agent - WARNING - LLM route arguments parse failed: the JSON object must be str, bytes or bytearray, not MagicMock; raw=<MagicMock name='mock.chat_with_tools().tool_calls.__getitem__().function.arguments' id='2564772381888'>
+2026-07-31 11:18:38 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=chat args={'message': 'hi'} fallback=False
+2026-07-31 11:18:38 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 3.31, 'execution_ms': 0.04, 'final_llm_ms': 0.05, 'total_ms': 3.78}
+2026-07-31 11:18:38 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-07-31 11:18:38 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: connection 表有多少条记录？...
+2026-07-31 11:18:38 - Neuroscience LLM Agent - WARNING - LLM route arguments parse failed: the JSON object must be str, bytes or bytearray, not MagicMock; raw=<MagicMock name='mock.chat_with_tools().tool_calls.__getitem__().function.arguments' id='2564772379520'>
+2026-07-31 11:18:38 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=chat args={'message': 'connection 表有多少条记录？'} fallback=False
+2026-07-31 11:18:38 - Neuroscience LLM Agent - INFO - ChatAgent processing query: connection 表有多少条记录？...
+2026-07-31 11:18:38 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-v4-flash
+2026-07-31 11:18:38 - Neuroscience LLM Agent - INFO - LLM客户端已重建（设置变更）
+2026-07-31 11:18:48 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 2.24, 'execution_ms': 10559.68, 'final_llm_ms': 0.22, 'total_ms': 10562.53}
+2026-07-31 11:18:49 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-07-31 11:18:49 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: AL脑区有多少神经元和突触记录...
+2026-07-31 11:18:49 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 11:18:49 - Neuroscience LLM Agent - WARNING - LLM route arguments parse failed: the JSON object must be str, bytes or bytearray, not MagicMock; raw=<MagicMock name='mock.chat_with_tools().tool_calls.__getitem__().function.arguments' id='2564888172320'>
+2026-07-31 11:18:49 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=chat args={'message': 'AL脑区有多少神经元和突触记录'} fallback=False
+2026-07-31 11:18:49 - Neuroscience LLM Agent - INFO - ChatAgent processing query: AL脑区有多少神经元和突触记录...
+2026-07-31 11:19:41 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 87.28, 'execution_ms': 51930.12, 'final_llm_ms': 0.71, 'total_ms': 52019.0}
+2026-07-31 11:19:41 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-07-31 11:19:41 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 查询 720575940596125868 的下游伙伴...
+2026-07-31 11:19:41 - Neuroscience LLM Agent - WARNING - LLM route arguments parse failed: the JSON object must be str, bytes or bytearray, not MagicMock; raw=<MagicMock name='mock.chat_with_tools().tool_calls.__getitem__().function.arguments' id='2564772466688'>
+2026-07-31 11:19:41 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=chat args={'message': '查询 720575940596125868 的下游伙伴'} fallback=False
+2026-07-31 11:19:41 - Neuroscience LLM Agent - INFO - ChatAgent processing query: 查询 720575940596125868 的下游伙伴...
+2026-07-31 11:20:03 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 11.73, 'execution_ms': 21683.57, 'final_llm_ms': 0.13, 'total_ms': 21698.33}
+2026-07-31 11:20:03 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-07-31 11:20:03 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 它的上游呢？...
+2026-07-31 11:20:03 - Neuroscience LLM Agent - WARNING - LLM route arguments parse failed: the JSON object must be str, bytes or bytearray, not MagicMock; raw=<MagicMock name='mock.chat_with_tools().tool_calls.__getitem__().function.arguments' id='2564888477760'>
+2026-07-31 11:20:03 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=chat args={'message': '它的上游呢？（上下文 root ID: 720575940596125868）'} fallback=False
+2026-07-31 11:20:03 - Neuroscience LLM Agent - INFO - ChatAgent processing query: 它的上游呢？（上下文 root ID: 720575940596125868）...
+2026-07-31 11:20:10 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 3.92, 'execution_ms': 7553.18, 'final_llm_ms': 0.08, 'total_ms': 7558.14}
+2026-07-31 11:20:10 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-07-31 11:20:10 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 查找神经递质为GABA且super_class为sensory的神经元，列出前5个...
+2026-07-31 11:20:10 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 11:20:10 - Neuroscience LLM Agent - WARNING - LLM route arguments parse failed: the JSON object must be str, bytes or bytearray, not MagicMock; raw=<MagicMock name='mock.chat_with_tools().tool_calls.__getitem__().function.arguments' id='2564888818736'>
+2026-07-31 11:20:10 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=chat args={'message': '查找神经递质为GABA且super_class为sensory的神经元，列出前5个'} fallback=False
+2026-07-31 11:20:10 - Neuroscience LLM Agent - INFO - ChatAgent processing query: 查找神经递质为GABA且super_class为sensory的神经元，列出前5个...
+2026-07-31 11:20:38 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 6.23, 'execution_ms': 27608.3, 'final_llm_ms': 0.21, 'total_ms': 27616.19}
+2026-07-31 11:20:38 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-07-31 11:26:41 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260731110008981380, Query: 帮我生成720575940606953858神经元的3D可视化界面
+2026-07-31 11:26:41 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 帮我生成720575940606953858神经元的3D可视化界面...
+2026-07-31 11:26:41 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 11:26:43 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=visualize_neuron args={'neuron_id': 720575940606953858, 'mode': 'mesh', 'dataset': 'public', 'export_png': True} fallback=False
+2026-07-31 11:26:43 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D mesh 720575940606953858...
+2026-07-31 11:26:43 - Neuroscience LLM Agent - ERROR - FlyWire visualization failed: Failed to fetch FlyWire mesh: Expecting value: line 1 column 1 (char 0)
+2026-07-31 11:26:52 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=visualize_neuron agent=flywire_viz timings={'route_ms': 2558.36, 'execution_ms': 2.59, 'final_llm_ms': 9209.3, 'total_ms': 11774.82}
+2026-07-31 11:27:32 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260731110008981380, Query: 好的，帮我生成brian2代码吧
+2026-07-31 11:27:32 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 好的，帮我生成brian2代码吧...
+2026-07-31 11:27:32 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 11:27:42 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=chat args={'message': '好的，可以为你基于真实 FlyWire 连接数据生成并运行 Brian2 仿真代码。目前我们已有神经元 root ID = 720575940606953858，但为了让仿真参数明确（我们不使用任何隐藏默认值），还需要你补充以下信息：\n\n1. **模型类型 (model_type)**：`lif`（漏积分）、`izhikevich` 或 `adex`，选哪个？\n2. **参数来源 (parameter_source)**：\n   - `published_flywire`：使用已校准的果蝇 LIF 参数（仅适用于 LIF 模型）；\n   - `manual`：你手动指定全部电生理参数（AdEx 和 Izhikevich 必须手动提供）。\n3. **仿真时长 (duration_ms)**：例如 1000 ms？\n4. **刺激频率 (stimulation_rate_hz)**：给该神经元施加多少 Hz 的输入？\n5. **连接阈值 (connectivity_threshold)**：突触权重/连接数阈值（≥1）？\n6. **伙伴上限 (partner_limit)**：最多纳入多少上下游伙伴（1–200）？\n7. **时间步长 (dt_ms)**：例如 0.1 ms？\n8. 如果选 manual，还需提供全部模型参数（如 τ_m、V_rest、V_th、V_reset、R_m 等；Izhikevich 需 a/b/c/d；AdEx 需 τ_w、Δ_T、a、b、V_T 等）。\n\n补齐这些后，我会立即生成对应的 Brian2 仿真代码并执行。'} fallback=False
+2026-07-31 11:27:42 - Neuroscience LLM Agent - INFO - ChatAgent processing query: 好的，帮我生成brian2代码吧...
+2026-07-31 11:28:02 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 10100.11, 'execution_ms': 12985.74, 'final_llm_ms': 7074.26, 'total_ms': 30164.37}
+2026-07-31 11:29:15 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260731110008981380, Query: 选B
+2026-07-31 11:29:15 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 选B...
+2026-07-31 11:29:15 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 11:29:25 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=chat args={'message': '好，方案 B 确定——为你生成并运行 Brian2 仿真代码，基于真实 FlyWire 连接数据来模拟神经元 720575940606953858 的发放活动。\n\n不过 Brian2 仿真需要你确认以下参数（我不能替你偷偷补默认值，这是硬性要求）：\n\n1. **模型类型（model_type）**：`lif`（LIF 积分发放）、`izhikevich` 或 `adex`（后两者需要手动提供电生理参数）；\n2. **参数来源（parameter_source）**：`published_flywire`（使用果蝇官方校准的 LIF 参数）或 `manual`（你自定参数）；\n3. **仿真时长（duration_ms）**：比如 1000 ms；\n4. **刺激频率（stimulation_rate_hz）**：给该神经元施加的输入刺激频率，比如 20 Hz；\n5. **连接阈值（connectivity_threshold）**：只保留突触权重 ≥ 该值的连接，比如 5；\n6. **伙伴上限（partner_limit）**：最多纳入多少上游/下游伙伴，比如 50（上限 200）；\n7. **时间步长（dt_ms）**：比如 0.1 ms；\n8. 如果选 `manual`，还需要给出完整模型参数（如 Vr、Vt、Rm、Cm 等）。\n\n请把这 7 项（或至少模型类型、参数来源、时长、刺激频率、阈值、伙伴上限、dt）发给我，我立刻生成并运行仿真代码。'} fallback=False
+2026-07-31 11:29:25 - Neuroscience LLM Agent - INFO - ChatAgent processing query: 选B...
+2026-07-31 11:30:05 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 9806.58, 'execution_ms': 34396.69, 'final_llm_ms': 6303.55, 'total_ms': 50511.2}
+2026-07-31 11:45:54 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260724223310061966, Query: 720575940609975854的Neuroglancer链接
+2026-07-31 11:45:54 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 720575940609975854的Neuroglancer链接...
+2026-07-31 11:45:54 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 11:45:58 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=flywire_query args={'action': 'neuroglancer', 'neuron_id': 720575940609975854} fallback=False
+2026-07-31 11:45:58 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: neuroglancer 720575940609975854...
+2026-07-31 11:46:12 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=flywire_query agent=flywire timings={'route_ms': 4146.72, 'execution_ms': 6043.82, 'final_llm_ms': 7865.73, 'total_ms': 18058.99}
+2026-07-31 11:48:33 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260727210155573302, Query: 720575940630380136的3D可视化
+2026-07-31 11:48:33 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 720575940630380136的3D可视化...
+2026-07-31 11:48:33 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 11:48:36 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=visualize_neuron args={'neuron_id': 720575940630380136, 'mode': 'mesh', 'dataset': 'public', 'materialization': 'latest', 'lod': 2, 'export_png': True} fallback=False
+2026-07-31 11:48:36 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D mesh 720575940630380136...
+2026-07-31 11:48:36 - Neuroscience LLM Agent - ERROR - FlyWire visualization failed: Failed to fetch FlyWire mesh: Expecting value: line 1 column 1 (char 0)
+2026-07-31 11:48:43 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=visualize_neuron agent=flywire_viz timings={'route_ms': 3653.12, 'execution_ms': 35.86, 'final_llm_ms': 6944.8, 'total_ms': 10635.49}
+2026-07-31 11:54:01 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260727184536246769, Query: AL脑区的神经递质分布
+2026-07-31 11:54:01 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: AL脑区的神经递质分布...
+2026-07-31 11:54:01 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 11:54:04 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=cave_query args={'operation': 'nt_distribution', 'source_neuropil': 'AL'} fallback=False
+2026-07-31 11:54:04 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: AL脑区的神经递质分布...
+2026-07-31 11:54:06 - Neuroscience LLM Agent - INFO - Connected to CAVE datastack flywire_fafb_public
+2026-07-31 11:58:07 - Neuroscience LLM Agent - INFO - Downloading official FlyWire Codex resource: cell_stats
+2026-07-31 11:58:12 - Neuroscience LLM Agent - INFO - Mapped explicit simulation: 9 neurons, 7 connections, 2 excluded
+2026-07-31 11:58:12 - Neuroscience LLM Agent - INFO - Generated explicit Brian2 code: model=lif neurons=9 connections=7
+2026-07-31 11:58:12 - Neuroscience LLM Agent - INFO - 仿真代码已写入: F:\NeuroSystem\NeuroSystem\data\output\simulation_20260731_115812_818223.py
+2026-07-31 11:59:01 - Neuroscience LLM Agent - WARNING - 查询超时 - Session: 20260727184536246769
+2026-07-31 12:03:24 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=cave_query agent=flywire_cave timings={'route_ms': 3300.17, 'execution_ms': 550290.39, 'final_llm_ms': 8939.05, 'total_ms': 562530.79}
+2026-07-31 12:06:07 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260727210155573302, Query: 720575940630380136的3D可视化
+2026-07-31 12:06:07 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 720575940630380136的3D可视化...
+2026-07-31 12:06:07 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 12:06:10 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=visualize_neuron args={'neuron_id': 720575940630380136, 'mode': 'mesh', 'dataset': 'public', 'materialization': 'latest', 'export_png': True} fallback=False
+2026-07-31 12:06:10 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D mesh 720575940630380136...
+2026-07-31 12:06:10 - Neuroscience LLM Agent - ERROR - FlyWire visualization failed: Failed to fetch FlyWire mesh: Expecting value: line 1 column 1 (char 0)
+2026-07-31 12:06:16 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=visualize_neuron agent=flywire_viz timings={'route_ms': 3142.42, 'execution_ms': 10.37, 'final_llm_ms': 5839.74, 'total_ms': 8997.98}
+2026-07-31 12:13:09 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260724223310061966, Query: 对神经元720575940609975854进行3D神经可视化
+2026-07-31 12:13:09 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 对神经元720575940609975854进行3D神经可视化...
+2026-07-31 12:13:09 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 12:13:12 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=visualize_neuron args={'neuron_id': 720575940609975854, 'mode': 'mesh', 'dataset': 'public', 'export_png': True} fallback=False
+2026-07-31 12:13:12 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D mesh 720575940609975854...
+2026-07-31 12:13:12 - Neuroscience LLM Agent - ERROR - FlyWire visualization failed: Failed to fetch FlyWire mesh: Expecting value: line 1 column 1 (char 0)
+2026-07-31 12:13:16 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=visualize_neuron agent=flywire_viz timings={'route_ms': 2953.04, 'execution_ms': 2.62, 'final_llm_ms': 3842.16, 'total_ms': 6801.41}
+2026-07-31 12:13:53 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260724223310061966, Query: 720575940609975854的3D神经可视化
+2026-07-31 12:13:53 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 720575940609975854的3D神经可视化...
+2026-07-31 12:13:53 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 12:13:56 - Neuroscience LLM Agent - INFO -   [LLM ??] tool=visualize_neuron args={'neuron_id': 720575940609975854, 'mode': 'mesh', 'dataset': 'public', 'lod': 2, 'export_png': True} fallback=False
+2026-07-31 12:13:56 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D mesh 720575940609975854...
+2026-07-31 12:13:56 - Neuroscience LLM Agent - ERROR - FlyWire visualization failed: Failed to fetch FlyWire mesh: Expecting value: line 1 column 1 (char 0)
+2026-07-31 12:14:04 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=visualize_neuron agent=flywire_viz timings={'route_ms': 3034.49, 'execution_ms': 17.52, 'final_llm_ms': 7932.53, 'total_ms': 10986.24}
+2026-07-31 12:29:11 - Neuroscience LLM Agent - INFO - 正在关闭...
+2026-07-31 12:29:11 - Neuroscience LLM Agent - INFO - NeuroSystem 已关闭
+2026-07-31 12:29:22 - Neuroscience LLM Agent - INFO - 启动 API 后端...
+2026-07-31 12:29:25 - Neuroscience LLM Agent - INFO - 启动 Streamlit 前端...
+2026-07-31 12:29:52 - Neuroscience LLM Agent - INFO - 启动 API 服务器 127.0.0.1:8000
+2026-07-31 12:30:17 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-07-31 12:30:17 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260727210155573302, Query: 720575940630380136的3D可视化
+2026-07-31 12:30:17 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 720575940630380136的3D可视化...
+2026-07-31 12:30:18 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-v4-flash
+2026-07-31 12:30:18 - Neuroscience LLM Agent - INFO - LLM客户端已重建（设置变更）
+2026-07-31 12:30:32 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=visualize_neuron args={'neuron_id': 720575940630380136, 'mode': 'mesh', 'dataset': 'public', 'materialization': 'latest', 'lod': 2, 'export_png': True} fallback=False
+2026-07-31 12:30:32 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D mesh 720575940630380136...
+2026-07-31 12:30:33 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260727210155573302, Query: 720575940630380136的3D可视化
+2026-07-31 12:30:33 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 720575940630380136的3D可视化...
+2026-07-31 12:30:33 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 12:30:35 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=visualize_neuron args={'neuron_id': 720575940630380136, 'mode': 'mesh', 'dataset': 'public', 'lod': 2, 'export_png': True} fallback=False
+2026-07-31 12:30:35 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D mesh 720575940630380136...
+2026-07-31 12:31:33 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=visualize_neuron agent=flywire_viz timings={'route_ms': 2008.58, 'execution_ms': 53407.63, 'final_llm_ms': 4581.42, 'total_ms': 59998.8}
+2026-07-31 12:31:33 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=visualize_neuron agent=flywire_viz timings={'route_ms': 15599.47, 'execution_ms': 53475.34, 'final_llm_ms': 7371.11, 'total_ms': 76450.65}
+2026-07-31 13:09:54 - Neuroscience LLM Agent - INFO - 正在关闭...
+2026-07-31 13:09:54 - Neuroscience LLM Agent - INFO - NeuroSystem 已关闭
+2026-07-31 13:10:03 - Neuroscience LLM Agent - INFO - 启动 API 后端...
+2026-07-31 13:10:06 - Neuroscience LLM Agent - INFO - 启动 Streamlit 前端...
+2026-07-31 13:10:12 - Neuroscience LLM Agent - INFO - 启动 API 服务器 127.0.0.1:8000
+2026-07-31 13:11:25 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-07-31 13:13:21 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260718110734409382, Query: 为 720575940621039145进行3D可视化处理
+2026-07-31 13:13:21 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 为 720575940621039145进行3D可视化处理...
+2026-07-31 13:13:21 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 13:13:22 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-v4-flash
+2026-07-31 13:13:22 - Neuroscience LLM Agent - INFO - LLM客户端已重建（设置变更）
+2026-07-31 13:13:35 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=visualize_neuron args={'neuron_id': 720575940621039145, 'mode': 'mesh', 'dataset': 'public', 'include_brain': False, 'export_png': True} fallback=False
+2026-07-31 13:13:35 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D mesh 720575940621039145...
+2026-07-31 13:18:26 - Neuroscience LLM Agent - WARNING - 查询超时 - Session: 20260718110734409382
+2026-07-31 13:18:57 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260718110734409382, Query: 为 720575940621039145进行3D可视化处理
+2026-07-31 13:18:57 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 为 720575940621039145进行3D可视化处理...
+2026-07-31 13:18:57 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 13:18:58 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-v4-flash
+2026-07-31 13:18:58 - Neuroscience LLM Agent - INFO - LLM客户端已重建（设置变更）
+2026-07-31 13:19:03 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=visualize_neuron args={'neuron_id': 720575940621039145, 'mode': 'mesh', 'dataset': 'public', 'lod': 2, 'export_png': True} fallback=False
+2026-07-31 13:19:03 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D mesh 720575940621039145...
+2026-07-31 13:32:28 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=visualize_neuron agent=flywire_viz timings={'route_ms': 14363.02, 'execution_ms': 1122162.02, 'final_llm_ms': 10444.8, 'total_ms': 1146971.87}
+2026-07-31 13:32:56 - Neuroscience LLM Agent - INFO - 启动 API 后端...
+2026-07-31 13:32:59 - Neuroscience LLM Agent - INFO - 启动 Streamlit 前端...
+2026-07-31 13:33:04 - Neuroscience LLM Agent - INFO - 启动 API 服务器 127.0.0.1:8000
+2026-07-31 13:34:19 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-07-31 13:34:35 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260713194318786108, Query: AL 脑区有多少个突触
+2026-07-31 13:34:35 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: AL 脑区有多少个突触...
+2026-07-31 13:34:35 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 13:34:36 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-v4-flash
+2026-07-31 13:34:36 - Neuroscience LLM Agent - INFO - LLM客户端已重建（设置变更）
+2026-07-31 13:34:51 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=cave_query args={'operation': 'neuropil_summary', 'source_neuropil': 'AL'} fallback=False
+2026-07-31 13:34:51 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: AL 脑区有多少个突触（上下文 root ID: 720575940613865000）...
+2026-07-31 13:34:54 - Neuroscience LLM Agent - INFO - Connected to CAVE datastack flywire_fafb_public
+2026-07-31 13:35:07 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=cave_query agent=flywire_cave timings={'route_ms': 16067.18, 'execution_ms': 10180.54, 'final_llm_ms': 5142.1, 'total_ms': 31392.2}
+2026-07-31 13:36:14 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260710084325970550, Query: 展示神经元 720575940613865000 的3D形态
+2026-07-31 13:36:14 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 展示神经元 720575940613865000 的3D形态...
+2026-07-31 13:36:14 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 13:36:18 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=visualize_neuron args={'neuron_id': 720575940613865000, 'mode': 'mesh', 'export_png': True} fallback=False
+2026-07-31 13:36:18 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D mesh 720575940613865000...
+2026-07-31 13:38:18 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=visualize_neuron agent=flywire_viz timings={'route_ms': 3650.89, 'execution_ms': 115812.42, 'final_llm_ms': 4361.5, 'total_ms': 123826.26}
+2026-07-31 13:39:00 - Neuroscience LLM Agent - INFO - 正在关闭...
+2026-07-31 13:39:00 - Neuroscience LLM Agent - INFO - NeuroSystem 已关闭
+2026-07-31 13:42:40 - Neuroscience LLM Agent - INFO - FlyWire visualization completed: roots=[720575940630479697] mode=mesh export_png=True timings_ms={'fetch_prepare_ms': 0.03, 'html_render_ms': 0.62, 'png_render_ms': 1.76, 'total_ms': 2.9}
+2026-07-31 13:42:40 - Neuroscience LLM Agent - INFO - FlyWire visualization completed: roots=[720575940630479697] mode=mesh export_png=False timings_ms={'fetch_prepare_ms': 0.02, 'html_render_ms': 0.64, 'total_ms': 1.15}
+2026-07-31 13:42:40 - Neuroscience LLM Agent - INFO - FlyWire visualization completed: roots=[720575940630479697] mode=synapses export_png=True timings_ms={'fetch_prepare_ms': 0.39, 'html_render_ms': 0.65, 'png_render_ms': 1.7, 'total_ms': 3.24}
+2026-07-31 13:42:40 - Neuroscience LLM Agent - ERROR - FlyWire visualization failed: CAVE unavailable
+2026-07-31 13:43:04 - Neuroscience LLM Agent - INFO - FlyWire visualization cache hit: roots=[720575940613865000] mode=mesh html=data\visualizations\flywire_720575940613865000_mesh.html total_ms=0.39
+2026-07-31 13:44:51 - Neuroscience LLM Agent - INFO - FlyWire render request: roots=[720575940613865000] mode=mesh dataset=public materialization=latest
+2026-07-31 13:44:56 - Neuroscience LLM Agent - INFO - FlyWire visualization cache hit: roots=[720575940613865000] mode=mesh html=data\visualizations\flywire_720575940613865000_mesh.html total_ms=0.62
+2026-07-31 13:45:19 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D mesh 720575940613865000...
+2026-07-31 13:45:19 - Neuroscience LLM Agent - INFO - FlyWire visualization cache hit: roots=[720575940613865000] mode=mesh html=data\visualizations\flywire_720575940613865000_mesh.html total_ms=0.4
+2026-07-31 13:45:46 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-07-31 13:45:46 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D mesh 720575940613865000...
+2026-07-31 13:45:46 - Neuroscience LLM Agent - INFO - FlyWire visualization cache hit: roots=[720575940613865000] mode=mesh html=data\visualizations\flywire_720575940613865000_mesh.html total_ms=0.5
+2026-07-31 13:50:48 - Neuroscience LLM Agent - INFO - 启动 API 服务器 127.0.0.1:8000
+2026-07-31 13:51:09 - Neuroscience LLM Agent - INFO - 启动 API 后端...
+2026-07-31 13:51:12 - Neuroscience LLM Agent - INFO - 启动 Streamlit 前端...
+2026-07-31 13:51:18 - Neuroscience LLM Agent - INFO - 启动 API 服务器 127.0.0.1:8000
+2026-07-31 13:51:47 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-07-31 13:51:54 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260713194318786108, Query: 仿真神经元 720575940613865000
+2026-07-31 13:51:54 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 仿真神经元 720575940613865000...
+2026-07-31 13:51:55 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-v4-flash
+2026-07-31 13:51:55 - Neuroscience LLM Agent - INFO - LLM客户端已重建（设置变更）
+2026-07-31 13:52:07 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=chat args={'message': '您想对神经元 720575940613865000 运行仿真，但当前参数不完整。请补充以下必要信息，我才能开始仿真（我不会替您使用隐藏默认值）：\n\n1. **模型类型（model_type）**：lif / izhikevich / adex（LIF 可选用官方 FlyWire 标定参数，AdEx 与 Izhikevich 必须手动提供参数）\n2. **参数来源（parameter_source）**：published_flywire 或 manual（manual 需给出全部模型参数）\n3. **仿真时长 duration_ms**（>0）\n4. **刺激频率 stimulation_rate_hz**（≥0）\n5. **连接阈值 connectivity_threshold**（≥1，突触数下限）\n6. **伙伴上限 partner_limit**（1–200）\n7. **时间步长 dt_ms**（>0）\n\n补齐这些信息后，我会基于真实 FlyWire 连接数据为您生成并运行 Brian2 仿真。'} fallback=False
+2026-07-31 13:52:07 - Neuroscience LLM Agent - INFO - ChatAgent processing query: 仿真神经元 720575940613865000...
+2026-07-31 13:52:15 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260713194318786108, Query: 仿真神经元 720575940613865000
+2026-07-31 13:52:15 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 仿真神经元 720575940613865000...
+2026-07-31 13:52:15 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 13:52:23 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=chat args={'message': '您要对神经元 720575940613865000 进行仿真，但当前缺少必要的仿真参数。请补充以下全部字段，我才能生成并运行仿真（禁止使用任何隐藏默认值）：\n\n1. **模型类型**（model_type）：lif / izhikevich / adex（注：AdEx 和 Izhikevich 必须手动提供电生理参数）\n2. **参数来源**（parameter_source）：published_flywire（已标定的果蝇 LIF）或 manual（手动输入全部模型参数）\n3. **仿真时长**（duration_ms，毫秒）\n4. **刺激频率**（stimulation_rate_hz，Hz，可填 0 表示无刺激）\n5. **连接阈值**（connectivity_threshold，最小突触数，≥1）\n6. **伙伴上限**（partner_limit，1–200）\n7. **时间步长**（dt_ms）\n8. **模型参数**（model_parameters）：若选择 manual，请提供全部参数（如 tau_m、V_rest、V_th、V_reset、Cm 等，以及 Izhikevich/AdEx 对应参数）\n\n请一次补齐以上信息，我即可开始仿真。'} fallback=False
+2026-07-31 13:52:23 - Neuroscience LLM Agent - INFO - ChatAgent processing query: 仿真神经元 720575940613865000...
+2026-07-31 13:52:54 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 13008.19, 'execution_ms': 35235.4, 'final_llm_ms': 12212.07, 'total_ms': 60490.23}
+2026-07-31 13:53:00 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 7021.33, 'execution_ms': 30823.42, 'final_llm_ms': 6924.32, 'total_ms': 44794.1}
+2026-07-31 13:53:47 - Neuroscience LLM Agent - INFO - 新查询 - Session: 20260713194318786108, Query: brian2仿真神经元720575940621039145
+2026-07-31 13:53:47 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: brian2仿真神经元720575940621039145...
+2026-07-31 13:53:47 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-07-31 13:54:00 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=chat args={'message': '用户想对 FlyWire 根 ID 720575940621039145 运行 Brian2 仿真，但缺少仿真必需参数。请补充以下完整配置，我才能生成并运行仿真（禁止偷补默认值）：1) model_type：lif / izhikevich / adex；2) parameter_source：published_flywire 或 manual（manual 需给出全部模型参数）；3) duration_ms（时长）；4) stimulation_rate_hz（刺激频率）；5) connectivity_threshold（连接阈值）；6) partner_limit（伙伴上限）；7) dt_ms（步长）。'} fallback=False
+2026-07-31 13:54:00 - Neuroscience LLM Agent - INFO - ChatAgent processing query: brian2仿真神经元720575940621039145...
+2026-07-31 13:54:16 - Neuroscience LLM Agent - INFO - FlyWire render request: roots=[720575940630479697] mode=mesh dataset=public materialization=latest
+2026-07-31 13:54:47 - Neuroscience LLM Agent - INFO - FlyWire render request: roots=[720575940630479697] mode=mesh dataset=public materialization=latest
+2026-07-31 13:54:50 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 12598.46, 'execution_ms': 31846.19, 'final_llm_ms': 18459.58, 'total_ms': 62907.04}
+2026-07-31 13:54:58 - Neuroscience LLM Agent - INFO - FlyWire render request: roots=[720575940630479697] mode=mesh dataset=public materialization=latest
+2026-07-31 13:55:12 - Neuroscience LLM Agent - INFO - FlyWire visualization completed: roots=[720575940630479697] mode=mesh export_png=False timings_ms={'fetch_prepare_ms': 7380.47, 'html_render_ms': 6132.45, 'total_ms': 13513.74}
+2026-07-31 14:07:54 - Neuroscience LLM Agent - INFO - FlyWire visualization completed: roots=[720575940630479697] mode=mesh export_png=True timings_ms={'fetch_prepare_ms': 43752.89, 'html_render_ms': 5982.02, 'png_render_ms': 767417.08, 'total_ms': 817152.61}
+2026-07-31 14:08:21 - Neuroscience LLM Agent - INFO - FlyWire visualization completed: roots=[720575940630479697] mode=mesh export_png=True timings_ms={'fetch_prepare_ms': 0.02, 'html_render_ms': 0.75, 'png_render_ms': 1.82, 'total_ms': 3.2}
+2026-07-31 14:08:21 - Neuroscience LLM Agent - INFO - FlyWire visualization completed: roots=[720575940630479697] mode=mesh export_png=False timings_ms={'fetch_prepare_ms': 0.03, 'html_render_ms': 0.59, 'total_ms': 1.09}
+2026-07-31 14:08:21 - Neuroscience LLM Agent - INFO - FlyWire visualization completed: roots=[720575940630479697] mode=synapses export_png=True timings_ms={'fetch_prepare_ms': 0.49, 'html_render_ms': 0.82, 'png_render_ms': 2.38, 'total_ms': 4.3}
+2026-07-31 14:08:21 - Neuroscience LLM Agent - ERROR - FlyWire visualization failed: CAVE unavailable
+2026-07-31 14:11:28 - Neuroscience LLM Agent - INFO - FlyWire visualization completed: roots=[720575940630479697] mode=mesh export_png=True timings_ms={'fetch_prepare_ms': 13089.57, 'html_render_ms': 6472.25, 'png_render_ms': 981087.39, 'total_ms': 1000650.86}
+2026-07-31 14:12:58 - Neuroscience LLM Agent - INFO - FlyWire visualization completed: roots=[720575940630479697] mode=mesh export_png=True timings_ms={'fetch_prepare_ms': 0.02, 'html_render_ms': 0.64, 'png_render_ms': 3.28, 'total_ms': 4.51}
+2026-07-31 14:12:58 - Neuroscience LLM Agent - INFO - FlyWire visualization completed: roots=[720575940630479697] mode=mesh export_png=False timings_ms={'fetch_prepare_ms': 0.02, 'html_render_ms': 0.55, 'total_ms': 1.06}
+2026-07-31 14:12:58 - Neuroscience LLM Agent - INFO - FlyWire visualization completed: roots=[720575940630479697] mode=synapses export_png=True timings_ms={'fetch_prepare_ms': 0.39, 'html_render_ms': 0.81, 'png_render_ms': 2.2, 'total_ms': 3.96}
+2026-07-31 14:12:58 - Neuroscience LLM Agent - ERROR - FlyWire visualization failed: CAVE unavailable
+2026-07-31 14:14:33 - Neuroscience LLM Agent - INFO - 正在关闭...
+2026-07-31 14:14:33 - Neuroscience LLM Agent - INFO - NeuroSystem 已关闭
+2026-07-31 14:14:41 - Neuroscience LLM Agent - INFO - 启动 API 后端...
+2026-07-31 14:14:44 - Neuroscience LLM Agent - INFO - 启动 Streamlit 前端...
+2026-07-31 14:14:48 - Neuroscience LLM Agent - INFO - 启动 API 服务器 127.0.0.1:8000
+2026-07-31 14:15:20 - Neuroscience LLM Agent - INFO - FlyWire render request: roots=[720575940630479697] mode=mesh dataset=public materialization=latest
+2026-07-31 14:15:28 - Neuroscience LLM Agent - INFO - FlyWire render request: roots=[720575940630479697] mode=mesh dataset=public materialization=latest
+2026-07-31 14:15:53 - Neuroscience LLM Agent - INFO - FlyWire visualization completed: roots=[720575940630479697] mode=mesh export_png=False timings_ms={'fetch_prepare_ms': 21879.73, 'html_render_ms': 2880.47, 'total_ms': 24761.36}
+2026-07-31 14:16:41 - Neuroscience LLM Agent - INFO - 正在关闭...
+2026-07-31 14:16:41 - Neuroscience LLM Agent - INFO - NeuroSystem 已关闭
+2026-07-31 14:19:56 - Neuroscience LLM Agent - INFO - 启动 API 后端...
+2026-07-31 14:19:59 - Neuroscience LLM Agent - INFO - 启动 Streamlit 前端...
+2026-07-31 14:20:15 - Neuroscience LLM Agent - INFO - 启动 API 服务器 127.0.0.1:8000
+2026-07-31 14:20:43 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-07-31 14:20:47 - Neuroscience LLM Agent - INFO - FlyWire render request: roots=[720575940630479697] mode=mesh dataset=public materialization=latest
+2026-07-31 14:21:31 - Neuroscience LLM Agent - WARNING - Live FlyWire mesh endpoint unavailable; retrying official flat_783 snapshot: 503 Server Error: Service Temporarily Unavailable for url: https://prodv1.flywire-daf.com/segmentation/table/flywire_public/info
+2026-07-31 14:21:48 - Neuroscience LLM Agent - INFO - FlyWire visualization completed: roots=[720575940630479697] mode=mesh export_png=False timings_ms={'fetch_prepare_ms': 53629.21, 'html_render_ms': 7067.74, 'total_ms': 60697.74}
+2026-07-31 14:25:04 - Neuroscience LLM Agent - INFO - 正在关闭...
+2026-07-31 14:25:04 - Neuroscience LLM Agent - INFO - NeuroSystem 已关闭

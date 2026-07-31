@@ -116,15 +116,18 @@ async def process_query(request: QueryRequest):
         except ValueError:
             task_type = TaskType.GENERAL
 
+        response_metadata = dict(result.get("metadata") or {})
+        response_metadata.update({
+            "session_id": session_id,
+            "status": result.get("status", "success"),
+            "agent_used": result.get("agent_used"),
+        })
+
         return QueryResponse(
             response=result.get("response", result.get("message", "")),
             task_type=task_type,
             data=result.get("data"),
-            metadata={
-                "session_id": session_id,
-                "status": result.get("status", "success"),
-                "agent_used": result.get("agent_used"),
-            }
+            metadata=response_metadata
         )
     except asyncio.TimeoutError:
         logger.warning(f"查询超时 - Session: {session_id}")
@@ -149,20 +152,34 @@ async def process_query_stream(request: QueryRequest):
 
     async def event_generator():
         try:
-            from ..llm.client import get_llm_client
-            llm = get_llm_client()
-            accumulated = ""
-
             # 首帧：session 信息
             yield f"data: {json.dumps({'type': 'meta', 'session_id': session_id})}\n\n"
+            yield f"data: {json.dumps({'type': 'progress', 'content': 'routing'})}\n\n"
 
-            # 逐 token 流式输出
-            for token in llm.generate_stream(query):
-                accumulated += token
-                yield f"data: {json.dumps({'type': 'token', 'content': token})}\n\n"
+            loop = asyncio.get_running_loop()
+
+            def _run():
+                return _get_coordinator().process_query(
+                    query=query,
+                    session_id=session_id,
+                    context=request.context,
+                    source=request.source,
+                    mysql_table=request.mysql_table,
+                    mode=request.mode,
+                )
+
+            result = await loop.run_in_executor(_executor, _run)
+            sessions[session_id] = result
+            accumulated = result.get("response", result.get("message", ""))
+
+            # Stream the coordinated final answer instead of bypassing tools.
+            chunk_size = 24
+            for idx in range(0, len(accumulated), chunk_size):
+                token = accumulated[idx:idx + chunk_size]
+                yield f"data: {json.dumps({'type': 'token', 'content': token}, ensure_ascii=False)}\n\n"
 
             # 结束帧
-            yield f"data: {json.dumps({'type': 'done', 'full_content': accumulated})}\n\n"
+            yield f"data: {json.dumps({'type': 'done', 'full_content': accumulated, 'data': result.get('data'), 'metadata': result.get('metadata')}, ensure_ascii=False, default=str)}\n\n"
 
         except Exception as e:
             logger.error(f"流式查询异常: {e}")

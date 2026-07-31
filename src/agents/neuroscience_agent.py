@@ -15,7 +15,6 @@ from ..tools.db_schema import get_db_schema
 from ..services.sql_executor import get_sql_executor
 from ..utils.config import settings
 from ..llm.prompts import get_sql_system_prompt
-from ..retrieval.rule_store import get_rule_store
 from ..utils.logger import logger
 
 # ================= 常量定义 =================
@@ -235,21 +234,6 @@ class NeuroscienceAgent(BaseAgent):
             f"表 `{wrong}` **不存在于当前数据库中**，使用它会返回空结果。\n"
             f"你**只能**使用 `{correct}` 表。任何对 `{wrong}` 的引用都是错误的。"
         )
-
-        # 2b. 注入业务规则（动态规则注入，根据 mysql_table 替换表名）
-        try:
-            rules = get_rule_store().retrieve("nl2sql", k=8)
-            if rules:
-                rules_text = "\n".join(f"- {r}" for r in rules)
-                if mysql_table == "new":
-                    rules_text = rules_text.replace("`connection`", "`connections_no_threshold`")
-                    rules_text = rules_text.replace("connection.", "connections_no_threshold.")
-                    rules_text = rules_text.replace("connection`", "connections_no_threshold`")
-                    rules_text = rules_text.replace(" connection ", " connections_no_threshold ")
-                    rules_text = rules_text.replace("connection 表", "connections_no_threshold 表")
-                system_prompt += f"\n\n【任务规则】\n{rules_text}"
-        except Exception as e:
-            logger.warning(f"规则检索失败（不影响主流程）: {e}")
 
         # 构造消息列表，符合大模型 API 规范
         messages = [

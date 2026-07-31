@@ -38,7 +38,7 @@ CSS = """
     }
     .stApp { background: var(--bg); }
     .main > .block-container {
-        padding: 0.5rem 1.5rem 7rem !important;
+        padding: 4.25rem 1.5rem 7rem !important;
         max-width: 1000px;
     }
 
@@ -123,13 +123,20 @@ CSS = """
     .stTabs { padding-top: 0; }
     .stTabs [data-baseweb="tab-list"] {
         border-radius: var(--r);
-        padding: 3px;
+        padding: 4px;
         margin-bottom: 0;
         gap: 0;
         background: #e8eaef;
-        position: sticky;
-        top: 0;
-        z-index: 50;
+    }
+    .main > .block-container:has(#neurosystem-main-tabs-anchor) .stTabs [data-baseweb="tab-list"] {
+        position: fixed !important;
+        top: 0.65rem !important;
+        left: max(260px, calc((100vw - 1000px) / 2 + 1.5rem)) !important;
+        right: 1.5rem !important;
+        max-width: 1000px !important;
+        z-index: 9999 !important;
+        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+        backdrop-filter: blur(12px);
     }
     .stTabs [data-baseweb="tab"] {
         border-radius: var(--rs);
@@ -145,6 +152,15 @@ CSS = """
         box-shadow: var(--shadow);
     }
     .stTabs [data-baseweb="tab-panel"] { padding-top: 8px; }
+    @media (max-width: 900px) {
+        .main > .block-container {
+            padding-top: 4.1rem !important;
+        }
+        .main > .block-container:has(#neurosystem-main-tabs-anchor) .stTabs [data-baseweb="tab-list"] {
+            left: 1rem !important;
+            right: 1rem !important;
+        }
+    }
 
     /* ── 对话顶部栏 ── */
     .chat-topbar {

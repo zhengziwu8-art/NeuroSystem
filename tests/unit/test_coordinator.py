@@ -16,6 +16,15 @@ def coordinator():
     return instance
 
 
+@pytest.fixture(autouse=True)
+def fake_llm_client(monkeypatch):
+    llm = MagicMock()
+    llm.client = object()
+    llm.chat.return_value = "finalized answer"
+    monkeypatch.setattr("src.agents.coordinator.get_llm_client", lambda: llm)
+    return llm
+
+
 def test_process_query_routes_to_chat(coordinator):
     with patch("src.agents.coordinator.ChatAgent.execute") as execute:
         execute.return_value = {"success": True, "response": "hello"}
@@ -156,6 +165,7 @@ def test_multi_step_preserves_structured_tool_result_for_ui(coordinator):
         SimpleNamespace(tool_calls=[tool_call], content=None),
         SimpleNamespace(tool_calls=None, content="found five"),
     ]
+    llm.chat.return_value = "final found five"
     agent = MagicMock()
     agent.execute.return_value = {
         "success": True,
@@ -167,6 +177,8 @@ def test_multi_step_preserves_structured_tool_result_for_ui(coordinator):
     with patch("src.agents.coordinator.get_llm_client", return_value=llm):
         result = coordinator.process_query("perform an advanced biological selection")
 
-    assert result["response"] == "found five"
+    assert result["response"] == "final found five"
     assert result["data"]["returned"] == 5
     assert result["data"]["tool_trace"][0]["tool"] == "cave_query"
+    assert result["metadata"]["final_llm_applied"] is True
+    llm.chat.assert_called_once()

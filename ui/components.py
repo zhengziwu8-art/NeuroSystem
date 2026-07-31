@@ -1,8 +1,15 @@
 ﻿import os
 import json
 import base64
+import hashlib
+import queue
+import threading
+import time
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
+import pandas as pd
+import requests
 import streamlit as st
 
 from src.utils.auth import login as auth_login, register as auth_register, logout as auth_logout
@@ -15,8 +22,10 @@ from ui.api_utils import (
     api_get_health,
     api_get_settings,
     api_post_query,
+    api_post_query_payload,
     api_update_settings,
     api_visualize_flywire,
+    api_visualize_flywire_payload,
     api_run_brian2,
 )
 
@@ -217,6 +226,107 @@ def process_query(query: str, conv: dict):
     )
 
 
+def _run_with_elapsed_status(
+    *,
+    label: str,
+    detail: str,
+    active_text: str,
+    success_label: str,
+    error_label: str,
+    worker,
+):
+    """Run blocking work in a worker thread while the UI shows live elapsed time.
+
+    Streamlit UI updates must stay in the main thread. The worker callable must
+    only do non-Streamlit work, e.g. an HTTP request.
+    """
+    result_queue: "queue.Queue[tuple[str, object]]" = queue.Queue(maxsize=1)
+
+    def _target():
+        try:
+            result_queue.put(("ok", worker()))
+        except Exception as exc:  # pragma: no cover - defensive UI boundary
+            result_queue.put(("error", exc))
+
+    started = time.perf_counter()
+    thread = threading.Thread(target=_target, daemon=True)
+    thread.start()
+
+    status = st.status(label, expanded=True)
+    progress = status.progress(5, text=f"5% · 已运行 0.000 秒 · {active_text}")
+    if detail:
+        status.write(detail)
+
+    spinner = ("⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏")
+    tick = 0
+    state = "error"
+    payload: object = RuntimeError("后台任务没有返回结果")
+
+    while True:
+        try:
+            state, payload = result_queue.get(timeout=0.05)
+            break
+        except queue.Empty:
+            elapsed = time.perf_counter() - started
+            # The exact completion percentage is unknown for a remote LLM/CAVE
+            # call, so animate up to 88% and keep the elapsed timer precise.
+            pct = min(88, 8 + int(elapsed * 6))
+            progress.progress(
+                pct,
+                text=(
+                    f"{pct}% · 已运行 {elapsed:.3f} 秒 · "
+                    f"{spinner[tick % len(spinner)]} {active_text}"
+                ),
+            )
+            tick += 1
+
+    elapsed = time.perf_counter() - started
+    failed = state != "ok"
+    progress.progress(
+        100,
+        text=(
+            f"处理失败 · 已运行 {elapsed:.3f} 秒"
+            if failed else f"100% · 已运行 {elapsed:.3f} 秒 · 处理完成"
+        ),
+    )
+    status.update(
+        label=(
+            f"{error_label}（已运行 {elapsed:.3f} 秒）"
+            if failed else f"{success_label}（已运行 {elapsed:.3f} 秒）"
+        ),
+        state="error" if failed else "complete",
+        expanded=failed,
+    )
+    return payload, elapsed, failed
+
+
+def _build_query_payload_and_timeout(query: str, conv: dict, src: str, tbl: str | None):
+    payload = {"query": query, "session_id": conv["id"]}
+    if src and src != "auto":
+        payload["source"] = src
+    if tbl:
+        payload["mysql_table"] = tbl
+
+    history = [
+        {"role": message.get("role"), "content": message.get("content", "")}
+        for message in conv.get("messages", [])[:-1][-12:]
+        if message.get("role") in {"user", "assistant"}
+        and isinstance(message.get("content"), str)
+    ]
+    if history:
+        payload["context"] = {"history_messages": history}
+
+    cfg = api_get_settings().get("settings", {})
+    allow_timeout = cfg.get("ALLOW_TIMEOUT", True)
+    if not allow_timeout:
+        timeout = None
+    elif src == "mysql" and tbl == "new":
+        timeout = None
+    else:
+        timeout = cfg.get("API_QUERY_TIMEOUT", 180)
+    return payload, timeout
+
+
 def render_chat_tab():
     conv = get_current_conversation()
     health = api_get_health()
@@ -295,16 +405,16 @@ def render_chat_tab():
     c_ds1, c_ds2, c_ds3 = st.columns([3, 2, 5])
     with c_ds1:
         source_labels = {"auto": _("auto"), "mysql": _("mysql"), "cave": _("cave")}
-        current_source = st.session_state.get("data_source", "cave")
+        current_source = st.session_state.get("data_source", "auto")
         src = st.segmented_control(
             _("data_source"),
             list(source_labels.values()),
-            default=source_labels.get(current_source, _("cave")),
+            default=source_labels.get(current_source, _("auto")),
             key="source_selector",
         )
         st.session_state.data_source = {
             label: value for value, label in source_labels.items()
-        }.get(src, "cave")
+        }.get(src, "auto")
     with c_ds2:
         if st.session_state.data_source == "mysql":
             tbl = st.segmented_control(
@@ -337,30 +447,35 @@ def render_chat_tab():
             src = st.session_state.get("data_source", "auto")
             tbl = st.session_state.get("mysql_table") if src == "mysql" else None
             
-            status = st.status("正在理解意图并选择 FlyWire 工具…", expanded=True)
-            status.write(f"数据策略：{src}；优先使用 CAVE 实时接口")
-            result = api_post_query(
-                last_user_msg,
-                conv["id"],
-                source=src,
-                mysql_table=tbl,
-                history=conv["messages"][:-1],
+            payload, timeout = _build_query_payload_and_timeout(
+                last_user_msg, conv, src, tbl
             )
+            result, elapsed, worker_failed = _run_with_elapsed_status(
+                label="正在理解问题…",
+                detail=f"数据策略：{src}；准备连接神经科学数据源",
+                active_text="LLM 选择链路并执行 FlyWire / MySQL / Brian2 工具",
+                success_label="查询与分析完成",
+                error_label="处理失败",
+                worker=lambda: api_post_query_payload(payload, timeout),
+            )
+            if worker_failed:
+                result = {
+                    "response": f"请求执行异常: {result}",
+                    "task_type": "error",
+                    "data": {"elapsed_seconds": elapsed},
+                }
             resp = result.get("response", result.get("message", ""))
             if not resp:
                 resp = "后端没有返回有效回答，请展开状态或查看系统日志。"
             failed = (
                 result.get("task_type") == "error"
                 or (result.get("metadata") or {}).get("status") == "error"
-            )
-            status.update(
-                label="处理失败" if failed else "查询与分析完成",
-                state="error" if failed else "complete",
-                expanded=failed,
+                or result.get("status") == "error"
             )
             
             with st.chat_message("assistant", avatar="🧬"):
                 st.markdown(resp)
+                render_data(result.get("data"))
             
             st.session_state._stop_requested = False
             
@@ -575,14 +690,14 @@ def render_analysis_tab():
             )
             if viz_mode == "synapses":
                 st.caption("首次触发 Codex 回退会缓存约 317 MB 的官方 v783 坐标文件。")
-            viz_lod = st.slider("Mesh LOD", 0, 3, 2)
+            viz_lod = st.slider("Mesh LOD", 0, 3, 3)
         with viz_c2:
             viz_materialization = st.text_input("物化版本", value="latest")
             viz_neuropils = st.text_input("Neuropils", placeholder="AL_L, AL_R")
         with viz_c3:
             viz_brain = st.checkbox("全脑背景", value=viz_mode == "mesh")
             viz_mirror = st.checkbox("额外镜像", value=False)
-            viz_png = st.checkbox("导出 PNG", value=True)
+            viz_png = st.checkbox("导出 PNG（较慢）", value=False)
         viz_submit = st.form_submit_button("生成真实可视化", type="primary")
     if viz_submit:
         import re
@@ -608,8 +723,17 @@ def render_analysis_tab():
                 "export_html": True,
                 "export_png": viz_png,
             }
-            with st.spinner("正在从 FlyWire 获取真实形态并渲染…"):
-                st.session_state.flywire_visualization = api_visualize_flywire(payload)
+            result, elapsed, worker_failed = _run_with_elapsed_status(
+                label="正在生成交互式 3D 可视化…",
+                detail="正在获取 FlyWire 形态数据，并构建可交互 Plotly/Navis 场景",
+                active_text="生成 3D HTML / PNG 产物",
+                success_label="3D 可视化生成完成",
+                error_label="3D 可视化生成失败",
+                worker=lambda: api_visualize_flywire_payload(payload),
+            )
+            if worker_failed:
+                result = {"status": "error", "error": str(result), "elapsed_seconds": elapsed}
+            st.session_state.flywire_visualization = result
         except Exception as exc:
             st.session_state.flywire_visualization = {"status": "error", "error": str(exc)}
     viz_result = st.session_state.get("flywire_visualization")
@@ -648,13 +772,7 @@ def render_analysis_tab():
         st.markdown(f"**MySQL**: `connection`(1.05M) + `connections_no_threshold`(22.3M)")
         st.markdown(f"**User**: `{st.session_state.get('user', '-')}`")
         st.markdown(f"**Conversations**: `{len(st.session_state.get('conversations', []))}`")
-        try:
-            from src.retrieval.memory_store import MemoryStore
-            from src.utils.config import settings as s
-            mem = MemoryStore(chroma_persist_dir=s.CHROMA_PERSIST_DIR)
-            st.markdown(f"**Chroma**: `{s.CHROMA_PERSIST_DIR}` ({mem.count} items)")
-        except Exception:
-            st.markdown("**Chroma**: `data/chroma` (unavailable)")
+        st.markdown("**RAG**: `disabled`（当前版本不再使用向量记忆检索）")
         st.markdown("</div>", unsafe_allow_html=True)
 
 
@@ -796,18 +914,134 @@ def render_settings_tab():
     st.markdown(
         f"**Conversations**: `{len(st.session_state.get('conversations', []))}`"
     )
-    try:
-        from src.retrieval.memory_store import MemoryStore
-        from src.utils.config import settings as s
-
-        mem = MemoryStore(chroma_persist_dir=s.CHROMA_PERSIST_DIR)
-        mem_count = mem.count
-        st.markdown(
-            f"**Chroma**: `{s.CHROMA_PERSIST_DIR}` ({mem_count} items)"
-        )
-    except Exception:
-        st.markdown("**Chroma**: `data/chroma` (unavailable)")
+    st.markdown("**RAG**: `disabled`（仅保留会话历史，不做向量检索）")
     st.markdown("</div>", unsafe_allow_html=True)
+
+
+def _table_frame(value):
+    """Convert common API table payloads to a DataFrame without mutating them."""
+    if isinstance(value, pd.DataFrame):
+        return value
+    if isinstance(value, list) and value:
+        if all(isinstance(row, dict) for row in value):
+            return pd.DataFrame(value)
+        if all(isinstance(row, (list, tuple)) for row in value):
+            return pd.DataFrame(value)
+    return None
+
+
+def _render_result_table(title: str, value, *, key: str) -> bool:
+    frame = _table_frame(value)
+    if frame is None or frame.empty:
+        return False
+    with st.container(border=True):
+        header = st.container(horizontal=True, vertical_alignment="center")
+        with header:
+            st.markdown(f"**{title}**")
+            st.badge(f"{len(frame):,} 行", icon=":material/table_rows:", color="blue")
+            st.download_button(
+                "导出 CSV",
+                data=frame.to_csv(index=False).encode("utf-8-sig"),
+                file_name=f"{key}.csv",
+                mime="text/csv",
+                icon=":material/download:",
+                key=f"download_{key}",
+            )
+        st.dataframe(frame, hide_index=True, width="stretch", key=f"table_{key}")
+    return True
+
+
+def _result_key(data: dict, suffix: str) -> str:
+    fingerprint = json.dumps(data, ensure_ascii=False, sort_keys=True, default=str)
+    return f"{suffix}_{hashlib.sha1(fingerprint.encode('utf-8')).hexdigest()[:10]}"
+
+
+def _artifact_local_path_from_url(url: str) -> Path | None:
+    """Map /visualize/artifact/name.html to the shared local artifact file."""
+    if not url:
+        return None
+    parsed = urlparse(url)
+    filename = Path(unquote(parsed.path or url)).name
+    if not filename.lower().endswith((".html", ".htm")):
+        return None
+    candidate = Path("data") / "visualizations" / filename
+    return candidate if candidate.exists() else None
+
+
+def _html_embed_source(data: dict):
+    """Return a source accepted by st.iframe for an already generated 3D HTML.
+
+    Priority:
+    1. Direct local html_path from /query.
+    2. Local data/visualizations file inferred from artifact_urls.html.
+    3. Downloaded HTML text from API artifact URL.
+    4. External URL as last-resort iframe source.
+    """
+    html_path = data.get("html_path")
+    if html_path:
+        local = Path(html_path)
+        if local.exists():
+            return local, f"本地 HTML: {local.name}"
+        candidate = Path("data") / "visualizations" / local.name
+        if candidate.exists() and candidate.suffix.lower() in {".html", ".htm"}:
+            return candidate, f"本地 HTML: {candidate.name}"
+
+    artifact_html = (data.get("artifact_urls") or {}).get("html")
+    if artifact_html:
+        local = _artifact_local_path_from_url(str(artifact_html))
+        if local is not None:
+            return local, f"本地 HTML: {local.name}"
+
+        url = str(artifact_html)
+        if url.startswith("/"):
+            url = f"{API_URL}{url}"
+        try:
+            resp = requests.get(url, timeout=10)
+            if resp.status_code == 200 and resp.text.strip():
+                return resp.text, "已从后端读取 HTML 并内嵌"
+        except Exception:
+            pass
+        return url, "使用后端 URL 内嵌"
+
+    return None, ""
+
+
+def _render_3d_html_viewer(data: dict) -> bool:
+    source, source_note = _html_embed_source(data)
+    if source is None:
+        return False
+
+    artifact_html = (data.get("artifact_urls") or {}).get("html")
+    open_url = None
+    if artifact_html:
+        open_url = str(artifact_html)
+        if open_url.startswith("/"):
+            open_url = f"{API_URL}{open_url}"
+    elif data.get("html_path"):
+        local = Path(data["html_path"])
+        if local.exists():
+            open_url = f"{API_URL}/visualize/artifact/{local.name}"
+
+    with st.container(border=True):
+        st.subheader(f":material/view_in_ar: {_('viz_3d')}")
+        st.caption("已嵌入当前对话内：拖拽旋转 · 滚轮缩放 · 双击重置视角")
+        viewer_height = st.segmented_control(
+            "视图高度",
+            options=[520, 680, 820],
+            default=680,
+            format_func=lambda height: {520: "紧凑", 680: "标准", 820: "大视图"}[height],
+            key=_result_key(data, "embedded_viewer_height"),
+        )
+        st.iframe(source, height=viewer_height or 680)
+        if source_note:
+            st.caption(source_note)
+        if open_url:
+            st.link_button(
+                "内嵌异常时再新窗口打开",
+                open_url,
+                icon=":material/open_in_new:",
+            )
+    return True
 
 
 def render_data(data: dict):
@@ -838,14 +1072,7 @@ def render_data(data: dict):
             img_url = f"{API_URL}/simulation/image/{png_name}"
             st.image(img_url, caption=_("simulation_result"), width="stretch")
     artifact_urls = data.get("artifact_urls") or {}
-    if artifact_urls.get("html"):
-        with st.expander(_("viz_3d"), expanded=True):
-            st.iframe(f"{API_URL}{artifact_urls['html']}", height=650)
-            st.markdown(f"[⬇️ 下载 HTML]({API_URL}{artifact_urls['html']})")
-    elif data.get("html_path") and os.path.exists(data["html_path"]):
-        with st.expander(_("viz_3d"), expanded=True):
-            with open(data["html_path"], "r", encoding="utf-8") as f:
-                st.html(f.read(), unsafe_allow_javascript=True)
+    _render_3d_html_viewer(data)
     if artifact_urls.get("png"):
         st.image(f"{API_URL}{artifact_urls['png']}", caption="FlyWire / Navis static render")
         st.markdown(f"[⬇️ 下载 PNG]({API_URL}{artifact_urls['png']})")
@@ -858,10 +1085,35 @@ def render_data(data: dict):
             f"live={data.get('live', True)}"
         )
     if data.get("partners"):
-        st.metric("Connections", len(data["partners"]))
-        st.dataframe(data["partners"], width="stretch")
-    for key in ("upstream", "downstream", "results"):
+        st.metric("连接记录", len(data["partners"]), border=True)
+        _render_result_table(
+            "连接伙伴",
+            data["partners"],
+            key=_result_key(data, "partners"),
+        )
+    rendered = {"partners"}
+    for key in ("rows", "upstream", "downstream", "results", "connections", "records"):
+        if key == "rows" and data.get("columns"):
+            continue
         rows = data.get(key)
-        if isinstance(rows, list) and rows:
-            st.markdown(f"**{key}**")
-            st.dataframe(rows, width="stretch", key=f"data_{key}_{id(data)}")
+        if _render_result_table(
+            {"rows": "查询结果", "upstream": "上游连接", "downstream": "下游连接"}.get(key, key),
+            rows,
+            key=_result_key(data, key),
+        ):
+            rendered.add(key)
+
+    # Some SQL executors return separate columns + row arrays.
+    if data.get("columns") and isinstance(data.get("rows"), list):
+        try:
+            sql_frame = pd.DataFrame(data["rows"], columns=data["columns"])
+            _render_result_table("查询结果", sql_frame, key=_result_key(data, "sql_rows"))
+            rendered.add("rows")
+        except (TypeError, ValueError):
+            pass
+
+    # Surface nested table-shaped values returned by individual tools.
+    for key, value in data.items():
+        if key in rendered or key in {"artifact_urls", "columns", "html_path", "png_path"}:
+            continue
+        _render_result_table(str(key).replace("_", " "), value, key=_result_key(data, key))

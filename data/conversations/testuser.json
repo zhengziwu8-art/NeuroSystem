@@ -41,6 +41,57 @@
         "data": null,
         "source_label": "auto",
         "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "AL 脑区有多少个突触"
+      },
+      {
+        "role": "assistant",
+        "content": "查询结果如下（基于 FlyWire CAVE/fafbseg 数据集）：\n\n- **AL 脑区突触总数**：50 个（仅统计了 AL_L 子区域）\n- **涉及神经元数量**：13 个\n- 结果说明：数据来自 `fly_synapses_neuropil_v6` 表（最新物化版本），但本次统计**只覆盖了左侧 AL（AL_L）**，且查询结果被截断（truncated=true），因此实际完整的 AL 脑区突触数可能不止 50 个。\n\n如需获得全脑区完整突触数量，建议取消截断限制或分别统计 AL_L、AL_R 后加和。",
+        "data": {
+          "success": true,
+          "source": "AL",
+          "source_synapses": 50,
+          "source_neuron_count": 13,
+          "truncated": true,
+          "method": "server-filtered neuropil synapse rows",
+          "table": "fly_synapses_neuropil_v6",
+          "data_source": "FlyWire CAVE/fafbseg",
+          "datastack": "flywire_fafb_public",
+          "dataset": "public",
+          "materialization": "latest",
+          "skeleton_dataset": 783,
+          "mock_data": false,
+          "synapse_count": 50,
+          "neuron_count": 13,
+          "distribution": {
+            "AL_L": 50
+          }
+        },
+        "source_label": "FlyWire CAVE/fafbseg",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "仿真神经元 720575940613865000"
+      },
+      {
+        "role": "user",
+        "content": "仿真神经元 720575940613865000"
+      },
+      {
+        "role": "assistant",
+        "content": "仿真神经元 `720575940613865000` 可能来自神经仿真模型，而不是 FlyWire 连接组中的真实骨架神经元，所以目前无法直接给出它在 AL 脑区的突触数量。\n\n要完成统计，需要先确认以下信息：\n\n- 该仿真神经元是否已映射到 FlyWire 中的真实神经元根 ID（root ID）；\n- 是否有包含该神经元的连接数据表（例如 `sim_connections`），并且字段中包含突触前/后根 ID 和 neuropil 区域信息。\n\n目前这些信息缺失。如果您能提供该神经元的映射关系或仿真连接数据文件/表名，我可以基于真实连接组帮您检索它在 AL 脑区的输入/输出突触数量。",
+        "data": {
+          "conversation_length": 2
+        },
+        "source_label": "cave",
+        "mysql_table": null
+      },
+      {
+        "role": "user",
+        "content": "brian2仿真神经元720575940621039145"
       }
     ]
   },

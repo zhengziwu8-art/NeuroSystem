@@ -61,6 +61,7 @@ def main():
         st.session_state._awaiting_response = True
         st.rerun()
 
+    st.markdown('<div id="neurosystem-main-tabs-anchor"></div>', unsafe_allow_html=True)
     tab1, tab2, tab3 = st.tabs(
         [_("tab_chat"), _("tab_analysis"), _("tab_settings")],
         on_change="rerun",
