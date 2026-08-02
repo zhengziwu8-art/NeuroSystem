@@ -5,7 +5,7 @@
 调用链: api.py → Coordinator (LLM 选工具) → [对应 Agent]
 功能: 通过 LLM Function Calling 检测用户意图，分派到对应 Agent
 """
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, Callable
 from pathlib import Path
 import json
 import re
@@ -767,6 +767,7 @@ class Coordinator:
         source: Optional[str] = None,
         mysql_table: Optional[str] = None,
         mode: Optional[str] = None,
+        progress_callback: Optional[Callable[[str, str], None]] = None,
     ) -> Dict[str, Any]:
         """Process a user query with mandatory LLM-first routing.
 
@@ -785,6 +786,13 @@ class Coordinator:
         total_start = time.perf_counter()
         timings_ms: Dict[str, float] = {}
         route_decision: Dict[str, Any] = {}
+
+        def report(stage: str, message: str) -> None:
+            if progress_callback:
+                try:
+                    progress_callback(stage, message)
+                except Exception:
+                    logger.debug("Progress callback failed", exc_info=True)
 
         try:
             context = dict(context or {})
@@ -807,6 +815,7 @@ class Coordinator:
                 context["preferred_source"] = source
                 logger.info("  [路由偏好] source=%s", source)
 
+            report("routing", "LLM 正在判断问题并选择处理链路")
             route_start = time.perf_counter()
             route_decision = self._route_with_llm(
                 resolved_query,
@@ -823,6 +832,15 @@ class Coordinator:
                 route_decision.get("fallback"),
             )
 
+            tool_name = str(route_decision.get("tool") or "chat")
+            execution_message = {
+                "nl2sql": "正在生成查询并从数据库提取数据",
+                "cave_query": "正在从 FlyWire / CAVE 提取神经科学数据",
+                "visualize_neuron": "正在提取形态数据并生成三维可视化",
+                "run_simulation": "正在准备并运行 Brian2 神经仿真",
+                "chat": "正在生成对话回答",
+            }.get(tool_name, "正在执行所选工具链")
+            report("extracting", execution_message)
             exec_start = time.perf_counter()
             result = self._execute_route_decision(
                 resolved_query,
@@ -832,10 +850,12 @@ class Coordinator:
             )
             timings_ms["execution_ms"] = round((time.perf_counter() - exec_start) * 1000, 2)
 
+            report("formatting", "正在将执行结果整理为可读回答")
             finalize_start = time.perf_counter()
             result = self._finalize_chain_response(resolved_query, result, context)
             timings_ms["final_llm_ms"] = round((time.perf_counter() - finalize_start) * 1000, 2)
             timings_ms["total_ms"] = round((time.perf_counter() - total_start) * 1000, 2)
+            report("complete", "查询、数据提取与回答整理已完成")
 
             if result:
                 metadata = dict(result.get("metadata") or {})

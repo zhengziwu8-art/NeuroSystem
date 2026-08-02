@@ -154,9 +154,14 @@ async def process_query_stream(request: QueryRequest):
         try:
             # 首帧：session 信息
             yield f"data: {json.dumps({'type': 'meta', 'session_id': session_id})}\n\n"
-            yield f"data: {json.dumps({'type': 'progress', 'content': 'routing'})}\n\n"
-
             loop = asyncio.get_running_loop()
+            progress_events: asyncio.Queue = asyncio.Queue()
+
+            def _report_progress(stage: str, message: str) -> None:
+                loop.call_soon_threadsafe(
+                    progress_events.put_nowait,
+                    {"type": "progress", "stage": stage, "content": message},
+                )
 
             def _run():
                 return _get_coordinator().process_query(
@@ -166,9 +171,20 @@ async def process_query_stream(request: QueryRequest):
                     source=request.source,
                     mysql_table=request.mysql_table,
                     mode=request.mode,
+                    progress_callback=_report_progress,
                 )
 
-            result = await loop.run_in_executor(_executor, _run)
+            result_future = loop.run_in_executor(_executor, _run)
+            while not result_future.done():
+                try:
+                    event = await asyncio.wait_for(progress_events.get(), timeout=0.1)
+                    yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+                except asyncio.TimeoutError:
+                    continue
+            while not progress_events.empty():
+                event = progress_events.get_nowait()
+                yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+            result = await result_future
             sessions[session_id] = result
             accumulated = result.get("response", result.get("message", ""))
 
@@ -179,7 +195,7 @@ async def process_query_stream(request: QueryRequest):
                 yield f"data: {json.dumps({'type': 'token', 'content': token}, ensure_ascii=False)}\n\n"
 
             # 结束帧
-            yield f"data: {json.dumps({'type': 'done', 'full_content': accumulated, 'data': result.get('data'), 'metadata': result.get('metadata')}, ensure_ascii=False, default=str)}\n\n"
+            yield f"data: {json.dumps({'type': 'done', 'full_content': accumulated, 'task_type': result.get('task_type', 'general'), 'status': result.get('status', 'success'), 'data': result.get('data'), 'metadata': result.get('metadata')}, ensure_ascii=False, default=str)}\n\n"
 
         except Exception as e:
             logger.error(f"流式查询异常: {e}")

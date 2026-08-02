@@ -33,6 +33,39 @@ def test_process_query_routes_to_chat(coordinator):
     assert result["status"] == "success"
 
 
+def test_process_query_reports_real_execution_stages(coordinator, monkeypatch):
+    events = []
+    monkeypatch.setattr(
+        coordinator,
+        "_route_with_llm",
+        lambda *args, **kwargs: {"tool": "cave_query", "arguments": {}},
+    )
+    monkeypatch.setattr(
+        coordinator,
+        "_execute_route_decision",
+        lambda *args, **kwargs: {"success": True, "response": "raw", "data": {}},
+    )
+    monkeypatch.setattr(
+        coordinator,
+        "_finalize_chain_response",
+        lambda query, result, context: result,
+    )
+
+    result = coordinator.process_query(
+        "查询神经元连接",
+        progress_callback=lambda stage, message: events.append((stage, message)),
+    )
+
+    assert result["status"] == "success"
+    assert [stage for stage, _ in events] == [
+        "routing",
+        "extracting",
+        "formatting",
+        "complete",
+    ]
+    assert "FlyWire / CAVE" in events[1][1]
+
+
 def test_process_query_routes_to_nl2sql(coordinator):
     with patch("src.agents.coordinator.NeuroscienceAgent.execute") as execute:
         execute.return_value = {"success": True, "response": "1M"}

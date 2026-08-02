@@ -17,12 +17,19 @@ from src.utils.persistence import load_conversations, save_conversations
 
 from ui.config import API_URL, CSS, EXAMPLES
 from ui.i18n import _
-from ui.state import make_conversation, get_current_conversation, update_title, rename_conversation
+from ui.state import (
+    make_conversation,
+    get_current_conversation,
+    update_title,
+    rename_conversation,
+    summarize_conversation_title,
+)
 from ui.api_utils import (
     api_get_health,
     api_get_settings,
     api_post_query,
     api_post_query_payload,
+    api_post_query_progress_payload,
     api_update_settings,
     api_visualize_flywire,
     api_visualize_flywire_payload,
@@ -234,6 +241,7 @@ def _run_with_elapsed_status(
     success_label: str,
     error_label: str,
     worker,
+    stages: dict[str, tuple[int, str]] | None = None,
 ):
     """Run blocking work in a worker thread while the UI shows live elapsed time.
 
@@ -242,9 +250,20 @@ def _run_with_elapsed_status(
     """
     result_queue: "queue.Queue[tuple[str, object]]" = queue.Queue(maxsize=1)
 
+    progress_events: "queue.Queue[tuple[str, str]]" = queue.Queue()
+
+    def _emit(stage: str, message: str) -> None:
+        progress_events.put((stage, message))
+
     def _target():
         try:
-            result_queue.put(("ok", worker()))
+            result = worker(_emit) if stages else worker()
+            is_error_result = isinstance(result, dict) and (
+                result.get("task_type") == "error"
+                or result.get("status") == "error"
+                or result.get("success") is False
+            )
+            result_queue.put(("error_result" if is_error_result else "ok", result))
         except Exception as exc:  # pragma: no cover - defensive UI boundary
             result_queue.put(("error", exc))
 
@@ -253,12 +272,13 @@ def _run_with_elapsed_status(
     thread.start()
 
     status = st.status(label, expanded=True)
-    progress = status.progress(5, text=f"5% · 已运行 0.000 秒 · {active_text}")
+    current_pct = 5
+    current_text = active_text
+    progress = status.progress(current_pct, text=f"已运行 0.000 秒 · {current_text}")
     if detail:
         status.write(detail)
 
     spinner = ("⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏")
-    tick = 0
     state = "error"
     payload: object = RuntimeError("后台任务没有返回结果")
 
@@ -268,17 +288,18 @@ def _run_with_elapsed_status(
             break
         except queue.Empty:
             elapsed = time.perf_counter() - started
-            # The exact completion percentage is unknown for a remote LLM/CAVE
-            # call, so animate up to 88% and keep the elapsed timer precise.
-            pct = min(88, 8 + int(elapsed * 6))
+            while True:
+                try:
+                    stage, message = progress_events.get_nowait()
+                except queue.Empty:
+                    break
+                if stages and stage in stages:
+                    current_pct, default_text = stages[stage]
+                    current_text = message or default_text
             progress.progress(
-                pct,
-                text=(
-                    f"{pct}% · 已运行 {elapsed:.3f} 秒 · "
-                    f"{spinner[tick % len(spinner)]} {active_text}"
-                ),
+                current_pct,
+                text=f"已运行 {elapsed:.3f} 秒 · {spinner[int(elapsed * 10) % len(spinner)]} {current_text}",
             )
-            tick += 1
 
     elapsed = time.perf_counter() - started
     failed = state != "ok"
@@ -376,6 +397,8 @@ def render_chat_tab():
                 content = content.replace("__", "")
             st.markdown(content)
             render_data(msg.get("data"))
+            if msg["role"] == "assistant" and msg.get("duration_seconds") is not None:
+                st.caption(f"生成耗时 {float(msg['duration_seconds']):.3f} 秒")
 
             # 消息操作按钮：复制、重试
             st.markdown('<div class="msg-actions">', unsafe_allow_html=True)
@@ -456,9 +479,15 @@ def render_chat_tab():
                 active_text="LLM 选择链路并执行 FlyWire / MySQL / Brian2 工具",
                 success_label="查询与分析完成",
                 error_label="处理失败",
-                worker=lambda: api_post_query_payload(payload, timeout),
+                worker=lambda emit: api_post_query_progress_payload(payload, timeout, emit),
+                stages={
+                    "routing": (20, "LLM 正在选择链路"),
+                    "extracting": (55, "正在提取数据或执行工具"),
+                    "formatting": (82, "正在整理回答"),
+                    "complete": (95, "后端处理完成"),
+                },
             )
-            if worker_failed:
+            if worker_failed and not isinstance(result, dict):
                 result = {
                     "response": f"请求执行异常: {result}",
                     "task_type": "error",
@@ -488,7 +517,10 @@ def render_chat_tab():
                     if isinstance(result.get("data"), dict) else None
                 ) or src,
                 "mysql_table": tbl if src == "mysql" else None,
+                "duration_seconds": round(elapsed, 3),
             })
+            if not failed:
+                summarize_conversation_title(conv)
             st.rerun()
 
     # ── 处理点击示例问题 / 重试的旧逻辑 ──
@@ -731,7 +763,7 @@ def render_analysis_tab():
                 error_label="3D 可视化生成失败",
                 worker=lambda: api_visualize_flywire_payload(payload),
             )
-            if worker_failed:
+            if worker_failed and not isinstance(result, dict):
                 result = {"status": "error", "error": str(result), "elapsed_seconds": elapsed}
             st.session_state.flywire_visualization = result
         except Exception as exc:

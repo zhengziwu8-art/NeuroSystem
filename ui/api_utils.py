@@ -139,6 +139,46 @@ def api_post_query_payload(payload: dict, timeout=None) -> dict:
         return {"response": f"请求失败: {e}", "task_type": "error"}
 
 
+def api_post_query_progress_payload(payload: dict, timeout, progress_callback) -> dict:
+    """Execute a query through SSE and forward real backend stage events."""
+    try:
+        with requests.post(
+            f"{API_URL}/query/stream",
+            json=payload,
+            stream=True,
+            timeout=(5, timeout),
+        ) as response:
+            if response.status_code != 200:
+                return {
+                    "response": f"后端服务返回错误 ({response.status_code})",
+                    "task_type": "error",
+                }
+            for line in response.iter_lines(decode_unicode=True):
+                if not line or not line.startswith("data: "):
+                    continue
+                try:
+                    event = json.loads(line[6:])
+                except json.JSONDecodeError:
+                    continue
+                if event.get("type") == "progress":
+                    progress_callback(event.get("stage", "working"), event.get("content", ""))
+                elif event.get("type") == "error":
+                    return {"response": event.get("content", "查询失败"), "task_type": "error"}
+                elif event.get("type") == "done":
+                    return {
+                        "response": event.get("full_content", ""),
+                        "task_type": event.get("task_type", "general"),
+                        "status": event.get("status", "success"),
+                        "data": event.get("data"),
+                        "metadata": event.get("metadata") or {},
+                    }
+        return {"response": "后端未返回完成事件", "task_type": "error"}
+    except requests.exceptions.ConnectionError:
+        return {"response": "无法连接后端服务", "task_type": "error"}
+    except Exception as exc:
+        return {"response": f"请求失败: {exc}", "task_type": "error"}
+
+
 
 
 
