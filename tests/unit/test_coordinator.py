@@ -66,6 +66,13 @@ def test_process_query_reports_real_execution_stages(coordinator, monkeypatch):
     assert "FlyWire / CAVE" in events[1][1]
 
 
+def test_cave_prompt_requires_real_region_candidates_for_ambiguous_links():
+    prompt = Coordinator._routing_system_prompt()
+
+    assert "region_candidates" in prompt
+    assert "禁止编造 ID" in prompt
+
+
 def test_process_query_routes_to_nl2sql(coordinator):
     with patch("src.agents.coordinator.NeuroscienceAgent.execute") as execute:
         execute.return_value = {"success": True, "response": "1M"}

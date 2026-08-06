@@ -1,5 +1,70 @@
 [
   {
+    "id": "20260803195945996304",
+    "title": "做左右脑镜像叠加 · 720575940630479697",
+    "created_at": "08-03 19:59",
+    "messages": [
+      {
+        "role": "user",
+        "content": "对 720575940630479697 做左右脑镜像叠加，只生成 HTML，不导出 PNG"
+      },
+      {
+        "role": "assistant",
+        "content": "已完成神经元 720575940630479697 的左右脑镜像叠加，HTML 可视化已生成，未导出 PNG（符合你的要求）。\n\n**文件位置**  \nF:\\NeuroSystem\\NeuroSystem\\data\\visualizations\\flywire_720575940630479697_mirror.html\n\n**数据说明**  \n- 数据来自 FlyWire live public 分割（fafbseg），物化版本 latest  \n- 镜像叠加已开启，使用骨架（skeleton）形态，共 1 个形态  \n- 该神经元预计算的骨架数据为空，因此自动回退到 mesh 骨架化方案完成处理\n\n**耗时**  \n总计约 47.2 秒，其中数据获取约 44.8 秒，HTML 渲染约 2.4 秒。\n\n如需进一步操作，可以直接打开 HTML 查看；若想要静态图片，随时告诉我导出 PNG 即可。",
+        "data": {
+          "status": "success",
+          "root_ids": [
+            720575940630479697
+          ],
+          "neuron_id": 720575940630479697,
+          "mode": "mirror",
+          "html_path": "F:\\NeuroSystem\\NeuroSystem\\data\\visualizations\\flywire_720575940630479697_mirror.html",
+          "png_path": null,
+          "generated_at": "2026-08-03T12:01:18.079917+00:00",
+          "demo_mode": false,
+          "lod": 3,
+          "warnings": [
+            "PNG 未自动导出；如需静态图，请明确要求导出 PNG。"
+          ],
+          "artifact_cache_hit": false,
+          "timings_ms": {
+            "fetch_prepare_ms": 44808.78,
+            "html_render_ms": 2370.76,
+            "total_ms": 47181.61
+          },
+          "representation": "skeleton",
+          "mirrored": true,
+          "morphology_count": 1,
+          "synapse_count": 0,
+          "synapse_coordinate_source": null,
+          "brain_template": false,
+          "neuropils": [],
+          "data_source": "FlyWire live public segmentation via fafbseg",
+          "datastack": "flywire_fafb_public",
+          "dataset": "public",
+          "materialization": "latest",
+          "skeleton_dataset": 783,
+          "mock_data": false,
+          "snapshot": null,
+          "live": true,
+          "morphology_fallback": false,
+          "skeleton_strategy": "precomputed_then_mesh_skeletonization",
+          "precomputed_skeleton_dataset": 783,
+          "mesh_skeletonized_root_ids": [
+            720575940630479697
+          ],
+          "precomputed_skeleton_errors": {
+            "720575940630479697": "precomputed skeleton is empty"
+          }
+        },
+        "source_label": "FlyWire live public segmentation via fafbseg",
+        "mysql_table": null,
+        "duration_seconds": 59.009
+      }
+    ],
+    "title_origin": "auto"
+  },
+  {
     "id": "20260802204403002769",
     "title": "你好 · 你可以为我做什么",
     "created_at": "08-02 20:44",

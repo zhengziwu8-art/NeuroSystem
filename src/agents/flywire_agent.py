@@ -448,6 +448,35 @@ class FlyWireAgent(BaseAgent):
                 if self.flywire_service._last_live_error:
                     data.update(get_codex_service().provenance)
                     data["live_cave_error"] = self.flywire_service._last_live_error
+            elif name == "region_candidates":
+                source_region = str(
+                    operation.get("source_region") or operation.get("source_neuropil") or ""
+                ).strip()
+                target_region = str(
+                    operation.get("target_region") or operation.get("target_neuropil") or ""
+                ).strip()
+                if not source_region or not target_region:
+                    raise ValueError("region_candidates requires source_region and target_region")
+                codex = get_codex_service()
+
+                def find_region(region: str) -> dict[str, Any]:
+                    exact = codex.search_neurons({"group": region}, limit=limit)
+                    return exact if exact.get("returned", 0) else codex.search_neurons(text=region, limit=limit)
+
+                source_result = find_region(source_region)
+                target_result = find_region(target_region)
+                data = {
+                    "success": True,
+                    "operation": "region_candidates",
+                    "source_region": source_region,
+                    "target_region": target_region,
+                    "source_candidates": source_result.get("results", []),
+                    "target_candidates": target_result.get("results", []),
+                    "source_root_ids": [row.get("root_id") for row in source_result.get("results", [])],
+                    "target_root_ids": [row.get("root_id") for row in target_result.get("results", [])],
+                    "selection_required": True,
+                    **codex.provenance,
+                }
             elif name == "search_neurons":
                 data = get_codex_service().search_neurons(
                     operation.get("filters"),
@@ -500,6 +529,13 @@ class FlyWireAgent(BaseAgent):
                 raw = (
                     f"查询完成：上游 {up_count} 个，下游 {down_count} 个。"
                     f"主要伙伴：{top_text or '无满足阈值的连接'}。数据源：{source}。"
+                )
+            elif name == "region_candidates":
+                raw = (
+                    f"未指定具体神经元 root ID。已从 {data['source_region']} 和 {data['target_region']} "
+                    "检索真实候选，请先各选择一个 root ID，再继续查询连接。\n"
+                    f"{data['source_region']} 候选：{', '.join(map(str, data['source_root_ids'])) or '未找到'}\n"
+                    f"{data['target_region']} 候选：{', '.join(map(str, data['target_root_ids'])) or '未找到'}"
                 )
             elif name == "search_neurons":
                 preview = data.get("results", [])[:5]

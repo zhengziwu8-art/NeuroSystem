@@ -471,6 +471,22 @@ class Coordinator:
                 }
             elif args.get("operation") == "search_neurons" and not args.get("filters") and not args.get("text"):
                 args["text"] = query
+            # A region-to-region request without a concrete root ID must first
+            # return real candidate IDs; never pass it to root-based connectivity.
+            if not args.get("root_id") and args.get("operation") in {"connectivity", "neuropil_summary"}:
+                regions = []
+                for region in re.findall(
+                    r"(?<![A-Z0-9_])([A-Z]{2,}(?:_[LR])?)(?![A-Z0-9_])", query
+                ):
+                    if region not in {"CAVE", "GABA", "GLUT", "ACH", "DOP", "SER", "OCT"} and region not in regions:
+                        regions.append(region)
+                if len(regions) >= 2:
+                    args = {
+                        "operation": "region_candidates",
+                        "source_region": regions[0],
+                        "target_region": regions[1],
+                        "limit": args.get("limit", 20),
+                    }
             cave_context = dict(context)
             cave_context["cave_operation"] = args
             return agent.execute(query, cave_context)
@@ -609,6 +625,9 @@ class Coordinator:
             "- chat：寒暄、概念解释、项目能力说明、参数不足的请求。\n"
             "- nl2sql：用户明确要求本地 MySQL/SQL/表/记录数/字段统计时使用。\n"
             "- cave_query：FlyWire/CAVE/Codex 的神经元、连接、突触、脑区、递质、注释、统计查询。\n"
+            "  若用户只模糊描述两个脑区之间的连接（例如‘AL 到 MB 的连接’），但没有给出 root ID，"
+            "  必须选择 cave_query 的 operation=region_candidates，并提取 source_region 与 target_region；"
+            "  先返回真实元数据中的候选 root ID，让用户选择后再执行 connectivity，禁止编造 ID。\n"
             "- visualize_neuron：3D、mesh、skeleton、synapses、mirror、circuit、Neuroglancer/可视化请求。\n"
             "- run_simulation：只有用户已显式给出 root_id、模型、参数来源、时长、刺激频率、连接阈值、伙伴上限、dt，"
             "且 manual 参数完整时才选择；缺任何一项请选 chat 并要求补充，禁止偷偷补默认值。\n\n"

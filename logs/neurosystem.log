@@ -24774,3 +24774,97 @@ ValueError: neuropil_summary requires source_neuropil
 2026-08-02 20:45:36 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=chat args={'message': '好的，我可以帮你设计 Brian2 代码！不过要生成准确可用的仿真脚本，我需要你补充几个关键信息：\n\n1. **要仿真什么？** 是一个神经元（如 LIF/AdEx/Izhikevich 模型）还是一个小型网络（如突触连接的多神经元回路）？\n2. **神经元 ID 或连接数据**：是否有具体的 FlyWire root_id？是否需要我基于真实连接组生成连接矩阵，还是你自己提供连接数据？\n3. **输入刺激**：直流电流、脉冲序列、随机噪声，还是来自上游神经元的突触输入？刺激频率/强度？\n4. **仿真时长与时间步长**：例如 1000 ms、dt=0.01 ms。\n5. **要分析什么输出**：膜电位曲线、发放率、ISI、光栅图（raster plot）、突触权重变化等？\n\n比如一个典型的需求可以是："用 LIF 模型仿真 FlyWire root_id 为 720575940621039145 的神经元，接收 10 个上游伙伴的兴奋性输入，刺激频率 20 Hz，仿真 2000 ms"——这样我就能直接给你完整的 Brian2 代码。你希望怎么开始？'} fallback=False
 2026-08-02 20:45:36 - Neuroscience LLM Agent - INFO - ChatAgent processing query: 我需要你帮我设计一个brian2代码...
 2026-08-02 20:46:27 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 6702.82, 'execution_ms': 18835.07, 'final_llm_ms': 32490.98, 'total_ms': 58052.8}
+2026-08-02 22:19:44 - Neuroscience LLM Agent - INFO - 正在关闭...
+2026-08-02 22:19:44 - Neuroscience LLM Agent - INFO - NeuroSystem 已关闭
+2026-08-03 19:54:26 - Neuroscience LLM Agent - INFO - 启动 API 后端...
+2026-08-03 19:54:29 - Neuroscience LLM Agent - INFO - 启动 Streamlit 前端...
+2026-08-03 19:54:33 - Neuroscience LLM Agent - INFO - 启动 API 服务器 127.0.0.1:8000
+2026-08-03 19:55:48 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-08-03 20:00:25 - Neuroscience LLM Agent - INFO - 流式查询 - Session: 20260803195945996304, Query: 对 720575940630479697 做左右脑镜像叠加，只生成 HTML，不导出 PNG
+2026-08-03 20:00:25 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 对 720575940630479697 做左右脑镜像叠加，只生成 HTML，不导出 PNG...
+2026-08-03 20:00:25 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-08-03 20:00:25 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-v4-flash
+2026-08-03 20:00:25 - Neuroscience LLM Agent - INFO - LLM客户端已重建（设置变更）
+2026-08-03 20:00:30 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=visualize_neuron args={'neuron_id': 720575940630479697, 'mode': 'mirror', 'export_png': False, 'include_brain': False, 'lod': 3} fallback=False
+2026-08-03 20:00:30 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 3D mirror 720575940630479697...
+2026-08-03 20:01:00 - Neuroscience LLM Agent - WARNING - No usable precomputed skeleton for [720575940630479697] in release 783; skeletonizing their real FlyWire meshes
+2026-08-03 20:01:18 - Neuroscience LLM Agent - INFO - FlyWire visualization completed: roots=[720575940630479697] mode=mirror export_png=False timings_ms={'fetch_prepare_ms': 44808.78, 'html_render_ms': 2370.76, 'total_ms': 47181.61}
+2026-08-03 20:01:23 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=visualize_neuron agent=flywire_viz timings={'route_ms': 5486.07, 'execution_ms': 47192.07, 'final_llm_ms': 5747.44, 'total_ms': 58440.73}
+2026-08-03 20:08:39 - Neuroscience LLM Agent - INFO - 流式查询 - Session: 20260803200816601647, Query: 我想知道CX和AL的神经元连接是怎样的
+2026-08-03 20:08:39 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 我想知道CX和AL的神经元连接是怎样的...
+2026-08-03 20:08:39 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-08-03 20:08:49 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=nl2sql args={'query': '在 new 表中，CX（中央复合体 central complex）与 AL（触角叶 antennal lobe）之间的神经元连接情况是怎样的？请给出涉及哪些神经元（root_id）、连接方向（CX→AL 还是 AL→CX）、突触连接数量/权重，以及是否有可用的统计摘要。'} fallback=False
+2026-08-03 20:08:49 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 我想知道CX和AL的神经元连接是怎样的...
+2026-08-03 20:08:54 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-v4-flash
+2026-08-03 20:09:13 - Neuroscience LLM Agent - ERROR - SQL 执行失败: (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+2026-08-03 20:09:15 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=nl2sql agent=nl2sql timings={'route_ms': 10489.26, 'execution_ms': 23357.19, 'final_llm_ms': 2589.73, 'total_ms': 36442.44}
+2026-08-03 20:27:39 - Neuroscience LLM Agent - INFO - 流式查询 - Session: 20260803200816601647, Query: 我想知道CX和AL的神经元连接是怎样的
+2026-08-03 20:27:39 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 我想知道CX和AL的神经元连接是怎样的...
+2026-08-03 20:27:39 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-08-03 20:27:48 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=cave_query args={'operation': 'connectivity', 'source_neuropil': 'AL', 'target_neuropil': 'CX', 'threshold': 5, 'limit': 50} fallback=False
+2026-08-03 20:27:48 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 我想知道CX和AL的神经元连接是怎样的...
+2026-08-03 20:27:48 - Neuroscience LLM Agent - ERROR - Structured CAVE operation failed: connectivity requires root_id
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\flywire_agent.py", line 430, in execute_cave_operation
+    raise ValueError("connectivity requires root_id")
+ValueError: connectivity requires root_id
+2026-08-03 20:27:55 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=cave_query agent=flywire_cave timings={'route_ms': 8990.1, 'execution_ms': 205.67, 'final_llm_ms': 6521.24, 'total_ms': 15722.1}
+2026-08-03 20:28:34 - Neuroscience LLM Agent - INFO - 流式查询 - Session: 20260803200816601647, Query: 需要你给到我具体的神经元
+2026-08-03 20:28:34 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 需要你给到我具体的神经元...
+2026-08-03 20:28:34 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-08-03 20:28:38 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=cave_query args={'operation': 'search_neurons', 'text': 'antennal lobe', 'limit': 10} fallback=False
+2026-08-03 20:28:38 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 需要你给到我具体的神经元...
+2026-08-03 20:28:48 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=cave_query agent=flywire_cave timings={'route_ms': 3689.68, 'execution_ms': 3203.39, 'final_llm_ms': 7156.75, 'total_ms': 14053.8}
+2026-08-03 20:33:33 - Neuroscience LLM Agent - INFO - 流式查询 - Session: 20260803200816601647, Query: 需要你给到我具体的神经元
+2026-08-03 20:33:33 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 需要你给到我具体的神经元...
+2026-08-03 20:33:33 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-08-03 20:33:45 - Neuroscience LLM Agent - INFO - 流式查询 - Session: 20260803200816601647, Query: 需要你给到我具体的神经元
+2026-08-03 20:33:45 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 需要你给到我具体的神经元...
+2026-08-03 20:33:45 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-08-03 20:33:47 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=cave_query args={'operation': 'search_neurons', 'text': 'antennal lobe', 'limit': 20} fallback=False
+2026-08-03 20:33:47 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 需要你给到我具体的神经元...
+2026-08-03 20:33:51 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=cave_query args={'operation': 'search_neurons', 'text': 'ALPN', 'limit': 20} fallback=False
+2026-08-03 20:33:51 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 需要你给到我具体的神经元...
+2026-08-03 20:34:00 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=cave_query agent=flywire_cave timings={'route_ms': 13866.54, 'execution_ms': 1137.51, 'final_llm_ms': 12174.49, 'total_ms': 27183.68}
+2026-08-03 20:34:01 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=cave_query agent=flywire_cave timings={'route_ms': 5603.1, 'execution_ms': 1286.62, 'final_llm_ms': 8687.83, 'total_ms': 15581.56}
+2026-08-03 20:34:46 - Neuroscience LLM Agent - INFO - 流式查询 - Session: 20260803200816601647, Query: 我想知道CX和AL的神经元连接是怎样的
+2026-08-03 20:34:46 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 我想知道CX和AL的神经元连接是怎样的...
+2026-08-03 20:34:46 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-08-03 20:34:56 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=cave_query args={'operation': 'connectivity', 'root_id': 720575940604412588, 'direction': 'both', 'threshold': 5, 'limit': 50} fallback=False
+2026-08-03 20:34:56 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 我想知道CX和AL的神经元连接是怎样的（上下文 root ID: 720575940604412588）...
+2026-08-03 20:35:05 - Neuroscience LLM Agent - INFO - Connected to CAVE datastack flywire_fafb_public
+2026-08-03 20:35:40 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=cave_query agent=flywire_cave timings={'route_ms': 9295.38, 'execution_ms': 24929.97, 'final_llm_ms': 19129.02, 'total_ms': 53363.46}
+2026-08-03 20:37:25 - Neuroscience LLM Agent - INFO - 流式查询 - Session: 20260803203721699433, Query: 我想知道CX和AL的神经元连接是怎样的
+2026-08-03 20:37:25 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 我想知道CX和AL的神经元连接是怎样的...
+2026-08-03 20:37:25 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-08-03 20:37:30 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=cave_query args={'operation': 'connectivity', 'source_neuropil': 'AL', 'target_neuropil': 'CX', 'direction': 'both', 'threshold': 5, 'limit': 50} fallback=False
+2026-08-03 20:37:30 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 我想知道CX和AL的神经元连接是怎样的...
+2026-08-03 20:37:30 - Neuroscience LLM Agent - ERROR - Structured CAVE operation failed: connectivity requires root_id
+Traceback (most recent call last):
+  File "F:\NeuroSystem\NeuroSystem\src\agents\flywire_agent.py", line 430, in execute_cave_operation
+    raise ValueError("connectivity requires root_id")
+ValueError: connectivity requires root_id
+2026-08-03 20:37:37 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=cave_query agent=flywire_cave timings={'route_ms': 4736.49, 'execution_ms': 7.74, 'final_llm_ms': 6890.76, 'total_ms': 11641.57}
+2026-08-03 20:50:34 - Neuroscience LLM Agent - INFO - 正在关闭...
+2026-08-03 20:50:34 - Neuroscience LLM Agent - INFO - NeuroSystem 已关闭
+2026-08-03 21:01:41 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-08-03 21:01:41 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 查询神经元连接...
+2026-08-03 21:01:41 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=cave_query args={} fallback=None
+2026-08-03 21:01:41 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=cave_query agent=None timings={'route_ms': 0.0, 'execution_ms': 0.0, 'final_llm_ms': 0.0, 'total_ms': 1.14}
+2026-08-03 21:02:28 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-08-03 21:02:28 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 查询神经元连接...
+2026-08-03 21:02:28 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=cave_query args={} fallback=None
+2026-08-03 21:02:28 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=cave_query agent=None timings={'route_ms': 0.01, 'execution_ms': 0.02, 'final_llm_ms': 0.0, 'total_ms': 1.54}
+2026-08-03 21:04:15 - Neuroscience LLM Agent - INFO - 启动 API 后端...
+2026-08-03 21:04:18 - Neuroscience LLM Agent - INFO - 启动 Streamlit 前端...
+2026-08-03 21:04:21 - Neuroscience LLM Agent - INFO - 启动 API 服务器 127.0.0.1:8000
+2026-08-03 21:04:54 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-08-03 21:04:58 - Neuroscience LLM Agent - INFO - 流式查询 - Session: 20260803203721699433, Query: 我想知道CX和AL的神经元连接是怎样的
+2026-08-03 21:04:58 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 我想知道CX和AL的神经元连接是怎样的...
+2026-08-03 21:04:58 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-v4-flash
+2026-08-03 21:04:58 - Neuroscience LLM Agent - INFO - LLM客户端已重建（设置变更）
+2026-08-03 21:05:06 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=cave_query args={'operation': 'region_candidates', 'source_region': 'AL', 'target_region': 'CX', 'limit': 50} fallback=False
+2026-08-03 21:05:06 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 我想知道CX和AL的神经元连接是怎样的...
+2026-08-03 21:05:37 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=cave_query agent=flywire_cave timings={'route_ms': 7768.96, 'execution_ms': 2148.5, 'final_llm_ms': 28687.27, 'total_ms': 38607.17}
+2026-08-03 21:17:33 - Neuroscience LLM Agent - INFO - 正在关闭...
+2026-08-03 21:17:33 - Neuroscience LLM Agent - INFO - NeuroSystem 已关闭

@@ -10,6 +10,13 @@
 - 每条助手回复保存并显示本次生成耗时，历史会话重新打开后仍可查看。
 - 新对话在首轮问答完成后自动提取关键词作为标题；用户手动重命名后不再被自动标题覆盖。
 
+## 2026-08-03 CAVE 模糊脑区连接推荐
+
+- 新增 `cave_query` 的 `region_candidates` 操作。
+- 当用户只描述两个脑区之间的连接、没有提供 root ID 时，路由提示要求先检索两个脑区的真实候选 root ID。
+- 候选 ID 来自 Codex/FlyWire 元数据；结果会明确要求用户选择后再执行具体 connectivity 查询，禁止 LLM 编造 ID。
+- Coordinator 对误选的 root-based connectivity/neuropil summary 也做保护性转换，确保模糊脑区请求进入候选推荐链路。
+
 ---
 
 ## 1. 当前链路结论

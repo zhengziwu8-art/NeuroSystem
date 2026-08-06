@@ -83,6 +83,7 @@ def get_tool_definitions() -> list[dict[str, Any]]:
                             "type": "string",
                             "enum": [
                                 "status", "neuron_info", "connectivity",
+                                "region_candidates",
                                 "search_neurons", "annotation_stats",
                                 "neuropil_summary", "nt_distribution", "list_tables"
                             ],
@@ -97,6 +98,14 @@ def get_tool_definitions() -> list[dict[str, Any]]:
                         "limit": {"type": "integer", "minimum": 1, "maximum": 200, "default": 50},
                         "source_neuropil": {"type": "string"},
                         "target_neuropil": {"type": "string"},
+                        "source_region": {
+                            "type": "string",
+                            "description": "Source brain region when no root ID is supplied.",
+                        },
+                        "target_region": {
+                            "type": "string",
+                            "description": "Target brain region when no root ID is supplied.",
+                        },
                         "nt_type": {"type": "string"},
                         "field": {
                             "type": "string",
