@@ -24868,3 +24868,86 @@ ValueError: connectivity requires root_id
 2026-08-03 21:05:37 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=cave_query agent=flywire_cave timings={'route_ms': 7768.96, 'execution_ms': 2148.5, 'final_llm_ms': 28687.27, 'total_ms': 38607.17}
 2026-08-03 21:17:33 - Neuroscience LLM Agent - INFO - 正在关闭...
 2026-08-03 21:17:33 - Neuroscience LLM Agent - INFO - NeuroSystem 已关闭
+2026-08-06 11:32:44 - Neuroscience LLM Agent - INFO - 仿真代码已写入: C:\Users\we\AppData\Local\Temp\pytest-of-we\pytest-15\test_runner_resolves_relative_0\relative-output\name.py
+2026-08-06 11:32:45 - Neuroscience LLM Agent - INFO - 仿真代码已写入: C:\Users\we\AppData\Local\Temp\pytest-of-we\pytest-15\test_runner_does_not_return_st0\simulation_20260806_113245_093762.py
+2026-08-06 11:32:45 - Neuroscience LLM Agent - INFO - Mapped explicit simulation: 3 neurons, 2 connections, 0 excluded
+2026-08-06 11:32:45 - Neuroscience LLM Agent - INFO - Generated explicit Brian2 code: model=lif neurons=3 connections=2
+2026-08-06 11:32:45 - Neuroscience LLM Agent - INFO - 仿真代码已写入: C:\Users\we\AppData\Local\Temp\pytest-of-we\pytest-15\test_all_supported_brian2_mode0\lif\lif.py
+2026-08-06 11:32:51 - Neuroscience LLM Agent - INFO - Mapped explicit simulation: 3 neurons, 2 connections, 0 excluded
+2026-08-06 11:32:51 - Neuroscience LLM Agent - INFO - Generated explicit Brian2 code: model=adex neurons=3 connections=2
+2026-08-06 11:32:51 - Neuroscience LLM Agent - INFO - 仿真代码已写入: C:\Users\we\AppData\Local\Temp\pytest-of-we\pytest-15\test_all_supported_brian2_mode1\adex\adex.py
+2026-08-06 11:32:54 - Neuroscience LLM Agent - INFO - Mapped explicit simulation: 3 neurons, 2 connections, 0 excluded
+2026-08-06 11:32:54 - Neuroscience LLM Agent - INFO - Generated explicit Brian2 code: model=izhikevich neurons=3 connections=2
+2026-08-06 11:32:54 - Neuroscience LLM Agent - INFO - 仿真代码已写入: C:\Users\we\AppData\Local\Temp\pytest-of-we\pytest-15\test_all_supported_brian2_mode2\izhikevich\izhikevich.py
+2026-08-06 11:32:58 - Neuroscience LLM Agent - INFO - Mapped explicit simulation: 4 neurons, 2 connections, 1 excluded
+2026-08-06 11:32:58 - Neuroscience LLM Agent - INFO - Mapped explicit simulation: 4 neurons, 2 connections, 1 excluded
+2026-08-06 11:32:58 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: Brian2 simulation with defaults...
+2026-08-06 11:32:58 - Neuroscience LLM Agent - INFO - Mapped explicit simulation: 3 neurons, 2 connections, 0 excluded
+2026-08-06 11:32:58 - Neuroscience LLM Agent - INFO - Mapped explicit simulation: 3 neurons, 2 connections, 0 excluded
+2026-08-06 11:32:58 - Neuroscience LLM Agent - INFO - Mapped explicit simulation: 3 neurons, 2 connections, 0 excluded
+2026-08-06 11:32:58 - Neuroscience LLM Agent - INFO - Generated explicit Brian2 code: model=lif neurons=3 connections=2
+2026-08-06 11:32:58 - Neuroscience LLM Agent - INFO - 仿真代码已写入: C:\Users\we\AppData\Local\Temp\pytest-of-we\pytest-15\test_runtime_service_uses_real0\simulation_20260806_113258_756088.py
+2026-08-06 11:33:03 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-08-06 11:33:03 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: hi...
+2026-08-06 11:33:03 - Neuroscience LLM Agent - WARNING - LLM route arguments parse failed: the JSON object must be str, bytes or bytearray, not MagicMock; raw=<MagicMock name='mock.chat_with_tools().tool_calls.__getitem__().function.arguments' id='2094435237456'>
+2026-08-06 11:33:03 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=chat args={'message': 'hi'} fallback=False
+2026-08-06 11:33:03 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 4.29, 'execution_ms': 0.08, 'final_llm_ms': 0.09, 'total_ms': 5.9}
+2026-08-06 11:33:03 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-08-06 11:33:03 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 查询神经元连接...
+2026-08-06 11:33:03 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=cave_query args={} fallback=None
+2026-08-06 11:33:03 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=cave_query agent=None timings={'route_ms': 0.0, 'execution_ms': 0.0, 'final_llm_ms': 0.0, 'total_ms': 0.53}
+2026-08-06 11:33:03 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-08-06 11:33:03 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: connection 表有多少条记录？...
+2026-08-06 11:33:03 - Neuroscience LLM Agent - WARNING - LLM route arguments parse failed: the JSON object must be str, bytes or bytearray, not MagicMock; raw=<MagicMock name='mock.chat_with_tools().tool_calls.__getitem__().function.arguments' id='2094435284784'>
+2026-08-06 11:33:03 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=chat args={'message': 'connection 表有多少条记录？'} fallback=False
+2026-08-06 11:33:03 - Neuroscience LLM Agent - INFO - ChatAgent processing query: connection 表有多少条记录？...
+2026-08-06 11:33:03 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-v4-flash
+2026-08-06 11:33:03 - Neuroscience LLM Agent - INFO - LLM客户端已重建（设置变更）
+2026-08-06 11:33:09 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 3.61, 'execution_ms': 5889.04, 'final_llm_ms': 0.21, 'total_ms': 5893.6}
+2026-08-06 11:33:09 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-08-06 11:33:09 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: AL脑区有多少神经元和突触记录...
+2026-08-06 11:33:09 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-08-06 11:33:09 - Neuroscience LLM Agent - WARNING - LLM route arguments parse failed: the JSON object must be str, bytes or bytearray, not MagicMock; raw=<MagicMock name='mock.chat_with_tools().tool_calls.__getitem__().function.arguments' id='2094479904480'>
+2026-08-06 11:33:09 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=chat args={'message': 'AL脑区有多少神经元和突触记录'} fallback=False
+2026-08-06 11:33:09 - Neuroscience LLM Agent - INFO - ChatAgent processing query: AL脑区有多少神经元和突触记录...
+2026-08-06 11:33:33 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 109.71, 'execution_ms': 23602.0, 'final_llm_ms': 0.2, 'total_ms': 23715.16}
+2026-08-06 11:33:33 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-08-06 11:33:33 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 查询 720575940596125868 的下游伙伴...
+2026-08-06 11:33:33 - Neuroscience LLM Agent - WARNING - LLM route arguments parse failed: the JSON object must be str, bytes or bytearray, not MagicMock; raw=<MagicMock name='mock.chat_with_tools().tool_calls.__getitem__().function.arguments' id='2094433942064'>
+2026-08-06 11:33:33 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=chat args={'message': '查询 720575940596125868 的下游伙伴'} fallback=False
+2026-08-06 11:33:33 - Neuroscience LLM Agent - INFO - ChatAgent processing query: 查询 720575940596125868 的下游伙伴...
+2026-08-06 11:34:03 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 13.44, 'execution_ms': 29740.26, 'final_llm_ms': 0.22, 'total_ms': 29755.46}
+2026-08-06 11:34:03 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-08-06 11:34:03 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 它的上游呢？...
+2026-08-06 11:34:03 - Neuroscience LLM Agent - WARNING - LLM route arguments parse failed: the JSON object must be str, bytes or bytearray, not MagicMock; raw=<MagicMock name='mock.chat_with_tools().tool_calls.__getitem__().function.arguments' id='2094480179744'>
+2026-08-06 11:34:03 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=chat args={'message': '它的上游呢？（上下文 root ID: 720575940596125868）'} fallback=False
+2026-08-06 11:34:03 - Neuroscience LLM Agent - INFO - ChatAgent processing query: 它的上游呢？（上下文 root ID: 720575940596125868）...
+2026-08-06 11:34:28 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 6.18, 'execution_ms': 25531.1, 'final_llm_ms': 0.43, 'total_ms': 25539.85}
+2026-08-06 11:34:28 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-08-06 11:34:28 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 查找神经递质为GABA且super_class为sensory的神经元，列出前5个...
+2026-08-06 11:34:28 - Neuroscience LLM Agent - INFO -   [路由偏好] source=cave
+2026-08-06 11:34:28 - Neuroscience LLM Agent - WARNING - LLM route arguments parse failed: the JSON object must be str, bytes or bytearray, not MagicMock; raw=<MagicMock name='mock.chat_with_tools().tool_calls.__getitem__().function.arguments' id='2094480249216'>
+2026-08-06 11:34:28 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=chat args={'message': '查找神经递质为GABA且super_class为sensory的神经元，列出前5个'} fallback=False
+2026-08-06 11:34:28 - Neuroscience LLM Agent - INFO - ChatAgent processing query: 查找神经递质为GABA且super_class为sensory的神经元，列出前5个...
+2026-08-06 11:34:44 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 6.8, 'execution_ms': 15168.19, 'final_llm_ms': 0.23, 'total_ms': 15176.78}
+2026-08-06 11:34:44 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-08-06 11:34:44 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-08-06 11:34:44 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: a deliberately unmatched request...
+2026-08-06 11:34:44 - Neuroscience LLM Agent - WARNING - LLM route returned no tool_call; falling back to chat
+2026-08-06 11:34:44 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=chat args={'message': 'a deliberately unmatched request'} fallback=True
+2026-08-06 11:34:44 - Neuroscience LLM Agent - INFO - ChatAgent processing query: a deliberately unmatched request...
+2026-08-06 11:34:50 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 1.06, 'execution_ms': 5932.94, 'final_llm_ms': 1.99, 'total_ms': 5936.93}
+2026-08-06 11:34:50 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-08-06 11:34:50 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: perform an advanced biological selection...
+2026-08-06 11:34:50 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=cave_query args={'operation': 'search_neurons', 'filters': {'nt_type': 'GABA'}, 'limit': 5} fallback=False
+2026-08-06 11:34:50 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=cave_query agent=flywire_cave timings={'route_ms': 0.12, 'execution_ms': 0.05, 'final_llm_ms': 0.59, 'total_ms': 1.35}
+2026-08-06 11:34:50 - Neuroscience LLM Agent - WARNING - CAVE live service unavailable; using official Codex v783 fallback: Failed to query downstream partners: SSL CERTIFICATE_VERIFY_FAILED
+2026-08-06 11:34:50 - Neuroscience LLM Agent - WARNING - CAVE live service unavailable; using official Codex v783 fallback: SSL CERTIFICATE_VERIFY_FAILED during client initialization
+2026-08-06 11:34:50 - Neuroscience LLM Agent - ERROR - Unable to connect to CAVE datastack flywire_fafb_public: SSL CERTIFICATE_VERIFY_FAILED during client initialization
+2026-08-06 11:34:50 - Neuroscience LLM Agent - WARNING - Live FlyWire mesh endpoint unavailable; retrying official flat_783 snapshot: SSL CERTIFICATE_VERIFY_FAILED self-signed certificate
+2026-08-06 11:34:50 - Neuroscience LLM Agent - WARNING - No usable precomputed skeleton for [720575940630479698] in release 783; skeletonizing their real FlyWire meshes
+2026-08-06 11:34:50 - Neuroscience LLM Agent - WARNING - CAVE live service unavailable; using official Codex v783 fallback: SSL CERTIFICATE_VERIFY_FAILED self-signed certificate
+2026-08-06 11:35:08 - Neuroscience LLM Agent - INFO - FlyWire visualization completed: roots=[720575940630479697] mode=mesh export_png=True timings_ms={'fetch_prepare_ms': 0.02, 'html_render_ms': 0.91, 'png_render_ms': 3.06, 'total_ms': 4.53}
+2026-08-06 11:35:08 - Neuroscience LLM Agent - INFO - FlyWire visualization completed: roots=[720575940630479697] mode=mesh export_png=False timings_ms={'fetch_prepare_ms': 0.02, 'html_render_ms': 0.89, 'total_ms': 1.42}
+2026-08-06 11:35:08 - Neuroscience LLM Agent - INFO - FlyWire visualization completed: roots=[720575940630479697] mode=synapses export_png=True timings_ms={'fetch_prepare_ms': 0.3, 'html_render_ms': 1.55, 'png_render_ms': 1.05, 'total_ms': 3.56}
+2026-08-06 11:35:08 - Neuroscience LLM Agent - ERROR - FlyWire visualization failed: CAVE unavailable
