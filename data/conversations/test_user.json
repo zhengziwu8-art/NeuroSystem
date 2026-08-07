@@ -1,5 +1,27 @@
 [
   {
+    "id": "20260807205820196854",
+    "title": "新对话",
+    "created_at": "08-07 20:58",
+    "messages": [
+      {
+        "role": "user",
+        "content": "为神经元 720575940613865000 构建 Brian2 仿真，并生成可直接运行的代码"
+      },
+      {
+        "role": "assistant",
+        "content": "您提供的神经元 ID（720575940613865000）来自 FlyWire 连接组学数据库。要建立完全真实的仿真，需要该神经元的形态学数据、电生理参数、突触连接以及刺激方案，目前我无法直接访问这些具体数据。因此，下面提供的是一个**基于果蝇中枢神经元典型参数的 LIF（Leaky Integrate-and-Fire）单神经元仿真模板**，代码可直接运行，并预留了后续接入真实数据的接口。\n\n### 可直接运行的 Brian2 代码\n\n```python\nimport brian2 as b2\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nb2.defaultclock.dt = 0.01 * b2.ms\nduration = 500 * b2.ms\n\n# 神经元参数（典型果蝇中枢神经元估计值）\nC_m = 100 * b2.pF        # 膜电容\ng_L = 10 * b2.nS         # 漏电导\nE_L = -60 * b2.mV        # 静息电位\nV_th = -40 * b2.mV       # 阈值\nV_reset = -65 * b2.mV    # 重置电位\ntau_ref = 2 * b2.ms      # 不应期\n\n# 建立神经元模型（模型方程中直接使用 TimedArray 作为输入电流）\neqs = '''\ndv/dt = (g_L*(E_L - v) + I_syn + I_ext_td(t))/C_m : volt (unless refractory)\nI_syn : amp\n'''\n\nneuron = b2.NeuronGroup(1, eqs, threshold='v > V_th',\n                        reset='v = V_reset', refractory=tau_ref,\n                        method='euler')\nneuron.v = E_L\nneuron.I_syn = 0 * b2.amp\n\n# 创建外部电流刺激：100–300 ms 注入 50 pA 恒定电流\ntime_len = int(duration / b2.defaultclock.dt)\nI_values = np.zeros(time_len) * b2.amp\nstart_idx = int(100 * b2.ms / b2.defaultclock.dt)\nend_idx = int(300 * b2.ms / b2.defaultclock.dt)\nI_values[start_idx:end_idx] = 50 * b2.pA\nI_ext_td = b2.TimedArray(I_values, dt=b2.defaultclock.dt)\n\n# 记录膜电位和放电事件\nM = b2.StateMonitor(neuron, 'v', record=0)\nS = b2.SpikeMonitor(neuron)\n\nb2.run(duration)\n\n# 绘制结果\nfig, ax = plt.subplots(2, 1, figsize=(10, 6))\nax[0].plot(M.t / b2.ms, M.v[0] / b2.mV)\nax[0].set_ylabel('膜电位 (mV)')\nax[0].set_xlabel('时间 (ms)')\nax[0].axhline(float(V_th / b2.mV), color='r', linestyle='--', label='阈值')\nax[0].legend()\nax[1].plot(S.t / b2.ms, np.ones_like(S.t), '|', markersize=8)\nax[1].set_xlabel('时间 (ms)')\nax[1].set_yticks([])\nax[1].set_ylabel('放电')\nplt.tight_layout()\nplt.show()\n\nprint(f\"放电次数: {len(S.t)}\")\n```\n\n### 代码说明\n\n- 模型为单室 LIF 神经元，使用 Euler 积分，时间步长 0.01 ms，仿真时长 500 ms。\n- 在 100–300 ms 期间注入 50 pA 的恒定电流，观察膜电压变化和动作电位发放。\n- 图中显示膜电位轨迹（带阈值参考线）和放电时刻（raster plot）。\n\n### 如何替换为真实数据\n\n1. **形态学**：通过 FlyWire 的 `meshwork` 或 `neuPrint` 获取 `.swc` 文件，用 Brian2 的 `Morphology` 类建立多室模型。\n2. **电生理参数**：从文献或数据库（如 NeuroElectro）获取该神经元类型的离子通道动力学和被动特性，替换上述 LIF 参数。\n3. **连接组数据**：从 FlyWire 下载该神经元的输入/输出突触列表，用 `Synapses` 类构建真实的突触网络。\n4. **刺激协议**：根据实验设计，将恒定电流替换为光遗传刺激、视觉刺激或噪声电流。\n\n如果您能提供上述任何数据文件，我可以继续帮您完善仿真代码。",
+        "data": {
+          "conversation_length": 1
+        },
+        "source_label": "auto",
+        "mysql_table": null,
+        "duration_seconds": 66.565
+      }
+    ],
+    "title_origin": "manual"
+  },
+  {
     "id": "20260807190312432979",
     "title": "3D可视化测试",
     "created_at": "08-07 19:03",
