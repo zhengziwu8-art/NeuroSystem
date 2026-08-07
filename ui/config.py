@@ -21,25 +21,191 @@ VIZ3D_TEST_QUERIES = [
 CSS = """
 <style>
     :root {
-        --bg: #f0f2f5;
+        --bg: #f7fafc;
         --surface: #ffffff;
-        --border: #e4e7ed;
-        --text: #1e2028;
-        --text2: #8b8fa3;
-        --text3: #b0b4c4;
-        --accent: #4f6ef7;
-        --accent-hover: #3d5bd9;
-        --side-bg: #1b1d23;
-        --side-border: #2d2f38;
-        --side-text: #b8bbcc;
-        --r: 12px;
+        --border: #dce5e8;
+        --text: #172b35;
+        --text2: #60737c;
+        --text3: #9aabb0;
+        --accent: #0f766e;
+        --accent-hover: #0b625c;
+        --side-bg: #114b4a;
+        --side-border: #286d69;
+        --side-text: #d8ebe9;
+        --r: 8px;
         --rs: 8px;
-        --shadow: 0 1px 4px rgba(0,0,0,0.06);
+        --shadow: 0 1px 4px rgba(23, 43, 52, 0.07);
     }
     .stApp { background: var(--bg); }
     .main > .block-container {
         padding: 4.25rem 1.5rem 7rem !important;
         max-width: 1000px;
+    }
+
+    /* ── 登录页 ── */
+    .main > .block-container:has(#neurosystem-login-anchor) {
+        max-width: none !important;
+        min-height: 100vh;
+        padding: 0 1.5rem !important;
+        overflow: hidden;
+        background: #f7fafc;
+    }
+    .main > .block-container:has(#neurosystem-login-anchor)::before {
+        content: "";
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 29vw;
+        background: #0f5f5c;
+        pointer-events: none;
+    }
+    .main > .block-container:has(#neurosystem-login-anchor)::after {
+        content: "";
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 11vw;
+        height: 22vh;
+        background: #e97b5e;
+        pointer-events: none;
+    }
+    .st-key-login_stage {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        min-height: 100vh;
+        width: min(1180px, 100%);
+        margin: 0 auto;
+        padding: 2rem 0;
+    }
+    .st-key-login_stage > div { width: 100%; }
+    .st-key-login_panel [data-testid="stVerticalBlockBorderWrapper"] {
+        background: #ffffff;
+        border: 1px solid #dce5e8;
+        border-radius: 8px;
+        box-shadow: 0 24px 70px rgba(23, 43, 52, 0.16);
+    }
+    .st-key-login_panel [data-testid="stVerticalBlock"] {
+        gap: 0.75rem;
+    }
+    .login-brand {
+        text-align: center;
+        padding: 0.4rem 0 0.8rem;
+    }
+    .login-mark {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        margin: 0 auto 0.85rem;
+        border-radius: 8px;
+        background: #0f766e;
+        color: #ffffff;
+        font-size: 22px;
+        font-weight: 750;
+        box-shadow: 8px 8px 0 #f3b562;
+    }
+    .login-eyebrow {
+        color: #0f766e;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0;
+        margin-bottom: 0.35rem;
+    }
+    .login-brand h1 {
+        color: #172b35;
+        font-size: 28px;
+        font-weight: 720;
+        letter-spacing: 0;
+        line-height: 1.15;
+        margin: 0;
+    }
+    .login-brand p {
+        color: #60737c;
+        font-size: 13px;
+        line-height: 1.55;
+        margin: 0.55rem auto 0;
+        max-width: 34rem;
+    }
+    .st-key-login_panel .stTabs [data-baseweb="tab-list"] {
+        background: #eef4f4;
+        border-radius: 8px;
+        padding: 4px;
+        margin-bottom: 0.35rem;
+    }
+    .st-key-login_panel .stTabs [data-baseweb="tab"] {
+        min-height: 38px;
+        color: #64767d;
+        font-weight: 600;
+    }
+    .st-key-login_panel .stTabs [aria-selected="true"] {
+        color: #0d625d;
+        background: #ffffff;
+        box-shadow: 0 1px 5px rgba(24, 71, 69, 0.10);
+    }
+    .st-key-login_panel .stTextInput label p {
+        color: #344a53;
+        font-size: 12px;
+        font-weight: 600;
+    }
+    .st-key-login_panel [data-baseweb="input"] {
+        min-height: 42px;
+        border-color: #ccdadd;
+        border-radius: 8px;
+        background: #fbfdfd;
+    }
+    .st-key-login_panel [data-baseweb="input"]:focus-within {
+        border-color: #0f766e;
+        box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+    .st-key-login_panel button[kind="primaryFormSubmit"] {
+        min-height: 42px;
+        border: 0;
+        border-radius: 8px;
+        background: #0f766e;
+        color: #ffffff;
+        font-weight: 650;
+    }
+    .st-key-login_panel button[kind="primaryFormSubmit"]:hover {
+        background: #0b625c;
+    }
+    .st-key-login_panel button[kind="secondaryFormSubmit"] {
+        min-height: 42px;
+        border-color: #b9cccf;
+        border-radius: 8px;
+        color: #174b4a;
+        font-weight: 650;
+    }
+    @media (max-width: 760px) {
+        .main > .block-container:has(#neurosystem-login-anchor) {
+            padding: 0 0.85rem !important;
+        }
+        .main > .block-container:has(#neurosystem-login-anchor)::before {
+            width: 100%;
+            height: 18vh;
+            inset: 0 0 auto 0;
+        }
+        .main > .block-container:has(#neurosystem-login-anchor)::after {
+            width: 24vw;
+            height: 8vh;
+        }
+        .st-key-login_stage {
+            align-items: flex-start;
+            padding: 8vh 0 1.5rem;
+        }
+        .st-key-login_stage [data-testid="stHorizontalBlock"] {
+            gap: 0;
+        }
+        .st-key-login_stage [data-testid="column"]:first-child,
+        .st-key-login_stage [data-testid="column"]:last-child {
+            display: none;
+        }
+        .st-key-login_stage [data-testid="column"]:nth-child(2) {
+            width: 100% !important;
+            flex: 1 1 100% !important;
+        }
+        .login-brand h1 { font-size: 25px; }
+        .login-brand p { font-size: 12px; }
     }
 
     /* ── 侧边栏 ── */
@@ -59,7 +225,7 @@ CSS = """
     [data-testid="stSidebar"] label { color: var(--side-text) !important; font-size: 13px; }
     [data-testid="stSidebar"] hr { border-color: var(--side-border); margin: 8px 0; }
     [data-testid="stSidebar"] .stTextInput input {
-        background: #26282e;
+        background: #184f4d;
         border: 1px solid var(--side-border);
         color: #eee;
         border-radius: var(--rs);
@@ -68,7 +234,7 @@ CSS = """
     }
     [data-testid="stSidebar"] .stTextInput input:focus {
         border-color: var(--accent);
-        box-shadow: 0 0 0 2px rgba(79,110,247,0.2);
+        box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.22);
     }
     [data-testid="stSidebar"] .stButton button {
         background: transparent;
@@ -82,7 +248,7 @@ CSS = """
         justify-content: flex-start;
         transition: background 0.15s;
     }
-    [data-testid="stSidebar"] .stButton button:hover { background: #26282e; color: #fff; }
+    [data-testid="stSidebar"] .stButton button:hover { background: #1b5a57; color: #fff; }
     [data-testid="stSidebar"] .stButton button p {
         white-space: nowrap;
         overflow: hidden;
@@ -98,6 +264,67 @@ CSS = """
         font-weight: 600;
     }
     [data-testid="stSidebar"] button[kind="primary"]:hover { background: var(--accent-hover); }
+    /* 高对比度的对话导出按钮 */
+    [data-testid="stSidebar"] .st-key-sidebar_export button {
+        min-height: 36px;
+        background: #f3b562 !important;
+        border: 1px solid #d99543 !important;
+        color: #263b3e !important;
+        text-align: center;
+        justify-content: center;
+        font-weight: 700;
+        box-shadow: 0 2px 6px rgba(17, 75, 74, 0.22);
+    }
+    [data-testid="stSidebar"] .st-key-sidebar_export button:hover {
+        background: #e9a64f !important;
+        border-color: #c98538 !important;
+        color: #172b35 !important;
+    }
+    [data-testid="stSidebar"] .st-key-sidebar_export [data-testid="stDownloadButton"] button,
+    [data-testid="stSidebar"] .st-key-sidebar_export [data-testid="stDownloadButton"] button:not(:hover) {
+        background: #f3b562 !important;
+        border: 1px solid #d99543 !important;
+        color: #263b3e !important;
+    }
+    [data-testid="stSidebar"] .st-key-sidebar_export [data-testid="stDownloadButton"] button:hover {
+        background: #e9a64f !important;
+        border-color: #c98538 !important;
+        color: #172b35 !important;
+    }
+    [data-testid="stSidebar"] .st-key-sidebar_export p,
+    [data-testid="stSidebar"] .st-key-sidebar_export span {
+        color: #263b3e !important;
+        font-weight: 700 !important;
+    }
+    .backend-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 11px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0;
+        border: 1px solid;
+        box-shadow: 0 2px 6px rgba(17, 75, 74, 0.16);
+    }
+    .backend-status.online {
+        background: #d8ebe9;
+        border-color: #76b7b0;
+        color: #0b514d !important;
+    }
+    .backend-status.offline {
+        background: #fde2dc;
+        border-color: #e79a88;
+        color: #8f3527 !important;
+    }
+    .backend-status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+        flex-shrink: 0;
+    }
     .brand-header {
         display: flex;
         align-items: center;
@@ -117,7 +344,7 @@ CSS = """
         flex-shrink: 0;
     }
     .brand-title { font-size: 14px; font-weight: 700; color: #eee; line-height: 1.2; }
-    .brand-sub { font-size: 9px; color: #7a7d8f; text-transform: uppercase; letter-spacing: 0.3px; }
+    .brand-sub { font-size: 9px; color: #9ec7c4; text-transform: uppercase; letter-spacing: 0.3px; }
 
     /* ── 语言切换按钮 ── */
     .stTabs { padding-top: 0; }
@@ -126,7 +353,7 @@ CSS = """
         padding: 4px;
         margin-bottom: 0;
         gap: 0;
-        background: #e8eaef;
+        background: #eaf2f2;
     }
     .main > .block-container:has(#neurosystem-main-tabs-anchor) .stTabs [data-baseweb="tab-list"] {
         position: fixed !important;
@@ -195,18 +422,18 @@ CSS = """
         box-shadow: var(--shadow);
     }
     [data-testid="stChatMessage"][aria-label="Chat message from user"] {
-        background: #f0f3fe;
-        border-color: #d5defa;
+        background: #edf7f6;
+        border-color: #c9e5e2;
     }
     [data-testid="stChatMessage"] code {
-        background: #f0f1f3;
+        background: #edf3f3;
         padding: 1px 5px;
         border-radius: 4px;
         font-size: 13px;
-        color: #d63384;
+        color: #c35f4d;
     }
     [data-testid="stChatMessage"] pre {
-        background: #f5f6f8 !important;
+        background: #f2f7f7 !important;
         border-radius: var(--rs);
         padding: 10px !important;
         margin: 6px 0 !important;
@@ -243,7 +470,7 @@ CSS = """
         justify-content: space-between;
         padding: 3px 0;
         font-size: 12px;
-        border-bottom: 1px solid #f0f1f3;
+        border-bottom: 1px solid #e7efef;
     }
     .info-row:last-child { border-bottom: none; }
     .info-row .label { color: var(--text2); }
@@ -255,7 +482,7 @@ CSS = """
         border-top: 1px solid var(--border);
         padding: 4px 0;
         z-index: 100;
-        box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+        box-shadow: 0 -2px 10px rgba(23, 43, 52, 0.08);
     }
     [data-testid="stBottom"] > div { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
 
@@ -271,7 +498,7 @@ CSS = """
     }
     .stChatInputContainer:focus-within {
         border-color: var(--accent) !important;
-        box-shadow: 0 0 0 2px rgba(79,110,247,0.12) !important;
+        box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12) !important;
     }
 
     /* ── 模式按钮行 ── */
@@ -298,6 +525,6 @@ CSS = """
     /* ── 滚动条 ── */
     ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #d0d2d9; border-radius: 2px; }
+    ::-webkit-scrollbar-thumb { background: #a8c5c3; border-radius: 2px; }
 </style>
 """

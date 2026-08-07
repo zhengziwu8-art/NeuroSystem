@@ -38,75 +38,93 @@ from ui.api_utils import (
 
 
 def render_login_page():
-    login_container = st.empty()
-    with login_container.container():
-        st.markdown(
-            '<div style="max-width:400px;margin:80px auto;">',
-            unsafe_allow_html=True,
-        )
-        st.markdown(
-            '<div style="text-align:center;font-size:48px;margin-bottom:10px;">🧬</div>',
-            unsafe_allow_html=True,
-        )
-        st.markdown(
-            "<h1 style='text-align:center;font-size:24px;'>NeuroSystem</h1>",
-            unsafe_allow_html=True,
-        )
-        st.markdown(
-            f"<p style='text-align:center;color:#8b8fa3;margin-bottom:30px;'>{_('header_subtitle')}</p>",
-            unsafe_allow_html=True,
-        )
+    st.markdown('<span id="neurosystem-login-anchor"></span>', unsafe_allow_html=True)
+    with st.container(key="login_stage"):
+        left_gutter, login_column, right_gutter = st.columns([1, 1.08, 1])
+        with login_column:
+            with st.container(border=True, key="login_panel"):
+                st.markdown(
+                    '<div class="login-brand">'
+                    '<div class="login-mark" aria-hidden="true">N</div>'
+                    '<div class="login-eyebrow">DROSOPHILA CONNECTOME WORKSPACE</div>'
+                    '<h1>NeuroSystem</h1>'
+                    f'<p>{_("header_subtitle")}</p>'
+                    '</div>',
+                    unsafe_allow_html=True,
+                )
 
-        tab_log, tab_reg = st.tabs([_("login"), _("register")])
-        with tab_log:
-            with st.form("login_form"):
-                u = st.text_input(
-                    _("username"), placeholder=_("username_placeholder")
-                )
-                p = st.text_input(
-                    _("password"), type="password", placeholder=_("password_placeholder")
-                )
-                if st.form_submit_button(
-                    _("login"), width="stretch", type="primary"
-                ):
-                    if u and p:
-                        result = auth_login(u, p)
-                        if result["success"]:
-                            st.session_state.user = u
-                            st.session_state.session_token = result.get("token", "")
-                            st.query_params["token"] = result.get("token", "")
-                            st.rerun()
-                        else:
-                            st.error(result.get("error", _("login_failed")))
-                    else:
-                        st.warning(_("enter_credentials"))
-
-        with tab_reg:
-            with st.form("reg_form"):
-                u2 = st.text_input(
-                    _("username"), placeholder=_("new_username")
-                )
-                p2 = st.text_input(
-                    _("password"), type="password", placeholder=_("set_password")
-                )
-                p2c = st.text_input(
-                    _("confirm_password"),
-                    type="password",
-                    placeholder=_("confirm_password_placeholder"),
-                )
-                if st.form_submit_button(_("register"), width="stretch"):
-                    if u2 and p2:
-                        if p2 != p2c:
-                            st.error(_("password_mismatch"))
-                        else:
-                            result = auth_register(u2, p2)
-                            if result["success"]:
-                                st.success(_("register_success"))
+                tab_log, tab_reg = st.tabs([_("login"), _("register")])
+                with tab_log:
+                    with st.form("login_form", border=False):
+                        u = st.text_input(
+                            _("username"),
+                            placeholder=_("username_placeholder"),
+                            icon=":material/person:",
+                            autocomplete="username",
+                        )
+                        p = st.text_input(
+                            _("password"),
+                            type="password",
+                            placeholder=_("password_placeholder"),
+                            icon=":material/lock:",
+                            autocomplete="current-password",
+                        )
+                        if st.form_submit_button(
+                            _("login"),
+                            width="stretch",
+                            type="primary",
+                            icon=":material/login:",
+                        ):
+                            if u and p:
+                                result = auth_login(u, p)
+                                if result["success"]:
+                                    st.session_state.user = u
+                                    st.session_state.session_token = result.get("token", "")
+                                    st.query_params["token"] = result.get("token", "")
+                                    st.rerun()
+                                else:
+                                    st.error(result.get("error", _("login_failed")))
                             else:
-                                st.error(result.get("error", _("register_failed")))
-                    else:
-                        st.warning(_("fill_all_fields"))
-        st.markdown("</div>", unsafe_allow_html=True)
+                                st.warning(_("enter_credentials"))
+
+                with tab_reg:
+                    with st.form("reg_form", border=False):
+                        u2 = st.text_input(
+                            _("username"),
+                            placeholder=_("new_username"),
+                            icon=":material/person:",
+                            autocomplete="username",
+                        )
+                        p2 = st.text_input(
+                            _("password"),
+                            type="password",
+                            placeholder=_("set_password"),
+                            icon=":material/lock:",
+                            autocomplete="new-password",
+                        )
+                        p2c = st.text_input(
+                            _("confirm_password"),
+                            type="password",
+                            placeholder=_("confirm_password_placeholder"),
+                            icon=":material/verified_user:",
+                            autocomplete="new-password",
+                        )
+                        if st.form_submit_button(
+                            _("register"),
+                            width="stretch",
+                            icon=":material/person_add:",
+                        ):
+                            if u2 and p2:
+                                if p2 != p2c:
+                                    st.error(_("password_mismatch"))
+                                else:
+                                    result = auth_register(u2, p2)
+                                    if result["success"]:
+                                        st.success(_("register_success"))
+                                    else:
+                                        st.error(result.get("error", _("register_failed")))
+                            else:
+                                st.warning(_("fill_all_fields"))
 
 
 def render_sidebar():
@@ -200,6 +218,7 @@ def render_sidebar():
                 mime="application/json",
                 width="stretch",
                 key="sidebar_export",
+                type="primary",
             )
         if st.session_state.get("_awaiting_response", False):
             if st.button("⏹ " + _("stop_generating"), width="stretch", key="stop_gen"):
@@ -208,10 +227,10 @@ def render_sidebar():
         st.markdown("---")
         health = api_get_health()
         badge = (
-            f'<span class="status-badge online">{_("backend_connected")}</span>'
-            if health.get("status") == "healthy"
-            else f'<span class="status-badge offline">{_("backend_disconnected")}</span>'
-        )
+    f'<span class="backend-status online"><span class="backend-status-dot"></span>{_("backend_connected")}</span>'
+    if health.get("status") == "healthy"
+    else f'<span class="backend-status offline"><span class="backend-status-dot"></span>{_("backend_disconnected")}</span>'
+)
         st.markdown(badge, unsafe_allow_html=True)
 
 
