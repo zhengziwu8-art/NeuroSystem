@@ -25015,3 +25015,43 @@ ValueError: connectivity requires root_id
 2026-08-07 21:12:15 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 7945.78, 'execution_ms': 32239.76, 'final_llm_ms': 26194.86, 'total_ms': 66384.47}
 2026-08-07 22:01:43 - Neuroscience LLM Agent - INFO - 正在关闭...
 2026-08-07 22:01:43 - Neuroscience LLM Agent - INFO - NeuroSystem 已关闭
+2026-08-08 10:09:04 - Neuroscience LLM Agent - INFO - 启动 API 后端...
+2026-08-08 10:09:07 - Neuroscience LLM Agent - INFO - 启动 Streamlit 前端...
+2026-08-08 10:09:15 - Neuroscience LLM Agent - INFO - 启动 API 服务器 127.0.0.1:8000
+2026-08-08 10:10:18 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-08-08 10:10:46 - Neuroscience LLM Agent - INFO - 流式查询 - Session: 20260808101022006807, Query: 查询：找到能投射到蘑菇体的多巴胺能神经元
+2026-08-08 10:10:46 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 查询：找到能投射到蘑菇体的多巴胺能神经元...
+2026-08-08 10:10:47 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-v4-flash
+2026-08-08 10:10:47 - Neuroscience LLM Agent - INFO - LLM客户端已重建（设置变更）
+2026-08-08 10:10:57 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=cave_query args={'operation': 'search_neurons', 'filters': {'nt_type': 'DA', 'neuropil': 'MB'}, 'limit': 50} fallback=False
+2026-08-08 10:10:57 - Neuroscience LLM Agent - INFO - FlyWireAgent 收到任务: 查询：找到能投射到蘑菇体的多巴胺能神经元...
+2026-08-08 10:11:08 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=cave_query agent=flywire_cave timings={'route_ms': 11150.19, 'execution_ms': 1213.68, 'final_llm_ms': 9173.26, 'total_ms': 21544.52}
+2026-08-08 10:13:21 - Neuroscience LLM Agent - INFO - FlyWire render request: roots=[720575940630479697] mode=mesh dataset=public materialization=latest
+2026-08-08 10:13:52 - Neuroscience LLM Agent - WARNING - Live FlyWire mesh endpoint unavailable; retrying official flat_783 snapshot: HTTPSConnectionPool(host='prodv1.flywire-daf.com', port=443): Max retries exceeded with url: /segmentation/table/flywire_public/info (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1007)')))
+2026-08-08 10:14:07 - Neuroscience LLM Agent - INFO - FlyWire visualization completed: roots=[720575940630479697] mode=mesh export_png=False timings_ms={'fetch_prepare_ms': 43138.52, 'html_render_ms': 2145.25, 'total_ms': 45285.86}
+2026-08-08 10:16:44 - Neuroscience LLM Agent - INFO - Connected to CAVE datastack flywire_fafb_public
+2026-08-08 10:16:50 - Neuroscience LLM Agent - INFO - Mapped explicit simulation: 9 neurons, 7 connections, 2 excluded
+2026-08-08 10:16:50 - Neuroscience LLM Agent - INFO - Generated explicit Brian2 code: model=lif neurons=9 connections=7
+2026-08-08 10:16:50 - Neuroscience LLM Agent - INFO - 仿真代码已写入: F:\NeuroSystem\NeuroSystem\data\output\simulation_20260808_101650_547237.py
+2026-08-08 10:21:29 - Neuroscience LLM Agent - INFO - 流式查询 - Session: 20260808101022006807, Query: 统计MB区域内的神经元数量及其主要神经递质分布
+2026-08-08 10:21:29 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 统计MB区域内的神经元数量及其主要神经递质分布...
+2026-08-08 10:21:29 - Neuroscience LLM Agent - INFO -   [路由偏好] source=mysql
+2026-08-08 10:21:37 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=nl2sql args={'query': '统计蘑菇体（MB）区域内的神经元总数，并按主要神经递质类型（nt_type）分组统计各类型神经元的数量及其占比'} fallback=False
+2026-08-08 10:21:37 - Neuroscience LLM Agent - INFO - 收到 NL2SQL 任务: 统计MB区域内的神经元数量及其主要神经递质分布...
+2026-08-08 10:21:48 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-v4-flash
+2026-08-08 10:22:13 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=nl2sql agent=nl2sql timings={'route_ms': 7770.17, 'execution_ms': 30199.73, 'final_llm_ms': 6079.21, 'total_ms': 44053.93}
+2026-08-08 22:48:05 - Neuroscience LLM Agent - INFO - 正在关闭...
+2026-08-08 22:48:05 - Neuroscience LLM Agent - INFO - NeuroSystem 已关闭
+2026-08-10 22:09:39 - Neuroscience LLM Agent - INFO - 启动 API 后端...
+2026-08-10 22:09:41 - Neuroscience LLM Agent - INFO - 启动 API 服务器 127.0.0.1:8000
+2026-08-10 22:09:42 - Neuroscience LLM Agent - INFO - 启动 Streamlit 前端...
+2026-08-10 22:15:40 - Neuroscience LLM Agent - INFO - Coordinator v4 (LLM-first direct routing, RAG hot path disabled) 初始化完成
+2026-08-10 22:15:50 - Neuroscience LLM Agent - INFO - FlyWire render request: roots=[720575940630479697] mode=mesh dataset=public materialization=latest
+2026-08-10 22:16:28 - Neuroscience LLM Agent - INFO - FlyWire visualization completed: roots=[720575940630479697] mode=mesh export_png=False timings_ms={'fetch_prepare_ms': 36176.95, 'html_render_ms': 2089.29, 'total_ms': 38267.07}
+2026-08-10 22:19:22 - Neuroscience LLM Agent - INFO - 流式查询 - Session: 20260808101022006807, Query: 你好
+2026-08-10 22:19:22 - Neuroscience LLM Agent - INFO - Coordinator v4 LLM-first 路由查询: 你好...
+2026-08-10 22:19:22 - Neuroscience LLM Agent - INFO - 初始化DeepSeek LLM客户端: deepseek-v4-flash
+2026-08-10 22:19:22 - Neuroscience LLM Agent - INFO - LLM客户端已重建（设置变更）
+2026-08-10 22:19:28 - Neuroscience LLM Agent - INFO -   [LLM 路由] tool=chat args={'message': '你好！我是 NeuroSystem 的链路路由器。我可以帮你完成以下任务：\n\n1. **数据查询**：查询 FlyWire 果蝇大脑的神经元、连接、突触、脑区、神经递质等信息（CAVE/Codex 实时数据或本地 MySQL 镜像）。\n2. **可视化**：生成神经元的 3D 形态（网格、骨架、突触）、镜像或电路图。\n3. **仿真**：基于真实 FlyWire 连接数据运行 Brian2 神经仿真（需提供完整参数）。\n\n例如，你可以问我：\n- “查询某 root ID 的下游连接”\n- “统计蘑菇体区域的神经元数量”\n- “可视化某个神经元”\n\n请问有什么可以帮你的？'} fallback=False
+2026-08-10 22:19:28 - Neuroscience LLM Agent - INFO - ChatAgent processing query: 你好...
+2026-08-10 22:19:43 - Neuroscience LLM Agent - INFO - Coordinator v4 完成: tool=chat agent=chat timings={'route_ms': 6385.2, 'execution_ms': 8397.54, 'final_llm_ms': 6413.05, 'total_ms': 21199.21}

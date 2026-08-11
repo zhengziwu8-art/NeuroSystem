@@ -1,9 +1,9 @@
 # NeuroSystem — 神经科学 LLM Agent 系统
 
-> 📅 最后更新: 2026-07-24
+> 📅 最后更新: 2026-08-11
 
 基于 **DeepSeek LLM** + **Function Calling** + **CAVE/fafbseg** + **Navis** + **Brian2** 的果蝇（Drosophila）神经科学 AI Agent 系统。
-通过自然语言查询 FlyWire 连接组、运行 Brian2 仿真、分析项目结构。
+通过自然语言查询 FlyWire 连接组、运行 Brian2 仿真、进行 2D/3D 可视化。
 
 ## ✨ 功能特性
 
@@ -11,7 +11,6 @@
 - 🌐 **CAVE 实时查询** — 脑区通路、递质分布、神经元分类（FlyWire API）
 - 🧠 **FlyWire 连接查询** — 查神经元上下游连接、生成 Neuroglancer 链接
 - ⚡ **Brian2 仿真** — 自动生成并执行神经回路仿真代码（子进程运行，避免线程冲突）
-- 📊 **架构分析** — AST 扫描项目代码，输出模块依赖图与循环检测报告
 - 🎨 **2D/3D 可视化** — 真实 FlyWire mesh、骨架、突触、镜像叠加和脑区背景；输出 Plotly HTML 与高清 PNG
 - 💬 **通用问答** — RAG 增强回答
 
@@ -32,7 +31,6 @@ flowchart TB
     subgraph Agent
         E["NeuroscienceAgent<br/>NL2SQL"]
         F["FlyWireAgent<br/>连接/仿真/CAVE/3D"]
-        G["AnalysisAgent<br/>架构分析"]
         H["ChatAgent<br/>RAG 问答"]
     end
     subgraph 服务
@@ -50,12 +48,11 @@ flowchart TB
     A --> B & C
     B --> C
     C --> D & M
-    C --> E & F & G & H
+    C --> E & F & H
     E --> I --> N
     F --> J --> O
     F --> K
     F --> L
-    G --> P["arch_analyzer.py"]
 ```
 
 ## 🚀 快速开始
@@ -85,7 +82,7 @@ NeuroSystem/
 ├── .env                    # 环境配置
 ├── pyproject.toml          # pip install -e . 配置
 ├── src/
-│   ├── agents/             # 4 个 Agent
+│   ├── agents/             # 3 个 Agent
 │   │   ├── base_agent.py
 │   │   ├── coordinator.py        # v3 协调器
 │   │   ├── neuroscience_agent.py # NL2SQL
@@ -100,7 +97,9 @@ NeuroSystem/
 │   │   └── db_schema.py    # MySQL 结构
 │   ├── services/
 │   │   ├── sql_executor.py       # SELECT 执行器（线程安全）
-│   │   ├── flywire_service.py    # CAVEclient 封装
+│   │   ├── flywire_service.py    # CAVEclient + fafbseg 封装
+│   │   ├── brian2_simulation_service.py # 数据溯源仿真工作流
+│   │   ├── codex_service.py      # Codex 查询封装
 │   │   ├── simulation_runner.py  # Brian2 引擎（子进程）
 │   │   ├── code_generator.py     # 仿真代码生成
 │   │   ├── parameter_mapping.py  # 递质映射
@@ -179,9 +178,10 @@ python tools/show_3d.py 720575940630479697 --mode mesh --brain --open
 ## 🔧 子命令
 
 ```bash
+python main.py            # 一键启动全部（API + UI）
 python main.py api       # 仅 API 后端 (port 8000)
 python main.py ui        # 仅前端 (port 8501)
-python main.py analyze   # 架构分析
+python main.py index     # 重建 ChromaDB 代码索引
 python main.py db        # 检查 MySQL
 ```
 

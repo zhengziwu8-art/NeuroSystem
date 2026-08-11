@@ -1,6 +1,6 @@
 # 🚀 NeuroSystem 快速开始
 
-> 📅 最后更新: 2026-07-24
+> 📅 最后更新: 2026-08-11
 
 5 分钟内从零启动，完成第一条神经科学查询。
 
@@ -67,7 +67,7 @@ python main.py
 ```bash
 python main.py api       # 仅后端
 python main.py ui        # 仅前端
-python main.py analyze   # 架构分析
+python main.py index     # 重建 ChromaDB 代码索引
 python main.py db        # 检查 MySQL
 ```
 

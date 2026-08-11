@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "neurosystem"
-version = "1.0.0"
+version = "1.0.1"
 description = "基于 DeepSeek LLM + CAVEclient + Brian2 的果蝇神经科学 AI Agent 系统"
 requires-python = ">=3.12,<3.14"
 readme = "README.md"
